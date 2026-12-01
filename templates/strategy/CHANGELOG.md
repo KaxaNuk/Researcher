@@ -41,6 +41,28 @@ for somebody who was not in the room:
 
 ---
 
+## 0.25.0 (2026-11-30)
+
+**MINOR** — attribution runs in the notebook alone, and `validate_sizing_methods.py` sits beside
+the shared modules. No result changes.
+
+**What to do differently:** in a strategy made before, attribute inside the notebook's section 5;
+`attribute_base_books.py`, if you made one, can go. Move `validate_sizing_methods.py` to
+`Experiments/` and ignore `Experiments/sizing_methods_check.csv`.
+
+### Changed
+
+- `Experiments/attribution_analysis.py`: where the KaxaNuk Lab reads a book's attribution, write
+  the library's own workbook from the result the tables come from, one call per book.
+- `validate_sizing_methods.py` moved from `Experiments/Experiment_1/` to `Experiments/`: it checks
+  a library build, not one experiment. `.gitignore` ignores its table there.
+
+### Removed
+
+- `Experiments/Experiment_1/attribute_base_books.py`. Attribution from the engine's cache was a
+  way round a notebook that did not attribute; since Attribution Analysis 0.8.0, the notebook
+  attributes every book and writes the Lab's workbooks itself.
+
 ## 0.24.0 (2026-11-25)
 
 **MINOR** — a strategy gets `PIPELINE.md` and four scripts beside its experiment notebook, each a

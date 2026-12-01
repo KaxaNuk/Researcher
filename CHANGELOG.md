@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.42.0] - 2026-11-30
+The worked example now attributes every book inside its notebook, on Attribution Analysis 0.8.0,
+and writes the workbooks the KaxaNuk Lab imports; the strategy template follows.
+
+**What to do differently:** say `update` in your home. In a strategy made before, attribute in the
+notebook's section 5, drop `attribute_base_books.py` if you made one, and move
+`validate_sizing_methods.py` to `Experiments/`, as the template's 0.25.0 entry says.
+### Changed
+- **The worked example 1.1.0**, curated again from US-Golden-Flow 0.9.0 on the owner's word of
+  2026-11-30. Its notebook attributes every book in section 5 and writes the library's workbook for
+  the four base books at flat 5 bp. The sweep, the band variants, the stress row and the flags are
+  gone. The engine reads the curated files in place, without the `Data/Curator/Engine/` copy.
+  No published figure moved: US-Golden-Flow ran it from a wiped copy on 2026-11-30, equal byte for
+  byte. The example itself is not run from a wiped copy.
+- **The strategy template 0.25.0.** `attribute_base_books.py` is gone, `validate_sizing_methods.py`
+  moves to `Experiments/`, and `attribution_analysis.py` says to write the Lab's workbook from the
+  result the tables come from.
+- `backtest-engine-runs` says the example reads `Data/Curator/Time_Series/` in place.
+
 ## [1.41.0] - 2026-11-30
 `backtest-engine-runs` is checked on the Backtest Engine 0.68.0, and `portfolio-construction-runs`
 on Portfolio Construction 2.1.0.

@@ -342,11 +342,11 @@ it once and compare `Total_commissions` with the shares traded in `orders_df`.
 decimals and refuses a value it cannot hold exactly, so a third written as 0.3333333333333333 fails
 before the first fill: the example writes six places, each rounded down, so no column sums above
 one. And on 0.66.0 its Parquet reader refused the example's curated Parquet files, so the example
-stages a CSV copy of the columns the engine reads, `Data/Curator/Engine/`, and points it there.
-**On 0.68.0 the copy is not needed where the curated files are CSV.** US-Golden-Flow's engine reads
-`Data/Curator/Time_Series/` in place, each column by the role its configuration names. Its rule,
-priced that way on 2026-11-30, gave the published CAGR and Sharpe to the last digit. So
-US-Golden-Flow removed `stage_market_data()` and the 798 MB copy in its 0.9.0. The Parquet reader
+staged a CSV copy of the columns the engine reads, `Data/Curator/Engine/`, and pointed it there.
+**On 0.68.0 the copy is not needed where the curated files are CSV.** The example's engine reads
+`Data/Curator/Time_Series/` in place, each column by the role its configuration names: the rule,
+priced that way in US-Golden-Flow on 2026-11-30, gave the published CAGR and Sharpe to the last
+digit. `stage_market_data()` and the 798 MB copy went in the example's 1.1.0. The Parquet reader
 was not tried again.
 
 ## 7. Inside a KaxaNuk Strategy Template repository

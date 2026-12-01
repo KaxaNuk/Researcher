@@ -70,9 +70,6 @@ import sys
 import tempfile
 
 import pandas
-import pyarrow.compute
-import pyarrow.csv
-import pyarrow.parquet
 
 # Every per-security file is read through the one module that writes it, in `Data/`.
 DATA_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data"
@@ -101,7 +98,6 @@ __all__ = [
     "price_batch",
     "read_daily_weights",
     "run_backtest",
-    "stage_market_data",
     "write_weight_file",
 ]
 
@@ -138,23 +134,11 @@ INDEX_IDENTIFIER = BENCHMARK_IDENTIFIERS[0]
 # book in about ten seconds, so a batch is sized to keep a load worth its books while several run
 # side by side.
 BOOKS_PER_BATCH = 12
-# The curated files, CSV, and the engine's copy of them: only the columns it reads, so a batch
-# loads a fraction of what each curated file carries.  The copy is written again whenever a curated
-# file is newer than it.
+# The curated files, CSV, which the engine reads in place, each column by the role named below:
+# no second copy of them is kept (2026-11-30: the rule priced from them gives the published book
+# to the last digit).  Engine 0.66.0 refused the curated Parquet files; the CSV it reads.
 CURATED_DIRECTORY = DATA_DIRECTORY / "Curator" / "Time_Series"
-MARKET_DATA_DIRECTORY = DATA_DIRECTORY / "Curator" / "Engine"
-# The columns the engine reads, in its roles below, and the cash rate's own.
-MARKET_DATA_COLUMNS = (
-    "m_date",
-    "c_open",
-    "c_open_dividend_and_split_adjusted",
-    "c_close_dividend_and_split_adjusted",
-    "m_close_split_adjusted",
-    "m_high_split_adjusted",
-    "m_low_split_adjusted",
-    "c_volume_dividend_and_split_adjusted",
-    "rate",
-)
+MARKET_DATA_DIRECTORY = CURATED_DIRECTORY
 # The licence file, loaded by its own path before a worker leaves the repository's folder.
 ENVIRONMENT_PATH = pathlib.Path(__file__).parent.parent / "Config" / ".env"
 # Where a weight file is written: the folder the KaxaNuk app lists, and beneath it the folder for
@@ -571,7 +555,6 @@ def price_books(
     cache; a batch whose run raises hands every one of its books back with the error, and the
     caller decides.
     """
-    stage_market_data()
     priced = {}
     pending = []
 
@@ -666,56 +649,6 @@ def run_backtest(
         launch_dashboard=False,
         dashboard_port=8050,
     )
-
-
-def stage_market_data() -> int:
-    """
-    Write the engine's copy of every curated file it may read, where the copy is older or missing.
-
-    The copy holds the columns the engine reads and nothing else, as CSV, so a batch loads a
-    fraction of what the curated file carries.  Returns the number of files written.
-    """
-    MARKET_DATA_DIRECTORY.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-    written = []
-
-    curated_suffix = time_series.suffix_for(CURATED_DIRECTORY)
-
-    for source in sorted(CURATED_DIRECTORY.glob(f"*{curated_suffix}")):
-        target = MARKET_DATA_DIRECTORY / f"{source.stem}.csv"
-        source_time = source.stat().st_mtime
-        current = target.is_file() and target.stat().st_mtime >= source_time
-
-        if current:
-            continue
-
-        carried = time_series.read_column_names(source)
-        columns = [
-            column
-            for column in MARKET_DATA_COLUMNS
-            if column in carried
-        ]
-        table = time_series.read_table(
-            source,
-            tuple(columns),
-        )
-        dated = table.set_column(
-            0,
-            "m_date",
-            pyarrow.compute.cast(
-                table.column("m_date"),
-                pyarrow.date32(),
-            ),
-        )
-        pyarrow.csv.write_csv(
-            dated,
-            target,
-        )
-        written.append(source.stem)
-
-    return len(written)
 
 
 def write_weight_file(

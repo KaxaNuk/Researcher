@@ -162,7 +162,7 @@ def _(mo):
     | 3 · Construction | the book, and the diagnostics a person would run it on |
     | 4 · Backtest | the engine, guarded; costs and cash priced inside it |
     | 5 · Attribution | where the return came from, guarded the same way |
-    | 6 · Counterfactuals | the sweep and the arms that price who earned the idiosyncratic share |
+    | 6 · Counterfactuals | the random books and the months beaten: who earned the idiosyncratic share |
     | 7 · Verdict | what it concluded, **in words**, and the gate's criteria 1 to 4 |
     | 8 · Verify | assertions that raise when the output is wrong |
     """)
@@ -307,15 +307,11 @@ def _(attribution_analysis, backtest_engine, pandas):
         "TXCCQ",
     )
 
-    # The costs every verdict is read at, the stress row and the small account beside them.
+    # The costs every verdict is read at.
     INITIAL_CAPITAL = 1_000_000
-    SMALL_CAPITAL = 100_000
     COMMISSION_BASIS_POINTS = 1.0
     SLIPPAGE_MODEL = "spread_plus_impact"
     SLIPPAGE_BASIS_POINTS = 5.0
-    STRESS_COMMISSION_BASIS_POINTS = 5.0
-    STRESS_SLIPPAGE_MODEL = "basis_points"
-    STRESS_SLIPPAGE_BASIS_POINTS = 10.0
     # Every book priced again at the blueprint's own fallback half-spread, flat: the engine's
     # range-based spread estimates read a megacap's daily range as spread (JOURNAL_1, 2026-10-24).
     FLAT_SLIPPAGE_MODEL = "basis_points"
@@ -327,34 +323,23 @@ def _(attribution_analysis, backtest_engine, pandas):
     # at 100% stopped on 2008-07-01 at the pre-registered costs (JOURNAL_1, 2026-11-19): 99.5%.
     CASH_RESERVE = 0.01
     INVESTED = 0.995
-    # Only the four base books, at both cost rows and over the sub-periods, by the owner's decision
-    # of 2026-11-19: the sweep, the band's widths, the random books, the stress and small-account
-    # rows and attribution are not run in this version, and what needs them reads "not evidenced".
-    BASE_BOOKS_ONLY = True
-    # The twenty random books are priced after all, at both cost rows, by the owner's word of
-    # 2026-11-24, "price and attribute the random books", given after the base books' result was
-    # seen; the other rows above stay off. `attribute_base_books.py` attributes them.
-    RANDOM_BOOKS = True
+    # The four base books, at both cost rows and over the sub-periods, by the owner's decision of
+    # 2026-11-19, and the twenty random books, by the owner's word of 2026-11-24, given after the
+    # base books' result was seen. The sweep, the band's widths, the stress row and the small
+    # account are not priced in this version: their figures are the replaced versions', in
+    # RESULTS.md, and what needs them reads "not evidenced".
+    RANDOM_SEEDS = tuple(range(1, 21))
     # A run the engine stopped valuing before its window's end is excluded by name, never read.
     VALUED_SHARE_REQUIRED = 0.99
     UNVALUED_DAYS_AT_END_ALLOWED = 5
-
-    # The sweep, one setting at a time; the band, read on turnover; the seeds; the workers.
-    SWEEP = (
-        ("cap 15%", {"maximum_weight": 0.15}),
-        ("cap 25%", {"maximum_weight": 0.25}),
-        ("floor 0.5%", {"minimum_weight": 0.005}),
-        ("floor 2%", {"minimum_weight": 0.02}),
-        ("traded value over 21 days", {"score_column": "c_traded_value_sma_21d"}),
-        ("traded value over 126 days", {"score_column": "c_traded_value_sma_126d"}),
-        ("cross 20/100", {"cross_column": "c_golden_cross_20_100"}),
-        ("cross 100/300", {"cross_column": "c_golden_cross_100_300"}),
-    )
-    BAND_SWEEP = (
-        ("band 0.25 points", 0.0025),
-        ("band 1.0 point", 0.01),
-    )
-    RANDOM_SEEDS = tuple(range(1, 21))
+    # The four base books' attribution as the KaxaNuk Lab imports it: Attribution Analysis's own
+    # workbook, written from the same result the tables below are read from, at the flat row.
+    LAB_REPORT_BOOKS = {
+        f"rule{FLAT_SUFFIX}": "portfolio_weights_flat_5bp",
+        f"control{FLAT_SUFFIX}": "portfolio_weights_control_flat_5bp",
+        f"equal weight{FLAT_SUFFIX}": "portfolio_weights_equal_weight_flat_5bp",
+        f"rule without the sector cap{FLAT_SUFFIX}": "portfolio_weights_no_sector_cap_flat_5bp",
+    }
     # Engine batches at once: each loads the whole universe, so more than six compete for the disk.
     WORKERS = 6
     # Attribution books at once: each holds the universe's returns and the factor files in memory.
@@ -382,8 +367,6 @@ def _(attribution_analysis, backtest_engine, pandas):
     return (
         ATTRIBUTION_WORKERS,
         BAND,
-        BAND_SWEEP,
-        BASE_BOOKS_ONLY,
         CASH_RESERVE,
         COMMISSION_BASIS_POINTS,
         CROSS_COLUMN,
@@ -396,23 +379,18 @@ def _(attribution_analysis, backtest_engine, pandas):
         FLAT_SUFFIX,
         INITIAL_CAPITAL,
         INVESTED,
+        LAB_REPORT_BOOKS,
         MARK_COLUMN,
         MAXIMUM_WEIGHT,
         MEMBERSHIP_COLUMN,
         MINIMUM_WEIGHT,
-        RANDOM_BOOKS,
         RANDOM_SEEDS,
         SCORE_COLUMN,
         SECTORS,
         SECTOR_MAXIMUM,
         SLIPPAGE_BASIS_POINTS,
         SLIPPAGE_MODEL,
-        SMALL_CAPITAL,
-        STRESS_COMMISSION_BASIS_POINTS,
-        STRESS_SLIPPAGE_BASIS_POINTS,
-        STRESS_SLIPPAGE_MODEL,
         SUB_PERIODS,
-        SWEEP,
         UNVALUED_DAYS_AT_END_ALLOWED,
         VALUED_SHARE_REQUIRED,
         WINDOW_END,
@@ -1036,21 +1014,16 @@ def _(
 
 @app.cell
 def _(
-    BAND_SWEEP,
-    BASE_BOOKS_ONLY,
     CROSS_COLUMN,
     EXPERIMENT_DIRECTORY,
     MAXIMUM_WEIGHT,
-    RANDOM_BOOKS,
     RANDOM_SEEDS,
     REBALANCE_DATES,
     SCORE_COLUMN,
     SECTORS,
     SECTOR_MAXIMUM,
-    SWEEP,
     allowed,
     backtest_engine,
-    control_targets,
     control_weights,
     cut,
     membership,
@@ -1061,14 +1034,12 @@ def _(
     securities_panel,
     strike,
     struck_weights,
-    target_book,
     target_weights,
     uncapped_weights,
 ):
     # Every book this experiment prices, written before any is priced: the rule and its control, the
-    # rule without the sector cap, the sweep with a control for each setting, the band at two other
-    # widths with theirs, the equal-weight arm and the random books, every one on the rule's dates
-    # under its band, and every one but the uncapped arm inside the same sector cap.
+    # rule without the sector cap, the equal-weight arm and the twenty random books, every one on the
+    # rule's dates under its band, and every one but the uncapped arm inside the same sector cap.
     score_before = cut[SCORE_COLUMN].shift(1)
     pool = (
         membership.shift(1, fill_value=False)
@@ -1135,29 +1106,9 @@ def _(
         ),
         "rule without the sector cap": uncapped_weights,
     }
-    # The sweep and the band's widths are not priced in this version; the random books are, since
-    # 2026-11-24.
-    sweep_settings = () if BASE_BOOKS_ONLY else SWEEP
-    band_settings = () if BASE_BOOKS_ONLY else BAND_SWEEP
-    random_seeds = RANDOM_SEEDS if RANDOM_BOOKS or not BASE_BOOKS_ONLY else ()
-
-    for _setting, _arguments in sweep_settings:
-        # A sweep of the cap strikes under the same cap it sized with.
-        _cap = _arguments.get("maximum_weight", MAXIMUM_WEIGHT)
-        books[f"sweep, {_setting}"] = strike(
-            target_book(**_arguments),
-            maximum_weight=_cap,
-        )
-        books[f"sweep, {_setting}, control"] = strike(
-            target_book(**_arguments, use_cross=False),
-            maximum_weight=_cap,
-        )
-
-    for _setting, _band in band_settings:
-        books[_setting] = strike(target_weights, _band)
-        books[f"{_setting}, control"] = strike(control_targets, _band)
-
-    for _seed in random_seeds:
+    # The random books, since 2026-11-24; the sweep and the band's widths are not priced in this
+    # version.
+    for _seed in RANDOM_SEEDS:
         books[f"random {_seed:02d}"] = strike(random_targets(_seed))
 
     file_names = {
@@ -1239,15 +1190,14 @@ def _(mo):
     engine fills at the open, holds integer shares and a 1% cash reserve, charges commission in basis
     points and slippage from its own spread-and-impact model, pays the cash the Fed funds rate less
     half a point, sells a delisted name at its last price, and marks the book daily. Every book is
-    priced at the base costs over the window; the rule and the control are priced again at the
-    stress costs, at $100,000, and over each sub-period from its first rebalance date.
+    priced at the base costs and again at the flat 5 bp row over the window, and the rule and the
+    control over each sub-period from its first rebalance date.
     """)
     return
 
 
 @app.cell
 def _(
-    BASE_BOOKS_ONLY,
     CASH_RESERVE,
     COMMISSION_BASIS_POINTS,
     EXPERIMENT_DIRECTORY,
@@ -1255,10 +1205,6 @@ def _(
     REBALANCE_DATES,
     SLIPPAGE_BASIS_POINTS,
     SLIPPAGE_MODEL,
-    SMALL_CAPITAL,
-    STRESS_COMMISSION_BASIS_POINTS,
-    STRESS_SLIPPAGE_BASIS_POINTS,
-    STRESS_SLIPPAGE_MODEL,
     SUB_PERIODS,
     FLAT_SLIPPAGE_BASIS_POINTS,
     FLAT_SLIPPAGE_MODEL,
@@ -1345,38 +1291,7 @@ def _(
         ))
         runs_by_label[f"{_label}{FLAT_SUFFIX}"] = _flat_name
 
-    # The stress and small-account rows are not priced in this version; the sub-periods are.
-    stressed_labels = () if BASE_BOOKS_ONLY else ("rule", "control")
-
-    for _label in stressed_labels:
-        _stress_name = f"{file_names[_label]}_stress"
-        _small_name = f"{file_names[_label]}_small_account"
-
-        for _name in (_stress_name, _small_name):
-            backtest_engine.write_weight_file(
-                securities_panel.expand_to_identifiers(books[_label]),
-                EXPERIMENT_DIRECTORY,
-                _name,
-                backtest_engine.VARIANTS_FOLDER,
-            )
-
-        tasks.append(task(
-            _stress_name,
-            first_day,
-            WINDOW_END,
-            STRESS_COMMISSION_BASIS_POINTS,
-            STRESS_SLIPPAGE_MODEL,
-            STRESS_SLIPPAGE_BASIS_POINTS,
-        ))
-        runs_by_label[f"{_label}, stress costs"] = _stress_name
-        tasks.append(task(
-            _small_name,
-            first_day,
-            WINDOW_END,
-            initial_capital=SMALL_CAPITAL,
-        ))
-        runs_by_label[f"{_label}, $100,000"] = _small_name
-
+    # The sub-periods; the stress and small-account rows are not priced in this version.
     for _label in ("rule", "control"):
         for _period, _start, _end in SUB_PERIODS:
             _period_name = f"{file_names[_label]}_{_period.replace(' ', '_')}"
@@ -1513,10 +1428,6 @@ def _(EXPERIMENT_DIRECTORY, SUB_PERIODS, pandas, runs):
             "control, flat 5 bp",
             "equal weight, flat 5 bp",
             "rule without the sector cap, flat 5 bp",
-            "rule, stress costs",
-            "control, stress costs",
-            "rule, $100,000",
-            "control, $100,000",
         )
         if _label in summary.index
     ]
@@ -1538,8 +1449,7 @@ def _(mo):
 
     What a person following the book at a broker would do: the orders the engine placed on each
     rebalance date, their size in dollars, and the one-way turnover from the engine's daily weights —
-    the weight each name held the day before a rebalance against the day after. The small account is
-    where order sizes and integer shares matter.
+    the weight each name held the day before a rebalance against the day after.
     """)
     return
 
@@ -1579,8 +1489,6 @@ def _(EXPERIMENT_DIRECTORY, FILL_COLUMN, cut, numpy, pandas, runs):
             "control",
             "rule, flat 5 bp",
             "control, flat 5 bp",
-            "rule, $100,000",
-            "control, $100,000",
         )
         if _label in runs
     }
@@ -1780,10 +1688,10 @@ def _(mo):
 @app.cell
 def _(
     ATTRIBUTION_WORKERS,
-    BASE_BOOKS_ONLY,
     EXCLUDED,
     EXPERIMENT_DIRECTORY,
     FLAT_SUFFIX,
+    LAB_REPORT_BOOKS,
     RANDOM_SEEDS,
     attribution_analysis,
     backtest_engine,
@@ -1793,10 +1701,7 @@ def _(
     runs,
     window_days,
 ):
-    # Attribution is not run in this version, by the owner's decision of 2026-11-19.
-    missing = attribution_analysis.report_missing_inputs() + (
-        ["not run in this version: the four base books only"] if BASE_BOOKS_ONLY else []
-    )
+    missing = attribution_analysis.report_missing_inputs()
     ATTRIBUTION_READY = len(missing) == 0 and "rule" in runs
 
     if not ATTRIBUTION_READY:
@@ -1813,19 +1718,32 @@ def _(
         print(f"backtest window:    {rule_days.min().date()} to {rule_days.max().date()}")
         print(f"attribution window: {window.min().date()} to {window.max().date()}")
 
-    def attribution_task(label: str, layers: tuple[str, ...]) -> dict:
-        """One book's inputs for the library: widened to the index, every name priced, no nulls."""
-        daily_weights = runs[label]["daily_weights"].reindex(window).fillna(0.0)
+    def attribution_task(
+        label: str,
+        layers: tuple[str, ...],
+        run_label: "str | None" = None,
+        days: "pandas.DatetimeIndex | None" = None,
+    ) -> dict:
+        """
+        One book's inputs for the library: widened to the index, every name priced, no nulls.
+
+        `days` cuts the book and the index to a sub-period's days alone, so its first-cut benchmark
+        is the Core over those days and nothing else; `run_label` names the engine run it is cut
+        from. A book of `LAB_REPORT_BOOKS` also writes the library's own workbook, for the Lab.
+        """
+        period_days = window if days is None else days
+        source_label = label if run_label is None else run_label
+        daily_weights = runs[source_label]["daily_weights"].reindex(period_days).fillna(0.0)
+        period_index = index_weights.reindex(period_days).fillna(0.0)
         book = attribution_analysis.widen_to_benchmark(
             daily_weights,
-            index_weights,
+            period_index,
             backtest_engine.BENCHMARK_IDENTIFIERS,
         ).drop(columns=list(EXCLUDED), errors="ignore")
-        benchmark = index_weights.reindex(columns=book.columns).fillna(0.0)
+        benchmark = period_index.reindex(columns=book.columns).fillna(0.0)
         book_overnight = attribution_analysis.held_overnight(book)
         benchmark_overnight = attribution_analysis.held_overnight(benchmark)
-
-        return {
+        task = {
             "name": label,
             "book": book_overnight,
             "benchmark": benchmark_overnight,
@@ -1837,8 +1755,15 @@ def _(
             "cache_directory": str(EXPERIMENT_DIRECTORY / "Attribution" / "cache"),
         }
 
+        if days is None and label in LAB_REPORT_BOOKS:
+            task["report_directory"] = str(EXPERIMENT_DIRECTORY / "Attribution")
+            task["report_name"] = LAB_REPORT_BOOKS[label]
+            task["benchmark_name"] = "KN US Equity Core"
+
+        return task
+
     if ATTRIBUTION_READY:
-        _labels = ["rule", "control", "equal weight"] + [
+        _labels = ["rule", "control", "equal weight", "rule without the sector cap"] + [
             f"random {_seed:02d}"
             for _seed in RANDOM_SEEDS
         ]
@@ -1880,11 +1805,23 @@ def _(
             if "error" in _answer
         }
         print(f"books attributed: {len(attributed)}, failed: {len(errors)} {errors}")
+        if len(errors) > 0:
+            _message = f"attribution failed: {errors}"
+
+            raise RuntimeError(_message)
+
+        lab_reports = {
+            _name: _answer["report_path"]
+            for _name, _answer in attributed.items()
+            if "report_path" in _answer
+        }
+        print("the Lab's workbooks:", lab_reports)
     else:
         attributed = {}
         bill = None
         window = window_days
-    return ATTRIBUTION_READY, attributed, attribution_task, bill, window
+        lab_reports = {}
+    return ATTRIBUTION_READY, attributed, attribution_task, bill, lab_reports, window
 
 
 @app.cell
@@ -1978,6 +1915,227 @@ def _(ATTRIBUTION_READY, EXPERIMENT_DIRECTORY, attributed, pandas):
         brinson_table.to_csv(EXPERIMENT_DIRECTORY / "Attribution" / "brinson_fachler.csv")
         residual_table.to_csv(EXPERIMENT_DIRECTORY / "Attribution" / "brinson_fachler_residual.csv")
     return (residual_table,)
+
+
+@app.cell
+def _(
+    ATTRIBUTION_READY,
+    ATTRIBUTION_WORKERS,
+    EXPERIMENT_DIRECTORY,
+    FLAT_SUFFIX,
+    RANDOM_SEEDS,
+    SUB_PERIODS,
+    attributed,
+    attribution_analysis,
+    attribution_task,
+    bill,
+    hand_supplied,
+    pandas,
+    runs,
+    window,
+):
+    # The window's other tables, then the rule and the uncapped arm by sub-period, and the random
+    # books against the rule over the window and each sub-period, as FINDINGS_1.md reads them.
+    random_counts = pandas.DataFrame()
+
+    def _benchmark_annual(daily: "pandas.DataFrame") -> float:
+        """The first cut's benchmark, mean daily excess return a year, in points."""
+        column = next(
+            _column
+            for _column in daily.columns
+            if "bench" in _column.lower() and "return" in _column.lower()
+        )
+
+        return float(daily[column].mean() * 252 * 100)
+
+    def _attribute_all(tasks: list) -> dict:
+        """Attribute many books, and raise on any that failed."""
+        answers = attribution_analysis.attribute_books(tasks, ATTRIBUTION_WORKERS)
+        failed = {
+            _name: _answer["error"]
+            for _name, _answer in answers.items()
+            if "error" in _answer
+        }
+
+        if len(failed) > 0:
+            _failed_message = f"attribution failed: {failed}"
+
+            raise RuntimeError(_failed_message)
+
+        return answers
+
+    if ATTRIBUTION_READY:
+        _output = EXPERIMENT_DIRECTORY / "Attribution"
+        _full = [
+            _name
+            for _name, _answer in attributed.items()
+            if "residual_totals" in _answer
+        ]
+        pandas.DataFrame({
+            _name: attributed[_name]["relative_stats"]
+            for _name in _full
+        }).to_csv(_output / "relative_stats.csv")
+
+        for _name in _full:
+            _stem = _name.replace(", ", "_").replace(" ", "_")
+            attributed[_name]["brinson_by_year"].to_csv(
+                _output / f"brinson_fachler_by_year_{_stem}.csv",
+                index=False,
+            )
+            attributed[_name]["factor_by_year"].to_csv(
+                _output / f"factor_model_by_year_{_stem}.csv",
+                index=False,
+            )
+
+        _excess_index = hand_supplied.read_benchmark_returns() - bill
+        _first_cut = _benchmark_annual(attributed["rule"]["brinson_daily"])
+        _index = float(_excess_index.reindex(window[1:]).mean() * 252 * 100)
+        pandas.Series({
+            "first_cut_benchmark_points_a_year": _first_cut,
+            "core_less_bill_points_a_year": _index,
+            "gap_points_a_year": abs(_first_cut - _index),
+            "window_start": str(window.min().date()),
+            "window_end": str(window.max().date()),
+        }).to_csv(_output / "reconciliation.csv", header=False)
+
+        # By sub-period: the whole window's book cut to the sub-period's days, its effects linked
+        # over those days alone, the rule and the uncapped arm at both cost rows.
+        _period_days = {
+            _period: window[(window >= _start) & (window <= _end)]
+            for _period, _start, _end in SUB_PERIODS
+        }
+        _period_books = [
+            _book
+            for _book in (
+                "rule",
+                f"rule{FLAT_SUFFIX}",
+                "rule without the sector cap",
+                f"rule without the sector cap{FLAT_SUFFIX}",
+            )
+            if _book in runs
+        ]
+        by_period = _attribute_all([
+            attribution_task(
+                f"{_book} | {_period}",
+                ("brinson", "factor", "residual"),
+                run_label=_book,
+                days=_days,
+            )
+            for _book in _period_books
+            for _period, _days in _period_days.items()
+        ])
+        for _table_name, _key in (
+            ("brinson_fachler_by_sub_period", "brinson_totals"),
+            ("factor_model_by_sub_period", "factor_totals"),
+            ("brinson_fachler_residual_by_sub_period", "residual_totals"),
+        ):
+            _table = pandas.DataFrame({
+                _name: _answer[_key]
+                for _name, _answer in by_period.items()
+            })
+            _table.to_csv(_output / f"{_table_name}.csv")
+            print(f"{_table_name}, in points:")
+            print(_table.T.round(2).to_string())
+
+        _period_reconciliation = {}
+
+        for _period, _days in _period_days.items():
+            _cut = _benchmark_annual(by_period[f"rule | {_period}"]["brinson_daily"])
+            _core = float(_excess_index.reindex(_days[1:]).mean() * 252 * 100)
+            _period_reconciliation[_period] = {
+                "first_cut_benchmark_points_a_year": _cut,
+                "core_less_bill_points_a_year": _core,
+                "gap_points_a_year": abs(_cut - _core),
+                "first_day": str(_days[0].date()),
+                "last_day": str(_days[-1].date()),
+            }
+
+        _period_table = pandas.DataFrame(_period_reconciliation).T
+        _period_table.to_csv(_output / "reconciliation_by_sub_period.csv")
+        print("each sub-period's first-cut benchmark against the Core's own, points a year:")
+        print(_period_table.to_string())
+
+        # The random books on the factor model alone, over each sub-period; over the window they
+        # are among the books section 5 attributed.
+        _random_labels = [
+            f"random {_seed:02d}{_suffix}"
+            for _seed in RANDOM_SEEDS
+            for _suffix in ("", FLAT_SUFFIX)
+            if f"random {_seed:02d}{_suffix}" in runs
+        ]
+        random_by_period = _attribute_all([
+            attribution_task(
+                f"{_label} | {_period}",
+                ("factor",),
+                run_label=_label,
+                days=_days,
+            )
+            for _label in _random_labels
+            for _period, _days in _period_days.items()
+        ])
+        _idiosyncratic = attribution_analysis.load_factor_returns()["f_idyo_returns"]
+
+        def _coverage(book: "pandas.DataFrame") -> float:
+            """The mean daily share of a book's weight in names the model has a residual for."""
+            residuals = _idiosyncratic.reindex(index=book.index, columns=book.columns)
+            covered = residuals.columns[residuals.notna().any()]
+
+            return float(book[covered].sum(axis=1).mean())
+
+        _rows = {}
+        _counts = {}
+
+        for _rule in ("rule", f"rule{FLAT_SUFFIX}"):
+            _flat = _rule.endswith(FLAT_SUFFIX)
+
+            for _period in ("window", *_period_days):
+                _rule_answer = (
+                    attributed[_rule]
+                    if _period == "window"
+                    else by_period[f"{_rule} | {_period}"]
+                )
+                _rule_value = float(_rule_answer["factor_totals"]["f_idyo_returns"])
+                _values = {}
+                _coverages = {}
+
+                for _label in _random_labels:
+                    if _label.endswith(FLAT_SUFFIX) != _flat:
+                        continue
+
+                    _key = _label if _period == "window" else f"{_label} | {_period}"
+                    _answer = attributed[_key] if _period == "window" else random_by_period[_key]
+                    _seed_label = _label.removesuffix(FLAT_SUFFIX)
+                    _values[_seed_label] = float(_answer["factor_totals"]["f_idyo_returns"])
+                    _task = attribution_task(
+                        _key,
+                        ("factor",),
+                        run_label=_label,
+                        days=None if _period == "window" else _period_days[_period],
+                    )
+                    _coverages[_seed_label] = _coverage(_task["book"])
+
+                _random = pandas.Series(_values, dtype=float)
+                _covered = pandas.Series(_coverages, dtype=float)
+                _beaten = int((_random < _rule_value).sum())
+                _rows[f"{_rule} | {_period}"] = _random
+                _counts[f"{_rule} | {_period}"] = {
+                    "rule_idiosyncratic": _rule_value,
+                    "random_books_read": len(_random),
+                    "random_books_beaten": _beaten,
+                    "random_median": float(_random.median()),
+                    "random_lowest": float(_random.min()),
+                    "random_highest": float(_random.max()),
+                    "random_lowest_factor_coverage": float(_covered.min()),
+                    "random_highest_factor_coverage": float(_covered.max()),
+                    "limb_holds": _beaten >= 16 and len(_random) == len(RANDOM_SEEDS),
+                }
+
+        pandas.concat(_rows, axis=1).to_csv(_output / "random_books.csv")
+        random_counts = pandas.DataFrame(_counts)
+        random_counts.to_csv(_output / "random_books_against_the_rule.csv")
+        print("the rule against the random books, idiosyncratic return in points:")
+        print(random_counts.to_string())
+    return (random_counts,)
 
 
 @app.cell(hide_code=True)
@@ -2140,12 +2298,13 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## 6 · Counterfactuals — the sweep, the band, and who earned the idiosyncratic share
+    ## 6 · Counterfactuals — who earned the idiosyncratic share
 
-    The sweep is read as a curve, each setting against its own control. The band at two other widths
-    is read on turnover and orders, never on the gate. Beside the rule's margin over its control:
-    the share of months the book beat it, and how much of the two books' weight overlapped, because
-    two books holding the same names do not make independent observations.
+    Beside the rule's margin over its control: the share of months the book beat it, and how much of
+    the two books' weight overlapped, because two books holding the same names do not make
+    independent observations. Then the twenty random books, each drawn from the same pool at the
+    rule's sizes. The sweep and the band's other widths are not priced in this version: the
+    replaced versions' curves are in `RESULTS.md`.
     """)
     return
 
@@ -2153,13 +2312,9 @@ def _(mo):
 @app.cell
 def _(
     ATTRIBUTION_READY,
-    BAND_SWEEP,
-    EXPERIMENT_DIRECTORY,
     FLAT_SUFFIX,
     RANDOM_SEEDS,
     STATISTICS,
-    SWEEP,
-    backtest_engine,
     books,
     decomposition,
     numpy,
@@ -2173,71 +2328,6 @@ def _(
             return numpy.nan
 
         return float(runs[label]["portfolio_stats"][STATISTICS[name]])
-
-    def index_sharpe(label: str) -> float:
-        """The Core's Sharpe ratio as the engine priced it beside one run."""
-        if label not in runs:
-
-            return numpy.nan
-
-        return float(
-            runs[label]["benchmarks_stats"][backtest_engine.INDEX_IDENTIFIER][STATISTICS["Sharpe"]]
-        )
-
-    def sweep_table(suffix: str) -> "pandas.DataFrame":
-        """Each setting against its own control, under one pricing; an excluded run reads empty."""
-        rows = {}
-
-        for setting, _ in SWEEP:
-            book_label = f"sweep, {setting}{suffix}"
-            control_label = f"sweep, {setting}, control{suffix}"
-            rows[setting] = {
-                "Sharpe": statistic(book_label, "Sharpe"),
-                "control Sharpe": statistic(control_label, "Sharpe"),
-                "CAGR": statistic(book_label, "CAGR"),
-                "control CAGR": statistic(control_label, "CAGR"),
-                "index Sharpe": index_sharpe(book_label),
-            }
-
-        table = pandas.DataFrame(rows).T
-        table["Sharpe margin"] = table["Sharpe"] - table["control Sharpe"]
-        table["CAGR margin"] = table["CAGR"] - table["control CAGR"]
-        table["priced"] = table[["Sharpe", "control Sharpe"]].notna().all(axis=1)
-        table["keeps the sign on both"] = (table["Sharpe margin"] > 0) & (table["CAGR margin"] > 0)
-        table["beats the index on Sharpe"] = table["Sharpe"] > table["index Sharpe"]
-
-        return table
-
-    sweeps = {
-        "pre-registered": sweep_table(""),
-        "flat 5 bp": sweep_table(FLAT_SUFFIX),
-    }
-
-    for _pricing, _table in sweeps.items():
-        print(f"the sweep, {_pricing}:")
-        print(_table.round(4).to_string())
-        print()
-        _table.to_csv(EXPERIMENT_DIRECTORY / "Backtest" / f"sweep_{_pricing.replace(' ', '_')}.csv")
-
-    band_rows = {}
-
-    for _setting, _ in (("rule", None),) + BAND_SWEEP:
-        for _suffix in ("", FLAT_SUFFIX):
-            _label = f"{_setting}{_suffix}"
-
-            if _label not in runs:
-                continue
-
-            _orders = runs[_label]["orders"].select_dtypes("number")
-            _years = len(runs[_label]["daily_weights"]) / 252
-            band_rows[_label] = {
-                "orders a year": round(float((_orders.abs() > 0).sum().sum() / _years), 1),
-                "Sharpe": statistic(_label, "Sharpe"),
-                "CAGR": statistic(_label, "CAGR"),
-            }
-
-    print("the band, read on orders:")
-    print(pandas.DataFrame(band_rows).T.round(4).to_string())
 
     def months_beaten(rule_label: str, control_label: str) -> float:
         """The share of months the rule's value grew more than its control's."""
@@ -2304,7 +2394,7 @@ def _(
 
     print()
     print(random_table.round(4).to_string())
-    return months, overlap, random_table, statistic, sweeps
+    return months, overlap, random_table, statistic
 
 
 # --- example: end ---
@@ -2355,8 +2445,9 @@ def _(mo):
     | Output | Consumed by |
     | --- | --- |
     | `Portfolio/portfolio_weights.csv` | the backtest engine |
-    | `Backtest/` — summaries, the sweeps, tradeability, the gates, the excluded runs | `FINDINGS_1.md` |
-    | `Attribution/` | `FINDINGS_1.md` |
+    | `Backtest/` — summaries, tradeability, the gates, the excluded runs | `FINDINGS_1.md` |
+    | `Attribution/` — the three passes' tables, by sub-period, the random books | `FINDINGS_1.md` |
+    | `Attribution/*_attribution_results.xlsx` — the four base books at the flat row | the KaxaNuk Lab's import |
 
     ## Open items to carry forward
 
@@ -2386,7 +2477,6 @@ def _(
     residual_table,
     runs,
     statistic,
-    sweeps,
 ):
     def read_gate(suffix: str, pricing: str) -> dict:
         """The gate's criteria 1 to 4 and the three predictions under one pricing."""
@@ -2421,12 +2511,8 @@ def _(
             rule_sharpe > sharpe
             for sharpe in benchmark_sharpes.values()
         )
-        sweep = sweeps[pricing]
-        sweep_priced = bool(sweep["priced"].all())
-        criterion_3 = (
-            int(sweep["keeps the sign on both"].sum()) >= 6
-            and bool(sweep["beats the index on Sharpe"].all())
-        ) if sweep_priced else "not evidenced"
+        # The sweep is not priced in this version, so criterion 3 cannot be read here.
+        criterion_3 = "not evidenced"
         criterion_2 = "not evidenced"
         random_beaten = 0
         rule_idiosyncratic = numpy.nan
@@ -2449,13 +2535,19 @@ def _(
                 else numpy.nan
             )
             reconciled = reconciliation_gap is not None and reconciliation_gap <= 1.0
-            criterion_2 = (
+            # Any limb but the random books' that fails fails the criterion, whatever the random
+            # books read; their limb needs all twenty, or it is not evidenced.
+            other_limbs = (
                 reconciled
                 and brinson_selection > 0
                 and rule_idiosyncratic > 0
                 and residual_selection > 0
-                and random_beaten >= 16
-            ) if random_attributed == 20 else "not evidenced"
+            )
+            criterion_2 = (
+                False
+                if not other_limbs
+                else (random_beaten >= 16 if random_attributed == 20 else "not evidenced")
+            )
 
         gate = pandas.DataFrame([
             {
@@ -2482,11 +2574,7 @@ def _(
                 "pricing": pricing,
                 "criterion": "3, survives perturbation",
                 "passes": criterion_3,
-                "evidence": (
-                    f"{int(sweep['keeps the sign on both'].sum())} of {int(sweep['priced'].sum())} "
-                    f"priced keep the sign on both; {int(sweep['beats the index on Sharpe'].sum())} "
-                    f"beat the index"
-                ),
+                "evidence": "the sweep is not priced in this version; the replaced versions' in RESULTS.md",
             },
             {
                 "pricing": pricing,

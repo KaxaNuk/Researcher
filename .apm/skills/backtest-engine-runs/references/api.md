@@ -87,7 +87,7 @@ listed, and nothing here says what its default is.
 | `financing_benchmark_rate` | `"DFF"` | the rate the cash earns: a file of that name in the market-data directory, its last observation on or before each day; also the risk-free rate of the Sharpe ratios |
 | `cash_interest_spread` | `-0.005` | what the broker keeps below that rate |
 | `market_data_input_format`, `portfolio_input_format` | `"csv"` | the format of each input |
-| `input_market_data_directory` | `Data/Curator/Engine`, as a `str` | one `{TICKER}.csv` per security, the benchmarks' and the rate file included: a CSV copy of the columns the engine reads (`SKILL.md`, section 6) |
+| `input_market_data_directory` | `Data/Curator/Time_Series`, as a `str` | one `{TICKER}.csv` per security, the benchmarks' and the rate file included: the curated files, read in place on 0.68.0 (`SKILL.md`, section 6) |
 | `input_portfolio_directory` | `Experiments/Experiment_N/Portfolio`, as a `str` | where the weight file is |
 | `portfolio_name` | `"portfolio_weights"` | the weight file's name, without `.csv` |
 | `benchmark_file_name` | `"KN_US_Equity_Core,SPY"` | the benchmarks' price files in the market-data directory, without `.csv`, as one comma-separated name; every alpha and information ratio is measured against the first |

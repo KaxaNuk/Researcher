@@ -681,4 +681,64 @@ and which are traded.
 - Open threads:
   - The example run from a wiped copy, with a Sharadar key and the Lab's licences.
 
+## 2026-11-30 — Attribution Analysis 0.8.0, attribution in one path, run again from a wiped copy
+
+- Idea / question: the owner's word of 2026-11-30: update the libraries, above all Attribution
+  Analysis, run Experiment 1 again without downloading, write the attribution reports the Lab
+  reads, and clean the code so that Brinson-Fachler and the factor model come from one path. No
+  rule changes: Experiment 1's rules are frozen.
+- What we tried / considered:
+  - **Builds.** Attribution Analysis 0.7.0 → 0.8.0, a breaking release, installed with
+    `Config/install_libraries.py`. Data Curator 0.51.0, Backtest Engine 0.68.0 and Portfolio
+    Construction 2.1.0 were already the newest.
+  - **One path.** 0.8.0 adds `run_from_backtest_report()`, which reads the engine's workbook, and
+    `write_excel_report()`, the workbook the Lab imports. The report path attributes total returns
+    with cash earning nothing. The published figures are returns over the factor model's implied
+    bill. Two bases side by side would be two numbers for one book, so the in-memory path stays
+    the only one. `attribute_base_books.py` was folded into section 5 and removed. Its job was to
+    attribute from the engine's cache with the sweep and the random books switched off.
+    `Experiments/attribution_analysis.py` writes the Lab's workbook from the same result objects,
+    for the four base books at flat 5 bp, and names the segment map and the factor model in it.
+  - **The cleanup.**
+    - The notebook's flags and the arms not priced in this version are gone: the sweep, the
+      band's variants, the stress row, $100,000, `BASE_BOOKS_ONLY` and `RANDOM_BOOKS`. The random
+      books always run.
+    - The engine reads `Data/Curator/Time_Series/` in place. Priced from there, the rule gave
+      CAGR and Sharpe equal to the published ones to the last digit, so `stage_market_data()`
+      and `Data/Curator/Engine/` (798 MB) went.
+    - `validate_sizing_methods.py` moved to `Experiments/`, a check per library build, not part
+      of this experiment.
+  - **A damaged input, found by the run.** The first smoke test stopped on the holdings file's
+    dates. `Data/Curator/Benchmarks/KN_US_Equity_Core_Holdings_Daily.csv` had been re-saved on
+    2026-11-30 at 13:52 by a spreadsheet, around the app's attribution jobs 476 and 477. Its dates
+    had become month-first and the ticker `MAY1` had become `1-May`. The universe notebook's
+    Verify caught the second: 1,674 mask cells and a weighted listing with no seed row. A
+    Brinson-Fachler run on it moved the Core's linked return from 426.26 to 426.06 points. The
+    file was repaired as text, the header and the dates only, no number rewritten. The damaged
+    copy is kept, gitignored, in `Data/Curator/_history/before_run_2026-11-30/`.
+  - **The run.** Every output was moved aside and the Curator's data kept. Then the universe, the
+    analyzer, the library check, the notebook (four base books and twenty random books, at both
+    rows, with all of section 5) and the app's workbooks ran, 17:02 to 18:50.
+- Outcome / decision:
+  - Verify passed 62 checks: 51 engine runs read, and the same nine random books excluded by name
+    for the engine's "Cash error" at the pre-registered costs.
+  - The summary, sub-period, tradeability, benchmark and exclusion tables are equal byte for byte
+    to the published ones.
+  - Every attribution table equals the 0.7.0 run to the last digit, the random books included.
+    Only labels moved: `rule, flat 5 bp` for `rule flat`, and `rule without the sector cap` for
+    `uncapped`, in column and file names.
+  - `gate.csv` now carries P2's evidence, computed in the notebook (it was "not evidenced" when the
+    notebook ran without its attribution). P2 still fails at both rows, as `FINDINGS_1.md` said.
+  - The library check exits 1, as before: 22 of 646 book-dates differ, by at most 1.4e-6, against
+    its 1e-9 tolerance.
+  - The four Lab workbooks are format 1.1.0. They read pure gross over the bill, and their linked
+    totals equal the CSVs.
+  - No published number moved, and the trial count stays at 359: no rule was run that had not run
+    before.
+- Open threads:
+  - The Attribution Analysis skill in the KaxaNuk Researcher was checked on an earlier build;
+    brought to 0.8.0 in the package's 1.40.0, the same day.
+  - Keep the Analytics Factory's files out of a spreadsheet; asking for a fresh copy of the
+    holdings would confirm the repair.
+
 <!-- example: end -->

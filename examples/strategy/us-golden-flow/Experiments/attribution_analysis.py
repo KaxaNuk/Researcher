@@ -69,11 +69,13 @@ What is expected here:
   its name, once, and nothing is renamed on disk.
 - Name the index's two files and their date convention once, in `Data/hand_supplied.py`, so
   switching to a different index is an edit there and no notebook names one of them.
-- Keep the library's numbers as tables.  It writes no file: the first cut, the factor model and
-  the third pass are read from the objects it builds, and the notebook writes each table
-  `FINDINGS_N.md` quotes to `Attribution/`.  Its figures go to the screen; say whether they are
-  kept -- saved to `Attribution/` beside the tables -- or left unshown under a non-interactive
-  backend, so a headless run never waits on a window.
+- Keep the library's numbers as tables.  The first cut, the factor model and the third pass are
+  read from the result its pipeline returns, and the notebook writes each table `FINDINGS_N.md`
+  quotes to `Attribution/`.  Where the KaxaNuk Lab reads a book's attribution, write the
+  library's own workbook from that same result, one call per book, beside the tables: the Lab and
+  the findings then show one number, and nothing is attributed twice.  Its figures go to the
+  screen; say whether they are kept -- saved to `Attribution/` beside the tables -- or left
+  unshown under a non-interactive backend, so a headless run never waits on a window.
 
 Expect two methodologies and a third pass, all reported.  Brinson-Fachler splits active return
 into allocation, selection and interaction -- the lever that moved.  The factor model splits
@@ -138,6 +140,8 @@ CASH_TICKER = "CASH"
 # The engine's own name for the book's cash in its daily weights, replaced by the segment above.
 ENGINE_CASH_COLUMN = "CASH_RESERVE"
 LINKING_METHOD = "carino"
+# The segment map's name in the library's workbook: the KN sectors, the factor model's own.
+SEGMENT_MAP_NAME = "KN sectors"
 # The KN sectors of the factor model, whose files say which sector each security is in.
 KN_SECTORS = (
     "communication",
@@ -185,13 +189,17 @@ def attribute_book(
     formula takes each side's weights summing to one; the engine's cash interest, the bill less a
     broker's spread, is in its own figures.  With a `cache_directory`, the answer is kept
     under the hash of everything the task carries, so a notebook re-run attributes only what
-    changed.
+    changed.  A task with a `report_directory` also writes the library's own workbook of the same
+    result, the one the KaxaNuk Lab imports, so its numbers are the tables' numbers.
     """
     cache_path = _attribution_cache_path(task)
 
     if cache_path is not None and cache_path.is_file():
+        cached = pandas.read_pickle(cache_path)
 
-        return pandas.read_pickle(cache_path)
+        if _report_in_place(cached, task):
+
+            return cached
 
     import matplotlib
 
@@ -229,6 +237,12 @@ def attribute_book(
             for diagnostic in result.diagnostics
         ]
         answer["relative_stats"] = dict(result.relative_stats)
+
+        if "report_directory" in task:
+            answer["report_path"] = _write_report(
+                result,
+                task,
+            )
 
         if result.brinson_fachler is not None:
             answer["brinson_daily"] = _dated_frame(result.brinson_fachler.per_period)
@@ -653,6 +667,8 @@ def _attribute(
                 name,
             )
 
+    hand_supplied = _load_hand_supplied()
+    factor_model_name = hand_supplied.factor_directory().name
     inputs = entities.attribution_inputs.AttributionInputs(
         asset_returns=entities.returns_table.ReturnsTable(_dated_table(asset_returns)),
         portfolio_weights=entities.portfolio_weights_arrow.PortfolioWeights(_dated_table(book)),
@@ -661,6 +677,8 @@ def _attribute(
         ),
         factor_returns=factor_returns,
         segment_map=segment_map,
+        segment_map_name=SEGMENT_MAP_NAME,
+        factor_model_name=factor_model_name,
     )
     settings = entities.attribution_options.AttributionSettings(
         brinson_fachler_method=brinson,
@@ -841,6 +859,28 @@ def _priced_holdings(
     return kept.fillna(0.0)
 
 
+def _report_in_place(
+    answer: dict[str, object],
+    task: dict[str, object],
+) -> bool:
+    """
+    Whether a cached answer holds everything the task asks for: the workbook too, when asked.
+    """
+    if "report_directory" not in task:
+
+        return True
+
+    written = answer.get("report_path")
+
+    if written is None:
+
+        return False
+
+    report_path = pathlib.Path(str(written))
+
+    return report_path.is_file()
+
+
 def _with_cash(
     weights: "pandas.DataFrame",
 ) -> "pandas.DataFrame":
@@ -858,5 +898,28 @@ def _with_cash(
     cash = remainder.clip(lower=0.0)
 
     return invested.assign(**{CASH_TICKER: cash})
+
+
+def _write_report(
+    result: object,
+    task: dict[str, object],
+) -> str:
+    """
+    Write the library's own workbook of one result, for the KaxaNuk Lab, and return its path.
+
+    The workbook is Attribution Analysis's results format, read by its version: Brinson-Fachler by
+    KN sector with each sector's effects, the factor model, and the daily and cumulative series,
+    all from the result the tables are read from, so the Lab and the findings show one number.
+    """
+    import kaxanuk.attribution_analysis
+
+    written = kaxanuk.attribution_analysis.write_excel_report(
+        result,
+        str(task["report_directory"]),
+        name=str(task["report_name"]),
+        benchmark_name=str(task["benchmark_name"]),
+    )
+
+    return str(written)
 
 # --- example: end ---

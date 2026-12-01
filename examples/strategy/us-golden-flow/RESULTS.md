@@ -268,12 +268,14 @@ with its number.
   6 days above 5% where the replaced version had 32.
 - **Every Sharadar column is downloaded**, 87 of them, fundamentals by filing date, for later
   experiments.
-- **Attribution from the engine's cache**: `Experiments/Experiment_1/attribute_base_books.py` runs
-  section 5's three passes on the four base books already priced, at both cost rows, and on the
-  rule and the uncapped arm by sub-period, and the factor model on the twenty random books, over
-  the window and each sub-period; its first cut's benchmark reconciles with the Core
-  within 0.22 points a year ([`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md),
-  *What attribution says*).
+- **Attribution in one path**: the notebook's section 5, through
+  `Experiments/attribution_analysis.py` on Attribution Analysis 0.8.0, runs the three passes on the
+  four base books at both cost rows, and on the rule and the uncapped arm by sub-period. It also
+  runs the factor model on the twenty random books, over the window and each sub-period. It writes
+  the CSVs and, for the four base books at flat 5 bp, the workbooks the KaxaNuk Lab imports. Its
+  first cut's benchmark reconciles with the Core within 0.22 points a year. Run from a wiped copy
+  on 2026-11-30, it gave the 0.7.0 tables to the last digit
+  ([`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md), *What attribution says*).
 
 <!-- example: end -->
 

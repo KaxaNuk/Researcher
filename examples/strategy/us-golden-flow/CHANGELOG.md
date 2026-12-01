@@ -41,6 +41,32 @@ for somebody who was not in the room:
 
 ---
 
+## 1.1.0 (2026-11-30)
+
+**MINOR** — US-Golden-Flow 0.9.0 curated again, on the owner's word of 2026-11-30: the attribution
+in one path inside the notebook, on Attribution Analysis 0.8.0, with the workbooks the KaxaNuk Lab
+imports, and a cleanup. **No published figure moved**: US-Golden-Flow ran it from a wiped copy on
+2026-11-30, every backtest table equal byte for byte and every attribution table to the last digit.
+
+**What to do differently:** run the notebook alone; there is no separate attribution script and no
+flag to set. Install Attribution Analysis 0.8.0.
+
+### Changed
+
+- Section 5 of the notebook attributes every book: the four base books at both rows, the rule and
+  the uncapped arm by sub-period, and the twenty random books on the factor model. For the four
+  base books at flat 5 bp it writes the library's own workbook, results format 1.1.0, for the Lab.
+- The notebook loses the sweep, the band's variants, the stress row, $100,000, `BASE_BOOKS_ONLY`
+  and `RANDOM_BOOKS`, none priced in this version.
+- `Experiments/backtest_engine.py`: the engine reads `Data/Curator/Time_Series/` in place.
+  `stage_market_data()` is gone, and with it the copy in `Data/Curator/Engine/`.
+- `validate_sizing_methods.py` moved to `Experiments/`, a check per library build.
+- `PIPELINE.md`, `FINDINGS_1.md`, `RESULTS.md`, `README.md` and `JOURNAL_1.md` follow.
+
+### Removed
+
+- `Experiments/Experiment_1/attribute_base_books.py`, folded into section 5.
+
 ## 1.0.0 (2026-11-25)
 
 **MAJOR** — the example is US-Golden-Flow's Experiment 1, curated from US-Golden-Flow 0.8.3 on the

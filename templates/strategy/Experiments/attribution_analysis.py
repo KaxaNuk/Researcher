@@ -69,11 +69,13 @@ What is expected here:
   its name, once, and nothing is renamed on disk.
 - Name the index's two files and their date convention once, in `Data/hand_supplied.py`, so
   switching to a different index is an edit there and no notebook names one of them.
-- Keep the library's numbers as tables.  It writes no file: the first cut, the factor model and
-  the third pass are read from the objects it builds, and the notebook writes each table
-  `FINDINGS_N.md` quotes to `Attribution/`.  Its figures go to the screen; say whether they are
-  kept -- saved to `Attribution/` beside the tables -- or left unshown under a non-interactive
-  backend, so a headless run never waits on a window.
+- Keep the library's numbers as tables.  The first cut, the factor model and the third pass are
+  read from the result its pipeline returns, and the notebook writes each table `FINDINGS_N.md`
+  quotes to `Attribution/`.  Where the KaxaNuk Lab reads a book's attribution, write the
+  library's own workbook from that same result, one call per book, beside the tables: the Lab and
+  the findings then show one number, and nothing is attributed twice.  Its figures go to the
+  screen; say whether they are kept -- saved to `Attribution/` beside the tables -- or left
+  unshown under a non-interactive backend, so a headless run never waits on a window.
 
 Expect two methodologies and a third pass, all reported.  Brinson-Fachler splits active return
 into allocation, selection and interaction -- the lever that moved.  The factor model splits

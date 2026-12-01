@@ -1,6 +1,7 @@
 """
 The library's sizing methods, checked on this strategy's data -- step 4, run once per build of the
-KaxaNuk Portfolio Construction library, beside the experiment notebook.
+KaxaNuk Portfolio Construction library, beside the shared modules: it belongs to no
+experiment.
 
 In plain words: before a book is sized by one of the library's methods, each is built on real
 rebalance dates of the universe and its weights are held to the invariants every book here must
@@ -26,7 +27,8 @@ It prevents a sizing method trusted on a universe it was never run on.
 # In US-Golden-Flow, this script's own description:
 #
 # Validate every sizing method of the KaxaNuk Portfolio Construction library on the strategy's data
-# -- a check of step 4, run once per library build, beside Experiment 1.
+# -- a check of step 4, run once per library build, beside the shared modules: no experiment owns
+# it.
 #
 # In plain words: before a book is sized by one of the library's fourteen methods, each is built on
 # real rebalance dates of the KN US Equity Core and its weights are held to the invariants every
@@ -37,8 +39,8 @@ It prevents a sizing method trusted on a universe it was never run on.
 # folder of the same layout, read only -- so the check can run while this strategy's data is still
 # being built, such as Golden-Flow's `Data/Refinery/Time_Series`:
 #
-#     uv run python Experiments/Experiment_1/validate_sizing_methods.py
-#     uv run python Experiments/Experiment_1/validate_sizing_methods.py --refinery <folder>
+#     uv run python Experiments/validate_sizing_methods.py
+#     uv run python Experiments/validate_sizing_methods.py --refinery <folder>
 #
 # What it does, on each date in `CHECK_DATES` (moved to the first trading day on or after it):
 #
@@ -100,12 +102,12 @@ CHECK_DATES = (
     '2026-08-03',
 )
 CLOSE_COLUMN = 'c_close_dividend_and_split_adjusted'
-EXPERIMENT_DIRECTORY = pathlib.Path(__file__).parent
+EXPERIMENTS_DIRECTORY = pathlib.Path(__file__).parent
 FLOOR = 0.01
 HISTORY_DAYS = 252
 INDEX_WEIGHT_COLUMN = 'r_index_weight'
-OUTPUT_PATH = EXPERIMENT_DIRECTORY / 'sizing_methods_check.csv'
-REPOSITORY_ROOT = EXPERIMENT_DIRECTORY.parent.parent
+OUTPUT_PATH = EXPERIMENTS_DIRECTORY / 'sizing_methods_check.csv'
+REPOSITORY_ROOT = EXPERIMENTS_DIRECTORY.parent
 SCORE_COLUMN = 'r_traded_value_sma_63d'
 SEED_PATH = REPOSITORY_ROOT / 'Universe' / 'Investable_Universe.csv'
 TOLERANCE = 1e-9

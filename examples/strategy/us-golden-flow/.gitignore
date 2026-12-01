@@ -89,6 +89,7 @@ Experiments/*/attribution/*
 # rebuilt by their scripts, as every other output is.
 Experiments/*/library_sizing_check.csv
 Experiments/*/sizing_methods_check.csv
+Experiments/sizing_methods_check.csv
 !Experiments/*/Portfolio/.gitkeep
 !Experiments/*/Backtest/.gitkeep
 !Experiments/*/Attribution/.gitkeep

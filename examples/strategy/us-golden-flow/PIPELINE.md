@@ -44,8 +44,7 @@ missing; none of them guesses.
 | 2 | `uv run python Universe/universe_marimo.py` | the seed, the curated files | `Universe/Security_Master.csv`, `Data_Issues.csv`, `Coverage.csv`, `Window.csv` | minutes |
 | 2b | `uv run python Data/analyzer_marimo.py` | the curated files, `Universe/Window.csv` | `Data/Analyzer/`: the IC table, separation, concentration, diversification, buy and hold against the cross | ~5 min |
 | 3 | `uv run python Experiments/Experiment_1/compare_library_sizing.py` | the curated files | `library_sizing_check.csv` | minutes |
-| 4 | `uv run python Experiments/Experiment_1/experiment_1_marimo.py` | everything above, the factor model | `Portfolio/`, `Backtest/`, `Attribution/` | ~1 h 40 min, the twenty random books priced at both cost rows |
-| 4b | `uv run python Experiments/Experiment_1/attribute_base_books.py` | the engine's cached runs in `Backtest/cache/`, the Core's holdings and returns, the factor model | `Attribution/`: the three passes for the rule, its control, equal weight and the uncapped arm, at both cost rows, and for the rule and the uncapped arm by sub-period; the factor model on the random books, over the window and by sub-period | ~25 min |
+| 4 | `uv run python Experiments/Experiment_1/experiment_1_marimo.py` | everything above, the factor model | `Portfolio/`, `Backtest/`, `Attribution/`: the three passes for the four base books at both cost rows and for the rule and the uncapped arm by sub-period, the factor model on the random books, and the four flat-row books' Attribution Analysis workbooks for the KaxaNuk Lab | ~2 h 30 min, the twenty random books priced and attributed at both cost rows |
 | 5 | `uv run python Experiments/Experiment_1/app_workbooks.py` | the four headline weight files | four engine workbooks in `Backtest/`, the flat 5 bp row | ~30 min |
 
 To look at a notebook instead of running it: `uv run marimo edit
@@ -53,7 +52,13 @@ Experiments/Experiment_1/experiment_1_marimo.py`.
 
 **After step 5, in the KaxaNuk app:** *Backtest → Parameters → Import results* lists the workbooks
 in `backtest/`; import each one, and it appears in *History*. A workbook dropped in the folder is
-not listed in History until it is imported.
+not listed in History until it is imported. The attribution workbooks of step 4,
+`Attribution/*_attribution_results.xlsx`, are in Attribution Analysis's results format, which the
+Lab's attribution report reads.
+
+**Once per Portfolio Construction build, beside every experiment:** `uv run python
+Experiments/validate_sizing_methods.py` holds each of the library's sizing methods to the book's
+invariants on the strategy's data, writing `Experiments/sizing_methods_check.csv`.
 
 ---
 
@@ -98,7 +103,7 @@ price and 200 days of history hold at least 90% of the Core's weight on every da
 
 | Section | What it does | Look here when |
 | --- | --- | --- |
-| 0 · Setup | every constant: window, bounds, costs, sweep, `SECTORS` | a number in the rule is wrong |
+| 0 · Setup | every constant: window, bounds, costs, the Lab's books, `SECTORS` | a number in the rule is wrong |
 | 1 · The panel | `securities_panel.load_matrices` — one `dates x securities` matrix per column; the rebalance dates | a name or a date is missing |
 | 2 · The rule | `eligibility`, `target_book`, `strike`: the rule, its control, the no-cap arm | the book holds the wrong names |
 | 2.1 · Invariants | caps, floor, sector cap, lag, `c_eligible_golden_cross_50_200` agreement — printed PASS/FAIL | any FAIL |
@@ -106,7 +111,7 @@ price and 200 days of history hold at least 90% of the Core's weight on every da
 | (books cell) | every book written: four in `Portfolio/`, the rest in `Portfolio/variants/` | a book is missing in the app |
 | 4 · Backtest | every book priced in the engine's batch mode; truncated runs excluded by name | a run is excluded |
 | 5 · Attribution | Brinson-Fachler by KN sector, the factor model, Brinson-Fachler on the residual | an attribution figure is odd |
-| 6 · Counterfactuals | the sweep, the band, the random books | P3 or P2 |
+| 6 · Counterfactuals | the random books, the months beaten, the overlap | P2 |
 | 7 · Verdict | the predictions and the gate, `gate.csv` | the gate's reading |
 | 8 · Verify | reads back what it wrote and **raises** if wrong | the run stopped here |
 
@@ -127,10 +132,10 @@ All in each `Data/Curator/Time_Series/<TICKER>.csv`, so the app charts them.
 | `c_close_dividend_and_split_adjusted` | the total-return close every signal, return and mark reads | `custom_calculations.py`, rebuilt from the exact close |
 | `c_open_dividend_and_split_adjusted` | the fill price, the open on the same basis | `custom_calculations.py` |
 | `c_golden_cross_50_200` | **1** while the 50-day average is above the 200-day, **0** otherwise, empty for the first 199 days | `custom_calculations.py`, again in `complete_files` |
-| `c_golden_cross_20_100`, `c_golden_cross_100_300` | the same for the sweep's two neighbours | same |
+| `c_golden_cross_20_100`, `c_golden_cross_100_300` | the same for the sweep's two neighbours, downloaded for later experiments; not priced since 0.9.0 | same |
 | `c_traded_value` | the day's close times its volume, split-adjusted, double-adjusted splits corrected | `custom_calculations.py` |
 | `c_traded_value_sma_63d` | its 63-day average: **the rule's rank and weight** | `custom_calculations.py`, again in `complete_files` |
-| `c_traded_value_sma_21d`, `c_traded_value_sma_126d` | the sweep's neighbours | same |
+| `c_traded_value_sma_21d`, `c_traded_value_sma_126d` | the sweep's neighbours, downloaded for later experiments; not priced since 0.9.0 | same |
 | `c_index_weight` | the KN US Equity Core's weight that day; 0 when not a member | `complete_files` |
 | `c_eligible_golden_cross_50_200` | **1** when the name was a member with `c_golden_cross_50_200` at 1 **at the prior close** | `complete_files` |
 | `c_market_cap` | the Curator's own, close times diluted shares; not read by the rule | the Curator |
@@ -287,7 +292,7 @@ What each step leaves on disk to read afterwards:
 | `Universe/Data_Issues.csv` | every data issue; `blocking` rows are excluded |
 | `Universe/Window.csv`, `Coverage.csv` | the window, and the Core's share priced each day |
 | `Experiments/Experiment_1/Backtest/summary.csv` | every book's engine statistics |
-| `Backtest/excluded_runs.csv`, `gate.csv`, `sub_periods.csv`, `sweep_*.csv` | the exclusions, the gate, the sub-periods, the sweep |
+| `Backtest/excluded_runs.csv`, `gate.csv`, `sub_periods.csv` | the exclusions, the gate, the sub-periods |
 | `Attribution/brinson_fachler.csv`, `factor_model.csv`, `brinson_fachler_residual.csv` | the three attribution passes |
 
 ---

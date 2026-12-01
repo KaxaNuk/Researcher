@@ -1,6 +1,7 @@
 """
 The library's sizing methods, checked on this strategy's data -- step 4, run once per build of the
-KaxaNuk Portfolio Construction library, beside the experiment notebook.
+KaxaNuk Portfolio Construction library, beside the shared modules: it belongs to no
+experiment.
 
 In plain words: before a book is sized by one of the library's methods, each is built on real
 rebalance dates of the universe and its weights are held to the invariants every book here must

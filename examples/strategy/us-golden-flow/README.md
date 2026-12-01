@@ -140,7 +140,6 @@ uv run python Data/curator.py
 uv run python Universe/universe_marimo.py
 uv run python Data/analyzer_marimo.py
 uv run python Experiments/Experiment_1/experiment_1_marimo.py
-uv run python Experiments/Experiment_1/attribute_base_books.py
 uv run python Experiments/Experiment_1/app_workbooks.py
 ```
 
@@ -152,7 +151,11 @@ uv run python Experiments/Experiment_1/app_workbooks.py
 - **The seed here is public**, so the universe notebook reads its name, permaticker and match
   columns as empty, and says so; no figure depends on them.
 - **This copy has not been run from a wiped copy**: its figures are US-Golden-Flow's, reproduced
-  there from a wiped working copy on 2026-11-20, and its code is that run's.
+  there from a wiped working copy on 2026-11-20 and again on 2026-11-30, and its code is the
+  second run's.
+- **The notebook attributes every book itself**, in its section 5, and writes the workbook the
+  KaxaNuk Lab imports for each of the four base books at flat 5 bp, into
+  `Experiments/Experiment_1/Attribution/`.
 
 ## What a correct run shows
 

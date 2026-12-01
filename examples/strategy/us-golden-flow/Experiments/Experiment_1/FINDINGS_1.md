@@ -14,10 +14,11 @@
 > through `experiment_1_marimo.py`, run on 2026-11-20 on the Curator's files of 2026-11-16; the
 > twenty random books on 2026-11-24, by the same notebook on the same files, the four base books
 > read back from the engine's cache.
-> Every attribution figure comes from KaxaNuk Attribution Analysis 0.7.0, through
-> `attribute_base_books.py`, run on 2026-11-23 and, with the flat row, the uncapped arm and the
-> sub-periods, on 2026-11-24, on those same engine runs, read from their cache; the random books,
-> on the factor model, the same day.
+> Every attribution figure comes from KaxaNuk Attribution Analysis, first run on 0.7.0 on
+> 2026-11-23 and 2026-11-24 through `attribute_base_books.py`, on those same engine runs.
+> **On 2026-11-30 the whole experiment ran again from a wiped working copy**, on Attribution
+> Analysis 0.8.0, with the attribution inside the notebook's section 5. Every backtest table and
+> every attribution table came out equal to the last digit, the random books included.
 > Nothing is computed here.
 
 **The hypothesis is this repository's `BLUEPRINT_1.md`** (commit `69aded0`, written before this
@@ -122,7 +123,7 @@ row beside it.
 | S2 | No look-ahead | **holds, with two disclosed** | Membership, cross and score are read at the prior close and filled at the next open. Verify checks that every holding was a member with its cross at 1 at the prior close and had an open on its date. `c_eligible_golden_cross_50_200` agrees with membership and the cross on all 711,569 name-dates. **The sector map is today's KN sector for every date.** **A top-up on L+2 needs one day of hindsight**: that a price series stopped on L is known at the close of L+1, which is why the top-up waits to L+2, as the blueprint states |
 | S3 | No overfitting | **holds**, with what it discloses | Trial count 359, published, the twenty random books priced after the result was seen among them. The sweep is not priced in this version; the replaced version's was read as a curve. The window, the cap and its 50% were set after the first pass was seen, the band's reinvestment after the second, the top-up and the 100% after the replaced version, and the 3% bound turned from a raise into a report after this run, as disclosed |
 | S4 | Costs and capacity stated | **holds** | One-way turnover 2.27 a year by the engine. 365 engine orders a year, 1,320 of them under $100. Commission, slippage and financing by book are below. Capacity at 1% of a name's 63-day traded value: the worst trade allows $6.4M, the first percentile $71M |
-| S5 | Reproducible | **holds** | Run again from a wiped working copy on 2026-11-20 — every output moved aside, the download, the universe, the experiment and the workbooks from nothing: Verify passed 39 checks, the same 20 runs read and none excluded, and the summary, sub-period, gate and tradeability tables and the four weight files equal byte for byte. The random books, priced on 2026-11-24, are not yet run from a wiped copy; the replaced version's reproduced from one, their factor-model rows within 0.012 points |
+| S5 | Reproducible | **holds** | Run again from a wiped working copy on 2026-11-20 — every output moved aside, the download, the universe, the experiment and the workbooks from nothing: Verify passed 39 checks, the same 20 runs read and none excluded, and the summary, sub-period, gate and tradeability tables and the four weight files equal byte for byte. **Again on 2026-11-30**, on Attribution Analysis 0.8.0, with the Curator's data kept and every output moved aside, the random books included: Verify passed 62 checks, with 51 engine runs read and the same 9 excluded by name. The summary, sub-period, tradeability, benchmark and exclusion tables are equal byte for byte, and every attribution table equals the 0.7.0 run to the last digit |
 
 **Performance — does it earn its place?**
 
@@ -253,9 +254,22 @@ seen**, and are counted in the trials (`JOURNAL_1.md`, 2026-11-24).
 
 ## What attribution says
 
-**The run.** KaxaNuk Attribution Analysis 0.7.0, on 2026-11-23, through `attribute_base_books.py`,
-which shapes the inputs as section 5 of the notebook does and reads the engine's runs of 2026-11-20
-from `Backtest/cache/`, pricing nothing again. Three books at the pre-registered costs: the rule,
+**The run.** First made with KaxaNuk Attribution Analysis 0.7.0 on 2026-11-23, through
+`attribute_base_books.py`, from the engine's runs of 2026-11-20, pricing nothing again. That script
+is gone since 0.9.0. On 2026-11-30, on Attribution Analysis 0.8.0, the notebook's section 5 ran
+every pass below in one path, from a wiped working copy. Every table equals the 0.7.0 run to the
+last digit; only the column labels changed (`rule, flat 5 bp` for `rule flat`, `rule without the
+sector cap` for `uncapped`).
+
+**The Lab's workbooks.** The same run also wrote one workbook per base book at the flat 5 bp row
+into `Attribution/`, `*_attribution_results.xlsx`, for the KaxaNuk Lab to import. They use
+Attribution Analysis's results format 1.1.0 and hold Brinson-Fachler by KN sector with its
+by-segment table, the factor model, and daily series. They are written from the same results as
+the CSVs, and their linked totals are the ones below. They read **pure gross**, returns over the
+bill with costs from none: the attribution is the held book's, and the costs are the engine's, in
+its own workbooks in `Backtest/`.
+
+Three books at the pre-registered costs: the rule,
 its control and equal weight. Each is the book the engine held every trading day, widened to every
 Core member at zero weight, both weight tables held overnight, every return over the factor model's
 implied bill. Brinson-Fachler is the textbook formula by KN sector, the book's cash a segment of its
@@ -557,6 +571,6 @@ The single highest-value run outstanding, and what it would settle.
   only the flat row in the app (2026-11-20).
 - **What 2018–2026's selection is**: the golden cross, the traded-value ranking, or both. A random
   draw replaces the two together, and no arm isolates the ranking.
-- **The random books from a wiped working copy**, with the rest of this version's attribution.
+- **The four attribution workbooks imported** into the Lab, from `Attribution/`.
 
 <!-- example: end -->
