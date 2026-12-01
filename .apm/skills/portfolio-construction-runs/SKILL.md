@@ -13,8 +13,8 @@ description: >
   reading what sizing earned (use `alpha-decomposition`), or the documents around the experiment
   (use `experiment-lifecycle`).
 metadata:
-  version: 0.8.0
-  library_version: 1.28.0
+  version: 0.9.0
+  library_version: 2.1.0
 ---
 
 # Portfolio construction — the library inside one signature, and one cut
@@ -24,12 +24,16 @@ metadata:
 **It prevents** a good signal in a portfolio nobody could hold — and a weighting difference that
 reads as a signal difference because each notebook invented its own sizing.
 
-Written against **KaxaNuk Portfolio Construction 1.28.0**. That build is the frontmatter's
-`library_version`: compare it with the installed build `uv pip list` shows, and on a newer minor or
-major version treat every trap here as unproven until it is checked again. The library keeps three
-questions apart — *who plays* (selection), *how much* (sizing), *when* (timing) — and deliberately
-leaves a fourth to its caller: *what was known on the day*. That fourth question is most of this
-skill.
+Written against **KaxaNuk Portfolio Construction 1.28.0**, and **checked on 2.1.0** by
+US-Golden-Flow's runs. On 2026-11-16 every one of the fourteen methods ran (section 8). On
+2026-11-20 and 2026-11-30, Experiment 1 ran from a wiped copy: its book, sized by the library's
+proportional weights and its caps, matched the strategy's own on 646 book-dates, within 1.4e-6.
+A line that names 1.28.0 says what that build showed, and was not repeated. Build 2.1.0 is the
+frontmatter's `library_version`: compare it with the installed build `uv pip list` shows, and on a
+newer minor or major version treat every trap here as unproven until it is checked again. The
+library keeps three questions apart — *who plays* (selection), *how much* (sizing), *when* (timing)
+— and deliberately leaves a fourth to its caller: *what was known on the day*. That fourth question
+is most of this skill.
 
 **What this skill knows comes from the library's README, its changelog and runs — never from its
 code.** The library is licensed: never open, search, print or inspect its installed files, and of
@@ -38,34 +42,56 @@ them says is not known; a run settles it, and a difference from this file goes t
 An error is reported by the call, its type and its message, never by the library's own traceback
 lines.
 
-**Changed in 2.0.0, from its changelog — not yet checked by a run here.** The library needs a
-licence: `run_pipeline()` checks it first, once per process, for the product
-`portfolio-construction`, and without one raises `LicenseNotFoundError`, never wrapped in a
-`PipelineError`. The entry script `init excel` installs, `run` / `autorun`, `__main__.py` and the
-Docker image all go through it. The changelog and the README name no other call: **whether
-`build_allocator`, which section 4's per-date weigher calls, checks the licence is unverified.** The
-key is `KNPC_API_KEY_KAXANUK`, in the environment or in a `.kaxanuk_license` file in the home or the
-working folder; the entry script does not read `Config/.env`, whatever the missing-key message,
-shared with the other two libraries, suggests. `KNPC_LICENSE_SERVER_URL` names another server.
-`LicenseError`, `LicenseNotFoundError`, `LicenseValidationError`, `LicenseServerError` and
-`LicenseConfigurationError` sit under `PortfolioConstructionError`. A saved check spares the server
-for 24 hours and stands in offline for 3 days; a rejection is final; **the first run needs the
-network.**
+**Changed in 2.0.0 to 2.1.0, from its changelog. The licence was checked by the runs above.**
 
-**Changed in 2.0.1, from its changelog — not yet checked by a run here.** Nothing a caller does
-changes: the release adds a documentation site and corrects docstrings, with no change to the code,
-so the 2.0.0 paragraph above is still what a run has to check. The README links the site —
-<https://kaxanuk-portfolio-construction.readthedocs-hosted.com/en/latest/>, a User Guide, a
-Methodology and an API Reference — which on 2026-10-18 answered *not found*. Until it answers, the
-repository's `README.md`, `CHANGELOG.md` and `examples/` stay the documentation; once it does, read
-its pages, never a source page one links to. The User Guide states three behaviours the README did
-not: **a rebalance date absent from the data gives a snapshot of nulls, so every ticker is filtered
-out**; the KN Index applies `min_weight` only when `max_constituents` is empty; and
-`min_constituents` is validated but not enforced. Where a docstring or a registry card says
-otherwise, the Methodology follows the code: HRP bisects its leaf order by position, and HERC does
-not cut its tree. And the README now agrees with the changelog on three points `references/api.md`
-records apart at 1.28.0: `calendars` installs QuantLib, input files are CSV or Parquet, and the
-examples live in `examples/`.
+**The licence (2.0.0).**
+- The library needs a licence that includes the product `portfolio-construction`. Without one it
+  raises `LicenseNotFoundError`, never wrapped in a `PipelineError`.
+- The key is `KNPC_API_KEY_KAXANUK`, in the environment, or in a `.kaxanuk_license` file in the
+  home or the working folder. The entry script `init excel` installs does not read `Config/.env`,
+  whatever the missing-key message, shared with the other two libraries, suggests.
+- `KNPC_LICENSE_SERVER_URL` names another server.
+- `LicenseError`, `LicenseNotFoundError`, `LicenseValidationError`, `LicenseServerError` and
+  `LicenseConfigurationError` sit under `PortfolioConstructionError`.
+- A saved check spares the server for 24 hours and stands in offline for 3 days. A rejection is
+  final, and **the first run needs the network.**
+
+**Every sizing call checks it too (2.1.0).** In 2.0.0 only `run_pipeline()` checked the licence.
+Since 2.1.0 these do as well:
+- `build_allocator`;
+- `SizingInterface.get_sizing_weights`;
+- the constructor and `allocate` of every allocator.
+
+So section 4's per-date weigher, a notebook and any script that sizes without `run_pipeline()` all
+need the key in the process. In a KaxaNuk Strategy Template repository, load `Config/.env` before
+the first call.
+
+**Other changes.**
+- **2.1.0, how it installs.** The library ships only as compiled wheels: Windows x86-64, macOS on
+  Apple silicon (macOS 11 or later) and Linux `manylinux_2_28` x86-64, for Python 3.12 to 3.14.
+  There is no wheel for Intel Macs or 64-bit ARM Linux. It needs `kaxanuk-license-client` 1.4
+  (1.4.1 on Python 3.14) and licence server 3.8.
+- **2.1.0, the machine.** The licence is tied to the machine. On Linux that is `/etc/machine-id`,
+  so a container without one is refused: mount the host's file into it.
+- **2.1.0, a fix.** A singular covariance is now refused on every platform, as "collinear or
+  duplicated return series". On Apple silicon, the tangency and minimum-variance solves used to
+  size a collinear book instead of refusing it.
+- **2.0.1, its documentation.** The release added a documentation site and corrected docstrings,
+  with no change to the code. The site is
+  <https://kaxanuk-portfolio-construction.readthedocs-hosted.com/en/latest/>, and it answered *not
+  found* on 2026-10-18. Until it answers, the repository's `README.md`, `CHANGELOG.md` and
+  `examples/` stay the documentation; once it does, read its pages, never a source page one links
+  to.
+- **2.0.1, three behaviours** the User Guide states and the README did not:
+  - **a rebalance date absent from the data gives a snapshot of nulls, so every ticker is filtered
+    out**;
+  - the KN Index applies `min_weight` only when `max_constituents` is empty;
+  - `min_constituents` is validated but not enforced.
+- **2.0.1, the Methodology.** Where a docstring or a registry card says otherwise, the Methodology
+  follows the code: HRP bisects its leaf order by position, and HERC does not cut its tree.
+- **2.0.1, the README** now agrees with the changelog on three points `references/api.md` records
+  apart at 1.28.0: `calendars` installs QuantLib, input files are CSV or Parquet, and the examples
+  live in `examples/`.
 
 ## 1. Install it, and keep it installed
 
@@ -91,8 +117,9 @@ Template repository from template 0.21.0, `uv run python Config/install_librarie
 
 - **Never print, echo or commit the key or the index URL**: the command carries a credential — run
   it, do not paste it back. An exposed key is rotated, not edited out.
-- **Import `kaxanuk.portfolio_construction`; Python 3.12 or later, as its README says** — a KaxaNuk
-  Strategy Template repository's 3.12 or 3.13 suits it, so it needs nothing new.
+- **Import `kaxanuk.portfolio_construction`; Python 3.12 to 3.14 since 2.1.0**, as its compiled
+  wheels are built. A KaxaNuk Strategy Template repository's 3.12 or 3.13 suits it, so it needs
+  nothing new.
 - **The extras decide which methods exist.** `solver` (cvxpy) for constrained mean-variance, CVaR
   and CDaR; `clustering` (scipy) for HRP, HERC and NCO; `plots` (matplotlib) for figures and the PDF
   report; `calendars` for the exchange-calendar rebalancers — QuantLib, by the changelog, where the
@@ -324,8 +351,8 @@ name the benchmark could not is a bug wearing a Sharpe.
 
 **Every one of the fourteen methods passes them on 2.1.0, with three settings to know**, checked
 by running each on four dates of the KN US Equity Core, the year of returns before each date
-(US-Golden-Flow's `Experiments/Experiment_1/validate_sizing_methods.py`, 2026-11-16; reported as
-KaxaNuk/Portfolio-Construction#6):
+(US-Golden-Flow's `validate_sizing_methods.py`, in `Experiments/` since its 0.9.0, 2026-11-16;
+reported as KaxaNuk/Portfolio-Construction#6):
 
 - **`cvar`, `cdar` and `constrained_mean_variance` short without a mandate.** Give them a long-only
   `Mandate`, `default_bounds=Bounds(minimum=0.0, maximum=1.0)`; a cap such as 20% goes in the same

@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.41.0] - 2026-11-30
+`backtest-engine-runs` is checked on the Backtest Engine 0.68.0, and `portfolio-construction-runs`
+on Portfolio Construction 2.1.0.
+
+**What to do differently:** say `update` in your home. In a strategy, install Backtest Engine
+0.68.0 and Portfolio Construction 2.1.0 with `Config/install_libraries.py`, and load `Config/.env`
+before any sizing call: since 2.1.0, `build_allocator` and every allocator check the licence too.
+### Changed
+- **`backtest-engine-runs` 0.7.0, `library_version` 0.68.0.** US-Golden-Flow's runs checked it:
+  on 2026-11-20 from nothing, and on 2026-11-30 from a wiped copy, every table equal byte for byte.
+  - A *Changed in 0.68.0* list: compiled wheels only, Python 3.12 to 3.14, licence client 1.4,
+    and the licence checked by `create_from_configuration()` and `run()` as well. It also covers
+    the `python -m kaxanuk.backtest_engine` fallback for the CLI, and the Quick Start's corrected
+    key name.
+  - The engine reads the curated CSV files in place: the staged copy in `Data/Curator/Engine/` is
+    not needed on 0.68.0.
+- **`portfolio-construction-runs` 0.9.0, `library_version` 2.1.0.** US-Golden-Flow checked it: the
+  fourteen methods on 2026-11-16, and Experiment 1's library sizing on 646 book-dates.
+  - The 2.0.0 to 2.1.0 changes are one paragraph. It settles the open question: since 2.1.0
+    `build_allocator`, `get_sizing_weights` and every allocator check the licence, not only
+    `run_pipeline()`.
+  - It also covers the compiled wheels, Python 3.14, the machine-bound licence, and the singular
+    covariance now refused on Apple silicon too.
+- `next`'s record of the Investment Lab: Backtest Engine 0.68.0 and Portfolio Construction 2.1.0,
+  both of 2026-11-02.
+
 ## [1.40.0] - 2026-11-30
 `attribution-analysis-runs` is checked on Attribution Analysis 0.8.0, and says how to attribute a
 book in memory and write the workbook the KaxaNuk Lab imports.

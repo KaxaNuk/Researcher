@@ -1,9 +1,11 @@
 # Portfolio Construction — the public surface
 
 Taken from the library's README and CHANGELOG at 1.28.0, on 2026-09-17, and from 2.0.0's changelog
-where marked — never from its code. What neither document states is left out: read them before
-calling anything not listed here, and settle a doubt by a run. Where this file and the library
-disagree, the library wins; tell `lab@kaxanuk.mx`.
+where marked — never from its code. 2.1.0 changes no call listed here: every sizing call also
+checks the licence, as `SKILL.md` says, and a singular covariance is refused on every platform.
+What neither document states is left out: read them before calling anything not listed here, and
+settle a doubt by a run. Where this file and the library disagree, the library wins; tell
+`lab@kaxanuk.mx`.
 
 Calls are written here as the README writes them, by keyword.
 

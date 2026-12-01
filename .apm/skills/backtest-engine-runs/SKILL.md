@@ -14,8 +14,8 @@ description: >
   `attribution-analysis-runs`), reading attribution output (use `alpha-decomposition`), or authoring
   Data Curator `c_*` columns (use `data-curator-custom-calculations`).
 metadata:
-  version: 0.6.0
-  library_version: 0.67.0
+  version: 0.7.0
+  library_version: 0.68.0
 ---
 
 # Running the KaxaNuk Backtest Engine
@@ -24,10 +24,30 @@ Step 5 of the KaxaNuk Investment Lab: the rules are run over history, with costs
 and a track record comes back. The engine is **licensed** and closed-source — it is not on public
 PyPI, and it is deliberately absent from the KaxaNuk Strategy Template's `pyproject.toml` so its
 index URL and key never enter version control. This skill was verified on build **0.67.0** of the
-engine, the frontmatter's `library_version`, by the worked example's run on it (Golden Flow 0.17.0,
-2026-10-24, every book priced in the batch mode); a line that names 0.66.0 was measured on that
-build and not repeated. Compare it with the installed build `uv pip list` shows, and on a newer
-minor or major version treat every trap here as unproven until it is checked again.
+engine by the worked example's run on it (Golden Flow 0.17.0, 2026-10-24, every book priced in the
+batch mode). It is **checked on 0.68.0**, the frontmatter's `library_version`, by US-Golden-Flow's
+runs:
+- on 2026-11-20, from nothing, the download included;
+- on 2026-11-30, from a wiped copy: 51 runs read in the batch mode, 9 excluded by name, and every
+  summary, sub-period and tradeability table equal byte for byte to the earlier run.
+
+A line that names 0.66.0 or 0.67.0 was measured on that build and not repeated. Compare
+`library_version` with the installed build `uv pip list` shows, and on a newer minor or major
+version treat every trap here as unproven until it is checked again.
+
+**Changed in 0.68.0, from its changelog; nothing a run reads moved.**
+- **The engine ships only as compiled wheels**: Windows x86-64, macOS on Apple silicon (macOS 11
+  or later) and Linux `manylinux_2_28` x86-64, for Python 3.12 to 3.14. There is no wheel for
+  Intel Macs or 64-bit ARM Linux.
+- It needs `kaxanuk-license-client` 1.4 (1.4.1 on Python 3.14) and licence server 3.8.
+- **The work checks the licence too, not only `main()`**: building a backtester with
+  `create_from_configuration()` and running it. So a licence error can come from building it as
+  well as from `run()`. `main()` still validates first, and the batch runners catch it around both.
+- The licence is tied to the machine. A Linux container without `/etc/machine-id` is refused.
+- **`python -m kaxanuk.backtest_engine <command>`** runs the CLI where the executable is not on the
+  `PATH`.
+- The Quick Start now names the engine's key, `KNBE_API_KEY_KAXANUK`; it said
+  `KNPC_API_KEY_KAXANUK`, which is Portfolio Construction's.
 
 **What this skill knows comes from the documentation, the changelog and runs — never from the
 engine's code.** Never open, search, print or inspect its installed files, and never read a source
@@ -323,6 +343,11 @@ decimals and refuses a value it cannot hold exactly, so a third written as 0.333
 before the first fill: the example writes six places, each rounded down, so no column sums above
 one. And on 0.66.0 its Parquet reader refused the example's curated Parquet files, so the example
 stages a CSV copy of the columns the engine reads, `Data/Curator/Engine/`, and points it there.
+**On 0.68.0 the copy is not needed where the curated files are CSV.** US-Golden-Flow's engine reads
+`Data/Curator/Time_Series/` in place, each column by the role its configuration names. Its rule,
+priced that way on 2026-11-30, gave the published CAGR and Sharpe to the last digit. So
+US-Golden-Flow removed `stage_market_data()` and the 798 MB copy in its 0.9.0. The Parquet reader
+was not tried again.
 
 ## 7. Inside a KaxaNuk Strategy Template repository
 

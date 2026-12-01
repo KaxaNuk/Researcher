@@ -2,7 +2,9 @@
 
 Taken from the official documentation on 2026-09-06, the `main()` section from a run of **0.66.0**
 on 2026-09-17, and the `Configuration` and batch sections from the worked example's code, run on
-**0.67.0** on 2026-10-24 (Golden Flow 0.17.0) — never from the engine's code. Where a page could not
+**0.67.0** on 2026-10-24 (Golden Flow 0.17.0) — never from the engine's code. On **0.68.0**,
+US-Golden-Flow's batch runs of 2026-11-20 and 2026-11-30 called the same configuration and read the
+same keys. 0.68.0's changelog changes no call listed here. Where a page could not
 be reached, this file says so rather than guessing: **an invented signature is worse than a missing
 one.** The URLs are at the end of `SKILL.md`.
 
