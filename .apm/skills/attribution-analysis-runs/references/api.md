@@ -1,5 +1,12 @@
 # Attribution Analysis — the surface a run touches
 
+> **On 0.5.0 and later, start from `SKILL.md`'s section 6, checked on 0.8.0.** The in-memory call
+> is `performance_attribution.attribute(inputs, settings)`, with `AttributionInputs` and
+> `AttributionSettings`. It returns the result first. The workbook the KaxaNuk Lab imports comes
+> from `write_excel_report`. The rest of this file is the 0.2.0 surface: its class names
+> `BrinstonFachlerArrowAttribution` and `KNFMArrowAttribution` fail from 0.5.0. The classes are now
+> `BrinsonFachlerArrowAttribution` and `FactorModelArrowAttribution`.
+
 The API reference is public: `https://kaxanuk-attribution-analysis.readthedocs-hosted.com/en/latest/api_reference/index.html`,
 build **0.2.0**, read on 2026-09-17. This file keeps only what a run touches, and the places the
 documentation and a run disagree; it is written from the documentation, the changelog and runs,

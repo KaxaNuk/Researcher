@@ -6,6 +6,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.40.0] - 2026-11-30
+`attribution-analysis-runs` is checked on Attribution Analysis 0.8.0, and says how to attribute a
+book in memory and write the workbook the KaxaNuk Lab imports.
+
+**What to do differently:** say `update` in your home. In a strategy on Attribution Analysis 0.5.0
+or later, read the skill's section 6 in place of the old attribution objects.
+### Changed
+- **`attribution-analysis-runs` 0.9.0, `library_version` 0.8.0.** US-Golden-Flow checked it on
+  2026-11-30 by running Experiment 1 from a wiped copy on 0.8.0. Every Brinson-Fachler,
+  factor-model and residual table equalled 0.7.0's to the last digit.
+  - Section 6 is the in-memory call, `attribute(inputs, settings)`, with `AttributionInputs` and
+    `AttributionSettings`. It gives the fields the result holds, `by_segment` among them.
+  - Two traps from that run: `attribute()` checks the licence itself, so `load_config_env()`
+    comes first; and one book keeps one basis, because the engine-report path attributes total
+    returns while the in-memory path takes returns over a bill.
+  - Section 7 is the dashboard rebuilt in 0.8.0, `create_dashboard_from_result`.
+  - Section 8 adds the Lab's workbook, `write_excel_report`, in results format 1.1.0. It also
+    adds the warning never to save the Analytics Factory's files from a spreadsheet: a re-saved
+    holdings file turned `MAY1` into `1-May`.
+  - The changelog notes from 0.3.0 to 0.8.0 are one list. The 0.2.0 objects are section 6b.
+- `references/api.md` points to section 6 for 0.5.0 and later, and `references/configuration.md`
+  lists the parameter rows added up to 0.8.0, from the library's changelog.
+- `next`'s record of the Investment Lab: Attribution Analysis 0.8.0 (2026-11-29).
+
 ## [1.39.0] - 2026-11-25
 The worked example `us-golden-flow` now shows US-Golden-Flow's Experiment 1, a strategy falsified
 and reported as such, and a new strategy gets a page on how its code runs and the scripts that
