@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.42.2] - 2026-12-04
+A deck saved as one HTML file by `deck` shows its slides again on HyperFrames 0.10.15, where the
+file had come out blank.
+
+**What to do differently:** say `update` in your home. A deck you saved as one HTML file since
+HyperFrames 0.10 that opens blank: serve it with `present` and save it again with `deck`.
+### Fixed
+- **`deck`'s one HTML file** (`one_file.py`, `deck` 0.5.1) puts inside it the scripts the page
+  adds from its own code by a path on the server, its slash written as it is or escaped. On
+  HyperFrames 0.10.15 `present` adds the player's two scripts that way, `"/player.js"`, and the
+  file came out without its player: nothing showed. Tested in `tests/test_one_file.py`.
+- **The note that keeps HyperFrames' runtime out of a deck that drives its own slides** now names
+  the runtime as the player reads it on 0.10.15, by its assignment, beside its file name for an
+  older player. Without it the player fetched its runtime into the one file, which took the slides
+  over: the first showed, the rest stayed blank. Still a note, never a script: a script marked as
+  the runtime would leave the player waiting for one. Tested in `tests/test_one_file.py`; checked
+  on HyperFrames 0.10.15 by saving a ten-slide deck with reveals and stepping through every step
+  with the arrow keys.
+
 ## [1.42.1] - 2026-12-04
 A deck made with `deck` now shows every slide when presented and in its one HTML file, not only the
 first.

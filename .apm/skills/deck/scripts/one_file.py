@@ -6,8 +6,9 @@ HyperFrames' `present` serves, saved with everything it loads inside it.
 
 What it does
     the page      reads the page `present` serves at the address — on this computer only — and puts
-                  each script and stylesheet it loads inside it
-    the deck      reads the deck the page's player loads, puts its scripts, stylesheets, fonts,
+                  each script and stylesheet it loads inside it, a script its own code adds by a
+                  path on the server, as `present` adds the player's, included
+    the deck     reads the deck the page's player loads, puts its scripts, stylesheets, fonts,
                   images, sounds and scene files inside it as text or data, and writes it into the
                   player's `srcdoc` in place of its `src`
     the runtime   a script the page's own code names by its address, as the player names the
@@ -82,17 +83,21 @@ ATTRIBUTE = re.compile(r'([^\s=/>]+)(?:\s*=\s*("[^"]*"|\'[^\']*\'|[^\s"\'>]+))?'
 CSS_URL = re.compile(r'url\(\s*(["\']?)([^"\')]+)\1\s*\)')
 CSS_IMPORT = re.compile(r'@import\s+(?:url\(\s*)?(["\'])([^"\']+)\1\s*\)?\s*;')
 # A quoted address in a script: an absolute one, or a path on the server that ends in a file kind
-# a page loads.
+# a page loads, its first slash written as it is or escaped, as `/` or `\/`.
 SCRIPT_ADDRESS = re.compile(''.join([
-    r'(["\'])((?:https?://|/)[^"\'\s<>]+?\.',
+    r'(["\'])((?:https?://|/|\\u002[fF]|\\/)[^"\'\s<>]+?\.',
     r'(?:js|mjs|css|mp3|wav|ogg|m4a|mp4|webm|png|jpe?g|gif|svg|webp|woff2?|ttf|otf))\1',
 ]))
+# A slash as a script's string may escape it.
+ESCAPED_SLASH = re.compile(r'\\u002[fF]|\\/')
 # A deck that drives its own slides, as the slideshow skill's standalone harness does: a runtime
 # added beside it takes the slides over, and they stay blank or stuck.
 SELF_DRIVEN = re.compile(r'\bwindow\.__hfSetTime\s*=')
 # The player puts its runtime, fetched from the internet, into any deck in a `srcdoc` whose markup
-# does not name it; this note, the one HyperFrames writes into a deck that needs none, names it.
-NO_RUNTIME_NOTE = '<!-- hyperframe.runtime.iife.js not needed -->'
+# does not name it. This note names it twice, for the player before 0.10 and after: the runtime's
+# file name, as HyperFrames writes it into a deck that needs none, and the runtime's assignment.
+# A note it stays, so nothing runs and the player waits for no runtime.
+NO_RUNTIME_NOTE = '<!-- hyperframe.runtime.iife.js not needed: no __hyperframes = runtime -->'
 HEAD_TAG = re.compile(
     r'<head\b[^>]*>',
     re.IGNORECASE,
@@ -703,8 +708,8 @@ def _inline_block(
 ) -> str:
     """
     A script or style block with what it loads inside it: a script's file, a stylesheet's `url()`s,
-    and the files an inline script names by a quoted address. Each script's text is kept in
-    `page_scripts`.
+    and the files an inline script names by a quoted address. Each script's text, and the text of
+    each script an inline script names, is kept in `page_scripts`.
     """
     opening = block.group(1)
     kind = block.group(2)
@@ -740,6 +745,7 @@ def _inline_block(
             _script_file_as_data,
             base_address=base_address,
             reader=reader,
+            page_scripts=page_scripts,
         ),
         body,
     )
@@ -1100,14 +1106,17 @@ def _script_file_as_data(
     match: re.Match[str],
     base_address: str,
     reader: Reader,
+    page_scripts: list[str],
 ) -> str:
     """
-    A sound, image or font an inline script names by a quoted path on the server, made a `data:`
-    address; a script, an address on the internet, or a path that gives no answer left as it was.
+    A sound, image, font or script an inline script names by a quoted path on the server, its
+    slash written as it is or escaped, made a `data:` address, as `present` names the player it
+    adds; a script's text kept in `page_scripts` too. An address on the internet, or a path that
+    gives no answer, is left as it was.
     """
-    reference = match.group(2)
+    reference = ESCAPED_SLASH.sub('/', match.group(2))
 
-    if reference.startswith(('http://', 'https://')) or reference.endswith(('.js', '.mjs')):
+    if reference.startswith(('http://', 'https://')):
         return match.group(0)
 
     loaded = _fetch_reported(
@@ -1117,6 +1126,9 @@ def _script_file_as_data(
 
     if loaded is None:
         return match.group(0)
+
+    if reference.endswith(('.js', '.mjs')):
+        page_scripts.append(_text(loaded))
 
     quote = match.group(1)
 

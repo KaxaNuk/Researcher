@@ -133,11 +133,56 @@ def test_a_file_the_server_lacks_is_absent_and_an_internet_one_is_missing() -> N
     assert one_file.still_outside(page) == ['https://cdn.example.org/gsap.min.js']
 
 
+def test_a_script_the_page_adds_by_an_escaped_path_is_inside_it() -> None:
+    """
+    A page that adds its player's scripts from its own code, by paths whose slash is escaped as
+    `present` writes them on HyperFrames 0.10.15, gets each as a `data:` address, in its order, and
+    the runtime the player names still goes into the deck first: nothing is left to fetch.
+    """
+    loader = ''.join([
+        '<script>Promise.resolve().then(function(){',
+        '["\\u002fplayer.js","\\u002fslideshow.js"].forEach(function(src){',
+        'var s=document.createElement("script");s.src=src;s.async=false;',
+        'document.head.append(s)})});</script>',
+    ])
+    files = {
+        **FILES,
+        SERVER: FILES[SERVER].replace(
+            '<script src="/player.js"></script>',
+            loader,
+        ),
+        f'{SERVER}slideshow.js': 'window.__slides = {};',
+    }
+    reader = one_file.Reader(
+        lambda address: _fake_fetch(address, files),
+        one_file.Report(),
+    )
+    page = one_file.inline_page(
+        files[SERVER],
+        SERVER,
+        reader,
+    )
+    deck = _deck_of(page)
+    player_bytes = files[f'{SERVER}player.js'].encode('utf-8')
+    player = base64.b64encode(player_bytes).decode('ascii')
+    slides = base64.b64encode(b'window.__slides = {};').decode('ascii')
+
+    assert 'player.js"' not in page
+    assert 'slideshow.js"' not in page
+    assert page.index(player) < page.index(slides)
+    assert deck.index('window.__player') < deck.index('window.gsap')
+    assert reader.report.absent == [f'{SERVER}composition/sfx/back.mp3']
+    assert reader.report.missing == []
+    assert one_file.still_outside(page) == []
+
+
 def test_a_self_driven_deck_gets_no_runtime() -> None:
     """
     A deck that drives its own slides, setting `window.__hfSetTime` as the slideshow skill's
     standalone harness does, gets no runtime, which would take its slides over, and the note that
-    keeps the player from fetching one into its `srcdoc` from the internet.
+    keeps the player from fetching one into its `srcdoc` from the internet: the runtime's file name
+    for a player before HyperFrames 0.10, its assignment for 0.10.15, and no script, whose marker
+    would leave the player waiting for a runtime that never comes.
     """
     harness = '<script>window.__hfSetTime = function (time) {};</script>'
     files = {
@@ -159,7 +204,10 @@ def test_a_self_driven_deck_gets_no_runtime() -> None:
     deck = _deck_of(page)
 
     assert 'window.__player' not in deck
-    assert '<head><!-- hyperframe.runtime.iife.js not needed -->' in deck
+    assert f'<head>{one_file.NO_RUNTIME_NOTE}' in deck
+    assert 'hyperframe.runtime.iife.js not needed' in one_file.NO_RUNTIME_NOTE
+    assert re.search(r'__hyperframes\s*=(?!=)', one_file.NO_RUNTIME_NOTE) is not None
+    assert re.search(r'<script\b', one_file.NO_RUNTIME_NOTE) is None
     assert 'window.__hfSetTime' in deck
     assert 'window.gsap' in deck
 
