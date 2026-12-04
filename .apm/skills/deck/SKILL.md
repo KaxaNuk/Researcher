@@ -12,7 +12,7 @@ description: >
   figure, give advice, upload a deck the owner did not ask to publish, or write in the home or a
   strategy.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
 ---
 
 # Deck — an interactive presentation from your own work
@@ -23,8 +23,8 @@ click, without internet, and a PDF. HyperFrames,
 <https://github.com/heygen-com/hyperframes>, is open source and changes every week, so **this
 skill keeps none of its internals**: it settles what the deck says and where each line comes from,
 and HyperFrames' `slideshow` skill, kept fresh from its own source, builds it. On how to build,
-`slideshow` wins; on what may be said, this skill does. Speak the owner's language and their voice,
-in plain words.
+`slideshow` wins, but for the one point *Step 3* names; on what may be said, this skill does. Speak
+the owner's language and their voice, in plain words.
 
 **Every question this skill asks** goes through the question tool where the harness has one,
 Claude Code's `AskUserQuestion`; without one — Codex — it is one chat message, each
@@ -90,15 +90,29 @@ apply, so they hold in every later session on the deck.
    `window.__hfSetTime`, and registers its timeline under its first scene's id, so `check` passes
    — checked on HyperFrames 0.8.183 by building one. A deck without it shows stacked or blank
    slides once saved as one file, and `pdf_pages.py` cannot print it.
+
+   **No motion that needs a clock.** The player barely runs the browser's animation frames inside
+   its frame, so an entrance tween fired when a slide becomes active — `gsap.from()`,
+   `gsap.fromTo()`, anything on GSAP's ticker — stalls at its first frame, unseen, and the slide
+   stays blank under `present` and in the one HTML file, every slide but the first. Every slide and
+   every reveal is a state computed from the time in `window.__hfSetTime(t)`, a class toggled,
+   never a tween: a scene is `on` while its start is at or before `t` and its end after it, a
+   reveal `shown` once `t` reaches its time, and the stylesheet hides a scene and a reveal until
+   they hold that class. The paused timeline stays registered under the first scene's id. On this
+   point the harness reference's *Imperative entrances on slide-activate* is not followed. Seen on
+   HyperFrames 0.10.15: `check` and the PDF passed on a deck that was blank live, and the classes
+   fixed it, under `present` and in the one file.
 4. **The look.** The owner's brand files are copied into the project's assets on their go; with
    none, a plain style. A logo or a font that is not the owner's to use is never fetched.
 5. **The check.** `npx hyperframes check` passes before the owner sees it.
 
 ## Step 4: Review it with the owner
 
-`npx hyperframes present <folder>` opens the deck in the browser in presenter mode. Go through it
-with the owner, slide by slide; each change is theirs, every changed figure read again from its
-file, and `check` passes again after it.
+`npx hyperframes present <folder>` opens the deck in the browser in presenter mode. Before the
+owner sees it, step through every slide and every reveal with the arrow keys and confirm each shows
+its content: `check` and the PDF both pass on a deck that is blank live. Then go through it with the
+owner, slide by slide; each change is theirs, every changed figure read again from its file, and
+`check` passes again after it.
 
 ## Step 5: Share it
 
@@ -129,7 +143,8 @@ file, and `check` passes again after it.
   needs none, so the player does not fetch one from the internet either. A presentation clicker
   moves its slides: PageDown and the down arrow go forward, PageUp and the up arrow back, as the
   arrows to the right and left do. Open the file once from the folder, with internet on, and step
-  through it before it is shared.
+  through every slide before it is shared: one that shows only its first slide was built with a
+  tween, against *Step 3*.
 - **A PDF beside it**, one page a slide, each at its last step, printed by Chrome or Edge with no
   window while `present` serves the deck — checked on HyperFrames 0.8.183 by running it:
 

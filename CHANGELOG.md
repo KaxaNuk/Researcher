@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.42.1] - 2026-12-04
+A deck made with `deck` now shows every slide when presented and in its one HTML file, not only the
+first.
+
+**What to do differently:** say `update` in your home. A deck you made before that shows its first
+slide and then blank ones: say `deck` in its folder and ask to rebuild its slides without entrance
+animations, then save it again.
+### Fixed
+- **`deck` 0.5.0 builds every slide and every reveal as a state, never a tween.** HyperFrames'
+  player barely runs the browser's animation frames inside its frame, so an entrance fired when a
+  slide became active, `gsap.from()` as the slideshow skill's standalone-harness reference shows,
+  stalled at its first frame: under `present` and in the one HTML file, every slide after the first
+  stayed blank, while `check` and the PDF passed. `window.__hfSetTime(t)` now toggles a class on
+  each scene and each reveal, and the stylesheet shows what holds it. Seen on HyperFrames 0.10.15,
+  and fixed there by that change, under `present` and in the one file.
+- **`deck` steps through every slide** with the arrow keys under `present` before the owner sees
+  it, and through the one HTML file before it is shared, since neither `check` nor the PDF catches
+  a deck that is blank live.
+
 ## [1.42.0] - 2026-11-30
 The worked example now attributes every book inside its notebook, on Attribution Analysis 0.8.0,
 and writes the workbooks the KaxaNuk Lab imports; the strategy template follows.
