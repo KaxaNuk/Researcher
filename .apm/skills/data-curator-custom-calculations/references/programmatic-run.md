@@ -6,10 +6,11 @@ an Excel file, or directly in a Python script", and the documentation's Componen
 Workflow page builds the `Configuration` in Python. That page's examples use arguments 0.50.0
 deprecated, so the call below is the one the worked example runs — `Data/curator.py` on 0.51.0,
 its 2,199 listings and `SPY` in batches of 25, from emptied data folders on 2026-10-24, as its
-`FINDINGS_1.md` records. Once a strategy is finalized it usually
-migrates to files and the Excel surface, so the calculations themselves must be written to survive
-that move unchanged — which they do, since nothing in the naming, `DataColumn` or composition rules
-depends on the surface.
+`FINDINGS_1.md` records. The dividends and splits data blocks and the `Sharadar` provider's class
+name are on no documentation page: they are named here as that run used them, checked on 0.51.0 by
+running it. Once a strategy is finalized it usually migrates to files and the Excel surface, so
+the calculations themselves must be written to survive that move unchanged — which they do, since
+nothing in the naming, `DataColumn` or composition rules depends on the surface.
 
 ## The whole call
 

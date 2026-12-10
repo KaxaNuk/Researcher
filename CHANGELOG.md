@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.43.1] - 2026-12-10
+The skills for the Lab's libraries now name only what each library's documentation, changelog or a
+run shows, and agree with the latest documentation on three points.
+
+**What to do differently:** say `update` in your home. A custom calculation copied from the
+Curator skill's template before raises a `ValueError` now where it raised a library class; change
+yours the same way if you like.
+### Changed
+- **`data-curator-custom-calculations` 0.9.1**: its template raises a `ValueError` for a period it
+  does not handle, in place of a library error class no documentation names. The Features page now
+  agrees with the Custom Calculations page that an `Output_Columns` entry keeps its `c_` prefix,
+  and `references/programmatic-run.md` says the dividends and splits data blocks and the `Sharadar`
+  class name come from the worked example's run on 0.51.0, not from the documentation.
+- **`portfolio-construction-runs` 0.9.1** installs the library from the licensed index only, never
+  from a clone of its repository, and reads only its `README.md` and `CHANGELOG.md`, not its
+  example scripts.
+- **`attribution-analysis-runs` 0.9.2**: the reserved factor files are matched whatever the case of
+  the file name, as the 0.4.0 changelog says; the exact match was 0.2.0's.
+- **`backtest-engine-runs` 0.7.1**: `references/api.md` names the `financing_model` the backtester
+  factories take since 0.64.0, and the `benchmark_rate_series` since 0.65.0.
+
 ## [1.43.0] - 2026-12-10
 The worked example now sits at `examples/us-golden-flow/` in the package, one folder less, and the
 package reads an example's kind from the example itself.

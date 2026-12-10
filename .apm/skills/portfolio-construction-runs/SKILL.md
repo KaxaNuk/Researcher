@@ -13,7 +13,7 @@ description: >
   reading what sizing earned (use `alpha-decomposition`), or the documents around the experiment
   (use `experiment-lifecycle`).
 metadata:
-  version: 0.9.0
+  version: 0.9.1
   library_version: 2.1.0
 ---
 
@@ -36,11 +36,11 @@ library keeps three questions apart — *who plays* (selection), *how much* (siz
 is most of this skill.
 
 **What this skill knows comes from the library's README, its changelog and runs — never from its
-code.** The library is licensed: never open, search, print or inspect its installed files, and of
-the clone it is installed from read only `README.md`, `CHANGELOG.md` and `examples/`. What none of
-them says is not known; a run settles it, and a difference from this file goes to `lab@kaxanuk.mx`.
-An error is reported by the call, its type and its message, never by the library's own traceback
-lines.
+code.** The library is licensed: never open, search, print or inspect its installed files, a
+wheel, a clone or its example scripts; of its repository read only `README.md` and `CHANGELOG.md`.
+What neither says is not known; a run settles it, and a difference from this file goes to
+`lab@kaxanuk.mx`. An error is reported by the call, its type and its message, never by the library's
+own traceback lines.
 
 **Changed in 2.0.0 to 2.1.0, from its changelog. The licence was checked by the runs above.**
 
@@ -79,9 +79,8 @@ the first call.
 - **2.0.1, its documentation.** The release added a documentation site and corrected docstrings,
   with no change to the code. The site is
   <https://kaxanuk-portfolio-construction.readthedocs-hosted.com/en/latest/>, and it answered *not
-  found* on 2026-10-18. Until it answers, the repository's `README.md`, `CHANGELOG.md` and
-  `examples/` stay the documentation; once it does, read its pages, never a source page one links
-  to.
+  found* on 2026-10-18. Until it answers, the repository's `README.md` and `CHANGELOG.md` stay the
+  documentation; once it does, read its pages, never a source page one links to.
 - **2.0.1, three behaviours** the User Guide states and the README did not:
   - **a rebalance date absent from the data gives a snapshot of nulls, so every ticker is filtered
     out**;
@@ -101,16 +100,16 @@ needs one, as above. **Without access:** the library comes, with its licence and
 repository, in the KaxaNuk Investment Lab, which KaxaNuk sells. For a licence and access, write to
 `lab@kaxanuk.mx`, saying what it is for, with *via KaxaNuk Researcher* in the subject —
 <https://www.kaxanuk.mx/lab> shows the Lab. (The Lab's access facts: `references/investment-lab.md`
-in the `next` skill's folder.) Whoever has access installs it by hand, per machine, from a clone
-kept **beside** the strategy — never inside it — and, from 2.0.0, with the index URL of the licence
-welcome email, which serves its new dependency, `kaxanuk-license-client`:
+in the `next` skill's folder.) Whoever has access installs it per machine from the licensed index,
+the URL of the licence welcome email, which also serves its dependency, `kaxanuk-license-client`;
+never from a clone of its repository:
 
 ```bash
-uv pip install -e "<path to the Portfolio-Construction clone>[solver,clustering]" --extra-index-url https://license:{YOUR_LICENSE_KEY}@{SERVER}/simple/
+uv pip install "kaxanuk-portfolio-construction[solver,clustering]" --extra-index-url https://license:{YOUR_LICENSE_KEY}@{SERVER}/simple/
 ```
 
-**The licensed index serves the library itself, so no clone is needed.** In a KaxaNuk Strategy
-Template repository from template 0.21.0, `uv run python Config/install_libraries.py` installs
+In a KaxaNuk Strategy Template repository from template 0.21.0,
+`uv run python Config/install_libraries.py` installs
 `kaxanuk-portfolio-construction[solver,clustering]` from it, reading `KNPC_API_KEY_KAXANUK` and
 `KNPC_INDEX_HOST` — the `{SERVER}` above — from `Config/.env` by name. Checked by running it on
 2026-11-16: build 2.1.0, with cvxpy, clarabel and scipy importable.
@@ -387,6 +386,6 @@ names are held stays the strategy's, because no method has one.
 
 The library has no public documentation site yet. Its repository carries it: `README.md` for the
 principles and the table of its fourteen methods, each one's card a `describe` call away,
-`CHANGELOG.md` — read *Known and open* before trusting a feature — and `examples/`.
-`references/api.md` is the surface this skill keeps, with the places where the README and the
-changelog disagree. Read those, never the package's code.
+and `CHANGELOG.md` — read *Known and open* before trusting a feature. `references/api.md` is the
+surface this skill keeps, with the places where the README and the changelog disagree. Read
+those, never the package's code.

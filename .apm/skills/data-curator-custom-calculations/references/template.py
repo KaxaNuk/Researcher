@@ -26,7 +26,6 @@ import pyarrow
 import pyarrow.compute
 
 import kaxanuk.data_curator
-import kaxanuk.data_curator.exceptions
 import kaxanuk.data_curator.features.helpers
 
 __all__ = [
@@ -113,7 +112,7 @@ def c_example_sales_to_price(
     if configuration.period not in ("annual", "quarterly"):
         message = f"c_example_sales_to_price failed, unexpected period type: {configuration.period}"
 
-        raise kaxanuk.data_curator.exceptions.CalculationError(message)
+        raise ValueError(message)
 
     # DataColumn division already yields null on zero denominators and on null operands.
     sales_to_price = fis_revenues / c_market_cap

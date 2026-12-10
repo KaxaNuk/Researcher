@@ -13,7 +13,7 @@ description: >
   does NOT cover what the numbers mean for a strategy (use `alpha-decomposition`) or running the
   backtest that produced the book (use `backtest-engine-runs`).
 metadata:
-  version: 0.9.1
+  version: 0.9.2
   library_version: 0.8.0
 ---
 
@@ -230,8 +230,9 @@ header row starts with a bare comma loads (checked on 0.2.0). Four things about 
   `f_total_excess_returns` and `f_idyo_returns`, the names `Data/hand_supplied.py` gives the
   Analytics Factory's `Market`, `Total_Factor_Returns`, `Total_Excess_Returns` and `Idyo_Returns`.
   A run on 0.2.0 left the last three out of `cummulative_pct_decomp()` and kept a file named
-  `f_Market` as an ordinary factor: the names are matched exactly, in lower case. Never give a
-  factor of your own one of them.
+  `f_Market` as an ordinary factor, matching the names exactly. Since 0.4.0, by its changelog, the
+  reserved names — those three, and `f_carry` and `f_dividends` — are matched whatever the case of
+  the file name. Never give a factor of your own one of them.
 
 **Widen the book to the benchmark, or the first cut compares it with a fraction of the index.**
 On 0.2.0 the first cut prices only the securities named in the *portfolio* weight file and computes

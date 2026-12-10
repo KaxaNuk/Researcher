@@ -204,6 +204,11 @@ create_from_pipeline_result(
 ) -> PyArrowBacktester
 ```
 
+Both class methods, and the constructor, also take a `financing_model` since 0.64.0, which the
+documentation now lists, and a `benchmark_rate_series` since 0.65.0, by the changelog: a custom
+financing model, and a dated benchmark rate. Neither is needed when the financing rates are set
+in the workbook or the `Configuration`: the engine builds its model from them.
+
 Run it:
 
 | Method | Returns |

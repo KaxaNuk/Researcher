@@ -14,7 +14,7 @@ description: >
   `attribution-analysis-runs`), reading attribution output (use `alpha-decomposition`), or authoring
   Data Curator `c_*` columns (use `data-curator-custom-calculations`).
 metadata:
-  version: 0.7.0
+  version: 0.7.1
   library_version: 0.68.0
 ---
 

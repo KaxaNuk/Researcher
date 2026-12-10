@@ -164,5 +164,6 @@ and the identity `alpha = allocation + selection + interaction` held to floating
 `.simulated_rets` and `.pct_df_returns`, and `cummulative_pct_decomp()` returned a share per factor
 plus `idio_returns`.
 The decomposition **included `f_Market`** while excluding `f_idyo_returns`, `f_total_excess_returns`
-and `f_total_factor_returns`: the names are matched exactly and in lower case, so a file named
-`f_Market.csv` is treated as an ordinary factor.
+and `f_total_factor_returns`: on 0.2.0 the names were matched exactly and in lower case, so a file
+named `f_Market.csv` was treated as an ordinary factor. Since 0.4.0, by its changelog, the reserved
+names are matched whatever the case of the file name.

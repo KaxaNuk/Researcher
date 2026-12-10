@@ -13,7 +13,7 @@ description: >
   composition, wiring the column into the output, for configuration files and runs of `main()`,
   and whether a wrong value is the provider's or the library's.
 metadata:
-  version: 0.9.0
+  version: 0.9.1
   library_version: 0.51.0
 ---
 
@@ -214,9 +214,9 @@ example's runs wrote them. Columns used only as intermediate steps are resolved 
 need not be selected.
 
 - Surface (a): add the exact function name, `c_` prefix included, to the `Output_Columns` sheet of
-  `Config/data_curator_parameters.xlsx`. The documentation's Custom Calculations page says the entry
-  includes the prefix; its Features page says the opposite, and the worked example's run, through
-  `Configuration.columns`, used the prefix. If you cannot edit the workbook, tell the user the exact
+  `Config/data_curator_parameters.xlsx`. The documentation's Custom Calculations and Features pages
+  both say the entry includes the prefix, and the worked example's run, through
+  `Configuration.columns`, used it. If you cannot edit the workbook, tell the user the exact
   string to add.
 - Surfaces (b) and (c): add the name to the `columns` tuple of the `Configuration` passed to
   `main()`.
