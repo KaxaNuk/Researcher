@@ -14,7 +14,7 @@ description: >
   security master (`universe-point-in-time`), sizing (`portfolio-construction-runs`), the engine
   (`backtest-engine-runs`), or the documents around the stage (`experiment-lifecycle`).
 metadata:
-  version: 0.3.0
+  version: 0.3.1
 ---
 
 # The Data Analyzer — where a feature earns a backtest or is dropped
@@ -53,7 +53,7 @@ signal built on it carries anything. It builds no book, runs no engine and sizes
 ## The notebook, section by section
 
 The template ships `Data/analyzer_marimo.py` as its markdown cells — each section says what is
-expected in it — and the worked example, `examples/strategy/us-golden-flow/` in the KaxaNuk
+expected in it — and the worked example, `examples/us-golden-flow/` in the KaxaNuk
 Researcher package, fills every one. Read the example's copy before writing a cell; `init-example`
 puts it in a folder of its own. Sections 0 to 4 are what any strategy needs; 5 depends on the
 signal; 7, Verify, ends every one. A strategy made from a template before 0.20.0 has a Jupyter
@@ -133,7 +133,7 @@ the one that passed: count them, and publish the count beside the winner.
 
 ## References
 
-- `Data/analyzer_marimo.py` in the worked example, `examples/strategy/us-golden-flow/` in the
+- `Data/analyzer_marimo.py` in the worked example, `examples/us-golden-flow/` in the
   KaxaNuk Researcher package — every section filled, with the strategy's own cells between
   `# --- example: begin ---` and `# --- example: end ---`. The template's copy is the same notebook
   without them.

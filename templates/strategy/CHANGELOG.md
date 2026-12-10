@@ -41,6 +41,20 @@ for somebody who was not in the room:
 
 ---
 
+## 0.25.1 (2026-12-10)
+
+**PATCH** — the worked example now sits at `examples/us-golden-flow/` in the package, one folder
+less. No result changes.
+
+**What to do differently:** nothing. In a strategy made before, the README's link to the worked
+example names its old address, `examples/strategy/us-golden-flow`; change it by hand if you like.
+
+### Changed
+
+- `README.md`: the link to the worked example names its new address.
+
+---
+
 ## 0.25.0 (2026-11-30)
 
 **MINOR** — attribution runs in the notebook alone, and `validate_sizing_methods.py` sits beside

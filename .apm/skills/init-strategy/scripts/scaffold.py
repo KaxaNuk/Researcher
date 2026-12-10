@@ -3,7 +3,7 @@ Copy a KaxaNuk starting point into a new folder: a researcher's home, a strategy
 
 The starting points ship inside the KaxaNuk Researcher package — `templates/researcher/`,
 `templates/strategy/`, `templates/python-library/` and the worked examples, one folder each under
-`examples/<kind>/<name>/` — and this script copies one of them byte for byte, so every folder made
+`examples/<name>/` — and this script copies one of them byte for byte, so every folder made
 from the same package version starts identical.  Nothing is written from memory and nothing is
 generated; what a checkout, an install, a build or an agent may leave in a starting point — a cache
 folder, an agent's folder, `apm_modules/`, `uv.lock`, `dist/`, `docs/_build/` — is left behind, by a
@@ -21,15 +21,17 @@ Usage:
     uv run --no-project python scaffold.py strategy <strategy root> --only Data/analyzer_marimo.py
     uv run --no-project python scaffold.py example <a folder of its own> --only Experiments/Experiment_1
 
-An example is a folder `examples/<kind>/<name>/` that holds a `README.md`: its kind is what it is
-an example of, `strategy` for `examples/strategy/us-golden-flow/`, and its name is its own.  `examples`
-lists them, one line each, `<kind>/<name> — <its line>`: the line its README marks, alone at
-column 0 as `<!-- kaxanuk-example: <its line> -->`, or else its first paragraph's first sentence,
-links and emphasis made plain.  `--kind` lists one kind only.  `example` copies the one example
-that `--kind` and `--name` leave — the package's only one when neither is given; a name alone, or
-`<kind>/<name>` where two kinds share it — and when several are left, or none, it copies nothing
-and lists them.  A whole copy's first commit names it:
-`Start from the KaxaNuk example <kind>, <name>`.
+An example is a folder `examples/<name>/` that holds a `README.md`, its name its own.  Its kind is
+the template it is worked through, read from the example: `strategy` when it holds a `Bibliotheca/`
+folder, a word a strategy's alone, as `examples/us-golden-flow/` does; otherwise the kind its
+`AGENTS.md` names, alone at column 0, as `<!-- kaxanuk-starting-point: <kind> -->`.  A folder whose
+kind cannot be read, or names no template of the package, is not an example.  `examples` lists them,
+one line each, `<name> — <its line>`: the line its README marks, alone at column 0 as
+`<!-- kaxanuk-example: <its line> -->`, or else its first paragraph's first sentence, links and
+emphasis made plain.  `--kind` lists one kind only.  `example` copies the one example that `--kind`
+and `--name` leave — the package's only one when neither is given; a name, or `<kind>/<name>` as an
+older package listed it — and when several are left, or none, it copies nothing and lists them.  A
+whole copy's first commit names it: `Start from the KaxaNuk example <kind>, <name>`.
 
 Without `--only`, the destination must not exist or must be an empty folder — one holding only
 what Finder or Explorer leaves, `FILE_MANAGER_FILES`, counts as empty, and those files stay on disk
@@ -124,7 +126,7 @@ NEVER_COPIED_FILES = frozenset({
     'uv.lock',
 })
 # Each starting point: where it sits inside the package, and the first commit of a copy of it.  The
-# example's is the folder holding every example, one per `examples/<kind>/<name>/`, and its message
+# example's is the folder holding every example, one per `examples/<name>/`, and its message
 # takes the kind and the name of the one copied.  The python-library message must equal
 # `FIRST_COMMIT` in the init-python-library skill's `name_library.py`, which names only a copy whose
 # history is that commit alone, so the two change together.
@@ -151,6 +153,15 @@ STARTING_POINTS = {
 EXAMPLE = 'example'
 EXAMPLE_README = 'README.md'
 LIST_EXAMPLES = 'examples'
+# How an example gives its kind: a strategy by its `Bibliotheca/` folder, any other kind by the line its
+# `AGENTS.md` marks; and the folder of the package that holds each kind's template.
+KIND_MARKER = re.compile(
+    r'^<!-- kaxanuk-starting-point: (?P<kind>[a-z][a-z-]*) -->[ \t]*$',
+    re.MULTILINE,
+)
+STRATEGY_KIND = 'strategy'
+STRATEGY_LIBRARY = 'Bibliotheca'
+TEMPLATES_FOLDER = 'templates'
 # How an example's README gives its line: a line it marks, or else its first paragraph's first
 # sentence.  Headings and lines that are a comment, such as the example's own markers, are taken out
 # first; the first paragraph is then the first run of lines between blank lines that opens as none
@@ -193,7 +204,7 @@ MISSING_PACKAGE = ' '.join([
     '`uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target <agent>`,',
     'or pass --package.',
 ])
-NO_EXAMPLES = 'The package holds no example: no folder examples/<kind>/<name>/ in it holds a README.md'
+NO_EXAMPLES = 'The package holds no example: no folder examples/<name>/ in it holds a README.md and a kind'
 
 
 @dataclasses.dataclass(frozen=True)
@@ -209,7 +220,7 @@ class CopyPlan:
 @dataclasses.dataclass(frozen=True)
 class Example:
     """
-    One worked example in the package: its folder, `examples/<kind>/<name>/`, and the line its README gives.
+    One worked example in the package: its folder, `examples/<name>/`, its kind and the line its README gives.
     """
     folder: pathlib.Path
     kind: str
@@ -257,27 +268,28 @@ def find_examples(
     package: pathlib.Path,
 ) -> list[Example]:
     """
-    Every example in the package, by kind then name: each folder `examples/<kind>/<name>/` that holds a
-    `README.md`, leaving aside a hidden folder and one no copy carries, such as `__pycache__/`.
+    Every example in the package, by name: each folder `examples/<name>/` that holds a `README.md` and
+    gives a kind the package has a template for, leaving aside a hidden folder and one no copy carries,
+    such as `__pycache__/`.
     """
     examples_root = package / STARTING_POINTS[EXAMPLE][0]
-    example_folders = [
-        example_folder
-        for kind_folder
-        in _listed_folders(examples_root)
+    example_kinds = {
+        example_folder: _example_kind(example_folder)
         for example_folder
-        in _listed_folders(kind_folder)
+        in _listed_folders(examples_root)
         if (example_folder / EXAMPLE_README).is_file()
-    ]
+    }
     examples = [
         Example(
             folder=example_folder,
-            kind=example_folder.parent.name,
+            kind=kind,
             name=example_folder.name,
             summary=_readme_line(example_folder / EXAMPLE_README),
         )
-        for example_folder
-        in example_folders
+        for example_folder, kind
+        in example_kinds.items()
+        if kind is not None
+        and (package / TEMPLATES_FOLDER / kind).is_dir()
     ]
 
     return examples
@@ -532,7 +544,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         '--name',
         default=None,
-        help='example: the example to copy, by its name, or as <kind>/<name>',
+        help='example: the example to copy, by its name',
     )
     parser.add_argument(
         '--only',
@@ -811,14 +823,36 @@ def _differs(
     return not same
 
 
+def _example_kind(
+    folder: pathlib.Path,
+) -> str | None:
+    """
+    The kind of starting point an example is worked through: a strategy when it holds `Bibliotheca/`,
+    otherwise the kind its `AGENTS.md` marks; None when it gives neither.
+    """
+    if (folder / STRATEGY_LIBRARY).is_dir():
+
+        return STRATEGY_KIND
+
+    agents = folder / 'AGENTS.md'
+
+    if not agents.is_file():
+
+        return None
+
+    marker = KIND_MARKER.search(agents.read_text(encoding='utf-8'))
+    kind = marker.group('kind') if marker is not None else None
+
+    return kind
+
+
 def _example_line(
     example: Example,
 ) -> str:
     """
-    An example as `examples` lists it: `<kind>/<name> — <its line>`, or the path alone when its README gives none.
+    An example as `examples` lists it: `<name> — <its line>`, or the name alone when its README gives none.
     """
-    path = f'{example.kind}/{example.name}'
-    line = f'{path} — {example.summary}' if example.summary else path
+    line = f'{example.name} — {example.summary}' if example.summary else example.name
 
     return line
 
@@ -829,7 +863,8 @@ def _example_matches(
     name: str | None,
 ) -> bool:
     """
-    Whether an example is of the kind asked for and has the name asked for, as `<name>` or `<kind>/<name>`.
+    Whether an example is of the kind asked for and has the name asked for, as `<name>`, or as `<kind>/<name>`,
+    the way a package before 1.43.0 listed it.
     """
     kind_matches = kind is None or example.kind == kind
     names = {
@@ -862,7 +897,7 @@ def _example_problem(
 
     if candidates:
         several = [
-            f'The package holds {len(candidates)} examples{asked}; name one with --name <name>, or <kind>/<name>:',
+            f'The package holds {len(candidates)} examples{asked}; name one with --name <name>:',
             *(
                 f'  {_example_line(example)}'
                 for example

@@ -8,20 +8,20 @@ description: >
   strategy of the owner's own (use `init-strategy`), does NOT bring back a template file a strategy
   lacks (`init-strategy`'s script with `--only` does), and never builds on the example.
 metadata:
-  version: 0.5.4
+  version: 0.6.0
 ---
 
 # Init example — a worked example, whole or one piece at a time
 
-The examples sit in the package by kind, as the templates do: `examples/<kind>/<name>/`, the kind
-being what the example is an example of — `strategy`, worked through the KaxaNuk Strategy Template.
-Today there is one, `examples/strategy/us-golden-flow/`: one strategy worked through every folder of
-the template — the objective and its claims, the notes, the universe, the data, the experiment and
+The examples sit in the package one folder each, `examples/<name>/`, each of a kind: the template
+it is worked through — `strategy`, the KaxaNuk Strategy Template, for one that holds `Bibliotheca/`.
+Today there is one, `examples/us-golden-flow/`: one strategy worked through every folder of the
+template — the objective and its claims, the notes, the universe, the data, the experiment and
 its documents, the findings, the results and the paper-trading gate. An example's own lines sit
 between example markers — `<!-- example: begin -->` and `<!-- example: end -->` in Markdown,
 `# --- example: begin ---` and `# --- example: end ---` in Python, a marimo notebook included —
 beside the template's description of what belongs in each file. Every example is also readable
-without installing anything, in `examples/<kind>/<name>/` of `KaxaNuk/Researcher`.
+without installing anything, in `examples/<name>/` of `KaxaNuk/Researcher`.
 
 **The list is the package's, never yours.** Which examples there are, and the line on what each
 shows, come from the script, which reads them from the package's folders and READMEs: never name
@@ -45,21 +45,21 @@ or describe an example from memory.
 
 ## Steps
 
-1. **Which example.** The script lists them, one line each, `<kind>/<name> — <what it shows>`,
+1. **Which example.** The script lists them, one line each, `<name> — <what it shows>`,
    after a first line naming the package:
 
    ```bash
    uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" examples
    ```
 
-   A word the owner gave that the list holds as a name, or as `<kind>/<name>`, is that example,
-   taken without asking; one it holds as a kind leaves that kind's examples only. When one example
-   is left — today `us-golden-flow`, with no word at all — it is the one, and nothing is asked. When
-   several are left, ask which through the question tool, one option per example: its name, and its
-   line from the list, which gives its kind and its subject. The tool takes four options, so with
-   more, ask the kind first, and with more than four of one kind, ask as a numbered list in chat
-   instead. Without a question tool — Codex — ask in one chat message, the examples numbered
-   beneath it, each with its line, *Other — your own words* last. Any other word —
+   A word the owner gave that the list holds as a name is that example, taken without asking; a
+   kind, such as `strategy`, given to the script as `--kind`, leaves that kind's examples only.
+   When one example is left — today `us-golden-flow`, with no word at all — it is the one, and
+   nothing is asked. When several are left, ask which through the question tool, one option per
+   example: its name, and its line from the list, which gives its subject. The tool takes four
+   options, so with more, ask the kind first, and with more than four of one kind, ask as a
+   numbered list in chat instead. Without a question tool — Codex — ask in one chat message, the
+   examples numbered beneath it, each with its line, *Other — your own words* last. Any other word —
    `Data/analyzer_marimo.py`, `Experiments/Experiment_1`, `Universe` — is a path of the example, one
    piece of the example chosen the same way.
 
@@ -83,7 +83,7 @@ or describe an example from memory.
    *Go*, *Change something*, *Stop* — and run on *Go* only.
 
 4. **Copy.** The script is in the `init-strategy` skill's folder, beside this one; `--name` takes
-   the example's name as the list gives it, or `<kind>/<name>` where two kinds share a name:
+   the example's name as the list gives it:
 
    ```bash
    uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" example "<new folder>" --name <name>
@@ -131,5 +131,5 @@ or describe an example from memory.
 ## References
 
 - `scripts/scaffold.py`, in the `init-strategy` skill's folder — lists the examples, every folder
-  `examples/<kind>/<name>/` of the KaxaNuk Researcher package, with `examples`, and copies one with
+  `examples/<name>/` of the KaxaNuk Researcher package, with `examples`, and copies one with
   `example`, whole or `--only` one path.

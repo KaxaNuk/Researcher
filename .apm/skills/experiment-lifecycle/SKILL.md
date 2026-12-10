@@ -13,7 +13,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`,
   `paper-trading-gate`, or branches and changelogs (`how-we-work`).
 metadata:
-  version: 0.16.0
+  version: 0.16.1
 ---
 
 # The research process — how a strategy repository is worked in
@@ -23,7 +23,7 @@ Strategy Template**, which ships in `KaxaNuk/Researcher` as `templates/strategy/
 template is the shape and every file the process expects in it: six folders, the documents at the
 root, and inside the folders each driver, module, notebook and document. Each is a description of
 what belongs there — a `.py` file as its docstring, a notebook as its markdown cells — to be filled
-in with the strategy's own. The worked example beside it, `examples/strategy/us-golden-flow/`,
+in with the strategy's own. The worked example beside it, `examples/us-golden-flow/`,
 works one strategy, `us-golden-flow`, through the same files, with the strategy's own lines between
 example markers. The fixed shape buys comparability and legibility: any experiment looks like any
 other, every experiment is measured against the same named benchmark, and a reader takes in the
@@ -293,5 +293,5 @@ is two rules, and the copies drift. Read them where they are.
   stripped, the blank for `experiment_N_marimo.py`.
 
 The three documents and the notebook are copies of Experiment 1's files in the worked example,
-`examples/strategy/us-golden-flow/` in the package, with the example's own lines stripped. They
+`examples/us-golden-flow/` in the package, with the example's own lines stripped. They
 change by hand with the example's, in the same commit, and so does `references/structure.md`.

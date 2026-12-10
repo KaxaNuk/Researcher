@@ -14,7 +14,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`), the documents of an
   experiment (use `experiment-lifecycle`), or step 8, Production, which is outside the repository.
 metadata:
-  version: 0.5.0
+  version: 0.5.1
 ---
 
 # The paper-trading gate — what graduation means, and what has to be true first
@@ -236,7 +236,7 @@ to follow for the second outcome.
 
 ## References
 
-- `Paper_Trading/BITACORA.md` in the worked example, `examples/strategy/us-golden-flow/` in the
+- `Paper_Trading/BITACORA.md` in the worked example, `examples/us-golden-flow/` in the
   KaxaNuk Researcher package — the gate read once, both layers, every row evidenced from
   `FINDINGS_1.md`: Experiment 1 is falsified, P1 and P2 fail at both cost rows and P3 is not
   evidenced, and no sign-off is asked. Its section `### Paper_Trading_1 — retired on 2026-11-25`

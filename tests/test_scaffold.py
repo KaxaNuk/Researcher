@@ -53,6 +53,59 @@ TEMPLATE_FIRST_COMMITS = {
 UNTRACKED_HINT = 'a copy carries the files git tracks in the starting point, and only those: add or remove the others'
 
 
+def test_example_is_chosen_by_its_name_or_as_an_older_package_listed_it(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    An example is chosen by its name, or as `<kind>/<name>`, the way a package before 1.43.0 listed
+    it; another kind or another name chooses nothing.
+    """
+    example = scaffold.Example(
+        folder=tmp_path / 'examples' / 'us-golden-flow',
+        kind='strategy',
+        name='us-golden-flow',
+        summary='',
+    )
+    asked = [
+        (
+            None,
+            'us-golden-flow',
+        ),
+        (
+            None,
+            'strategy/us-golden-flow',
+        ),
+        (
+            'strategy',
+            None,
+        ),
+        (
+            'python-library',
+            None,
+        ),
+        (
+            None,
+            'golden-flow',
+        ),
+    ]
+    matches = [
+        scaffold._example_matches(
+            example,
+            kind,
+            name,
+        )
+        for kind, name in asked
+    ]
+
+    assert matches == [
+        True,
+        True,
+        True,
+        False,
+        False,
+    ]
+
+
 @pytest.mark.parametrize(
     'installed_path',
     scaffold.INSTALLED_PACKAGE_PATHS,
@@ -197,18 +250,20 @@ def test_main_examples_lists_each_example_by_its_line(
     tmp_path: pathlib.Path,
 ) -> None:
     """
-    `examples` lists each folder `examples/<kind>/<name>/` holding a README.md, by kind then name,
-    with the line its README marks, or else its first paragraph's first sentence, links and emphasis
-    made plain; `--kind` narrows the list, and a kind with no example lists what the package holds.
-    The first line names the package and its version, so that a copy from a stale install shows it.
+    `examples` lists each folder `examples/<name>/` holding a README.md and giving a kind with a
+    template, by name, with the line its README marks, or else its first paragraph's first sentence,
+    links and emphasis made plain; `--kind` narrows the list, and a kind with no example lists what
+    the package holds. A strategy is known by its `Bibliotheca/`, any other kind by its `AGENTS.md`'s
+    marker. The first line names the package and its version, so that a copy from a stale install
+    shows it.
     """
     package = _fake_package(tmp_path / 'Sofía (paquete)')
     examples = package / 'examples'
     package_line = f'The package at {package}, version 9.8.7'
     listed_lines = [
-        'etf/sofía-rotation — Rotates between two ETFs, as Sofía does (2024).',
-        'strategy/pérez-value — Pérez Value buys cheap stocks of the index, as Pérez, Ana (2021) did.',
-        'strategy/us-golden-flow — Golden Flow buys what trades the most, while its trend is up.',
+        'pérez-value — Pérez Value buys cheap stocks of the index, as Pérez, Ana (2021) did.',
+        'sofía-library — A library of Sofía\'s signals (2024).',
+        'us-golden-flow — Golden Flow buys what trades the most, while its trend is up.',
     ]
     held_lines = [
         f'  {line}'
@@ -221,18 +276,22 @@ def test_main_examples_lists_each_example_by_its_line(
     ]
     _write(package / 'apm.yml', 'name: kaxanuk-researcher\nversion: 9.8.7\n')
     _write(
-        examples / 'etf' / 'sofía-rotation' / 'README.md',
+        examples / 'sofía-library' / 'README.md',
         '\n'.join([
-            '# Sofía rotation',
+            '# Sofía library',
             '',
-            '<!-- kaxanuk-example: Rotates between two ETFs, as Sofía does (2024). -->',
+            "<!-- kaxanuk-example: A library of Sofía's signals (2024). -->",
             '',
             'Its first paragraph. It is not its line.',
             '',
         ]),
     )
     _write(
-        examples / 'strategy' / 'us-golden-flow' / 'README.md',
+        examples / 'sofía-library' / 'AGENTS.md',
+        '# Agents\n\n<!-- kaxanuk-starting-point: python-library -->\n',
+    )
+    _write(
+        examples / 'us-golden-flow' / 'README.md',
         '\n'.join([
             '<!-- example: begin -->',
             '',
@@ -243,8 +302,9 @@ def test_main_examples_lists_each_example_by_its_line(
             '',
         ]),
     )
+    _write(examples / 'us-golden-flow' / 'Bibliotheca' / 'INDEX.md', '# Index\n')
     _write(
-        examples / 'strategy' / 'pérez-value' / 'README.md',
+        examples / 'pérez-value' / 'README.md',
         '\n'.join([
             '# Pérez value',
             '',
@@ -257,9 +317,13 @@ def test_main_examples_lists_each_example_by_its_line(
             '',
         ]),
     )
-    _write(examples / 'strategy' / 'sin-readme' / 'notes.md', 'No README, so no example.\n')
-    _write(examples / 'strategy' / '.oculto' / 'README.md', 'A hidden folder.\n')
-    _write(examples / '__pycache__' / 'cached' / 'README.md', 'A cache.\n')
+    _write(examples / 'pérez-value' / 'Bibliotheca' / 'INDEX.md', '# Index\n')
+    _write(examples / 'sin-readme' / 'notes.md', 'No README, so no example.\n')
+    _write(examples / 'sin-tipo' / 'README.md', 'No Bibliotheca and no marker, so no kind.\n')
+    _write(examples / 'etf-rotation' / 'README.md', 'A kind with no template.\n')
+    _write(examples / 'etf-rotation' / 'AGENTS.md', '<!-- kaxanuk-starting-point: etf -->\n')
+    _write(examples / '.oculto' / 'README.md', 'A hidden folder.\n')
+    _write(examples / '__pycache__' / 'README.md', 'A cache.\n')
     listed_all = scaffold.main(listing)
     printed_all = capsys.readouterr().out
     listed_strategies = scaffold.main([
@@ -283,7 +347,8 @@ def test_main_examples_lists_each_example_by_its_line(
     assert listed_strategies == 0
     assert printed_strategies.splitlines() == [
         package_line,
-        *listed_lines[1:],
+        listed_lines[0],
+        listed_lines[2],
     ]
     assert listed_none == 1
     assert printed_none.splitlines() == [
@@ -297,12 +362,12 @@ def test_main_examples_lists_every_example_of_this_package(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """
-    `examples` lists every folder `examples/<kind>/<name>/` of this package holding a README.md, each
-    with a line that tells a newcomer choosing one what it shows.
+    `examples` lists every folder `examples/<name>/` of this package holding a README.md, each with a
+    line that tells a newcomer choosing one what it shows.
     """
     expected = sorted(
-        f'{readme.parent.parent.name}/{readme.parent.name}'
-        for readme in REPOSITORY.glob('examples/*/*/README.md')
+        readme.parent.name
+        for readme in REPOSITORY.glob('examples/*/README.md')
     )
     exit_code = scaffold.main([
         'examples',
@@ -779,8 +844,8 @@ def _starting_point_arguments(
     destination: pathlib.Path,
 ) -> list[str]:
     """
-    The command line that copies a starting point of this repository: the example by its kind and its
-    name, since the package may hold several.
+    The command line that copies a starting point of this repository: the example by its name, since
+    the package may hold several.
     """
     arguments = [
         starting_point,
@@ -796,7 +861,7 @@ def _starting_point_arguments(
     example_arguments = [
         *arguments,
         '--name',
-        f'{example.kind}/{example.name}',
+        example.name,
     ]
 
     return example_arguments

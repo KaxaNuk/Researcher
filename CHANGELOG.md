@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.43.0] - 2026-12-10
+The worked example now sits at `examples/us-golden-flow/` in the package, one folder less, and the
+package reads an example's kind from the example itself.
+
+**What to do differently:** say `update` in your home. `init-example` lists the examples by name,
+`us-golden-flow`; the name you used before, `strategy/us-golden-flow`, still works. A strategy or
+a copy of the example made before links to the example's old address on GitHub in its README or
+its `SETUP.md`; change it by hand if you like.
+### Changed
+- **The worked example moved** from `examples/strategy/us-golden-flow/` to
+  `examples/us-golden-flow/`, its files unchanged but for its address, as example 1.1.1; the
+  strategy template 0.25.1 links to it there. Its journal and its library's log keep the addresses
+  they were written with: they are records.
+- **`scaffold.py` finds each example in `examples/<name>/`** and reads its kind from it: a strategy
+  by its `Bibliotheca/`, any other kind by the `<!-- kaxanuk-starting-point: <kind> -->` line of its
+  `AGENTS.md`; a folder whose kind names no template is not listed. `examples` lists
+  `<name> — <its line>`; `--kind` still narrows it, and `--name` takes a name, or `<kind>/<name>` as
+  before. A copy's first commit is unchanged. Tested in `tests/test_scaffold.py`.
+- **`tools/check.py`** compares each example with the template of its kind, read the same way, and
+  `tools/parity_exceptions.json` was recorded again for the new address, its six differences read
+  and unchanged but for the example's address on GitHub.
+- **`init-example` 0.6.0** and `init-strategy` 0.5.1 describe the examples as `examples/<name>/`;
+  `alpha-decomposition` 0.5.1, `data-analyzer-runs` 0.3.1, `experiment-lifecycle` 0.16.1 and
+  `paper-trading-gate` 0.5.1 give the example's new address. `AGENTS.md` and `CONTRIBUTING.md`
+  describe the layout and how a new example gives its kind.
+
 ## [1.42.3] - 2026-12-10
 The package's own checks now also catch a layout document that has drifted from the folders, a
 skill's script with no tests, and a check of the worked example that found nothing to compare.

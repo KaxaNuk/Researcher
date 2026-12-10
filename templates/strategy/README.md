@@ -132,7 +132,7 @@ KaxaNuk's platform, <https://www.kaxanuk.mx/lab>, drives the same pipeline from 
 
 ## The example
 
-[`us-golden-flow`](https://github.com/KaxaNuk/Researcher/tree/main/examples/strategy/us-golden-flow)
+[`us-golden-flow`](https://github.com/KaxaNuk/Researcher/tree/main/examples/us-golden-flow)
 is these files worked through for one strategy, its own lines between the example markers. Copy it
 whole to read or run it with `init-example`; never build on it.
 

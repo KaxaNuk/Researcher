@@ -198,8 +198,8 @@ def test_a_renamed_markdown_file_is_compared_with_its_former_path() -> None:
         'M',
         'README.md',
         'R097',
-        'examples/strategy/old/AGENTS.md',
-        'examples/strategy/new/AGENTS.md',
+        'examples/old/AGENTS.md',
+        'examples/new/AGENTS.md',
         'A',
         'notes.md',
         '',
@@ -209,7 +209,7 @@ def test_a_renamed_markdown_file_is_compared_with_its_former_path() -> None:
 
     assert paths == {
         'README.md': None,
-        'examples/strategy/new/AGENTS.md': 'examples/strategy/old/AGENTS.md',
+        'examples/new/AGENTS.md': 'examples/old/AGENTS.md',
         'notes.md': None,
     }
 
@@ -232,6 +232,29 @@ def test_a_script_with_no_test_file_is_named(
     assert check.untested_scripts(tmp_path) == [
         '.apm/skills/one/scripts/other.py',
     ]
+
+
+def test_an_example_gives_its_kind_by_its_library_or_its_marker(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    An example holding Bibliotheca/ is a strategy; any other gives its kind by the marker line of its
+    AGENTS.md; one with neither has no kind.
+    """
+    strategy = tmp_path / 'us-golden-flow'
+    (strategy / 'Bibliotheca').mkdir(parents=True)
+    library = tmp_path / 'señales'
+    library.mkdir()
+    (library / 'AGENTS.md').write_text(
+        '# Agents\n\n<!-- kaxanuk-starting-point: python-library -->\n',
+        encoding='utf-8',
+    )
+    unknown = tmp_path / 'notas'
+    unknown.mkdir()
+
+    assert check._example_kind(strategy) == 'strategy'
+    assert check._example_kind(library) == 'python-library'
+    assert check._example_kind(unknown) == ''
 
 
 def test_apm_notices_are_no_warning_but_any_other_flagged_line_is() -> None:

@@ -80,7 +80,7 @@ committed.
 step 4 says. A script copies the worked example inside the researcher package, byte for byte, into
 a new folder, `us-golden-flow` unless you choose another place. It then makes that folder a git
 repository and commits it once. That folder is the root. You can read the example
-[on GitHub](https://github.com/KaxaNuk/Researcher/tree/main/examples/strategy/us-golden-flow)
+[on GitHub](https://github.com/KaxaNuk/Researcher/tree/main/examples/us-golden-flow)
 without making anything.
 
 **On Windows, keep the path short.** `D:\Research\...` is fine; a deep synced path such as

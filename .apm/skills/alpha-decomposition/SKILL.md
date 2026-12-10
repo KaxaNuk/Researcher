@@ -12,7 +12,7 @@ description: >
   attribution library's inputs and calling it is `attribution-analysis-runs`; pricing a book is
   `backtest-engine-runs`.
 metadata:
-  version: 0.5.0
+  version: 0.5.1
 ---
 
 # Alpha decomposition — is the signal doing anything?
@@ -224,7 +224,7 @@ column". That is worth knowing and belongs in `OBJECTIVE.md` as a falsified clai
 ## 5. The worked example — `us-golden-flow`
 
 The KaxaNuk Strategy Template works one strategy through the process in its worked example,
-`examples/strategy/us-golden-flow/` in `KaxaNuk/Researcher`, which `init-example` copies into a
+`examples/us-golden-flow/` in `KaxaNuk/Researcher`, which `init-example` copies into a
 folder of its own. Its strategy, **US-Golden-Flow**, owns once a month the KN US Equity Core
 members whose 50-day simple moving average is above the 200-day, ranked and weighted by 63-day
 traded value, none above 20%, none below 1% and no KN sector above half the book, a held name left

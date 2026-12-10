@@ -91,6 +91,8 @@ HELD_PATTERNS = {
     'rules': '.apm/instructions/*.instructions.md',
     'skills': '.apm/skills/*/SKILL.md',
 }
+# How an example of a kind other than a strategy names its kind, in its AGENTS.md.
+KIND_MARKER = re.compile(r'^<!-- kaxanuk-starting-point: (?P<kind>[a-z][a-z-]*) -->[ \t]*$', re.M)
 # A CHANGELOG entry's heading: the package's `## [X.Y.Z] - date`, a template's `## X.Y.Z (date)`.
 CHANGELOG_ENTRY = re.compile(r'^## \[?(?P<version>\d+\.\d+\.\d+)\]?(?: - | \()\d{4}-\d{2}-\d{2}\)?\s*$', re.M)
 EXAMPLE_BEGIN_MARKERS = frozenset({
@@ -130,7 +132,7 @@ MARKED_BLOCK = re.compile(
 )
 MARKDOWN_COLUMNS = 100
 NAMED_PATH = re.compile(r'`(?P<path>(?:\.apm|assets|examples|templates|tests|tools)/[^`\s<>*{}\N{HORIZONTAL ELLIPSIS}]*)`')
-NO_EXAMPLE = 'no worked example found: no folder under examples/ holds a README.md whose kind has a template'
+NO_EXAMPLE = 'no worked example found: no folder examples/<name>/ holds a README.md and a kind with a template'
 PARITY_EXCEPTIONS = REPOSITORY / 'tools' / 'parity_exceptions.json'
 PARITY_SUFFIXES = frozenset({
     '.ipynb',
@@ -354,7 +356,7 @@ def check_parity() -> CheckResult:
     problems = [
         problem
         for example in examples
-        for relative_path in _tracked_files(REPOSITORY / 'templates' / example.parent.name)
+        for relative_path in _tracked_files(_template_of(example))
         if pathlib.PurePosixPath(relative_path).suffix in PARITY_SUFFIXES
         and (example / relative_path).is_file()
         for problem in _parity_problems(
@@ -987,14 +989,34 @@ def _count_problems(
     return problems
 
 
+def _example_kind(
+    example: pathlib.Path,
+) -> str:
+    """
+    The kind of starting point an example is worked through, as scaffold.py reads it: a strategy when
+    it holds Bibliotheca/, otherwise the kind its AGENTS.md marks; empty when it gives neither.
+    """
+    if (example / 'Bibliotheca').is_dir():
+
+        return 'strategy'
+
+    agents = example / 'AGENTS.md'
+    text = agents.read_text(encoding='utf-8') if agents.is_file() else ''
+    marker = KIND_MARKER.search(text)
+    kind = marker.group('kind') if marker is not None else ''
+
+    return kind
+
+
 def _examples() -> list[pathlib.Path]:
     """
-    Every worked example, examples/<kind>/<name>/ with a README.md, whose kind has a template.
+    Every worked example, examples/<name>/ with a README.md, whose kind has a template.
     """
     examples = sorted(
         readme.parent
-        for readme in REPOSITORY.glob('examples/*/*/README.md')
-        if (REPOSITORY / 'templates' / readme.parent.parent.name).is_dir()
+        for readme in REPOSITORY.glob('examples/*/README.md')
+        if _example_kind(readme.parent)
+        and _template_of(readme.parent).is_dir()
     )
 
     return examples
@@ -1010,7 +1032,7 @@ def _file_hunks(
     hunks = _hunks(
         _comparable_lines(
             relative_path,
-            REPOSITORY / 'templates' / example.parent.name / relative_path,
+            _template_of(example) / relative_path,
             is_template=True,
         ),
         _comparable_lines(
@@ -1276,7 +1298,7 @@ def _parity_problems(
     """
     How one shared file of an example differs from its template's copy, beyond what is allowed.
     """
-    template_file = REPOSITORY / 'templates' / example.parent.name / relative_path
+    template_file = _template_of(example) / relative_path
     example_file = example / relative_path
     example_path = example_file.relative_to(REPOSITORY).as_posix()
 
@@ -1403,10 +1425,10 @@ def _python_folders() -> list[PythonFolder]:
     examples = [
         PythonFolder(
             folder=example,
-            line_length=LINE_LENGTHS[example.parent.name],
+            line_length=LINE_LENGTHS[_example_kind(example)],
         )
         for example in _examples()
-        if example.parent.name in LINE_LENGTHS
+        if _example_kind(example) in LINE_LENGTHS
     ]
 
     return [
@@ -1436,6 +1458,17 @@ def _relative(
     relative = path.relative_to(REPOSITORY).as_posix()
 
     return relative
+
+
+def _template_of(
+    example: pathlib.Path,
+) -> pathlib.Path:
+    """
+    The template an example is worked through: templates/<its kind>/.
+    """
+    template = REPOSITORY / 'templates' / _example_kind(example)
+
+    return template
 
 
 def _tracked_files(

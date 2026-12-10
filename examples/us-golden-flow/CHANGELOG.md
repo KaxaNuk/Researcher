@@ -41,6 +41,20 @@ for somebody who was not in the room:
 
 ---
 
+## 1.1.1 (2026-12-10)
+
+**PATCH** — the example now sits at `examples/us-golden-flow/` in the package, one folder less; it
+follows the strategy template 0.25.1. No figure moved.
+
+**What to do differently:** nothing. In a copy made before, `SETUP.md`'s link to the example on
+GitHub names its old address; change it by hand if you like.
+
+### Changed
+
+- `SETUP.md` and `AGENTS.md`: the example's new address, in the package and on GitHub.
+
+---
+
 ## 1.1.0 (2026-11-30)
 
 **MINOR** — US-Golden-Flow 0.9.0 curated again, on the owner's word of 2026-11-30: the attribution

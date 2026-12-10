@@ -3,11 +3,11 @@
 This repository is the KaxaNuk Researcher: one APM package that carries every KaxaNuk skill,
 instruction and command in `.apm/`, with its one agent, `blueprint-critic`, and the starting points
 its `init-*` skills copy: `templates/strategy/`, `templates/researcher/`,
-`templates/python-library/` and the worked examples, one folder each under
-`examples/<kind>/<name>/` — today one, `examples/strategy/us-golden-flow/`. Read this before
-changing anything. The rules a researcher works by in its home are in
-`templates/researcher/AGENTS.md`, a strategy's in `templates/strategy/AGENTS.md`, and a Python
-library's in `templates/python-library/AGENTS.md`. This file is about changing the package.
+`templates/python-library/` and the worked examples, one folder each under `examples/<name>/` —
+today one, `examples/us-golden-flow/`. Read this before changing anything. The rules a researcher
+works by in its home are in `templates/researcher/AGENTS.md`, a strategy's in
+`templates/strategy/AGENTS.md`, and a Python library's in `templates/python-library/AGENTS.md`. This
+file is about changing the package.
 
 ## What lives where
 
@@ -18,7 +18,7 @@ library's in `templates/python-library/AGENTS.md`. This file is about changing t
 | `.apm/skills/experiment-lifecycle/references/` | the experiment documents and notebook, as the example's with its own lines stripped | by hand, in the same commit as the example's change |
 | the `Bibliotheca/` index and log, the drivers, modules, notebooks and experiment and paper-trading files in `templates/strategy/` | the example's with its own lines stripped | by hand, in the same commit as the example's change |
 | `templates/strategy/` | the KaxaNuk Strategy Template, copied into every new strategy | a change here is a template release: its `pyproject.toml`, which declares its version, and `CHANGELOG.md` move together |
-| `examples/strategy/us-golden-flow/` | one strategy worked through the template | the same; it commits no `uv.lock`, so its library versions resolve when `uv sync` runs |
+| `examples/us-golden-flow/` | one strategy worked through the template | the same; it commits no `uv.lock`, so its library versions resolve when `uv sync` runs |
 | `templates/researcher/` | the researcher's home, copied by `init-researcher` | its `apm.yml` version leads its `CHANGELOG.md`; `update` compares a home against it |
 | `templates/python-library/` | the KaxaNuk Python Library Template, laid out like the KaxaNuk Data Curator, <https://github.com/KaxaNuk/Data-Curator>: copied by `init-python-library`, then named by its `name_library.py`, which only puts in the names, the holder and the one sentence the owner chose, and moves the package folder | a change here is a template release: the number in the first sentence of its `CHANGELOG.md`'s `## [Unreleased]` entry, *Started from the KaxaNuk Python Library Template X.Y.Z*, moves, and the root `CHANGELOG.md` says what changed; the rest of its `CHANGELOG.md`, and its `__version__`, 0.1.0, are the new library's own. A placeholder changed here changes `name_library.py` in the same commit, a change to its dependency groups updates `TOOL_DISTRIBUTIONS` and `TOOL_IMPORT_NAMES` there, and a change to its first-commit message, in `scaffold.py`'s `STARTING_POINTS`, updates `FIRST_COMMIT`. Ruff and the Bloom Code check, at 120, run in place; `uv sync`, the tests, the documentation and `uv build` only in a copy outside the repository, as `CONTRIBUTING.md` shows |
 | `assets/readme/` | the README's images: pages of the KaxaNuk presentation's English PDF, slides 05, 10, 14 and 16, saved as SVG text — never a PNG or other binary — each with its alt text and its `<title>` and `<desc>` | the slide is changed in the deck first, the PDF printed by the `deck` skill's `pdf_pages.py`, and the page saved again as SVG; a picture of the package shows it as it is, and changes in the release that changes what it shows |
@@ -149,7 +149,7 @@ the owner's computer runs it every Monday.
    own `*-runs` skill with a `library_version`, and the stage's seam file, `experiment-lifecycle`
    and `investment-lab.md` move with it.
 7. **The worked example's seed follows its index.** When the KN US Equity Core's membership changes,
-   rebuild `examples/strategy/us-golden-flow/Universe/Investable_Universe.csv` with its
+   rebuild `examples/us-golden-flow/Universe/Investable_Universe.csv` with its
    `Universe/seed.py`: every listing the index held, departed names included, by Sharadar's ticker,
    which is the index's own, with its first and last price dates in Sharadar's catalogue — the
    columns `main_identifier`, `index_identifier`, `valid_from` and `valid_to`, never a name, a
@@ -157,11 +157,13 @@ the owner's computer runs it every Monday.
    moves. An example with a frozen book keeps that book's seed as it is, tickers and dates only;
    never restore a hashed original to satisfy its `FREEZE.json`.
 8. **A new worked example** — an ETF strategy, or one users ask for — is a folder of its own,
-   `examples/<kind>/<name>/`, where `<kind>` is the template it is worked through, as
-   `templates/<kind>/` names it: `examples/strategy/<name>/` for an ETF strategy. It is curated as
-   `us-golden-flow` is: the template's shared lines, its own marked lines, a seed of tickers and
-   dates only, and its own version and changelog. `init-example` offers it with nothing registered:
-   `scaffold.py` finds every folder `examples/<kind>/<name>/` that holds a `README.md` and shows,
-   for each, the line its README marks, `<!-- kaxanuk-example: <one line> -->` alone at column 0,
-   or else its first paragraph's first sentence. Write that line so a newcomer choosing an example
-   learns what it shows.
+   `examples/<name>/`. Its kind, the template it is worked through, is read from it: a strategy by
+   its `Bibliotheca/`, any other kind by the marker line its `AGENTS.md` keeps from its template,
+   `<!-- kaxanuk-starting-point: <kind> -->`; `scaffold.py` and `tools/check.py` list no folder
+   whose kind names no template. It is curated as `us-golden-flow` is: the template's shared lines,
+   its own marked lines, a seed of tickers and dates only, and its own version and changelog.
+   `init-example` offers it with nothing registered: `scaffold.py` finds every folder
+   `examples/<name>/` that holds a `README.md` and gives a kind, and shows, for each, the line its
+   README marks, `<!-- kaxanuk-example: <one line> -->` alone at column 0, or else its first
+   paragraph's first sentence. Write that line so a newcomer choosing an example learns what it
+   shows.
