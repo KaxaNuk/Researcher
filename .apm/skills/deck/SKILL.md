@@ -12,7 +12,7 @@ description: >
   figure, give advice, upload a deck the owner did not ask to publish, or write in the home or a
   strategy.
 metadata:
-  version: 0.5.1
+  version: 0.5.2
 ---
 
 # Deck — an interactive presentation from your own work
@@ -61,7 +61,7 @@ apply, so they hold in every later session on the deck.
   theirs, or left out.
 - **Every figure quoted, never computed.** A number is copied from the file that holds it, with
   its date or its experiment, rounded no further than the file rounds it. A backtest's figure is
-  marked hypothetical, and in sample where it is; a worked example's, such as Golden-Flow's, is
+  marked hypothetical, and in sample where it is; a worked example's, such as US-Golden-Flow's, is
   named as the example's, never as the owner's. A performance figure appears only when the owner
   asks for it by name.
 - **No advice.** No slide says buy, sell, trim, add or hold, or recommends a product or a data

@@ -58,9 +58,15 @@ templates/python-library/
 examples/<kind>/<name>/
                       the worked examples, one folder each, by kind as the templates are: today
                       one, a strategy worked through every folder of the template
+assets/readme/        the README's pictures: slides of the KaxaNuk presentation, saved as SVG text
 tools/                the harness: check.py, every check a commit passes; install_check.py, the
-                      install a release is tried with; release.py, the release; never installed
+                      install a release is tried with; release.py, the release; lab_versions.py,
+                      each Lab library's newest release against the package's record;
+                      parity_exceptions.json, SETUP.md's own lines, written by check.py only;
+                      never installed
 tests/                the tests of the skills' scripts and of tools/, which check.py runs
+README.md             the front page: what the researcher is, the install and the short tour
+SKILLS.md             every skill and command, one line each, and how to take them with you
 SETUP.md              the install, step by step — what an assistant follows when you paste the URL
 USE-CASES.md          twelve ways to use the researcher, step by step
 ONBOARDING.md         the onboarding and first read as approved, step by step — frozen
@@ -72,6 +78,7 @@ CONTRIBUTING.md       this file: the install by hand, this layout, and how a cha
 CHANGELOG.md          one entry per version
 LICENSE               MIT
 .gitignore            what apm install and Python write per machine
+.gitattributes        every text file stored and checked out with LF
 ```
 
 **What this repository owns, and what a copy owns.** This repository owns what is written once and
@@ -95,7 +102,11 @@ Each check prints `ok` or `FAIL`, with what failed under it, and a failure never
   then from inside each template and example, so it finds their own packages, at the line length
   each sets: 100 for a strategy, its template and its examples, 120 for the Python library template;
 - **the frozen files**, each against its fingerprint in `FROZEN.json`, line endings aside;
-- **the template and the example in step**, below;
+- **the template and the example in step**, below, and a failure when no example is found;
+- **the layout**: every repository path `AGENTS.md` and `CONTRIBUTING.md` name in backticks is
+  there, placeholders aside; the layout above lists every root entry git tracks; and its counts of
+  the package's skills, commands, rules and agents are what `.apm/` holds;
+- **the tested scripts**: every script a skill ships has its test file, `tests/test_<its name>.py`;
 - **the Markdown** added since `origin/dev`, committed or not: LF line endings, no literal tab, no
   section sign, and 100 columns but where `AGENTS.md` allows a longer line;
 - **the versions**: each part's version agrees with its `CHANGELOG.md`, and a part changed since the

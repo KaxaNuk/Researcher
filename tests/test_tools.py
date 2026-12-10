@@ -1,10 +1,13 @@
 """
 The harness's own rules, in tools/: the Markdown rules, the version order, how a shared file of the
 strategy template and its example is compared, the sentence a release's tag quotes, which APM
-lines are a warning, and how the record of each Lab library stands against its changelog.
+lines are a warning, how the record of each Lab library stands against its changelog, and what the
+layout documents, the scripts' tests and the parity check must find.
 """
 import pathlib
 import subprocess
+
+import pytest
 
 import check
 import install_check
@@ -26,6 +29,104 @@ CHANGELOG = '\n'.join([
     'An older entry.',
     '',
 ])
+FAKE_AGENTS = '\n'.join([
+    '# Agents',
+    '',
+    'The harness is `tools/check.py`; each example is `examples/<name>/`; `templates/gone/` left.',
+    '',
+])
+FAKE_CONTRIBUTING = '\n'.join([
+    '# Contributing',
+    '',
+    '## What is in here',
+    '',
+    '```',
+    '.apm/skills/          every skill',
+    'assets/readme/        the pictures',
+    'tools/                the harness',
+    'AGENTS.md, CLAUDE.md  the rules',
+    'CONTRIBUTING.md       this file',
+    '```',
+    '',
+    'It checks every skill, command, rule and agent the package holds, today 1, 1, 1 and 1, with no',
+    "warning. On disk, `~/.claude/` holds the package's 1 skills and the home's, 1 commands, 1 rules.",
+    '',
+])
+FAKE_FILES = (
+    '.apm/agents/critic.agent.md',
+    '.apm/instructions/style.instructions.md',
+    '.apm/prompts/go.prompt.md',
+    '.apm/skills/one/SKILL.md',
+    '.apm/skills/one/scripts/tool.py',
+    'CLAUDE.md',
+    'tests/test_tool.py',
+    'tools/check.py',
+)
+
+
+def test_a_layout_count_that_differs_from_the_package_is_a_problem(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    The counts CONTRIBUTING.md gives of the package's skills, commands, rules and agents agree with
+    what .apm/ holds; a count that differs, or no count at all, is named.
+    """
+    _fake_package(
+        tmp_path,
+        FAKE_CONTRIBUTING.replace('today 1, 1, 1 and 1', 'today 2, 1, 1 and 1'),
+    )
+    wrong = check.layout_problems(
+        tmp_path,
+        [
+            '.apm',
+            'tools',
+        ],
+    )
+    _fake_package(
+        tmp_path,
+        FAKE_CONTRIBUTING.replace('today 1, 1, 1 and 1', 'today'),
+    )
+    missing = check.layout_problems(
+        tmp_path,
+        [
+            '.apm',
+            'tools',
+        ],
+    )
+
+    assert wrong[-1] == 'CONTRIBUTING.md says 2 skills; .apm/ holds 1'
+    assert 'CONTRIBUTING.md says 2 skills; .apm/ holds 1' not in missing
+    assert missing[-1].startswith('CONTRIBUTING.md gives no count')
+
+
+def test_a_layout_names_every_root_entry_and_only_paths_that_exist(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A repository path AGENTS.md or CONTRIBUTING.md names that is not there, and a root entry git
+    tracks that CONTRIBUTING.md's layout leaves out, are named; a placeholder path is not checked.
+    """
+    _fake_package(
+        tmp_path,
+        FAKE_CONTRIBUTING,
+    )
+    problems = check.layout_problems(
+        tmp_path,
+        [
+            '.apm',
+            'AGENTS.md',
+            'CLAUDE.md',
+            'CONTRIBUTING.md',
+            'README.md',
+            'tools',
+        ],
+    )
+
+    assert problems == [
+        'AGENTS.md names templates/gone/, which does not exist',
+        "CONTRIBUTING.md's layout names assets/readme/, which does not exist",
+        "CONTRIBUTING.md's layout leaves out README.md",
+    ]
 
 
 def test_a_long_line_tab_or_section_sign_in_added_lines_is_a_problem() -> None:
@@ -111,6 +212,26 @@ def test_a_renamed_markdown_file_is_compared_with_its_former_path() -> None:
         'examples/strategy/new/AGENTS.md': 'examples/strategy/old/AGENTS.md',
         'notes.md': None,
     }
+
+
+def test_a_script_with_no_test_file_is_named(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    Each script a skill ships has its test file, tests/test_<its name>.py; one without is named.
+    """
+    _fake_package(
+        tmp_path,
+        FAKE_CONTRIBUTING,
+    )
+    (tmp_path / '.apm' / 'skills' / 'one' / 'scripts' / 'other.py').write_text(
+        '',
+        encoding='utf-8',
+    )
+
+    assert check.untested_scripts(tmp_path) == [
+        '.apm/skills/one/scripts/other.py',
+    ]
 
 
 def test_apm_notices_are_no_warning_but_any_other_flagged_line_is() -> None:
@@ -340,6 +461,23 @@ def test_opening_sentence_joins_the_entry_first_paragraph() -> None:
     ])
 
 
+def test_parity_with_no_example_is_a_problem(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """
+    A parity check that finds no worked example fails, rather than passing on nothing.
+    """
+    monkeypatch.setattr(
+        check,
+        '_examples',
+        list,
+    )
+    result = check.check_parity()
+
+    assert len(result.problems) == 1
+    assert result.problems[0].startswith('no worked example found')
+
+
 def test_private_words_are_found_case_aside() -> None:
     """
     A private word is found in any case; a text without one is not flagged.
@@ -383,3 +521,32 @@ def test_version_key_orders_versions_by_number() -> None:
         23,
         2,
     ]
+
+
+def _fake_package(
+    root: pathlib.Path,
+    contributing: str,
+) -> None:
+    """
+    A package with one skill, its script and the script's test, one command, rule and agent, its
+    tools/, and the layout documents, AGENTS.md and the CONTRIBUTING.md given.
+    """
+    for relative_path in FAKE_FILES:
+        path = root / relative_path
+        path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+        path.write_text(
+            '',
+            encoding='utf-8',
+        )
+
+    (root / 'AGENTS.md').write_text(
+        FAKE_AGENTS,
+        encoding='utf-8',
+    )
+    (root / 'CONTRIBUTING.md').write_text(
+        contributing,
+        encoding='utf-8',
+    )

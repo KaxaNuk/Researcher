@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.42.3] - 2026-12-10
+The package's own checks now also catch a layout document that has drifted from the folders, a
+skill's script with no tests, and a check of the worked example that found nothing to compare.
+
+**What to do differently:** nothing; say `update` in your home when the weekly word comes.
+### Added
+- **Three guards in `tools/check.py`**, each tested in `tests/test_tools.py`: the parity check
+  fails when it finds no worked example, rather than passing on nothing; *layout* checks that every
+  repository path `AGENTS.md` and `CONTRIBUTING.md` name is there, that `CONTRIBUTING.md`'s layout
+  lists every root entry git tracks, and that its counts of the skills, commands, rules and agents
+  are what `.apm/` holds; *tested scripts* checks that every script a skill ships has its test file.
+- **Tests for `read`'s `ocr_pdf.py` and `render_pages.py`**, the two scripts that had none:
+  `tests/test_ocr_pdf.py` and `tests/test_render_pages.py`, on their page lists, regions, file
+  names and the invisible text a line becomes, with the OCR engine and the renderer stood in for.
+### Changed
+- **`CONTRIBUTING.md`'s layout** names `README.md`, `SKILLS.md`, `assets/readme/` and
+  `.gitattributes`, and `tools/`'s `lab_versions.py` and `parity_exceptions.json`; `AGENTS.md`
+  names `deck`'s `pdf_pages.py` and `brief`'s `health.py` with the other scripts, and the status
+  banner the example replaces as the template's.
+- **`attribution-analysis-runs` 0.9.1** keeps its section on builds 0.2.0 to 0.4.x, unchanged, in
+  `references/older-builds.md`, with a pointer where it stood.
+- **`deck` 0.5.2** names the worked example US-Golden-Flow.
+
 ## [1.42.2] - 2026-12-04
 A deck saved as one HTML file by `deck` shows its slides again on HyperFrames 0.10.15, where the
 file had come out blank.

@@ -13,7 +13,11 @@ stops the next one:
                     from inside it, at the line length its kind sets
     frozen files    every file FROZEN.json fingerprints, unchanged but for its line endings
     parity          a template and each example worked through it share every line the example does
-                    not mark, but for the exceptions AGENTS.md lists
+                    not mark, but for the exceptions AGENTS.md lists; finding no example fails
+    layout          every repository path AGENTS.md and CONTRIBUTING.md name is there, CONTRIBUTING.md's
+                    layout lists every root entry git tracks, and its counts of the package's skills,
+                    commands, rules and agents are what .apm/ holds
+    tested scripts  every script a skill ships has its test file, tests/test_<its name>.py
     markdown        each line of Markdown added since origin/dev: LF, no tab, no section sign, and
                     100 columns but where AGENTS.md allows a longer line
     versions        each version agrees with its CHANGELOG, and each part changed since the last
@@ -49,19 +53,23 @@ __all__ = [
     'changed_markdown_paths',
     'check_bloom_code',
     'check_frozen_files',
+    'check_layout',
     'check_markdown',
     'check_parity',
     'check_private_names',
     'check_ruff',
+    'check_tested_scripts',
     'check_tests',
     'check_versions',
     'configure_console',
     'git',
+    'layout_problems',
     'main',
     'markdown_problems',
     'print_result',
     'record_parity',
     'run',
+    'untested_scripts',
     'version_key',
 ]
 
@@ -69,6 +77,20 @@ REPOSITORY = pathlib.Path(__file__).resolve().parent.parent
 
 APM_VERSION = re.compile(r'^version:\s*(?P<version>\S+)\s*$', re.M)
 BLOOM_CHECKER = REPOSITORY / '.apm' / 'skills' / 'bloom-code-lint' / 'scripts' / 'bloom_code_check.py'
+# How CONTRIBUTING.md counts what the package holds: the runs that list what one install deploys, and
+# the sentence that gives every count, which it must hold.
+DEPLOYED_COUNTS = (
+    re.compile(r"package's (?P<skills>\d+) skills"),
+    re.compile(r'(?P<commands>\d+) commands, (?P<rules>\d+) rules'),
+)
+HELD_COUNTS = re.compile(r'today (?P<skills>\d+), (?P<commands>\d+), (?P<rules>\d+) and (?P<agents>\d+)')
+# What .apm/ holds, by the name a count gives it.
+HELD_PATTERNS = {
+    'agents': '.apm/agents/*.agent.md',
+    'commands': '.apm/prompts/*.prompt.md',
+    'rules': '.apm/instructions/*.instructions.md',
+    'skills': '.apm/skills/*/SKILL.md',
+}
 # A CHANGELOG entry's heading: the package's `## [X.Y.Z] - date`, a template's `## X.Y.Z (date)`.
 CHANGELOG_ENTRY = re.compile(r'^## \[?(?P<version>\d+\.\d+\.\d+)\]?(?: - | \()\d{4}-\d{2}-\d{2}\)?\s*$', re.M)
 EXAMPLE_BEGIN_MARKERS = frozenset({
@@ -83,6 +105,16 @@ EXAMPLE_ONLY_CELL = '# EXAMPLE-ONLY CELL'
 # The header of each hunk of `git diff -U0`: where the added lines start in the new file, and how
 # many there are, one when the count is left out.
 HUNK_HEADER = re.compile(r'^@@ -\d+(?:,\d+)? \+(?P<start>\d+)(?:,(?P<count>\d+))? @@', re.M)
+# CONTRIBUTING.md's layout of the repository, the fenced block under its heading, and the documents
+# whose repository paths must be there: a path in backticks under one of the root folders, a
+# placeholder (`<name>`, `*`, `{...}`) aside.
+LAYOUT_BLOCK = re.compile(r'^## What is in here\n+```\n(?P<block>.*?)\n```', re.M | re.S)
+LAYOUT_DOCUMENTS = (
+    'AGENTS.md',
+    'CONTRIBUTING.md',
+)
+# A layout line's entry: its first word, and any more after a comma, `AGENTS.md, CLAUDE.md`.
+LAYOUT_ENTRY = re.compile(r'^[^\s,]+(?:, [^\s,]+)*')
 # The line length of the Bloom Code check in a template of each kind, and in its examples.
 LINE_LENGTHS = {
     'python-library': 120,
@@ -97,6 +129,8 @@ MARKED_BLOCK = re.compile(
     re.M | re.S,
 )
 MARKDOWN_COLUMNS = 100
+NAMED_PATH = re.compile(r'`(?P<path>(?:\.apm|assets|examples|templates|tests|tools)/[^`\s<>*{}\N{HORIZONTAL ELLIPSIS}]*)`')
+NO_EXAMPLE = 'no worked example found: no folder under examples/ holds a README.md whose kind has a template'
 PARITY_EXCEPTIONS = REPOSITORY / 'tools' / 'parity_exceptions.json'
 PARITY_SUFFIXES = frozenset({
     '.ipynb',
@@ -227,6 +261,31 @@ def check_frozen_files() -> CheckResult:
     return result
 
 
+def check_layout() -> CheckResult:
+    """
+    The layout documents agree with the repository: the paths they name, the root entries git tracks
+    and the counts of what .apm/ holds.
+    """
+    listed = git([
+        'ls-files',
+        '-z',
+    ])
+    top_level_names = sorted({
+        tracked.split('/')[0]
+        for tracked in listed.stdout.split('\0')
+        if tracked
+    })
+    result = CheckResult(
+        name='layout',
+        problems=layout_problems(
+            REPOSITORY,
+            top_level_names,
+        ),
+    )
+
+    return result
+
+
 def check_markdown() -> CheckResult:
     """
     Each line of Markdown added since origin/dev, committed or not, keeps the house rules.
@@ -282,9 +341,19 @@ def check_parity() -> CheckResult:
     mark, but for the exceptions AGENTS.md lists.
     """
     recorded = _recorded_parity()
+    examples = _examples()
+
+    if not examples:
+        nothing_found = CheckResult(
+            name='parity',
+            problems=[NO_EXAMPLE],
+        )
+
+        return nothing_found
+
     problems = [
         problem
-        for example in _examples()
+        for example in examples
         for relative_path in _tracked_files(REPOSITORY / 'templates' / example.parent.name)
         if pathlib.PurePosixPath(relative_path).suffix in PARITY_SUFFIXES
         and (example / relative_path).is_file()
@@ -382,6 +451,22 @@ def check_ruff() -> CheckResult:
 
     result = CheckResult(
         name='ruff',
+        problems=problems,
+    )
+
+    return result
+
+
+def check_tested_scripts() -> CheckResult:
+    """
+    Every script a skill ships has its test file.
+    """
+    problems = [
+        f'no test file for {script}: add tests/test_{pathlib.PurePosixPath(script).stem}.py'
+        for script in untested_scripts(REPOSITORY)
+    ]
+    result = CheckResult(
+        name='tested scripts',
         problems=problems,
     )
 
@@ -498,6 +583,32 @@ def git(
     return completed
 
 
+def layout_problems(
+    root: pathlib.Path,
+    top_level_names: list[str],
+) -> list[str]:
+    """
+    What the layout documents under a root get wrong: a repository path AGENTS.md or CONTRIBUTING.md
+    names that is not there, a root entry CONTRIBUTING.md's layout leaves out or names wrongly, and a
+    count of the package's skills, commands, rules or agents that is not what .apm/ holds.
+    """
+    contributing = (root / 'CONTRIBUTING.md').read_text(encoding='utf-8')
+    problems = [
+        *_named_path_problems(root),
+        *_layout_block_problems(
+            root,
+            contributing,
+            top_level_names,
+        ),
+        *_count_problems(
+            root,
+            contributing,
+        ),
+    ]
+
+    return problems
+
+
 def main(
     arguments: list[str] | None = None,
 ) -> int:
@@ -515,6 +626,8 @@ def main(
         check_bloom_code,
         check_frozen_files,
         check_parity,
+        check_layout,
+        check_tested_scripts,
         check_markdown,
         check_versions,
         check_private_names,
@@ -648,6 +761,21 @@ def run(
     )
 
     return completed
+
+
+def untested_scripts(
+    root: pathlib.Path,
+) -> list[str]:
+    """
+    The scripts a skill under a root ships with no test file, tests/test_<its name>.py, as POSIX paths.
+    """
+    untested = sorted(
+        script.relative_to(root).as_posix()
+        for script in root.glob('.apm/skills/*/scripts/*.py')
+        if not (root / 'tests' / f'test_{script.stem}.py').is_file()
+    )
+
+    return untested
 
 
 def version_key(
@@ -825,6 +953,40 @@ def _comparable_lines(
     return _non_blank(unmarked)
 
 
+def _count_problems(
+    root: pathlib.Path,
+    contributing: str,
+) -> list[str]:
+    """
+    Each count CONTRIBUTING.md gives of what the package holds that is not what .apm/ holds, and the
+    sentence that gives every count, when it is missing.
+    """
+    held = {
+        name: len([
+            path
+            for path in root.glob(pattern)
+        ])
+        for name, pattern in HELD_PATTERNS.items()
+    }
+    flat = ' '.join(contributing.split())
+    counted = [
+        match
+        for pattern in (HELD_COUNTS, *DEPLOYED_COUNTS)
+        for match in pattern.finditer(flat)
+    ]
+    problems = [
+        f'CONTRIBUTING.md says {value} {name}; .apm/ holds {held[name]}'
+        for match in counted
+        for name, value in match.groupdict().items()
+        if int(value) != held[name]
+    ]
+
+    if HELD_COUNTS.search(flat) is None:
+        problems.append('CONTRIBUTING.md gives no count of what the package holds: "today N, N, N and N"')
+
+    return problems
+
+
 def _examples() -> list[pathlib.Path]:
     """
     Every worked example, examples/<kind>/<name>/ with a README.md, whose kind has a template.
@@ -954,6 +1116,52 @@ def _indented(
     return lines
 
 
+def _layout_block_problems(
+    root: pathlib.Path,
+    contributing: str,
+    top_level_names: list[str],
+) -> list[str]:
+    """
+    Each entry of CONTRIBUTING.md's layout that is not there, and each root entry git tracks that the
+    layout leaves out; an entry is a line's first column, names in it apart by commas.
+    """
+    block = LAYOUT_BLOCK.search(contributing)
+
+    if block is None:
+        no_layout = ['CONTRIBUTING.md has no layout, a fenced block under "## What is in here"']
+
+        return no_layout
+
+    first_columns = [
+        LAYOUT_ENTRY.match(line).group()
+        for line in block.group('block').splitlines()
+        if line and not line[0].isspace()
+    ]
+    entries = [
+        entry
+        for first_column in first_columns
+        for entry in first_column.split(', ')
+    ]
+    listed_names = {
+        entry.split('/')[0]
+        for entry in entries
+    }
+    problems = [
+        *[
+            f"CONTRIBUTING.md's layout names {entry}, which does not exist"
+            for entry in entries
+            if '<' not in entry and not (root / entry.rstrip('/')).exists()
+        ],
+        *[
+            f"CONTRIBUTING.md's layout leaves out {name}"
+            for name in top_level_names
+            if name not in listed_names
+        ],
+    ]
+
+    return problems
+
+
 def _long_lines_allowed(
     relative_path: str,
     lines: list[str],
@@ -1007,6 +1215,26 @@ def _marker_state(
     state = inside if marker is None else marker
 
     return state
+
+
+def _named_path_problems(
+    root: pathlib.Path,
+) -> list[str]:
+    """
+    Each repository path a layout document names in backticks that is not there, once per document.
+    """
+    named = {
+        (document, match.group('path'))
+        for document in LAYOUT_DOCUMENTS
+        for match in NAMED_PATH.finditer((root / document).read_text(encoding='utf-8'))
+    }
+    problems = [
+        f'{document} names {path}, which does not exist'
+        for document, path in sorted(named)
+        if not (root / path.rstrip('/')).exists()
+    ]
+
+    return problems
 
 
 def _non_blank(
