@@ -36,10 +36,14 @@ What it checks — each a kind of finding, printed under its name
                       KaxaNuk/Backtest-Engine — that states a version older than the newest in the
                       CHANGELOG.md at the project's path, the only file of the project it opens. Of
                       the notes on copies of one file, README.md and README_2026-10-18.md, only
-                      those stating its highest version are checked; a note states the highest
-                      version its citation names. A row whose path is a folder of projects, with no
-                      CHANGELOG.md of its own, is read as one project per folder inside it that
-                      holds one; the report names every row it could not check
+                      those stating its highest version are checked. A note states the version its
+                      citation writes after the project's repository, in KaxaNuk/Researcher 1.32.1,
+                      else the highest it names after version or v, else the highest it names; a
+                      later one it was found the same at, or compared at, counts too. A file name
+                      naming the project yields to another repository the citation names that holds
+                      its words. A row whose path is a folder of projects, with no CHANGELOG.md of
+                      its own, is read as one project per folder inside it that holds one; the
+                      report names every row it could not check
     missing copies    notes whose local_copy names a file that is not on this computer: one finding
                       with the count, since a fresh clone holds no PDF; --verbose lists them
 
@@ -163,6 +167,13 @@ REPOSITORY = re.compile('|'.join([
     r'https?://[^/\s]+/[\w.-]+/(?P<linked>[\w.-]*\w)',
     r'(?<![\w./:-])[\w.-]+/(?P<named>[\w.-]*\w)(?![\w.-]*/)',
 ]))
+# A version written right after a repository, `KaxaNuk/Researcher 1.32.1` or `, v1.32.1`.
+REPOSITORY_VERSION = re.compile(r',?\s+v?(\d+)\.(\d+)\.(\d+)(?!\.?\d)')
+# A later version a note records its file the same at, or compared at: `the same at 1.43.1`.
+SAME_VERSION = re.compile(
+    r'\b(?:same|compared)\s+(?:at|in)\s+v?(\d+)\.(\d+)\.(\d+)(?!\.?\d)',
+    re.IGNORECASE,
+)
 SOURCES_SAY_HEADING = re.compile(
     r'^##\s+What the sources say\s*$',
     re.IGNORECASE,
@@ -1080,27 +1091,37 @@ def _describes(
     project: Project,
 ) -> bool:
     """
-    Whether a note is on a project's own document: its file name names the project, as
-    `_name_keys` says, or a repository its citation or its source names is the project's,
-    `KaxaNuk/Backtest-Engine`. A project its text only mentions — a library another one pins, or
-    one whose name shares a word with another project's — is not enough.
+    Whether a note is on a project's own document: a repository its citation or its source names
+    is the project's, `KaxaNuk/Backtest-Engine`, or its file name names the project, as
+    `_name_keys` says, and no other repository the note names holds those words —
+    `Orion_Researcher_README.md`, citing `acme-fund/orion-researcher`, is not on
+    `KaxaNuk/Researcher`. A project its text only mentions — a library another one pins, or one
+    whose name shares a word with another project's — is not enough.
     """
     stem_words = set(library.words(clipping.path.stem))
-    in_file_name = any(
-        key <= stem_words
+    keys_in_name = [
+        key
         for key
         in _name_keys(project)
-    )
-    project_names = [
-        library.words(project.name),
-        library.words(project.folder.name),
+        if key <= stem_words
     ]
+    project_names = _project_names(project)
+    repositories = _repository_names(clipping)
     in_repository = any(
         repository in project_names
         for repository
-        in _repository_names(clipping)
+        in repositories
     )
-    describes = in_file_name or in_repository
+    named_by_another = any(
+        key <= set(repository)
+        for repository
+        in repositories
+        if repository not in project_names
+        for key
+        in keys_in_name
+    )
+    in_file_name = bool(keys_in_name) and not named_by_another
+    describes = in_repository or in_file_name
 
     return describes
 
@@ -1452,7 +1473,10 @@ def _newest_clippings(
             project,
         )
         for stated
-        in [_stated_version(note)]
+        in [_stated_version(
+            note,
+            project,
+        )]
         if stated is not None
     ]
     works = {
@@ -1759,6 +1783,21 @@ def _project(
     return project
 
 
+def _project_names(
+    project: Project,
+) -> list[list[str]]:
+    """
+    A project's names as words, its own and its folder's, as a repository's name is matched against
+    them.
+    """
+    names = [
+        library.words(project.name),
+        library.words(project.folder.name),
+    ]
+
+    return names
+
+
 def _reading_unit(
     note: library.LibraryFile,
 ) -> pathlib.Path:
@@ -1788,14 +1827,47 @@ def _repository_names(
         library.field_value(note.front, 'source'),
     ])
     names = [
-        library.words(repository.removesuffix('.git'))
+        _repository_words(repository_match)
         for repository_match
         in REPOSITORY.finditer(named_text)
-        for repository
-        in [repository_match.group('linked') or repository_match.group('named')]
     ]
 
     return names
+
+
+def _repository_versions(
+    citation: str,
+    project: Project,
+) -> list[tuple[int, int, int]]:
+    """
+    The versions a citation writes right after the project's own repository: `in
+    KaxaNuk/Researcher 1.32.1` gives 1.32.1, `KaxaNuk/Researcher, commit eb4e5c0` none.
+    """
+    project_names = _project_names(project)
+    versions = [
+        _version_numbers(version_match)
+        for repository_match
+        in REPOSITORY.finditer(citation)
+        if _repository_words(repository_match) in project_names
+        for version_match
+        in [REPOSITORY_VERSION.match(citation, repository_match.end())]
+        if version_match is not None
+    ]
+
+    return versions
+
+
+def _repository_words(
+    repository_match: re.Match[str],
+) -> list[str]:
+    """
+    A repository's name, from a match of REPOSITORY, as its words: `KaxaNuk/Backtest-Engine` and
+    `https://github.com/KaxaNuk/Backtest-Engine.git` both give `backtest` and `engine`.
+    """
+    repository = repository_match.group('linked') or repository_match.group('named')
+    words = library.words(repository.removesuffix('.git'))
+
+    return words
 
 
 def _row_folder(
@@ -1937,16 +2009,29 @@ def _stale_message(
 
 def _stated_version(
     clipping: library.LibraryFile,
+    project: Project,
 ) -> tuple[int, int, int] | None:
     """
-    The version a clipping says it read: the highest its citation or its title names after
-    *version*, *release* or *v* — a note on 0.66.0 that records the same text at 0.67.0 has read
-    0.67.0 — else the highest its citation names; None when they name none.
+    The version a clipping says it read: the highest its citation writes right after the project's
+    repository — a template's file *in KaxaNuk/Researcher 1.32.1* read 1.32.1, whatever the
+    template's own version — else the highest its citation or its title names after *version*,
+    *release* or *v*; either way, a later version the citation records the file the same at, or
+    compared at, counts too — a note on 0.66.0 *word for word the same at 0.67.0* has read 0.67.0.
+    With none of those, the highest its citation names; None when it names none.
     """
     citation = library.field_value(
         clipping.front,
         'citation',
     )
+    in_repository = _repository_versions(
+        citation,
+        project,
+    )
+    compared = [
+        _version_numbers(version_match)
+        for version_match
+        in SAME_VERSION.finditer(citation)
+    ]
     stated_text = f'{citation} {_title(clipping)}'
     named = [
         _version_numbers(version_match)
@@ -1958,7 +2043,8 @@ def _stated_version(
         for version_match
         in VERSION.finditer(citation)
     ]
-    stated = max(named) if named else max(bare, default=None)
+    leading = in_repository or named
+    stated = max([*leading, *compared]) if leading or compared else max(bare, default=None)
 
     return stated
 

@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.43.2] - 2026-12-11
+`audit` no longer reports a clipping as behind its project when the note already says which
+version of the project it read, or that it compared the file at the newest one.
+
+**What to do differently:** say `update` in your home. A note on a file inside a project reads best
+with the project's version right after its repository, *in KaxaNuk/Researcher 1.32.1*, and a later
+check written as *the same at 1.43.1* or *compared at 1.43.1*.
+### Fixed
+- **`check_library.py`, stale clipping**: a version written right after the project's repository,
+  *in KaxaNuk/Researcher 1.32.1*, is the version the note read, ahead of the file's own, a skill's
+  *v0.5.0* or a template's *v0.20.1*, which were compared against the package's CHANGELOG.md. A
+  later version after *the same at*, *the same in*, *compared at* or *compared in* counts with or
+  without a *v*, as the help already said; before, only *v0.67.0* did. A file name that holds the
+  project's name yields to another repository the citation names with the same word, so a note on
+  `acme-fund/orion-researcher` is not read as one on `KaxaNuk/Researcher`. `audit`'s description
+  and `--help` say so, and three tests cover it.
+
 ## [1.43.1] - 2026-12-10
 The skills for the Lab's libraries now name only what each library's documentation, changelog or a
 run shows, and agree with the latest documentation on three points.

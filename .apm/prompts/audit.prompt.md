@@ -51,10 +51,14 @@ project, or its citation or `source` the project's repository, `KaxaNuk/Backtest
 its text only mentions, as another one's pin, does not count — that states a version older than the
 newest in the `CHANGELOG.md` at the project's path, the only file of the project it opens. Of the
 notes on copies of one file, `README.md` and `README_2026-10-18.md`, only the one stating the
-highest version is checked, and a note states the highest version its citation names. A row whose
-path is a folder of projects — `~/Lab`, holding a folder per library — is read as one project per
-folder inside it with a `CHANGELOG.md`, and the report's last lines name the rows it could not
-check: say so, rather than read *none of: stale clipping* as all clear. `--help` has the rest.
+highest version is checked. A note states the version its citation writes right after the
+project's repository, *in KaxaNuk/Researcher 1.32.1*, whatever the file's own version, else the
+highest it names; a later version it records the file *the same at* or *compared at* counts too,
+and a file name naming the project yields to another repository the citation names with the same
+word, `acme-fund/orion-researcher`. A row whose path is a folder of projects — `~/Lab`, holding a
+folder per library — is read as one project per folder inside it with a `CHANGELOG.md`, and the
+report's last lines name the rows it could not check: say so, rather than read *none of: stale
+clipping* as all clear. `--help` has the rest.
 
 Report its findings as it groups them, and never make again by hand a check it makes. An unread
 source's fix is `read <the source>`; one it names beside a note of the same first author and year

@@ -348,6 +348,67 @@ def test_a_clean_strategy_has_no_finding(
     assert _findings(found) == []
 
 
+def test_a_clipping_states_the_version_after_its_projects_repository(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A note on a file inside a project reads the version written after the project's repository, as
+    the project's, never the file's own: a template's file at 0.20.1 in KaxaNuk/Researcher 1.32.1
+    is behind a CHANGELOG.md at 1.43.1 by 1.32.1.
+    """
+    found = _project_home(
+        tmp_path,
+        'KaxaNuk_2026_Strategy_Template_BITACORA_0.20.1.md',
+        ' '.join([
+            'KaxaNuk (2026). *KaxaNuk Strategy Template*, v0.20.1, Paper_Trading/BITACORA.md,',
+            'in KaxaNuk/Researcher 1.32.1, commit 4a0d5b9 (2026-11-01).',
+        ]),
+    )
+    messages = [
+        finding.message
+        for finding
+        in _stale_findings(found)
+    ]
+
+    assert len(messages) == 1
+    assert messages[0].startswith('describes Researcher 1.32.1;')
+
+
+def test_a_clipping_the_same_at_the_newest_version_is_not_stale(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A citation that records its file the same at, or compared at, the newest version, with or
+    without a `v`, has read that version.
+    """
+    clauses = [
+        'Word for word the same in 1.43.1, commit 76b1ff6 (2026-12-10).',
+        'Compared at 1.43.1, commit 76b1ff6 (2026-12-10): only the example\'s path differs.',
+        'Word for word the same at v1.43.1, compared 2026-12-11.',
+    ]
+    homes = [
+        _project_home(
+            tmp_path / str(position),
+            'KaxaNuk_2026_KaxaNuk_Researcher_README_1.42.2.md',
+            f'KaxaNuk (2026). *KaxaNuk Researcher*, v1.42.2, README.md, KaxaNuk/Researcher. {clause}',
+        )
+        for position, clause
+        in enumerate(clauses)
+    ]
+    stale = [
+        _stale_findings(home)
+        for home
+        in homes
+    ]
+
+    assert all(
+        findings == []
+        for findings
+        in stale
+    )
+    assert len(stale) == len(clauses)
+
+
 def test_a_duplicate_is_found_when_two_notes_read_one_file(
     tmp_path: pathlib.Path,
 ) -> None:
@@ -476,6 +537,26 @@ def test_a_note_naming_an_extract_and_a_page_linking_a_pdf_cite_an_extract(
             path=CHAPTER,
         ),
     ]
+
+
+def test_a_note_on_another_repository_sharing_the_projects_word_is_not_its_clipping(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A file name that holds the project's name is not enough when the citation names another
+    repository holding the same word: a note on `acme-fund/orion-researcher` is not on
+    `KaxaNuk/Researcher`.
+    """
+    found = _project_home(
+        tmp_path,
+        'Acme_Fund_2026_Orion_Researcher_README.md',
+        ' '.join([
+            'Acme Fund (2026). *Orion Researcher*, package 0.11.2, README.md,',
+            'acme-fund/orion-researcher at commit 1487b0a.',
+        ]),
+    )
+
+    assert _stale_findings(found) == []
 
 
 def test_an_orphan_is_found(
@@ -771,6 +852,39 @@ def _home_in_the_test_folder(
     )
 
 
+def _project_home(
+    folder: pathlib.Path,
+    note_name: str,
+    citation: str,
+) -> library.Library:
+    """
+    A clean home whose projects table lists its `Lab/` by full path, a folder of projects holding
+    Researcher at 1.43.1, with one note on a document of it, named and cited as given.
+    """
+    _clean_home(folder)
+    lab = folder / 'Lab'
+    _replace(
+        folder / 'RESEARCHER.md',
+        '| *none listed* | — | — |',
+        f'| The Lab — its libraries | `{lab.as_posix()}` | toward version 1 |',
+    )
+    _write(
+        lab / 'Researcher' / 'CHANGELOG.md',
+        '# Changelog\n\n## [1.43.1] - 2026-12-10\n\n## [1.32.1] - 2026-11-01\n',
+    )
+    note_text = PAPER_TEXT.replace(
+        'citation: Pérez, A. (2021). Señales, (momentum) y riesgo. Link checked 2026-10-27.',
+        f'citation: {citation}',
+    )
+    _write(
+        folder / 'Knowledge' / 'Finance' / note_name,
+        note_text,
+    )
+    home = library.find_library(folder)
+
+    return home
+
+
 def _replace(
     path: pathlib.Path,
     old: str,
@@ -787,6 +901,22 @@ def _replace(
         path,
         text.replace(old, new),
     )
+
+
+def _stale_findings(
+    found: library.Library,
+) -> list[check_library.Finding]:
+    """
+    The stale-clipping findings check_library.py makes on a library, the others left out.
+    """
+    findings = [
+        finding
+        for finding
+        in _findings(found)
+        if finding.kind == check_library.STALE_CLIPPING
+    ]
+
+    return findings
 
 
 def _write(
