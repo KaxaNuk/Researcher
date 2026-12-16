@@ -13,7 +13,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`,
   `paper-trading-gate`, or branches and changelogs (`how-we-work`).
 metadata:
-  version: 0.16.1
+  version: 0.17.0
 ---
 
 # The research process — how a strategy repository is worked in
@@ -152,6 +152,15 @@ between `# --- example: begin ---` and `# --- example: end ---`, each alone at c
 | 7 · Verdict | what it concluded, **in words**: the gate read row by row, soundness then performance, the handoff and the open items |
 | 8 · Verify | assertions that raise when the output is wrong: the invariants, the weight file read back, each engine run's valued days against its window's trading days, no blocking name held by any book, and the first cut's benchmark within a point a year of the index's own returns file — each skipped where its library is absent. A truncated run is excluded by name with its reason; Verify fails a run that is neither read whole nor excluded, and refuses to exclude the rule, its control or the equal-weight arm |
 | 9 · Dashboards | optional: the engine's and the attribution library's own, to look at a run, never to quote |
+
+**The KaxaNuk Lab is shown the books the verdict reads, and nothing else.** The rule, its control
+and each arm the blueprint names get the engine's own results workbook, and each attribution case
+the attribution library's, written by the notebook into the experiment's `Lab/` folder, ignored,
+and uploaded to the Lab by the owner; nothing is sent from the repository, and Verify checks that
+each workbook exists. **The benchmark priced as a book gets none of its own**: it is the benchmark
+of every other workbook, and a benchmark against itself says nothing. Nor do the random draws, the
+sweep's settings or a run excluded by name: the Lab shows what the verdict stands on, not the null.
+How each library writes its workbook is `backtest-engine-runs`' and `attribution-analysis-runs`'.
 
 **Every notebook of the pipeline ends in a Verify section** — `Universe/universe_marimo.py`,
 `Data/analyzer_marimo.py` and each experiment's — that reads back what the notebook wrote and raises

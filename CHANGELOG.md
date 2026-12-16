@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.44.0] - 2026-12-11
+`experiment-lifecycle` now says which books an experiment shows in the KaxaNuk Lab: the ones the
+verdict reads, never the benchmark against itself.
+
+**What to do differently:** say `update` in your home. In a strategy, write the Lab's workbooks
+into the experiment's ignored `Lab/` folder for the rule, its control and the named arms only.
+### Changed
+- **`experiment-lifecycle` 0.17.0**, *The notebook*: the rule, its control and each arm the
+  blueprint names get the engine's results workbook and each attribution case the attribution
+  library's, written to the experiment's ignored `Lab/` folder and uploaded by the owner, Verify
+  checking each exists. The benchmark priced as a book gets no workbook of its own, since it is
+  every workbook's benchmark; nor do random draws, sweep settings or excluded runs.
+
 ## [1.43.2] - 2026-12-11
 `audit` no longer reports a clipping as behind its project when the note already says which
 version of the project it read, or that it compared the file at the newest one.
