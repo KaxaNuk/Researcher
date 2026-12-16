@@ -360,4 +360,10 @@ asked whether to start paper trading or keep only the picture at 2026-10-31. The
 so that `promote.py` finds no signature here to freeze a book on: the owner signed it on 2026-12-15,
 at their discretion.
 
+**The first real run**, in the owner's repository, for the close of 2026-12-15: 28 names, 99.0%
+invested, last struck on 2026-12-01, every band inside, no flag from the book, the viewer's checks
+passed. It exits 1 for the one reason expected, the Core's file that ends on 2026-11-06. **The
+record keeps the weights as last struck and the cash of the day**, so the two do not sum to one
+between strikes. The record, its returns included, stays in that repository.
+
 <!-- example: end -->

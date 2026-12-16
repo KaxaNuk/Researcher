@@ -185,8 +185,9 @@ or bad prices.
 
 Read on 2026-12-10 from what `Universe/universe_marimo.py` wrote that day from the Curator's files
 of 2026-12-10, the download every final run reads. Every file named here is regenerable and
-gitignored, but the seed. `Provider_Renames.csv`, recorded by hand, stays in the owner's repository:
-it holds a vendor's permanent identifier.
+gitignored, but the seed. The owner's repository records the rename of U11 in
+`Provider_Renames.csv`, which holds a vendor's permanent identifier; here `Universe/seed.py` carries
+it, by a date.
 
 | # | Measurement | Value | Source |
 | --- | --- | ---: | --- |
@@ -200,7 +201,7 @@ it holds a vendor's permanent identifier.
 | U8 | The window | 1999-12-31 to 2026-10-31 | `Universe/Window.csv` |
 | U9 | Index listings Sharadar does not list, or does not carry | 0 and 1, ANSS — carried on 2026-11-16, not on 2026-12-10 | `Universe/Data_Issues.csv` |
 | U10 | Blocking rows — excluded by name from every book | 11: eight with a history shorter than the warm-up, ARXS, CBRS, FDXF, FPS, H1, ILA.A, PS, SUNB; KMG1, its open off its close's scale; CYH and CYN1, their prices frozen while their volume traded — the last three on the owner's word of 2026-12-10, below | `Universe/Data_Issues.csv` |
-| U11 | A listing Sharadar files under another ticker: Six Flags Entertainment (delisted 2024-07-01), the index's `SIX`, fetched as `SIX1`; a fetch of `SIX` had returned another listing's rows | 1 | `Provider_Renames.csv`, not in this copy |
+| U11 | A listing Sharadar files under another ticker: Six Flags Entertainment (delisted 2024-07-01), the index's `SIX`, fetched as `SIX1`; a fetch of `SIX` had returned another listing's rows | 1 | `Universe/seed.py`, `PROVIDER_RENAMES` |
 | U12 | Splits the Curator's rebuilt adjustment carries | 1,984, in 1,061 listings | `Data/Curator/adjustment_checks.csv` |
 | U13 | Days the rebuilt total-return close moves more than 0.5% off Sharadar's own; days a split leaves the rebuilt split-adjusted close more than 2% off | 4 days, in CXW (1.0%) and KMG1 (51.7%); 48 days, in KMG1 alone — the fault U10 blocks | `Data/Curator/adjustment_checks.csv` |
 | U14 | Spin-offs in Sharadar's actions file inside a seed listing's span, the ones the Curator's dividend column leaves out and `Data/curator.py` adds to the total-return close | added to 253 files | `Data/Curator/Actions/sharadar_actions_2026-12-10.csv` |

@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.45.1] - 2026-12-15
+The worked example now downloads the right prices for Six Flags when you run it yourself, and a
+strategy's paper-trading page no longer asks for a check that a real record fails.
+
+**What to do differently:** say `update` in your home. If you copied `us-golden-flow` 2.0.0 to run
+it, take `Universe/seed.py` again before you do; to read it, nothing. In a strategy of your own with
+a book on paper, its page never checks that holdings and cash sum to one.
+### Fixed
+- **The worked example, `us-golden-flow` 2.0.1**: brought level with US-Golden-Flow 1.0.0, its first
+  book on paper. Its `Universe/seed.py` wrote Six Flags back under `SIX`, a ticker the provider has
+  given to another security; it now asks for `SIX1`, and stops if that listing is no longer the one
+  recorded. No figure moves.
+- **The strategy template 0.26.1**: `paper_trading_marimo.py`'s *Verify* asked that holdings and
+  cash sum to one. The record keeps the weights as last struck and the cash of the day, so they do
+  not, as the example's first real day showed.
+- **`paper-trading-gate` 0.6.1** says the same, and where the example's book runs.
+
 ## [1.45.0] - 2026-12-15
 A new skill, `pitch-deck`, explains a strategy slide by slide, and the strategy skills now carry
 what building US-Golden-Flow to its final version taught.

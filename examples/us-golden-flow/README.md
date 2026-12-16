@@ -14,7 +14,7 @@ more money in the ones that trade the most.**
 > strategy was designed on, one of 524 portfolios tested. Its limits: [`RESULTS.md`, *Known
 > limitations*](RESULTS.md#known-limitations).
 
-> **Status, as curated on 2026-12-15 from US-Golden-Flow 0.47.3.** The final version is Experiment
+> **Status, as curated on 2026-12-15 from US-Golden-Flow 1.0.0.** The final version is Experiment
 > 2's iteration 22. Its owner signed it for paper trading that day, at their discretion, in their
 > own repository, where it runs; nothing is on paper in this copy. Experiment 1 is falsified.
 
@@ -148,7 +148,7 @@ commands regenerate every one of them.
   download moves the last digits.
 - **The seed here is public**: tickers and dates only. The universe notebook reads its name,
   permaticker and match columns as empty, and says so; no figure depends on them.
-  `Universe/Provider_Renames.csv` is not shipped, as [`SETUP.md`](SETUP.md) says.
+  One listing's ticker changed hands, and [`SETUP.md`](SETUP.md) says how it is told apart.
 - **A fresh download can add a blocking row** to `Universe/Data_Issues.csv`, and the experiment's
   Verify then stops on the exclusions. That is the provider's data moving: read the new row first.
 

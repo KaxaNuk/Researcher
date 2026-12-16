@@ -41,6 +41,22 @@ for somebody who was not in the room:
 
 ---
 
+## 0.26.1 (2026-12-15)
+
+**PATCH** — the page that shows a book no longer asks for a check that a real record fails. No
+result changes.
+
+**What to do differently:** in a strategy with a book on paper, drop any check that its holdings and
+cash sum to one; nothing in any other.
+
+### Fixed
+
+- `Paper_Trading/paper_trading_marimo.py`, *Verify*: the record keeps the weights as last struck and
+  the cash of the day, so the two do not sum to one between rebalances. It asks instead that no
+  day's holdings are more than fully invested or negative.
+
+---
+
 ## 0.26.0 (2026-12-15)
 
 **MINOR** — an experiment iterates in place, a book can go to paper at its owner's discretion, and

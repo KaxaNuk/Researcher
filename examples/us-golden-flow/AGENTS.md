@@ -11,7 +11,7 @@ survive before anyone believes it.
 > **Hypothetical:** every figure here comes from a backtest on the past prices the strategy was
 > designed on, one of 524 portfolios tested; past returns do not guarantee future returns.
 >
-> **Status, as curated on 2026-12-15 from US-Golden-Flow 0.47.3: Experiment 2's iteration 22 is the
+> **Status, as curated on 2026-12-15 from US-Golden-Flow 1.0.0: Experiment 2's iteration 22 is the
 > final version, and its owner signed it for paper trading that day, in their own repository, at
 > their discretion.** Nothing is on paper in this copy. The rule and its figures:
 > [`README.md`](README.md); the idea in plain words: [`OBJECTIVE.md`](OBJECTIVE.md); every

@@ -119,7 +119,7 @@ its book is frozen and runs in its owner's repository.
   2026-11-25 it was renamed from `golden-flow` and curated from US-Golden-Flow 0.8.3, Experiment 1
   only and public papers only, its paper book retired. On the owner's word of 2026-12-15 it was
   curated from US-Golden-Flow 0.47.3, Experiments 1 and 2, the journals shortened, its seed
-  tickers and dates only and its frozen book left out.
+  tickers and dates only and its frozen book left out, and brought level with 1.0.0 the same day.
 
 ## When a Lab library or an Analytics Factory file changes
 

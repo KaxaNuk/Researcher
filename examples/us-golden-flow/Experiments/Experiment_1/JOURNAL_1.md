@@ -925,4 +925,15 @@ tools. Tags and commits named live in that repository.
 - Outcome / decision: the example is version 2.0.0. Its figures are the owner's repository's; this
   copy was not run.
 
+## 2026-12-15 — brought level with US-Golden-Flow 1.0.0
+
+- Idea / question: on the owner's word of 2026-12-15, the example uses what the owner's repository
+  holds at 1.0.0, its first book on paper.
+- What we tried / considered: every module compared with the owner's, code only. They are the same
+  but for `BOOKS`, empty here, and `Universe/seed.py`. The seed's 2,203 rows are the same on the
+  four columns this copy keeps. **One fault was this copy's own**: without the owner's renames file,
+  `Universe/seed.py` wrote Six Flags back under `SIX`, a ticker Sharadar has given to another
+  security. The builder now carries the rename, recognised by the listing's last price date.
+- Outcome / decision: the example is version 2.0.1. No figure moves, and this copy was not run.
+
 <!-- example: end -->

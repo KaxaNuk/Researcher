@@ -14,7 +14,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`), the documents of an
   experiment (use `experiment-lifecycle`), or step 8, Production, which is outside the repository.
 metadata:
-  version: 0.6.0
+  version: 0.6.1
 ---
 
 # The paper-trading gate — what graduation means, and what has to be true first
@@ -190,12 +190,13 @@ date, and what is refreshed when the next one arrives.
 **Where the owner sees the book.** Tell them without being asked: the newest day's holdings and
 weights in `Paper_Trading/Record/books.csv`, the same beside the performance and the flags in
 `uv run marimo run Paper_Trading/paper_trading_marimo.py`. With a monthly rule the names on any day
-are the last rebalance's, drifted; say the date they were struck.
+are the last rebalance's; say the date they were struck. The record keeps the weights as last struck
+and the cash of the day, so the two do not sum to one between rebalances, and no check asks it.
 
 The record has six tables — runs, books, performance, statistics, diagnostics, flags — keyed so a
 second run of a day replaces that day's rows. A past value the engine now prices differently is a
 **restatement**: flagged, never overwritten. The template ships these files as their contract in a
-docstring; the worked example carries them working, its `BOOKS` empty since its book retired.
+docstring; the worked example carries them working, its `BOOKS` empty: its book runs elsewhere.
 
 **A paper-trading script re-fits nothing.** A run that tunes anything is a backtest wearing a
 costume, and it re-introduces exactly the search that produces negative out-of-sample performance.

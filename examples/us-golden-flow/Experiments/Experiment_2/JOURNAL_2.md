@@ -193,3 +193,13 @@ rather than copying it.
   there. This copy holds no frozen book and no record.
 - **The published figures stay closed on 2026-10-31.** The days after it go to the paper record,
   apart.
+
+## 2026-12-15 — the first real day on paper
+
+- **What ran**, in the owner's repository: the daily run for 2026-12-15, the frozen book on prices
+  downloaded that day. 28 names, last struck on 2026-12-01, no flag from the book; flagged for the
+  Core's file that ends on 2026-11-06, as expected.
+- **Read carefully**: the record's weights are those of the last strike and its cash is the day's,
+  so the two do not sum to one. The viewer's table says so in its title.
+- The days after 2026-10-31 are too few to read for skill, and change nothing in the rule or in the
+  published figures. They are in the owner's record, not here.

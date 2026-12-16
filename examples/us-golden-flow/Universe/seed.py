@@ -31,10 +31,10 @@ this script checks instead is that Sharadar's catalogue knows each listing at al
   last price date is the day the catalogue was fetched, not an ending.
 - **A ticker the provider gave away.**  When Sharadar gives a delisted listing's ticker to another
   security, it files the older one under a new ticker -- `SIX1` for Six Flags since 2026-11 --
-  and a fetch under the index's key returns the newer security's prices.  `Provider_Renames.csv`
-  beside this script records each such case by hand, with its evidence: the listing keeps its
-  `index_identifier` and the catalogue's span, its `main_identifier` becomes the provider's ticker
-  now, and the row is used only if the permaticker in the catalogue is the one recorded.
+  and a fetch under the index's key returns the newer security's prices.  `PROVIDER_RENAMES` below
+  records each such case by hand: the listing keeps its `index_identifier` and the catalogue's
+  span, its `main_identifier` becomes the provider's ticker now, and the row is used only if the
+  catalogue's last price date is the one recorded.
 - **Not in the catalogue.**  A member the catalogue does not list is still a row, under its own
   ticker, `match` saying so: the Curator asks Sharadar for it anyway, and the universe notebook
   counts the index weight of every member left without prices as the survivorship cost.
@@ -45,8 +45,8 @@ It produces `Universe/Investable_Universe.csv`: `main_identifier`, `index_identi
 `valid_from`, `valid_to`.  The worked example's seed is public, so it holds tickers and dates only,
 never a name, a permanent identifier or another vendor field; the name, the permaticker and the
 match it builds each row from stay in memory and in the app's universe, which git ignores.  For the
-same reason `Provider_Renames.csv` is not shipped with the example: without it no rename is applied,
-and a listing whose ticker the provider gave away is written under the index's own ticker.
+same reason a rename is recognised here by the listing's last price date; the owner's repository
+recognises it by the permanent identifier, in a file that is not shipped.
 
 It prevents a member silently missing from the download, and a dead company's prices read past the
 day it stopped trading.
@@ -77,7 +77,14 @@ __all__ = [
 
 CACHE_DIRECTORY = pathlib.Path(__file__).parent / "Provider_Cache"
 HAND_SUPPLIED_PATH = pathlib.Path(__file__).parent.parent / "Data" / "hand_supplied.py"
-RENAMES_PATH = pathlib.Path(__file__).parent / "Provider_Renames.csv"
+# The listings whose ticker Sharadar gave to another security, by the index's key: the ticker it
+# files each under now, and the last price date that proves the row is still that listing.
+PROVIDER_RENAMES = {
+    "SIX": {
+        "last_price_date": "2024-07-01",
+        "provider_ticker": "SIX1",
+    },
+}
 SEED_PATH = pathlib.Path(__file__).parent / "Investable_Universe.csv"
 # The seed as the KaxaNuk app reads a saved universe from `Universe/`: a `symbol` column first, then
 # the name, as the app's own Creator saves one, and each listing's span, so the app can read it
@@ -231,12 +238,11 @@ def main() -> int:
         arguments.refresh,
     )
     by_ticker = catalogue.drop_duplicates("ticker").set_index("ticker")
-    renames = _read_renames()
     rows = [
         _seed_row(
             listing,
             by_ticker,
-            renames,
+            PROVIDER_RENAMES,
         )
         for listing in members
     ]
@@ -367,30 +373,6 @@ def _load_hand_supplied() -> "types.ModuleType":
     return module
 
 
-def _read_renames() -> dict[str, dict[str, str]]:
-    """
-    The listings whose ticker the provider gave away, by the index's key, each with the
-    permaticker it must carry and the ticker the provider files it under now.
-    """
-    if not RENAMES_PATH.is_file():
-
-        return {}
-
-    renames = pandas.read_csv(
-        RENAMES_PATH,
-        dtype=str,
-        keep_default_na=False,
-    )
-
-    return {
-        row["index_identifier"]: {
-            "permaticker": row["permaticker"],
-            "provider_ticker": row["provider_ticker"],
-        }
-        for _, row in renames.iterrows()
-    }
-
-
 def _seed_row(
     listing: str,
     by_ticker: "pandas.DataFrame",
@@ -399,10 +381,9 @@ def _seed_row(
     """
     One member's row: its keys, and the span the catalogue prices it over, or why it has none.
 
-    A listing in `Provider_Renames.csv` keeps the index's key and the catalogue's span, and takes
-    the provider's ticker now as the key its prices are fetched under -- only when the catalogue's
-    permaticker is the one the file records, so a rename never moves one security's prices onto
-    another's.
+    A listing in `renames` keeps the index's key and the catalogue's span, and takes the provider's
+    ticker now as the key its prices are fetched under -- only when the catalogue's last price date
+    is the one recorded, so a rename never moves one security's prices onto another's.
     """
     rename = renames.get(listing)
     # A renamed listing is looked up under the ticker the provider files it under now first: once
@@ -430,10 +411,11 @@ def _seed_row(
     still_listed = entry["isdelisted"] != "Y"
     valid_to = "" if still_listed else entry["lastpricedate"]
 
-    if rename is not None and rename["permaticker"] != entry["permaticker"]:
+    if rename is not None and rename["last_price_date"] != valid_to:
         message = " ".join([
-            f"{listing}: Provider_Renames.csv records permaticker {rename['permaticker']},",
-            f"the catalogue has {entry['permaticker']}; the rename is not applied",
+            f"{listing}: its last price date is recorded as {rename['last_price_date']},",
+            f"the catalogue has {valid_to or 'a listing still trading'} under {found[0]};",
+            "the rename is not applied",
         ])
 
         raise ValueError(message)

@@ -37,9 +37,10 @@ fetches Sharadar's tickers catalogue into `Universe/Provider_Cache/`, which the 
 reads for each listing's name and permanent identifier, and writes the seed again from the
 index's holdings and that catalogue. A newer catalogue can move a live listing's last date.
 
-**`Universe/Provider_Renames.csv` is not here.** It records a vendor's permanent identifier. Without
-it the seed builder applies no rename: the one listing whose ticker Sharadar gave away, the index's
-`SIX`, filed now as `SIX1`, is written again under `SIX`.
+**One listing has two tickers.** Sharadar gave Six Flags' `SIX` to another security and files the
+old listing as `SIX1`, so the builder asks for `SIX1`, and stops if that row's last price date is no
+longer 2024-07-01. The owner's repository checks it by a vendor's permanent identifier, in a file
+that is not shipped.
 
 <!-- example: end -->
 

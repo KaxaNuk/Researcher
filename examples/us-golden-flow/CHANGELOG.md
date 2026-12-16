@@ -41,6 +41,27 @@ for somebody who was not in the room:
 
 ---
 
+## 2.0.1 (2026-12-15)
+
+**PATCH** — brought level with US-Golden-Flow 1.0.0, its first book on paper. No figure moves.
+
+**What to do differently:** before running this copy, use this version's `Universe/seed.py`. It
+follows the strategy template 0.26.1.
+
+### Added
+
+- `Paper_Trading/BITACORA.md` and `JOURNAL_2.md`: the first real day on paper, in the owner's
+  repository, and how its record is read.
+
+### Fixed
+
+- `Universe/seed.py` wrote Six Flags back under `SIX`, a ticker Sharadar has given to another
+  security, so a run of this copy lost its prices. It now asks for `SIX1`, and stops when that
+  listing's last price date is not the one recorded.
+- `Paper_Trading/paper_trading_marimo.py`, *Verify*: holdings and cash are not asked to sum to one.
+
+---
+
 ## 2.0.0 (2026-12-15)
 
 **MAJOR** — US-Golden-Flow 0.47.3 curated, on the owner's word of 2026-12-15, with its two

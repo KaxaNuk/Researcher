@@ -503,9 +503,10 @@ def _(mo):
     mo.md(r"""
     ## 4 · Verify
 
-    Reads the record back and **raises**: the newest run finished, its holdings and cash sum to one, no
-    name is above the rule's cap plus its drift, and every table ends on the same day. With no book on
-    paper it says so and passes.
+    Reads the record back and **raises**: the newest run finished, no day's holdings are more than
+    fully invested or negative, no name is above the rule's cap plus its drift, and every table ends on
+    the same day. Holdings and cash are not asked to sum to one: the record keeps the weights as last
+    struck and the cash of the day. With no book on paper it says so and passes.
     """)
     return
 
