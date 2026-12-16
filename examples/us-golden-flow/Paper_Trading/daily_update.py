@@ -6,7 +6,8 @@ exactly as it was frozen, price it with the engine, and write down what happened
 how the book is doing over its whole history and since the day it was frozen, and anything that
 does not look like the backtest said it would.
 
-A book on paper, graduated or on probation, is a frozen copy of the strategy, made once by
+A book on paper -- graduated, on probation or at its owner's discretion --
+is a frozen copy of the strategy, made once by
 `promote.py`: the files it needs, copied byte for byte into `Paper_Trading_N/` in the strategy's
 own layout, with `FREEZE.json` naming the commit, the date and the hash of each.  Every path in
 those copies resolves inside the book's folder, so an experiment under construction can change
@@ -51,190 +52,430 @@ passes to get here.
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# 1. Takes a lock, so two runs never overlap -- a lock a killed run left for twelve hours is
+# removed, and the log says so -- and writes its log to `Paper_Trading/Logs/`. 2. Refreshes the
+# shared raw data once -- `Data/curator.py` with the day as its end date, writing to
+# `Paper_Trading/Data/Curator/Time_Series/` so the experiments' files never move; the first refresh
+# starts from a copy of the experiments' files -- or, with `PAPER_TRADING_INPUT=database`, reads the
+# panel another machine published. 3. Checks the newest day before any book reads it: a close with
+# no fill price, a move no price can make, a cash or benchmark file behind the day, an index file
+# behind it. A close with no fill or an impossible move stops every book before anything is written:
+# a book on broken data is worse than none; a file behind the day is a flag. It reads that day
+# alone: a security's file that ends before it, and a bad bar on a day between two runs, pass
+# unflagged. 4. For each book in `BOOKS`: compares every frozen file with its hash in `FREEZE.json`
+# -- the security master and the data-issues register, which are never committed, among them -- and
+# the Curator's calculations and version with the ones frozen, links the raw files into the book's
+# folder, with the index and factor files from the drop zones beside them, and runs
+# `paper_trading_N.py` for the day in a process of its own, which runs the frozen refinery and rule
+# and prices the book and its control over the whole history, over the days after the experiment's
+# window and since the freeze. A frozen file missing or changed stops the book with
+# `unfrozen-input`, as a changed calculation does. The frozen `Data/hand_supplied.py` reads the drop
+# zones in the book's folder when `KN_ANALYTICS_PATH` is empty. 5. Writes the record through
+# `record.py`: the book in force, the engine's daily values and statistics, the diagnostics, and a
+# flag for each diagnostic outside the band the book's section of `BITACORA.md` registered before
+# its first day, each failed check and each restatement. 6. Exits 0 when clean, 1 when a flag was
+# raised, 2 when a step failed, so a scheduler can tell. A step that raises is a failed day, with
+# its traceback in the day's log: Python's own exit code for it, 1, would read as a flagged day, and
+# a book flagged every day would hide the crash.
+#
+# Configured in `Config/.env`: `PAPER_TRADING_INPUT` (`provider` or `database`),
+# `PAPER_TRADING_SINKS` (`local`, `database` or both), `PAPER_TRADING_DATABASE` and
+# `PAPER_TRADING_PUBLISH_DATA`; each has a flag that overrides it for one run.  The file is loaded
+# into the environment, never printed.  `Paper_Trading/BITACORA.md` says how to schedule it.
+
 import argparse
 import datetime
 import hashlib
 import importlib.metadata
-import importlib.util
+import io
 import json
+import logging
 import os
 import pathlib
+import pickle
 import shutil
 import subprocess
 import sys
+import time
 import traceback
-import types
 
 import dotenv
 import pandas
+import record
 
 __all__ = [
     "BOOKS",
-    "check_market_data",
     "main",
 ]
 
-# The books on paper, by folder name.  A book is added here in the commit that freezes it, and
-# removed in the commit that sends it to production or retires it.  None is on paper: Golden-Flow's
-# `Paper_Trading_1`, frozen on 2026-10-27, was retired on 2026-11-25, and the folder's earlier book,
-# the 0.15.2 one on FMP data, on 2026-10-24, as `BITACORA.md` records.
+PAPER_DIRECTORY = pathlib.Path(__file__).resolve().parent
+REPOSITORY_DIRECTORY = PAPER_DIRECTORY.parent
+ENVIRONMENT_PATH = REPOSITORY_DIRECTORY / "Config" / ".env"
+LOCK_PATH = PAPER_DIRECTORY / "daily_update.lock"
+LOG_DIRECTORY = PAPER_DIRECTORY / "Logs"
+LOCK_STALE_SECONDS = 12 * 60 * 60
+
+# The books on paper: the number of each frozen book, `Paper_Trading_N`.
 BOOKS = ()
 
-PAPER_TRADING_DIRECTORY = pathlib.Path(__file__).parent
-REPOSITORY_ROOT = PAPER_TRADING_DIRECTORY.parent
-CURATOR_CALCULATIONS_PATH = REPOSITORY_ROOT / "Data" / "Curator" / "custom_calculations.py"
-CURATOR_DIRECTORY = REPOSITORY_ROOT / "Data" / "Curator" / "Time_Series"
-CURATOR_SCRIPT = REPOSITORY_ROOT / "Data" / "curator.py"
-# The desk's drop zones, linked into a book's folder beside the raw files, because the frozen
-# reader of the desk's files looks for them next to itself when `KN_ANALYTICS_PATH` is empty.
-HAND_SUPPLIED_DIRECTORIES = (
+# The shared raw prices every book reads, refreshed here and never in `Data/`.
+EXPERIMENT_RAW_DIRECTORY = REPOSITORY_DIRECTORY / "Data" / "Curator" / "Time_Series"
+RAW_DIRECTORY = PAPER_DIRECTORY / "Data" / "Curator" / "Time_Series"
+DROP_ZONES = (
     "Benchmarks",
     "Factors",
 )
-ENVIRONMENT_PATH = REPOSITORY_ROOT / "Config" / ".env"
-HAND_SUPPLIED_PATH = REPOSITORY_ROOT / "Data" / "hand_supplied.py"
-LOCK_PATH = PAPER_TRADING_DIRECTORY / "Logs" / "daily_update.lock"
-LOG_DIRECTORY = PAPER_TRADING_DIRECTORY / "Logs"
-RECORD_DIRECTORY = PAPER_TRADING_DIRECTORY / "Record"
-RECORD_PATH = PAPER_TRADING_DIRECTORY / "record.py"
-SEED_PATH = REPOSITORY_ROOT / "Universe" / "Investable_Universe.csv"
-TIME_SERIES_PATH = REPOSITORY_ROOT / "Data" / "time_series.py"
-# The Sharadar pipeline writes every price file as Parquet; the raw files linked into a book's
-# folder, and the day's manifest, are these.
-RAW_FILE_SUFFIX = ".parquet"
+CURATOR_SCRIPT = REPOSITORY_DIRECTORY / "Data" / "curator.py"
+CURATOR_LIBRARY = "kaxanuk.data_curator"
 
-# The benchmark every book is priced with: a day it has not reached is a day no book can be valued
-# on, so its newest day is the day the books run on.  The cash rate the engine pays may trail it --
-# the engine reads its last observation on or before each day -- and is flagged when it trails by
-# more than a weekend and a holiday.
-BENCHMARK_IDENTIFIER = "SPY"
-CASH_RATE_IDENTIFIER = "DFF"
-# The columns the newest-day checks read: the open every book is filled at, and the close it is
-# marked at, both dividend-and-split adjusted.
-CLOSE_COLUMN = "c_close_dividend_and_split_adjusted"
-FILL_COLUMN = "c_open_dividend_and_split_adjusted"
-DEFAULT_DATABASE = "Paper_Trading/paper_trading.duckdb"
+# The checks of the newest day.
+CLOSE_COLUMN = "m_close"
+DATE_COLUMN = "m_date"
+FILL_COLUMN = "c_close_dividend_and_split_adjusted"
+# How far behind the day each shared input may end, in calendar days, before it is a flag: the
+# cash rate is published the next business day, and the index files a week after the prices.
+LAG_ALLOWED_DAYS = {
+    "DFF": 4,
+    "KN_US_Equity_Core": 7,
+    "SPY": 0,
+}
+# A day the provider has published: at least this share of the listings that were still trading in
+# the last ten days end on it.  Fewer, and the run would price yesterday under today's name.
+LIVE_WINDOW_DAYS = 10
+PUBLISHED_SHARE_REQUIRED = 0.9
+# A close more than five times the one before, or under a fifth of it, is a price no market made
+# in a day without a corporate action the file should already have adjusted for.
+LARGEST_DAILY_RATIO = 5.0
+TAIL_BYTES = 8192
+
+# The record's settings, from `Config/.env` unless a flag overrides them.
+DEFAULT_INPUT = "provider"
+DEFAULT_SINKS = "local"
 EXIT_CLEAN = 0
 EXIT_FAILED = 2
 EXIT_FLAGGED = 1
-# A price that multiplies or divides by more than this in a day is a bad print, not a return; the
-# universe notebook's register uses the same threshold.
-IMPOSSIBLE_MOVE = 6.0
-# A sum of weights lands a billionth past its band's edge on a fully invested day; that is
-# arithmetic, not a divergence.
-BAND_TOLERANCE = 1e-9
-# No run takes this long, so a lock older than this was left by a run that was killed.
-STALE_LOCK_HOURS = 12
-# The benchmark and the cash rate may trail the day asked for by a weekend and a holiday.
-STALE_PRICE_DAYS = 4
-# The desk's index files are refreshed by hand; older than this, membership is being held at their
-# last date and every run says so.
-STALE_INDEX_DAYS = 7
 
 
-def check_market_data(
-    as_of: "datetime.date",
-) -> dict[str, object]:
+def book_tables(
+    number: int,
+    answer: dict[str, object],
+    freeze: dict[str, object],
+    as_of: "pandas.Timestamp",
+    status: str,
+) -> "dict[str, pandas.DataFrame]":
     """
-    Read the newest rows of every price file and say what is wrong with the day, before any book.
-
-    Returns the day the books are run on -- the last day the benchmark reached, never later than
-    the day asked for -- and the flags.  Only the date and the two price columns of each file are
-    read, so the check costs seconds, not the minutes a full read of the panel would.
+    The six tables of one book's day, from what its frozen run returned: the engine's values and
+    statistics as the engine gave them, and nothing computed here.
     """
-    reader = _load_module(
-        "paper_trading_time_series",
-        TIME_SERIES_PATH,
-    )
-    flags = []
-    benchmark_rows = _read_last_rows(
-        reader,
-        BENCHMARK_IDENTIFIER,
-        ("m_date",),
-    )
-    benchmark_end = benchmark_rows["m_date"].max().date()
-    effective = min(
-        benchmark_end,
-        as_of,
-    )
+    book = f"Paper_Trading_{number}"
+    performance = []
+    statistics = []
 
-    if effective < as_of - datetime.timedelta(days=STALE_PRICE_DAYS):
-        flags.append(_flag(
-            "stale-input",
-            f"the benchmark ends {effective}, the day asked for is {as_of}",
-            "flag",
-        ))
-
-    rate_rows = _read_last_rows(
-        reader,
-        CASH_RATE_IDENTIFIER,
-        ("m_date",),
-    )
-    rate_end = rate_rows["m_date"].max().date()
-
-    if rate_end < effective - datetime.timedelta(days=STALE_PRICE_DAYS):
-        flags.append(_flag(
-            "stale-input",
-            f"the cash rate ends {rate_end}: the engine pays its last observation until it moves",
-            "flag",
-        ))
-
-    seed = pandas.read_csv(SEED_PATH)
-    identifiers = seed["main_identifier"].dropna()
-
-    for identifier in identifiers:
-        path = reader.path_for(
-            CURATOR_DIRECTORY,
-            identifier,
-        )
-
-        if not path.is_file():
+    for name, priced in answer["priced"].items():
+        if not priced.get("success"):
             continue
 
-        flags.extend(_check_newest_row(
-            reader,
-            identifier,
-            effective,
-        ))
+        portfolio, window, cost_row = name.split(" | ")
+        series = "book" if portfolio == answer["rule"] else "control"
+        register = priced["register"]
+        performance.extend(
+            {
+                "book": book,
+                "window": window,
+                "series": series,
+                "cost_row": cost_row,
+                "date": pandas.Timestamp(date),
+                "value": float(row["Total_Portfolio_Value"]),
+                "daily_return": float(row["Returns"]),
+            }
+            for date, row in register.iterrows()
+        )
+        statistics.extend(
+            {
+                "book": book,
+                "as_of": as_of,
+                "window": window,
+                "series": series,
+                "cost_row": cost_row,
+                "statistic": statistic,
+                "value": float(value),
+            }
+            for statistic, value in priced["portfolio_stats"].items()
+            if _is_number(value)
+        )
 
-    hand_supplied = _load_module(
-        "hand_supplied",
-        HAND_SUPPLIED_PATH,
+        if series != "book":
+            continue
+
+        # A benchmark file behind the day leaves the engine no value for the days past its end:
+        # those days are left out, and the flag for the file behind the day says why.
+        for identifier, values in priced["benchmark_values"].items():
+            performance.extend(
+                {
+                    "book": book,
+                    "window": window,
+                    "series": f"benchmark {identifier}",
+                    "cost_row": cost_row,
+                    "date": pandas.Timestamp(row["date_column"]),
+                    "value": float(row["bench_value"]),
+                    "daily_return": _number_or_missing(row["daily_return"]),
+                }
+                for _, row in values.iterrows()
+                if _is_number(row["bench_value"])
+            )
+
+    books = answer["books_in_force"].assign(
+        book=book,
+        as_of=as_of,
     )
-    holdings = hand_supplied.read_benchmark_holdings()
-    index_end = holdings.index.max().date()
-
-    if index_end < effective - datetime.timedelta(days=STALE_INDEX_DAYS):
-        flags.append(_flag(
-            "stale-input",
-            f"the index holdings end {index_end}: membership is held at that date",
-            "flag",
-        ))
+    diagnostics = answer["diagnostics"].assign(book=book)
+    flags = pandas.DataFrame([
+        {
+            "book": book,
+            "as_of": as_of,
+            "kind": flag["kind"],
+            "detail": flag["detail"],
+        }
+        for flag in answer["flags"]
+    ])
+    runs = pandas.DataFrame([{
+        "book": book,
+        "as_of": as_of,
+        "commit": freeze["commit"],
+        "status": status,
+        "summary": answer["summary"],
+        "manifest": json.dumps(
+            freeze["frozen_files"],
+            sort_keys=True,
+        ),
+    }])
 
     return {
-        "as_of": effective,
+        "books": books,
+        "diagnostics": diagnostics,
         "flags": flags,
+        "performance": pandas.DataFrame(performance),
+        "runs": runs,
+        "statistics": pandas.DataFrame(statistics),
     }
+
+
+def check_newest_day(
+    directory: "pathlib.Path",
+    as_of: "pandas.Timestamp",
+) -> "dict[str, list[str]]":
+    """
+    The checks of the newest day, read from the last two rows of each file: what stops every book,
+    and what is only flagged.
+
+    A close on the day with no fill price, a close that moved more than a price can in a day, or a
+    day the provider has not published -- fewer than nine in ten of the live listings ending on it
+    -- stops every book.  The cash rate, the benchmark and the index further behind the day than
+    each is allowed are flags.
+    """
+    stops = []
+    lags = []
+    live_dates = []
+
+    for path in sorted(directory.glob("*.csv")):
+        tail = _last_rows(path)
+
+        if tail.empty:
+            stops.append(f"{path.stem}: the file has no rows")
+
+            continue
+
+        last_date = pandas.Timestamp(tail[DATE_COLUMN].iloc[-1])
+
+        if path.stem in LAG_ALLOWED_DAYS:
+            behind = (as_of - last_date).days
+
+            if behind > LAG_ALLOWED_DAYS[path.stem]:
+                last_day = last_date.date()
+                lags.append(f"{path.stem} ends on {last_day}, {behind} days behind {as_of.date()}")
+
+            continue
+
+        if (as_of - last_date).days <= LIVE_WINDOW_DAYS:
+            live_dates.append(last_date)
+
+        if last_date != as_of or CLOSE_COLUMN not in tail.columns:
+            continue
+
+        close = tail[CLOSE_COLUMN].astype(float)
+
+        if pandas.notna(close.iloc[-1]) and pandas.isna(tail[FILL_COLUMN].iloc[-1]):
+            stops.append(f"{path.stem}: a close on {as_of.date()} with no fill price")
+
+        if len(close) > 1 and close.iloc[-2] > 0 and pandas.notna(close.iloc[-1]):
+            ratio = float(close.iloc[-1] / close.iloc[-2])
+
+            if ratio > LARGEST_DAILY_RATIO or ratio < 1.0 / LARGEST_DAILY_RATIO:
+                stops.append(f"{path.stem}: the close moved {ratio:.2f} times on {as_of.date()}")
+
+    published = sum(
+        1
+        for date in live_dates
+        if date == as_of
+    )
+
+    if len(live_dates) == 0 or published < PUBLISHED_SHARE_REQUIRED * len(live_dates):
+        live_count = len(live_dates)
+        day = as_of.date()
+        stops.append(" ".join([
+            f"{published} of {live_count} live listings end on {day}:",
+            "the provider has not published the day",
+        ]))
+
+    return {
+        "lags": lags,
+        "stops": stops,
+    }
+
+
+def frozen_input_problems(
+    number: int,
+    freeze: dict[str, object],
+) -> list[str]:
+    """
+    Every frozen file missing or changed, and every shared input that no longer matches the freeze.
+
+    The Curator's calculations and version are shared by every book: a book frozen on others stops.
+    """
+    book_directory = PAPER_DIRECTORY / f"Paper_Trading_{number}"
+    problems = []
+
+    for path, expected in freeze["frozen_files"].items():
+        frozen = book_directory / path
+
+        if not frozen.is_file():
+            problems.append(f"{path} is missing")
+        elif _file_hash(frozen) != expected:
+            problems.append(f"{path} changed since the freeze")
+
+    for path, expected in freeze["shared_inputs"].items():
+        if _file_hash(REPOSITORY_DIRECTORY / path) != expected:
+            problems.append(f"the shared input {path} changed since the freeze")
+
+    rule_path = REPOSITORY_DIRECTORY / str(freeze["rule"])
+
+    if _file_hash(rule_path) != freeze["rule_hash"]:
+        problems.append(f"the rule {freeze['rule']} changed since the freeze")
+
+    frozen_version = freeze["libraries"].get(CURATOR_LIBRARY)
+    installed = _installed_version(CURATOR_LIBRARY)
+
+    if installed != frozen_version:
+        problems.append(f"the Data Curator is {installed}, frozen on {frozen_version}")
+
+    return problems
+
+
+def library_changes(
+    freeze: dict[str, object],
+) -> list[str]:
+    """
+    Every library but the Curator whose installed version is not the one frozen: a flag, not a
+    stop, because an engine upgrade reprices the record and what it moves shows as restatements.
+    """
+    changes = []
+
+    for library, frozen_version in freeze["libraries"].items():
+        installed = _installed_version(library)
+
+        if library != CURATOR_LIBRARY and installed != frozen_version:
+            changes.append(f"{library} is {installed}, frozen on {frozen_version}")
+
+    return changes
+
+
+def link_inputs(
+    number: int,
+) -> int:
+    """
+    Link the shared raw files and the drop zones into the book's folder, fresh each day; the count
+    of raw files linked.
+
+    Hard links cost no disk and no copy; each is made anew, so a file the refresh replaced is
+    never read through a stale link.
+    """
+    book_curator = PAPER_DIRECTORY / f"Paper_Trading_{number}" / "Data" / "Curator"
+    linked = _link_folder(
+        RAW_DIRECTORY,
+        book_curator / "Time_Series",
+    )
+
+    for zone in DROP_ZONES:
+        source = REPOSITORY_DIRECTORY / "Data" / "Curator" / zone
+
+        if source.is_dir():
+            _link_folder(
+                source,
+                book_curator / zone,
+            )
+
+    return linked
 
 
 def main() -> int:
     """
-    Run the day, every book, and say how it went in the exit code.
+    One day's run over every book: the lock, the refresh, the checks, each book, the record.
 
-    A step that raises is a failed day, exit code 2, with its traceback in the day's log: left to
-    Python it would exit 1, which a scheduler reads as a flagged day, and on a book whose inputs
-    flag every day a crash would look like any other.
+    Whatever raises is a failed day, exit 2, with its traceback in the day's log.
     """
-    parser = argparse.ArgumentParser(description="The daily paper-trading run.")
+    arguments = parse_arguments()
+
+    try:
+        as_of = pandas.Timestamp(datetime.date.fromisoformat(arguments.as_of))
+    except ValueError:
+        print(f"--as-of {arguments.as_of!r} is not an ISO date")
+
+        return EXIT_FAILED
+
+    logger = _day_logger(as_of)
+
+    if not _take_lock(logger):
+
+        return EXIT_FAILED
+
+    try:
+        exit_code = run_day(
+            arguments,
+            as_of,
+            logger,
+        )
+    except Exception:  # noqa: BLE001 - every failure is a failed day, never a flagged one
+        logger.error("the day failed:\n%s", traceback.format_exc())
+        exit_code = EXIT_FAILED
+    finally:
+        LOCK_PATH.unlink(missing_ok=True)
+
+    logger.info("exit %s", exit_code)
+
+    return exit_code
+
+
+def parse_arguments() -> "argparse.Namespace":
+    """The run's flags; the ones about the record override `Config/.env` for this run."""
+    parser = argparse.ArgumentParser(description="Run every book on paper for one day.")
     parser.add_argument(
         "--as-of",
-        default="",
+        default=datetime.date.today().isoformat(),
         help="the day to run, ISO; today when omitted",
     )
     parser.add_argument(
         "--book",
-        default="",
-        help="one book of BOOKS; every book when omitted",
+        type=int,
+        default=0,
+        help="run one book, by its number; every book in BOOKS when omitted",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="refresh, check, run and price everything, and write no record",
     )
     parser.add_argument(
         "--input",
@@ -247,772 +488,527 @@ def main() -> int:
         help="local, database or local,database, for this run",
     )
     parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="run everything and write nothing",
-    )
-    parser.add_argument(
         "--skip-refresh",
         action="store_true",
-        help="use the price files already on disk",
+        help="read the shared raw files as they are, without refreshing them",
     )
-    arguments = parser.parse_args()
+
+    return parser.parse_args()
+
+
+def refresh(
+    as_of: "pandas.Timestamp",
+    source: str,
+    database: str,
+    logger: "logging.Logger",
+) -> None:
+    """
+    Refresh the shared raw files to the day, from the provider or from the published database.
+
+    The first refresh from the provider starts from a copy of the experiments' files, so a
+    delisted listing whose history no longer moves is never fetched again.
+    """
+    if source == "database":
+        written = record.download_market_data(
+            database,
+            RAW_DIRECTORY,
+        )
+        logger.info("read %s price files from the database", written)
+
+        return
+
+    if source != "provider":
+        message = f"unknown input {source!r}: provider or database"
+
+        raise ValueError(message)
+
+    if not RAW_DIRECTORY.is_dir():
+        logger.info("first refresh: copying the experiments' raw files")
+        shutil.copytree(
+            EXPERIMENT_RAW_DIRECTORY,
+            RAW_DIRECTORY,
+        )
+
+        for name in ("fetched_through.json", "fetch_outcomes.json"):
+            shutil.copy2(
+                EXPERIMENT_RAW_DIRECTORY.parent / name,
+                RAW_DIRECTORY.parent / name,
+            )
+
+    environment = {
+        **os.environ,
+        "CURATOR_OUTPUT_DIRECTORY": str(RAW_DIRECTORY),
+    }
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(CURATOR_SCRIPT),
+            "--end-date",
+            as_of.date().isoformat(),
+        ],
+        cwd=REPOSITORY_DIRECTORY,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    logger.info("curator output:\n%s", completed.stdout[-4000:])
+
+    if completed.returncode != 0:
+        curator_errors = completed.stderr[-4000:]
+        curator_message = f"the curator returned {completed.returncode}:\n{curator_errors}"
+
+        raise RuntimeError(curator_message)
+
+
+def run_book(
+    number: int,
+    as_of: "pandas.Timestamp",
+    logger: "logging.Logger",
+) -> dict[str, object]:
+    """
+    Run one frozen book for the day in a process of its own, so its frozen modules never meet
+    another book's, and hand back its answer.
+    """
+    book_directory = PAPER_DIRECTORY / f"Paper_Trading_{number}"
+    freeze = json.loads((book_directory / "FREEZE.json").read_text(encoding="utf-8"))
+    answer_path = book_directory / f"answer_{as_of.date().isoformat()}.pkl"
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(book_directory / f"paper_trading_{number}.py"),
+            "--as-of",
+            as_of.date().isoformat(),
+            "--freeze-date",
+            str(freeze["freeze_date"]),
+            "--output",
+            str(answer_path),
+        ],
+        cwd=book_directory,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    logger.info(
+        "Paper_Trading_%s output:\n%s",
+        number,
+        completed.stdout[-4000:],
+    )
+
+    if completed.returncode != 0:
+        message = f"Paper_Trading_{number} returned {completed.returncode}:\n{completed.stderr}"
+
+        raise RuntimeError(message)
+
+    answer = pickle.loads(answer_path.read_bytes())  # noqa: S301 - written by the frozen book
+    answer_path.unlink()
+
+    return answer
+
+
+def run_day(
+    arguments: "argparse.Namespace",
+    as_of: "pandas.Timestamp",
+    logger: "logging.Logger",
+) -> int:
+    """The day itself, under the lock: what `main` runs, and the exit code it returns."""
     dotenv.load_dotenv(
         ENVIRONMENT_PATH,
         override=False,
     )
-    os.chdir(REPOSITORY_ROOT)
-    settings = _read_settings(arguments)
-    requested = _requested_day(arguments.as_of)
-    LOG_DIRECTORY.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    _clear_stale_lock(requested)
-
-    try:
-        LOCK_PATH.touch(exist_ok=False)
-    except FileExistsError:
-        _note(requested, f"another run holds {LOCK_PATH}; stopping")
-
-        return EXIT_FAILED
-
-    try:
-        exit_code = _run_day(
-            requested,
-            settings,
-            arguments,
-        )
-    except Exception:
-        failure = traceback.format_exc()
-        message = f"failed, exit code {EXIT_FAILED}: {failure}"
-        _note(requested, message)
-
-        return EXIT_FAILED
-    finally:
-        LOCK_PATH.unlink(missing_ok=True)
-
-    return exit_code
-
-
-def _band_flags(
-    diagnostics: "pandas.DataFrame",
-    bands: dict[str, tuple[float, float]],
-) -> list[dict[str, str]]:
-    """
-    One flag for every diagnostic of the day outside the band its book registered.
-    """
-    flags = []
-
-    for row in diagnostics.itertuples():
-        if row.measure not in bands:
-            continue
-
-        low, high = bands[row.measure]
-
-        if row.value < low - BAND_TOLERANCE or row.value > high + BAND_TOLERANCE:
-            flags.append(_flag(
-                "divergence",
-                f"{row.measure} {row.value:.4f} outside {low:.4f} to {high:.4f}",
-                "flag",
-            ))
-
-    return flags
-
-
-def _benchmark_frame(
-    book: str,
-    window: str,
-    frame: "pandas.DataFrame",
-) -> "pandas.DataFrame":
-    """
-    The engine's benchmark over the book's own window, as rows of the performance table.
-    """
-    dates = pandas.to_datetime(frame["date_column"])
-    iso_dates = [
-        timestamp.date().isoformat()
-        for timestamp in dates
-    ]
-
-    return pandas.DataFrame({
-        "book": book,
-        "window": window,
-        "series": "benchmark",
-        "date": iso_dates,
-        "value": frame["bench_value"].astype(float).to_numpy(),
-        "daily_return": frame["daily_return"].astype(float).to_numpy(),
-    })
-
-
-def _check_newest_row(
-    reader: "types.ModuleType",
-    identifier: str,
-    effective: "datetime.date",
-) -> list[dict[str, str]]:
-    """
-    The two checks a security's newest day has to pass: an open to fill at, and a possible move.
-    """
-    flags = []
-    rows = _read_last_rows(
-        reader,
-        identifier,
-        (
-            "m_date",
-            FILL_COLUMN,
-            CLOSE_COLUMN,
-        ),
-    )
-    newest = rows.iloc[-1]
-    newest_date = newest["m_date"].date()
-
-    if newest_date != effective:
-
-        return flags
-
-    if pandas.isna(newest[FILL_COLUMN]):
-        flags.append(_flag(
-            "missing-fill-price",
-            f"{identifier} closed on {effective} with no open to fill at",
-            "stop",
-        ))
-
-    if len(rows) > 1:
-        previous_close = rows.iloc[-2][CLOSE_COLUMN]
-        ratio = newest[CLOSE_COLUMN] / previous_close
-
-        if ratio > IMPOSSIBLE_MOVE or ratio < 1 / IMPOSSIBLE_MOVE:
-            flags.append(_flag(
-                "bad-print",
-                f"{identifier} moved by a factor of {ratio:.2f} on {effective}",
-                "stop",
-            ))
-
-    return flags
-
-
-def _clear_stale_lock(
-    requested: "datetime.date",
-) -> None:
-    """
-    Remove a lock a killed run left behind, and say so; a lock younger than that is respected.
-    """
-    if not LOCK_PATH.is_file():
-
-        return
-
-    locked_at = datetime.datetime.fromtimestamp(LOCK_PATH.stat().st_mtime)
-    age = datetime.datetime.now() - locked_at
-
-    if age > datetime.timedelta(hours=STALE_LOCK_HOURS):
-        LOCK_PATH.unlink()
-        _note(requested, f"removed a lock left at {locked_at:%Y-%m-%d %H:%M} by a run that stopped")
-
-
-def _engine_tables(
-    book: str,
-    run: object,
-) -> dict[str, "pandas.DataFrame"]:
-    """
-    The engine's daily values and statistics for each window and series, as the record keys them.
-
-    Each answer is the frozen engine module's, a dictionary of plain pandas objects: the daily
-    register, the statistics, and each benchmark's daily values and statistics, the first benchmark
-    priced -- the index, or `SPY` while the index lags the day -- recorded as the book's.  The
-    benchmark is read from the book's own run, so it is priced on the same days.  Only numbers the
-    engine returned are copied; nothing here computes one.
-    """
-    performance_frames = []
-    statistic_rows = []
-    as_of = run.as_of.isoformat()
-
-    for (window, series), result in run.results.items():
-        register = result["register"]
-        benchmark_values = result["benchmark_values"]
-        benchmark_identifier = next(iter(benchmark_values))
-        dates = [
-            timestamp.date().isoformat()
-            for timestamp in register.index
-        ]
-        performance_frames.append(pandas.DataFrame({
-            "book": book,
-            "window": window,
-            "series": series,
-            "date": dates,
-            "value": register["Total_Portfolio_Value"].to_numpy(),
-            "daily_return": register["Returns"].to_numpy(),
-        }))
-        if series == "book":
-            performance_frames.append(_benchmark_frame(
-                book,
-                window,
-                benchmark_values[benchmark_identifier],
-            ))
-
-        statistic_rows.extend(_statistic_rows(
-            result["portfolio_stats"],
-            [
-                book,
-                as_of,
-                window,
-                series,
-            ],
-        ))
-
-        if series == "book":
-            statistic_rows.extend(_statistic_rows(
-                result["benchmarks_stats"][benchmark_identifier],
-                [
-                    book,
-                    as_of,
-                    window,
-                    "benchmark",
-                ],
-            ))
-
-    performance = pandas.concat(
-        performance_frames,
-        ignore_index=True,
-    )
-
-    return {
-        "performance": performance,
-        "statistics": pandas.DataFrame(statistic_rows),
-    }
-
-
-def _flag(
-    kind: str,
-    detail: str,
-    severity: str,
-) -> dict[str, str]:
-    """
-    One flag, before its book and day are known.
-    """
-
-    return {
-        "kind": kind,
-        "detail": detail,
-        "severity": severity,
-    }
-
-
-def _frozen_differences(
-    book_directory: "pathlib.Path",
-) -> list[str]:
-    """
-    What the book must find unchanged: its frozen files, and what it cannot copy.
-
-    Every file `FREEZE.json` hashes is checked on disk.  The security master is among them and is
-    never committed -- it is the provider's data -- so a copy of the strategy on another machine
-    lacks it until it is brought across from the one that froze the book.  The raw files are shared
-    by every book, so the calculations that produce their `c_*` columns cannot be frozen per book;
-    they are checked with the Curator's version.  A difference means today's inputs are not the
-    ones the book was frozen on, and the book is not run until a person decides what that means.
-    """
-    freeze_text = (book_directory / "FREEZE.json").read_text(encoding="utf-8")
-    freeze = json.loads(freeze_text)
-    differences = []
-
-    for relative, frozen_hash in freeze["files"].items():
-        frozen_path = book_directory / relative
-
-        if not frozen_path.is_file():
-            differences.append(f"{relative} is not on this machine: bring the frozen copy across")
-        elif _hash_file(frozen_path) != frozen_hash:
-            differences.append(f"{relative} is not the copy frozen on {freeze['freeze_date']}")
-
-    shared = freeze["shared_inputs"]
-    frozen_version = shared["kaxanuk-data-curator"]
-    calculations_hash = _hash_file(CURATOR_CALCULATIONS_PATH)
-    curator_version = importlib.metadata.version("kaxanuk-data-curator")
-
-    if shared["Data/Curator/custom_calculations.py"] != calculations_hash:
-        differences.append("Data/Curator/custom_calculations.py changed since the freeze")
-
-    if frozen_version != curator_version:
-        differences.append(f"kaxanuk-data-curator is {curator_version}, frozen at {frozen_version}")
-
-    return differences
-
-
-def _git_commit() -> str:
-    """
-    The commit the run's code is at, for the manifest.
-    """
-    completed = subprocess.run(
-        [
-            "git",
-            "rev-parse",
-            "HEAD",
-        ],
-        capture_output=True,
-        check=False,
-        cwd=REPOSITORY_ROOT,
-        text=True,
-    )
-
-    return completed.stdout.strip()
-
-
-def _hash_file(
-    path: "pathlib.Path",
-) -> str:
-    """
-    The SHA-256 of a file's bytes.
-    """
-    digest = hashlib.sha256(path.read_bytes())
-
-    return digest.hexdigest()
-
-
-def _hash_inputs() -> str:
-    """
-    One digest over every raw price file of the day, the manifest's snapshot of what was read.
-    """
-    digest = hashlib.sha256()
-
-    for path in sorted(CURATOR_DIRECTORY.glob(f"*{RAW_FILE_SUFFIX}")):
-        digest.update(path.name.encode("utf-8"))
-        digest.update(path.read_bytes())
-
-    return digest.hexdigest()
-
-
-def _link_hand_supplied(
-    book_directory: "pathlib.Path",
-) -> int:
-    """
-    Give the book's folder the desk's index and factor files, linked as the raw files are.
-
-    The frozen `Data/hand_supplied.py` resolves its drop zones from where it sits, so a book reads
-    the index from its own folder; the files are the desk's and never the book's, which is why
-    `.gitignore` keeps them out of git.
-    """
-    linked = []
-
-    for folder in HAND_SUPPLIED_DIRECTORIES:
-        source_directory = REPOSITORY_ROOT / "Data" / "Curator" / folder
-        target = book_directory / "Data" / "Curator" / folder
-        target.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-
-        for stale in target.glob("*.csv"):
-            stale.unlink()
-
-        for source in sorted(source_directory.glob("*.csv")):
-            destination = target / source.name
-
-            try:
-                os.link(source, destination)
-            except OSError:
-                shutil.copy2(source, destination)
-
-            linked.append(destination)
-
-    return len(linked)
-
-
-def _link_raw_files(
-    book_directory: "pathlib.Path",
-) -> int:
-    """
-    Give the book's folder the day's raw files, as hard links where the volume allows.
-
-    A hard link costs no time and no space, and the book reads the shared files through it; a copy
-    is the fallback on a volume that refuses links.
-    """
-    target = book_directory / "Data" / "Curator" / "Time_Series"
-    target.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    for stale in target.glob(f"*{RAW_FILE_SUFFIX}"):
-        stale.unlink()
-
-    sources = sorted(CURATOR_DIRECTORY.glob(f"*{RAW_FILE_SUFFIX}"))
-
-    for source in sources:
-        destination = target / source.name
-
-        try:
-            os.link(source, destination)
-        except OSError:
-            shutil.copy2(source, destination)
-
-    return len(sources)
-
-
-def _load_module(
-    name: str,
-    path: "pathlib.Path",
-) -> "types.ModuleType":
-    """
-    Import a file by path under a name of its own, so two books' copies of a module never collide.
-    """
-    specification = importlib.util.spec_from_file_location(
-        name,
-        path,
-    )
-    module = importlib.util.module_from_spec(specification)
-    sys.modules[name] = module
-    specification.loader.exec_module(module)
-
-    return module
-
-
-def _note(
-    as_of: "datetime.date",
-    message: str,
-) -> None:
-    """
-    Print a line and keep it in the day's log.
-    """
-    print(message, flush=True)
-    log_path = LOG_DIRECTORY / f"{as_of.isoformat()}.log"
-    now = datetime.datetime.now()
-    stamp = now.isoformat(timespec="seconds")
-
-    with log_path.open("a", encoding="utf-8") as handle:
-        handle.write(f"{stamp} {message}\n")
-
-
-def _read_last_rows(
-    reader: "types.ModuleType",
-    identifier: str,
-    columns: tuple[str, ...],
-) -> "pandas.DataFrame":
-    """
-    The last two rows of a price file, in the columns asked for, read through `Data/time_series.py`.
-
-    A Parquet file is read by column, so three columns of a whole file cost milliseconds.
-    """
-    path = reader.path_for(
-        CURATOR_DIRECTORY,
-        identifier,
-    )
-    frame = reader.read_frame(
-        path,
-        columns,
-    )
-    dates = pandas.to_datetime(frame["m_date"])
-    dated = frame.assign(m_date=dates)
-
-    return dated.tail(2).reset_index(drop=True)
-
-
-def _read_settings(
-    arguments: "argparse.Namespace",
-) -> dict[str, object]:
-    """
-    The run's configuration: `Config/.env` first, each flag given on the command line over it.
-    """
-    source = arguments.input or os.environ.get("PAPER_TRADING_INPUT", "provider")
-    sinks_text = arguments.sinks or os.environ.get("PAPER_TRADING_SINKS", "local")
+    source = arguments.input or os.environ.get("PAPER_TRADING_INPUT", DEFAULT_INPUT)
+    sinks_text = arguments.sinks or os.environ.get("PAPER_TRADING_SINKS", DEFAULT_SINKS)
     sinks = tuple(
         sink.strip()
         for sink in sinks_text.split(",")
         if sink.strip()
     )
-    database = os.environ.get("PAPER_TRADING_DATABASE", "") or DEFAULT_DATABASE
+    database = os.environ.get("PAPER_TRADING_DATABASE", "") or str(record.DEFAULT_DATABASE)
     publish_text = os.environ.get("PAPER_TRADING_PUBLISH_DATA", "false")
     publish = publish_text.strip().lower() == "true"
+    books = (arguments.book,) if arguments.book else BOOKS
+    logger.info(
+        "as of %s; input %s; sinks %s; dry run %s",
+        as_of.date(),
+        source,
+        sinks,
+        arguments.dry_run,
+    )
 
-    return {
-        "database": database,
-        "input": source,
-        "publish": publish,
-        "sinks": sinks,
-    }
-
-
-def _refresh_data(
-    requested: "datetime.date",
-    settings: dict[str, object],
-    record: "types.ModuleType",
-    skip_refresh: bool,
-) -> bool:
-    """
-    Bring the shared raw files to the day: download them, or read them from the database.
-
-    Returns whether it succeeded.  With the database as input nothing is downloaded and no data key
-    is needed; with the database as a sink and publishing on, this run's files are written there for
-    the machines that read it.
-    """
-    if settings["input"] == "database":
-        written = record.export_market_data(
-            settings["database"],
-            CURATOR_DIRECTORY,
-        )
-        _note(requested, f"read {written} price files from {settings['database']}")
-
-        return written > 0
-
-    if not skip_refresh:
-        completed = subprocess.run(
-            [
-                sys.executable,
-                str(CURATOR_SCRIPT),
-                "--end-date",
-                requested.isoformat(),
-            ],
-            check=False,
-            cwd=REPOSITORY_ROOT,
+    if not arguments.skip_refresh:
+        refresh(
+            as_of,
+            source,
+            database,
+            logger,
         )
 
-        if completed.returncode != 0:
-            _note(requested, f"the Curator stopped with exit code {completed.returncode}")
+        if publish and "database" in sinks and not arguments.dry_run:
+            rows = record.publish_market_data(
+                database,
+                RAW_DIRECTORY,
+            )
+            logger.info("published %s rows of market data", rows)
 
-            return False
+    checks = check_newest_day(
+        RAW_DIRECTORY,
+        as_of,
+    )
 
-    if settings["publish"] and "database" in settings["sinks"]:
-        rows = record.publish_market_data(
-            CURATOR_DIRECTORY,
-            settings["database"],
-        )
-        _note(requested, f"published {rows} rows of prices to {settings['database']}")
+    for lag in checks["lags"]:
+        logger.warning("input behind the day: %s", lag)
 
-    return True
-
-
-def _requested_day(
-    text: str,
-) -> "datetime.date":
-    """
-    The day asked for on the command line, or today.
-    """
-    if text == "":
-
-        return datetime.date.today()
-
-    return datetime.date.fromisoformat(text)
-
-
-def _rows_of_book(
-    frame: "pandas.DataFrame",
-    book: str,
-) -> "pandas.DataFrame":
-    """
-    The rows of one book, from a table that may be empty.
-    """
-    if len(frame) == 0:
-
-        return frame
-
-    return frame[frame["book"] == book]
-
-
-def _run_and_record(
-    book: str,
-    checked: dict[str, object],
-    settings: dict[str, object],
-    dry_run: bool,
-    record: "types.ModuleType",
-    context: dict[str, str],
-) -> int:
-    """
-    Run one book on the checked day, write its rows to every sink, and return its exit code.
-
-    A shared check that stops the day stops the book before it runs, and its flags are still
-    written, so the record says why the day has no book.
-    """
-    as_of = checked["as_of"]
-    shared_flags = checked["flags"]
-    stopping = [
-        flag
-        for flag in shared_flags
-        if flag["severity"] == "stop"
-    ]
-    outcome = {"flags": [], "run": None} if len(stopping) > 0 else _run_book(book, as_of)
-    run = outcome["run"]
-    flag_rows = [
-        {
-            "book": book,
-            "as_of": as_of.isoformat(),
-            **flag,
-        }
-        for flag in [*shared_flags, *outcome["flags"]]
-    ]
-    now = datetime.datetime.now()
-    tables = {
-        "runs": pandas.DataFrame([{
-            "book": book,
-            "as_of": as_of.isoformat(),
-            "commit": context["commit"],
-            "inputs_sha256": context["inputs_sha256"],
-            "input": settings["input"],
-            "status": "stopped" if run is None else "ran",
-            "run_at": now.isoformat(timespec="seconds"),
-        }]),
-    }
-
-    if run is not None:
-        engine_tables = _engine_tables(book, run)
-        previous = record.read_table(
-            "performance",
-            settings["sinks"],
-            RECORD_DIRECTORY,
-            settings["database"],
-        )
-        separated = record.separate_restatements(
-            _rows_of_book(previous, book),
-            engine_tables["performance"],
-            as_of.isoformat(),
-        )
-        restatement_rows = separated["flags"].to_dict("records")
-        flag_rows.extend(restatement_rows)
-        tables["performance"] = separated["writable"]
-        tables["statistics"] = engine_tables["statistics"]
-        tables["books"] = run.books.assign(book=book, as_of=as_of.isoformat())
-        tables["diagnostics"] = run.diagnostics.assign(book=book)
-
-        for line in run.summary:
-            _note(as_of, f"{book} {line}")
-
-    tables["flags"] = pandas.DataFrame(flag_rows)
-
-    for flag in flag_rows:
-        _note(as_of, f"{book} {flag['severity']} {flag['kind']}: {flag['detail']}")
-
-    if not dry_run:
-        record.write_tables(
-            tables,
-            settings["sinks"],
-            RECORD_DIRECTORY,
-            settings["database"],
-        )
-
-    severities = {
-        flag["severity"]
-        for flag in flag_rows
-    }
-
-    if run is None or "stop" in severities:
+    if len(checks["stops"]) > 0:
+        logger.error("the newest day failed its checks; no book runs:\n%s",
+                     "\n".join(checks["stops"]))
 
         return EXIT_FAILED
 
-    if len(severities) > 0:
+    book_codes = [
+        run_one(
+            number,
+            as_of,
+            checks,
+            sinks,
+            database,
+            arguments.dry_run,
+            logger,
+        )
+        for number in books
+    ]
+
+    if EXIT_FAILED in book_codes:
+
+        return EXIT_FAILED
+
+    if EXIT_FLAGGED in book_codes or len(checks["lags"]) > 0:
 
         return EXIT_FLAGGED
 
     return EXIT_CLEAN
 
 
-def _run_book(
-    book: str,
-    as_of: "datetime.date",
-) -> dict[str, object]:
-    """
-    Run one frozen book for the day, and return its run with the flags it raised.
-    """
-    book_directory = PAPER_TRADING_DIRECTORY / book
-    differences = _frozen_differences(book_directory)
-
-    if len(differences) > 0:
-        unfrozen = [
-            _flag(
-                "unfrozen-input",
-                difference,
-                "stop",
-            )
-            for difference in differences
-        ]
-
-        return {
-            "flags": unfrozen,
-            "run": None,
-        }
-
-    _link_raw_files(book_directory)
-    _link_hand_supplied(book_directory)
-    module_name = book.lower()
-    module = _load_module(
-        f"{module_name}_book",
-        book_directory / f"{module_name}.py",
-    )
-    run = module.run(as_of)
-    band_flags = _band_flags(
-        run.diagnostics,
-        module.BANDS,
-    )
-
-    return {
-        "flags": [*run.flags, *band_flags],
-        "run": run,
-    }
-
-
-def _run_day(
-    requested: "datetime.date",
-    settings: dict[str, object],
-    arguments: "argparse.Namespace",
+def run_one(
+    number: int,
+    as_of: "pandas.Timestamp",
+    checks: "dict[str, list[str]]",
+    sinks: tuple[str, ...],
+    database: str,
+    dry_run: bool,
+    logger: "logging.Logger",
 ) -> int:
-    """
-    The run itself, inside the lock: the data once, then every book, then the exit code.
-    """
-    record = _load_module(
-        "paper_trading_record",
-        RECORD_PATH,
-    )
-    _note(requested, f"daily update for {requested}: {settings['input']} to {settings['sinks']}")
-    refreshed = _refresh_data(
-        requested,
-        settings,
-        record,
-        arguments.skip_refresh,
-    )
+    """One book's day: its frozen inputs checked, its inputs linked, its run, its record."""
+    freeze_path = PAPER_DIRECTORY / f"Paper_Trading_{number}" / "FREEZE.json"
 
-    if not refreshed:
+    if not freeze_path.is_file():
+        logger.error("Paper_Trading_%s has no FREEZE.json: run promote.py first", number)
 
         return EXIT_FAILED
 
-    checked = check_market_data(requested)
-    books = (arguments.book,) if arguments.book else BOOKS
-    context = {
-        "commit": _git_commit(),
-        "inputs_sha256": _hash_inputs(),
-    }
-    exit_codes = [
-        _run_and_record(
-            book,
-            checked,
-            settings,
-            arguments.dry_run,
-            record,
-            context,
+    freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+    problems = frozen_input_problems(
+        number,
+        freeze,
+    )
+
+    if len(problems) > 0:
+        logger.error(
+            "Paper_Trading_%s: unfrozen-input; the book does not run:\n%s",
+            number,
+            "\n".join(problems),
         )
-        for book in books
+
+        if not dry_run:
+            record.write_record(
+                _stopped_tables(
+                    number,
+                    as_of,
+                    freeze,
+                    problems,
+                ),
+                as_of,
+                sinks,
+                database,
+            )
+
+        return EXIT_FAILED
+
+    linked = link_inputs(number)
+    logger.info(
+        "Paper_Trading_%s: %s raw files linked",
+        number,
+        linked,
+    )
+    answer = run_book(
+        number,
+        as_of,
+        logger,
+    )
+    flags = [
+        *answer["flags"],
+        *(
+            {
+                "kind": "input behind the day",
+                "detail": lag,
+            }
+            for lag in checks["lags"]
+        ),
+        *(
+            {
+                "kind": "library changed",
+                "detail": change,
+            }
+            for change in library_changes(freeze)
+        ),
     ]
-    exit_code = max(exit_codes, default=EXIT_CLEAN)
-    _note(requested, f"done, exit code {exit_code}")
+    status = "flagged" if len(flags) > 0 else "clean"
+    tables = book_tables(
+        number,
+        {**answer, "flags": flags},
+        freeze,
+        as_of,
+        status,
+    )
+    logger.info(
+        "Paper_Trading_%s: %s",
+        number,
+        answer["summary"],
+    )
 
-    return exit_code
+    for flag in flags:
+        logger.warning(
+            "Paper_Trading_%s flag, %s: %s",
+            number,
+            flag["kind"],
+            flag["detail"],
+        )
+
+    if dry_run:
+        logger.info("dry run: no record written")
+    else:
+        restatements = record.write_record(
+            tables,
+            as_of,
+            sinks,
+            database,
+        )
+        status_after = "flagged" if len(restatements) > 0 else status
+        logger.info(
+            "Paper_Trading_%s: record written, %s restatements",
+            number,
+            len(restatements),
+        )
+
+        if status_after == "flagged":
+
+            return EXIT_FLAGGED
+
+    return EXIT_FLAGGED if status == "flagged" else EXIT_CLEAN
 
 
-def _statistic_rows(
-    statistics: dict[str, object],
-    labels: list[str],
-) -> list[dict[str, object]]:
-    """
-    The engine's numeric summary figures, as rows keyed by book, day, window and series.
-    """
-    book, as_of, window, series = labels
+def _day_logger(
+    as_of: "pandas.Timestamp",
+) -> "logging.Logger":
+    """The day's logger: to the screen and to a file of its own in `Paper_Trading/Logs/`."""
+    LOG_DIRECTORY.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    logger = logging.getLogger("daily_update")
+    logger.setLevel(logging.INFO)
+    formatter = logging.Formatter("%(asctime)s %(levelname)s %(message)s")
+    file_handler = logging.FileHandler(
+        LOG_DIRECTORY / f"daily_update_{as_of.date().isoformat()}_{stamp}.log",
+        encoding="utf-8",
+    )
+    screen_handler = logging.StreamHandler(sys.stdout)
 
-    return [
+    for handler in (file_handler, screen_handler):
+        handler.setFormatter(formatter)
+        logger.addHandler(handler)
+
+    return logger
+
+
+def _file_hash(
+    path: "pathlib.Path",
+) -> str:
+    """The SHA-256 of a file, as `promote.py` wrote it into `FREEZE.json`; empty when missing."""
+    if not path.is_file():
+
+        return ""
+
+    digest = hashlib.sha256(path.read_bytes())
+
+    return digest.hexdigest()
+
+
+def _installed_version(
+    library: str,
+) -> str:
+    """A library's installed version, or `missing`."""
+    try:
+
+        return importlib.metadata.version(library)
+    except importlib.metadata.PackageNotFoundError:
+
+        return "missing"
+
+
+def _is_number(
+    value: object,
+) -> bool:
+    """Whether an engine statistic is a number the record can hold, not a date or a label."""
+    try:
+        float(value)
+    except (TypeError, ValueError):
+
+        return False
+
+    return not isinstance(value, (pandas.Timestamp, datetime.date))
+
+
+def _last_rows(
+    path: "pathlib.Path",
+) -> "pandas.DataFrame":
+    """A CSV's header and its last two rows, read from the file's end without reading it whole."""
+    with path.open("rb") as handle:
+        header = handle.readline()
+        handle.seek(0, os.SEEK_END)
+        size = handle.tell()
+        tail_start = max(size - TAIL_BYTES, len(header))
+        handle.seek(tail_start)
+        tail_text = handle.read().decode("utf-8", errors="replace")
+
+    # A seek into the middle of the file lands inside a row, which is dropped; a small file is read
+    # from just after its header, so its first row is whole and kept.
+    tail_lines = tail_text.splitlines()
+    whole_rows = tail_lines if tail_start == len(header) else tail_lines[1:]
+    rows = [
+        line
+        for line in whole_rows
+        if line.strip()
+    ]
+
+    if len(rows) == 0:
+
+        return pandas.DataFrame()
+
+    text = "\n".join([
+        header.decode("utf-8").strip(),
+        *rows[-2:],
+    ])
+
+    return pandas.read_csv(io.StringIO(text))
+
+
+def _link_folder(
+    source: "pathlib.Path",
+    target: "pathlib.Path",
+) -> int:
+    """Hard-link every file under `source` into `target`, emptied first; the count linked."""
+    if target.exists():
+        shutil.rmtree(target)
+
+    shutil.copytree(
+        source,
+        target,
+        copy_function=os.link,
+    )
+    files = [
+        path
+        for path in target.rglob("*")
+        if path.is_file()
+    ]
+
+    return len(files)
+
+
+def _number_or_missing(
+    value: object,
+) -> float:
+    """A value the engine left empty -- the first day's return, say -- as a missing number."""
+    if _is_number(value):
+
+        return float(value)
+
+    return float("nan")
+
+
+def _stopped_tables(
+    number: int,
+    as_of: "pandas.Timestamp",
+    freeze: dict[str, object],
+    problems: list[str],
+) -> "dict[str, pandas.DataFrame]":
+    """The record of a day a book did not run: its run row and an `unfrozen-input` flag each."""
+    book = f"Paper_Trading_{number}"
+    empty = {
+        name: pandas.DataFrame(columns=list(keys))
+        for name, keys in record.KEYS.items()
+    }
+    runs = pandas.DataFrame([{
+        "book": book,
+        "as_of": as_of,
+        "commit": freeze["commit"],
+        "status": "unfrozen-input",
+        "summary": "the book did not run",
+        "manifest": "",
+    }])
+    flags = pandas.DataFrame([
         {
             "book": book,
             "as_of": as_of,
-            "window": window,
-            "series": series,
-            "statistic": statistic,
-            "value": float(value),
+            "kind": "unfrozen-input",
+            "detail": problem,
         }
-        for statistic, value in statistics.items()
-        if isinstance(value, (int, float))
-    ]
+        for problem in problems
+    ])
+
+    return {
+        **empty,
+        "flags": flags,
+        "runs": runs,
+    }
+
+
+def _take_lock(
+    logger: "logging.Logger",
+) -> bool:
+    """
+    Take the lock, or say why not: a lock a killed run left for twelve hours is removed, and the
+    log says so.  The lock file is created only if absent, in one step, so two runs started
+    together cannot both take it.
+    """
+    if LOCK_PATH.exists():
+        age = time.time() - LOCK_PATH.stat().st_mtime
+
+        if age < LOCK_STALE_SECONDS:
+            logger.error("another run holds the lock, %.0f minutes old", age / 60)
+
+            return False
+
+        logger.warning("removed a lock a killed run left %.1f hours ago", age / 3600)
+        LOCK_PATH.unlink()
+
+    try:
+        descriptor = os.open(
+            LOCK_PATH,
+            os.O_CREAT | os.O_EXCL | os.O_WRONLY,
+        )
+    except FileExistsError:
+        logger.error("another run took the lock first")
+
+        return False
+
+    os.write(
+        descriptor,
+        f"{os.getpid()}\n".encode(),
+    )
+    os.close(descriptor)
+
+    return True
 
 
 if __name__ == "__main__":

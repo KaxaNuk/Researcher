@@ -18,7 +18,8 @@ depends on whose desk it is.
 
 ## What graduation means
 
-An experiment is **promoted**, not copied, and only one that graduates.
+An experiment is **promoted**, not copied, and only one its owner signed, below, to put on paper:
+graduating, on probation, or at the owner's discretion.
 `Paper_Trading/Paper_Trading_N/` mirrors the `Experiment_N` it came from, so the lineage of a
 paper-traded book is never in question. The experiment notebook stays where it is, as the record of
 how the rule was chosen.
@@ -69,6 +70,13 @@ figure was also computed.
   **Paper alone never sends it to production.** Otherwise it may be paired with another signal in
   a later experiment, or used at a portfolio manager's discretion — the decision, and its risk, are
   theirs. Never a recommendation.
+- **On paper at the owner's discretion** — every soundness criterion holds, or the one that does
+  not is partial and named; a performance criterion fails or is not evidenced, and the owner puts
+  the book on paper anyway, for reasons written beside the sign-off. It asks for what probation
+  asks — frozen unchanged, the regime prediction, at least 12 months, the review date, the bands
+  and the kill switch, registered before day one — and two things more: **the blocking items**,
+  each row that does not hold, and **the reasons**, the owner's. **Paper alone never sends it to
+  production**, and at the review it is read as a book on probation is.
 - **Not sound** — a soundness criterion fails: no conclusion is drawn; fix it and run again.
 
 The sign-off stays a person's name and date. **Graduation is a decision, not a threshold that trips
@@ -174,9 +182,8 @@ schtasks /Create /SC WEEKLY /D "MON,TUE,WED,THU,FRI" /ST 19:00 /TN "<strategy-na
 On macOS or Linux, add one line with `crontab -e`, in the machine's own time zone. `cron` does not
 read your shell's `PATH`, so give uv by its full path, which `command -v uv` prints.
 
-```bash
-0 19 * * 1-5 cd "<full path of this folder>" && "<full path of uv>" run python Paper_Trading/daily_update.py >> Paper_Trading/Logs/scheduled.log 2>&1
-```
+```bash 0 19 * * 1-5 cd "<full path of this folder>" && "<full path of uv>" run python
+Paper_Trading/daily_update.py >> Paper_Trading/Logs/scheduled.log 2>&1 ```
 
 The run's log is in `Paper_Trading/Logs/`, one file per day. A day whose log does not end in
 `done, exit code` is one to read. The redirect keeps in `scheduled.log` what the run prints outside
@@ -193,22 +200,27 @@ for its first run on 0.67.0, which does not read the older saved check.
 
 ## Before a book's first day
 
-Each graduated book gets a section in *Current status*, written and committed before
+Each book going to paper gets a section in *Current status*, written and committed before
 `daily_update.py` first runs it, and never edited afterwards: a later observation is a new line
 under it, dated. It holds:
 
 - the experiment it mirrors, the variant, the commit and the freeze date;
 - the gate, row by row, both layers, and the sign-off: a person's name and date, in one line,
-  `Signed off by <name> on <YYYY-MM-DD>, as <outcome>`, the outcome *graduating* or *sound and
-  regime-dependent, on paper on probation*: `promote.py` freezes no book without it;
+  `Signed off by <name> on <YYYY-MM-DD>, as <outcome>`, the outcome *graduating*, *sound and
+  regime-dependent, on paper on probation* or *on paper at the owner's discretion*: `promote.py`
+  freezes no book without it. The owner sees the line and its terms before saying yes;
 - **the bands**: for each diagnostic `daily_update.py` reads, the range `FINDINGS_N.md` measured
   over the backtest, which the book's `BANDS` carries too;
 - **the kill switch**: the result that retires the book instead of tuning it;
-- for a book on probation, **the regime prediction** — where it should earn and where it should
-  lag, from its findings — and **the probation**: its length, at least 12 months, its review date
-  and the benchmarks it is read against, its index and its control. `promote.py` looks for each,
-  the bands and the kill switch too, as a bold label in the section;
+- for a book at the owner's discretion, **the blocking items** and **the reasons**, as *The
+  outcomes* says;
+- for a book on probation or at the owner's discretion, **the regime prediction** — where it should
+  earn and where it should lag, from its findings — and **the probation**: its length, at least 12
+  months, its review date and the benchmarks it is read against, its index and its control.
+  `promote.py` looks for each, the bands and the kill switch too, as a bold label in the section;
 - the review dates, and the period it has to be watched before anyone proposes production;
+- **the index's files it starts on**, with their last date: they arrive later than prices, and until
+  a newer one is dropped in, the book holds the last membership they wrote and every day is flagged;
 - what the record cannot show, said before anyone is tempted to read it there.
 
 ## Current status
@@ -218,15 +230,11 @@ arrives when an experiment's `FINDINGS_N.md` reports.
 
 <!-- example: begin -->
 
-**Experiment 1 is falsified as its blueprint words it, and nothing is on paper** (as curated from
-US-Golden-Flow on 2026-11-25). Over 1999-12-31 to 2026-10-30, net, the rule beats its control over
-the window — +0.083 Sharpe and +1.62 points of CAGR at the flat 5 bp row — but on both Sharpe and
-CAGR in only 1 of the 3 sub-periods, 1999–2008, where the blueprint asked for 2. It loses to the
-KN US Equity Core and to `SPY` on Sharpe at both cost rows (0.207 at the flat row against 0.306 and
-0.303): P1 fails, and so does P2 — the rule's selection is negative by sector and nil on the
-residual, and it is above 14 of the 20 random books, not the 16 asked. P3 is not evidenced in this
-version. The reading, row by row, is `Experiments/Experiment_1/FINDINGS_1.md`, *The gate, in two
-layers*. No sign-off has been asked: the outcome is the owner's to sign.
+**Nothing is on paper in this copy.** Two experiments have reported. Experiment 1 is falsified and
+seeks no sign-off ([`FINDINGS_1.md`](../Experiments/Experiment_1/FINDINGS_1.md)). Experiment 2's
+iteration 22 is the final version: **it was signed for paper trading on 2026-12-15, in the owner's
+own repository, and runs there.** Its gate and its terms are below, as a worked example of this
+section. `BOOKS` in `daily_update.py` is empty.
 
 <!-- example: end -->
 
@@ -240,19 +248,116 @@ fixed.
 
 **A frozen book's folder is named for the experiment it mirrors.** The template ships
 `Paper_Trading_1/` as that contract: it becomes Experiment 1's frozen book if Experiment 1
-graduates or goes on probation, a later experiment takes its own number, and until one does, the folder
-holds the contract and nothing else.
+graduates or goes on probation, a later experiment takes its own number, and until one does, the
+folder holds the contract and nothing else.
 
 <!-- example: begin -->
 
-### Paper_Trading_1 — retired on 2026-11-25
+**In this example** the folder is `Paper_Trading_2/`, Experiment 2's book, because Experiment 1 is
+falsified. `paper_trading_2.py` holds iteration 22's rule, copied from the notebook; the frozen
+copies, `FREEZE.json` and the record are not here. What its daily run does beyond the text above: it
+refuses a day the provider has not published, fewer than nine in ten of the listings still trading
+ending on it; and it flags an index file more than seven days behind, and a membership held more
+than 45 days past its last date.
 
-`Paper_Trading_1` was Golden-Flow's Experiment 1, the same rule with no sector cap on the Refinery's
-columns, read as sound and regime-dependent and put on paper on probation on 2026-10-27. It was
-retired on 2026-11-25, on the owner's word, when this example's Experiment 1 was curated from
-US-Golden-Flow, whose rule is falsified: a frozen book has to mirror the experiment it came from.
-Its folder, its `FREEZE.json` and its registered sections — the gate in both layers, the regime
-prediction and the terms of its probation — are kept in the package at the tag `v1.38.0`. Its days
-on paper, 2026-10-27 to 2026-11-25, are too few to read anything from, and none is read here.
+### Experiment 2, iteration 22, read on 2026-12-14
+
+`golden_cross_recent_high`, at \$0.0075 a share, \$0.005 of commission and \$0.0025 for slippage.
+Figures from [`FINDINGS_2.md`](../Experiments/Experiment_2/FINDINGS_2.md).
+
+S rows ask whether the work was done correctly, P rows whether the book earns its place. A *sweep*
+runs the rule again at nearby settings; *random books* are books of the same shape picked by chance.
+
+| # | Criterion | Reading | Evidence |
+| --- | --- | --- | --- |
+| S1 | No survivorship bias | **holds** | the seed keeps 1,148 delisted listings of 2,203; members priced are at least 99.87% of the index's weight (`RESULTS.md`, U1 to U7) |
+| S2 | No look-ahead | **holds, with one day disclosed** | signals read the close before the fill; the blueprint committed alone, `ea9b1a7`, before the code; the last-day sale needs a day of hindsight, and its 42 exits were all acquisitions or mergers |
+| S3 | No overfitting | **in part** | 524 trials published and a control on the same dates. **No sweep, no random books, and three settings chosen after results were seen** |
+| S4 | Costs and capacity stated | **holds** | \$36,774 of commission and slippage, turnover 2.91 a year, capacity \$3.3 million for the worst trade at 1% of its traded value; the slippage charged, \$0.0025 a share, is about 0.4 bp, and impact is not modelled |
+| S5 | Reproducible | **holds** | run three times from emptied folders with the same numbers; then from a clean clone on a new download, on 2026-12-15, every Verify passing and every conclusion the same: 0.3236 of Sharpe where 0.3233 is published (`RESULTS.md`, *Does it reproduce?*) |
+| P1 | Beats the benchmarks and its control | **holds, narrowly** | 0.323 of Sharpe against 0.306, 0.303 and the control's 0.194; with 10 bp of slippage, 0.299, it would not |
+| P2 | Idiosyncratic alpha in both layers | **holds on the attribution's limbs** | selection +244.33, idiosyncratic +208.99, residual selection +26.23; no random books |
+| P3 | Survives perturbation | **not evidenced** | no sweep in this version; the ages priced earlier weaken on both sides of 63 days |
+
+**The outcome these rows reach**: it does not *graduate*, because S3 holds in part and P3 is not
+evidenced. It can go to paper *at the owner's discretion*, with the blocking items and the owner's
+reasons written. That decision, and its risk, are the owner's.
+
+### Paper_Trading_2 — Experiment 2, iteration 22, signed on 2026-12-15
+
+> **Hypothetical:** every figure is a backtest's, one of 524 portfolios tested; past returns do not
+> guarantee future returns. The assistant prepared this section; the decision is the owner's alone.
+
+**The book**: `golden_cross_recent_high`. Its control, `golden_cross_50_200`, runs beside it every
+day. The commit and the freeze date are in the `FREEZE.json` of the owner's repository.
+
+**The outcome sought**: on paper at the owner's discretion.
+
+**The blocking items**:
+
+1. P3 is not evidenced: no sweep with a control at each setting, and 63 days is the best age priced.
+2. S3 holds in part: no random books; the cost row, the 25% cap and the fill at the close were
+   chosen after results were seen; the deflated Sharpe is not computed for 524 trials.
+3. P1 rests on the cost: 10 bp of slippage puts the book under its index.
+4. The lead over the index comes from 2020, 2024 and 2026; at the end of 2019 the book was a third
+   poorer than it.
+
+**The reasons**, given by the owner on 2026-12-15 and written up at their request:
+
+1. **It teaches the Lab well.** It is a very good example of how to use the Investment Lab and the
+   analytics, and that is the main reason to keep it.
+2. **Its logic is easy to explain and transparent.**
+3. **It shows how research improves an idea.** From Experiment 1 to Experiment 2, one signal that is
+   very simple to add makes the drawdowns much smaller.
+4. **Its attribution is easy to understand**, and the improvement from one experiment to the other
+   is clear there too.
+5. **It can be very useful in certain periods.**
+
+**The regime prediction**: the book should earn when rises are broad and led by the most traded
+names, as in 2020 (+90.4% against the index's +22.3%) and 2024 (+59.6% against +24.8%). It should
+lag in the rebound after a crash, as in 2009 (+4.4% against +27.9%), and it can fall more than the
+index in a long fall, as in 2002 (−24.6% against −21.7%) and 2008 (−41.1% against −36.9%). Not a
+forecast of which comes.
+
+**The probation**: 12 months from the freeze date; the review on the first trading day after that
+anniversary; read against the KN US Equity Core and the control.
+
+**The bands**: a day outside one is a flag, never a reason to tune.
+
+| Diagnostic | Band | In the backtest |
+| --- | --- | --- |
+| Names held | 15 to 60 | 8 to 57, median 40; inside the band on 97.6% of the struck dates |
+| Invested share | 97% to 100% | struck at 99.0% |
+| Cash share | at most 5% | 3.71% at most |
+| One-way turnover, last 252 days | at most 6 | 2.91 a year |
+| Largest weight | at most 26.5%: the cap, the band and a point | above it on 3 struck dates, by drift on sale dates: 26.9% on 2001-10-09, 27.2% and 28.2% in December 2008 |
+
+**The kill switch**, the result that retires the book instead of tuning it:
+
+1. A frozen input that changed and cannot be restored from `FREEZE.json`.
+2. A fall since the freeze deeper than the backtest's worst, −59.6%.
+3. Ten struck dates in a row outside the names band. The backtest had nine, from 2008-12-01 to
+   2009-03-26, when few names had a trend: a shorter run is a flag, not a retirement.
+
+**What the record cannot show**: twelve months on paper say whether the book behaves like its
+backtest — holdings, turnover, cash, costs — not whether it has skill; a good month is not evidence.
+The fills are the engine's, at the official close, not a broker's.
+
+**Rehearsed on 2026-12-14**, in a scratch clone frozen with a sign-off that existed only there: the
+frozen book, run for 2026-10-30, gave 10.18% a year, 0.323 of Sharpe and −59.6%, its control 7.14%,
+0.194 and −79.2%, the published figures; 35 names held, every band inside, no flag, the record
+written and the viewer opened. **Rehearsed again on 2026-12-15 for 2026-12-14, a day after the
+window**, in another such clone: prices downloaded to that day, none refused; 28 names, 99.0%
+invested, last struck on 2026-12-01, no flag from the book. The run exits 1, flagged, for one
+reason: the Core's file ends on 2026-11-06, 38 days behind. It was a dry run, so no record was
+written. **Until a newer Core file is supplied, every real run will carry that flag**, from
+2026-12-22 with a second one for a membership held more than 45 days, and the book holds the last
+membership the file gives. The owner chose to start on this file, on 2026-12-15.
+
+**Sign-off.** The owner was shown the sign-off line, what it accepts and that a freeze is final, and
+asked whether to start paper trading or keep only the picture at 2026-10-31. They chose to start, on
+2026-12-15, and the assistant wrote the line on that answer. In this copy it is told, not repeated,
+so that `promote.py` finds no signature here to freeze a book on: the owner signed it on 2026-12-15,
+at their discretion.
 
 <!-- example: end -->

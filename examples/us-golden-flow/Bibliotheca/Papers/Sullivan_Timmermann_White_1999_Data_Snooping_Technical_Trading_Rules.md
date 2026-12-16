@@ -1,7 +1,7 @@
 ---
-source: "not recorded. Add it the next time this source is opened; a wrong link is worse than none."
-citation: "Journal of Finance 54(5), 1647-1691. Cited from the journal reference only; this entry
-has not been link-checked." local_copy: none
+source: https://researchonline.lse.ac.uk/id/eprint/119144
+citation: "Journal of Finance 54(5), 1647-1691. Cited from the journal reference only; this entry has not been link-checked."
+local_copy: none
 read: "2026-09-02; what was read: not recorded"
 ---
 
@@ -15,15 +15,10 @@ in isolation lose much of their significance once the size of the search is acco
 
 ## What it implies for US-Golden-Flow
 
-> Written on 2026-11-23 for this strategy, after `FINDINGS_1.md` reported on version 0.4.0,
-> run of 2026-11-20.
+> Written on 2026-12-14 for the final version, Experiment 2's iteration 22.
 >
-> **Claim 1, the signal, and the case against it.** The 50/200 crossover is in the class of rules
-> this paper deflates.
->
-> US-Golden-Flow's defence is that the pair was taken as the most widely known one and never tuned
-> ([`BLUEPRINT_1.md`](../../Experiments/Experiment_1/BLUEPRINT_1.md), *Thesis*). The sweep is not
-> priced in this version; in the replaced version 0 of 8 settings beat the Core on Sharpe
-> ([`RESULTS.md`](../../RESULTS.md), *What is closed*). The search is counted, 339 books, and the
-> deflated Sharpe is not computed. Until it is, this paper still stands against claim 1, and the
-> experiment's own falsification on the sub-period limb stands beside it.
+> **The case against claim 1.** The 50/200 cross is in the class of rules this paper deflates. The
+> pair was taken as the best known and never tuned; the 63 days of the recent high are the best of
+> the ages priced, and the 25% cap the best of four
+> ([`FINDINGS_2.md`](../../Experiments/Experiment_2/FINDINGS_2.md), *Caveats*). That is the search
+> the paper warns about, and the count of it, 524, is published beside the result.

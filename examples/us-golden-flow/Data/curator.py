@@ -91,6 +91,98 @@ rebuild.
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# Data Curator -- step 3 of 8, block 1 of 3. The only file in this repository that downloads time
+# series from a data provider. `Universe/seed.py` reads the same provider's catalogue of what each
+# security *is* -- its name, its price dates -- from `Universe/Provider_Cache/`; nothing else talks
+# to a provider.
+#
+# Runs after `Universe/seed.py` has written the seed, and before `Universe/universe_marimo.py`,
+# which profiles what this writes. Nothing else has to exist before it except a provider key in
+# `Config/.env`.
+#
+# - Read the identifiers from `Universe/Investable_Universe.csv`, column `main_identifier`.  The
+#   seed is the authority on what exists, so it drives the download.
+# - Build one Data Curator configuration per batch: the date window, those identifiers, and the
+#   output columns -- the provider's `m_*` columns plus the `c_*` columns defined in
+#   `Data/Curator/custom_calculations.py`.  Fix the end date rather than using today, so two people
+#   running a week apart get comparable files.
+# - Take a later end date as an argument, `--end-date`, for the callers that need newer data.  A
+#   refresh refetches each file whole, because a fresh pull rebases every adjusted column from the
+#   present, and remembers the date each file was fetched through, so a run that stops half way
+#   resumes where it stopped.
+# - Point the library's output at `Data/Curator/Time_Series/`. The library's default folder is
+#   `Output/`; here every stage has one home, and this is the Curator's. A caller that must not move
+#   the experiments' files -- the paper book's daily refresh -- names another folder in the
+#   environment variable `CURATOR_OUTPUT_DIRECTORY`, and its record of what was fetched lives beside
+#   that folder, not here.
+# - **Never fetch a delisted listing's history again once its file covers its span.**  A listing the
+#   seed gives a `valid_to` has a history that no longer moves, and its ticker is the one Sharadar
+#   may give to another company: on 2026-11-09 SIX, a member to 2024, came back as four rows of a
+#   listing that took the ticker on 2026-11-04.  Such a file is `final`, and left alone.
+# - **Refuse a download with no row inside the seed's span.** When a delisted listing is fetched and
+#   the file that comes back holds no date between its `valid_from` and its `valid_to`, the answer
+#   is another security's: the earlier file is put back, and the outcome is `recycled ticker`.
+#
+# **Sharadar is the only price provider, by the owner's decision of 2026-10-23,** and the KN US
+# Equity Core is built on it, so every member is asked for under the index's own ticker.  Sharadar
+# keeps delisted securities, which is what lets the window open in 2000 without a survivorship hole.
+# A member it does not price is dropped, and the universe notebook counts the share of the index it
+# held, per date, as the survivorship cost.  Sharadar answers several tickers in one request, so the
+# seed is asked for in batches: fewer requests, inside the provider's rate limit, and a batch it
+# refuses is asked again after a pause.
+#
+# **Every column the Curator serves from Sharadar is downloaded, once**, by the owner's decision of
+# 2026-11-16, so a later experiment reads a fundamental or a dividend without another download:
+# open, high, low, close and volume split-adjusted, the close also unadjusted and
+# dividend-and-split adjusted (no VWAP); dividends and splits; and the quarterly fundamentals --
+# income, balance sheet and cash flow -- point in time, each day carrying the latest filing
+# available on it.  The rule reads only its prices and its two signals.  Widening the tuple changes
+# every file's header and refetches every identifier.
+#
+# **Sharadar rounds every price to three decimals, its adjusted ones included,** and only its
+# unadjusted close is exact.  So the adjustment is rebuilt by the Curator itself, as `c_*`
+# calculations in `Data/Curator/custom_calculations.py`, from the exact close and Sharadar's own
+# dividends and splits, which the Curator reads through their joined column names --
+# `d_ex_dividend_date_dividend_split_adjusted`, `s_split_date_numerator` and
+# `s_split_date_denominator` -- once the dividend and split blocks are mapped to the provider.
+#
+# **The one action the Curator's dividend column does not carry is a spin-off** (GE's GE HealthCare
+# and GE Vernova): `apply_spin_offs` adds Sharadar's `spinoffdividend` values, from its actions bulk
+# file cached in `Data/Curator/Actions/`, to the files that had one.  After that,
+# `check_adjustments` reads every file back and compares the rebuilt series with Sharadar's own
+# wherever its decimals allow, into `Data/Curator/adjustment_checks.csv`; it writes
+# nothing else.
+#
+#     m_close                               exact; the order ticket is written in it
+#     m_*_split_adjusted                    three decimals; the open, the range and the volume
+#     c_close_dividend_and_split_adjusted   the rebuilt total-return close: signals, returns, marks
+#     c_open, c_open_dividend_and_split_adjusted   the day's open, unadjusted and on that basis
+#     c_traded_value                        the day's dollars traded, volume counted twice corrected
+#
+# The open, high and low exist only split-adjusted, at three decimals, so they keep that rounding --
+# an error in either direction, not a bias. The books fill at the close, which is rebuilt.
+#
+# Two more series ride along in the same folder although they are not in the seed: `SPY`, the
+# exchange-traded benchmark the book is reported against beside the index, and `DFF`, the Federal
+# Reserve's effective federal funds rate from FRED, the rate the engine pays on the book's cash, as
+# Interactive Brokers pays on a dollar balance, and the risk-free rate of every Sharpe ratio.  The
+# engine reads everything from one directory, so a series filed anywhere else is one it cannot read.
+# Neither enters the cross-section, because `Data/refinery.py` takes membership from the seed.  The
+# Data Curator will read FRED in a later release; until then `stage_cash_rate` fetches FRED's own
+# published file, which needs no key.
+#
+# An index's daily holdings and returns, and a factor model's returns, are not sold by any price
+# provider: they arrive from the Analytics Factory, and `Data/hand_supplied.py` reads them.
+#
+# It produces `Data/Curator/Time_Series/<identifier>.csv`, `m_*` plus `c_*`, in the schema
+# `Data/time_series.py` keeps, read by the universe notebook, `Data/refinery.py` and the engine;
+# `DFF.csv` and `KN_US_Equity_Core.csv` beside them;
+# `Data/Curator/fetch_outcomes.json`, the last answer the provider gave for each name; and
+# `Data/Curator/adjustment_checks.csv`.
+
 import argparse
 import csv
 import datetime
@@ -322,7 +414,7 @@ OUTPUT_COLUMNS = (
     "c_traded_value",
     "c_volume_dividend_and_split_adjusted",
     # Every signal Experiment 1 reads, per security, so the KaxaNuk app shows them beside the
-    # prices: the rule's cross and score, and their sweep neighbours.
+    # prices: the rule's cross and score, and their neighbours.
     "c_golden_cross_20_100",
     "c_golden_cross_50_200",
     "c_golden_cross_100_300",

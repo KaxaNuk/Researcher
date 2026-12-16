@@ -46,6 +46,57 @@ a member dropped because its two keys differ.
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# The hand-supplied inputs -- step 3 of 8, beside the Curator.  The index a book is reported against
+# and the factor model attribution reads are not sold by any price provider: they arrive as files
+# from the Analytics Factory, and this module is the one place that reads them.
+#
+# Golden Flow reads the **KN US Equity Core** of 2026-11-08, from 1998-12-31 to 2026-11-06, under
+# the KaxaNuk Benchmarks' naming standard, `KN_US_Equity_<Benchmark>_<Content>.csv`, where
+# `<Benchmark>` is `BENCHMARK_NAME` -- `Core`, or a sector such as `Health_Care` -- and the folder's
+# `README.md` says the window and the version it came from:
+#
+#     Benchmarks/KN_US_Equity_Core_Holdings_Daily.csv
+#         m_date, ISO dates; one column per listing, keyed by Sharadar's ticker, its weight in the
+#         index that day
+#     Benchmarks/KN_US_Equity_Core_Returns_Daily.csv
+#         m_date, ISO dates; the index's daily return, net of costs, under the header `return`
+#     Benchmarks/KN_US_Equity_Core_Membership_Daily.csv, Benchmarks/KN_US_Equity_Core_Tickers.csv
+#         the same membership as 0 and 1, and the listings' tickers: staged beside the two, and
+#         checked against them by the universe notebook, never read for a number
+#     Factors/KN_US_Equity_Factor_Model_2026-11-06/KN_US_Equity_Factor_<Name>_Daily.csv
+#         the factor model's delivery of 2026-11-08, one file per factor, in its own folder:
+#         dates down in an unnamed first column, ISO; listings across, keyed like the holdings.
+#         `KN_US_Equity_Factor_Model_Returns_Daily.csv` beside them, the factor returns, is not a
+#         factor and is not read here
+#
+# The Factory's earlier files, read until 0.23.0 -- `index_daily_holdings_1998.csv`,
+# `backtest_returns.csv`, `backtest_components_mask.csv`, `tickers.csv` and the factors as
+# `Factors/<Name>.csv` -- were removed on 2026-11-08; nothing reads them.
+#
+# Four of the factor files are the model's own series rather than factors, and the attribution
+# library knows them by reserved lower-case names: `Market` is `f_market`, and `Idyo_Returns`,
+# `Total_Excess_Returns` and `Total_Factor_Returns` become `f_idyo_returns`,
+# `f_total_excess_returns` and `f_total_factor_returns`.  Every other factor is named by its
+# `<Name>` in lower case.
+#
+# **Two keys, one map.** The Factory keys every listing by Sharadar's ticker -- `BRK.B`, `DD1` for a
+# symbol since recycled -- and so does every price file, since Sharadar serves both; the map is the
+# identity today, and it stays a map so a second provider is one more column, not a rewrite. The
+# seed, `Universe/Investable_Universe.csv`, carries both: `index_identifier`, the Factory's, and
+# `main_identifier`, the price file's. `read_member_holdings` renames the holdings through that map,
+# and every reader of membership -- the universe notebook, the analyzer, the rule, the attribution
+# and the paper book -- goes through it, so a listing whose two keys differ is never silently read
+# as a non-member. `read_listing_keys` gives the map itself, for the factor files.
+#
+# `Data/curator.py` rebuilds the index as a price level from its returns; the universe notebook and
+# each experiment read the holdings for point-in-time membership; and
+# `Experiments/attribution_analysis.py` reads all three.  Each loads this file by path, because
+# `Data/` is a folder rather than a package.  A book frozen for paper trading carries a copy of this
+# file and of the seed, and both resolve their paths from where they sit.
+
 import os
 import pathlib
 
@@ -69,7 +120,6 @@ __all__ = [
     "read_benchmark_holdings",
     "read_benchmark_returns",
     "read_factor_returns",
-    "read_idiosyncratic_returns",
     "read_listing_keys",
     "read_member_holdings",
     "report_missing",
@@ -257,45 +307,6 @@ def read_factor_returns() -> dict[str, "pandas.DataFrame"]:
         factors[name] = values
 
     return factors
-
-
-def read_idiosyncratic_returns() -> "pandas.DataFrame":
-    """
-    Each listing's daily specific return from the factor model, keyed by the price files.
-
-    The specific return is what the model's factors do not explain on that day: the model takes
-    each exposure at the close before and the factor returns from that day's cross-section, so a
-    day's specific return uses nothing after that day's close.  A listing the seed does not map is
-    left out, as `read_member_holdings` leaves it out; a day the model gives no return stays null.
-    """
-    frame = pandas.read_csv(factor_path("Idyo_Returns"))
-    dates = pandas.to_datetime(
-        frame[frame.columns[0]],
-        format=FACTOR_DATE_FORMAT,
-    )
-    returns = frame.drop(columns=[frame.columns[0]])
-    returns.index = pandas.DatetimeIndex(
-        dates,
-        name=LIBRARY_DATE_HEADER,
-    )
-    keys = read_listing_keys()
-    mapped = [
-        listing
-        for listing in returns.columns
-        if listing in keys
-    ]
-    keyed = returns[mapped]
-    keyed.columns = [
-        keys[listing]
-        for listing in mapped
-    ]
-
-    if keyed.columns.has_duplicates:
-        message = "two model listings map to one price file; the seed's map must be one to one"
-
-        raise ValueError(message)
-
-    return keyed.sort_index()
 
 
 def read_listing_keys() -> dict[str, str]:

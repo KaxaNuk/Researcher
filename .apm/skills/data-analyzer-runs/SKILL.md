@@ -14,7 +14,7 @@ description: >
   security master (`universe-point-in-time`), sizing (`portfolio-construction-runs`), the engine
   (`backtest-engine-runs`), or the documents around the stage (`experiment-lifecycle`).
 metadata:
-  version: 0.3.1
+  version: 0.4.0
 ---
 
 # The Data Analyzer — where a feature earns a backtest or is dropped
@@ -68,9 +68,33 @@ are moved into it by hand, then the old file deleted.
 | 2 · What diversification is available | buy-and-hold return, volatility and worst day per security; the correlation matrix, its mean off-diagonal and the extreme pairs | **if everything is one trade, choosing between securities is theatre** — this is the measurement that says how much a selection rule can possibly add |
 | 3 · Are the cross-sectional columns what they claim | that every rank is a percentile **inside a single date**, checked as an identity: a per-date percentile over *n* untied values has mean exactly `(n + 1) / (2n)` | a rank pooled across dates drifts as the universe changes and raises no error; testing against 0.5 fails on every date of a narrow universe and passes on a wide one |
 | 4 · Information coefficient | for each feature and horizon, the cross-sectional **rank** correlation between the feature at *t* and the forward return *t* to *t+h*, **per date, then averaged**; the IC, and the IR as IC over its standard deviation; beside it the share of dates with the expected sign, and the overlap, *h − 1* days, that consecutive windows share; on the whole panel and, separately, on the **eligible pool** the rule selects from | a correlation pooled over dates compares securities that were never observable together; a feature that behaves on the panel and not inside the filtered pool; an IR over overlapping windows read as if every date were an independent observation |
-| 5 · The two questions any signal owes an answer to | **does the signal separate anything** — forward return *and* forward volatility split by the state the rule reads; **if the signal is fitted, what look-ahead is worth** — the same model read causally and smoothed, and the gap | a signal worth trading on volatility alone mistaken for a return signal; a fitted signal whose in-sample fit is the whole edge |
+| 5 · The two questions any signal owes an answer to | **does the signal separate anything** — forward return *and* forward volatility split by the state the rule reads; **if the signal is fitted, what look-ahead is worth** — the same model read causally and smoothed, and the gap; then **the signal stock by stock**, below | a signal worth trading on volatility alone mistaken for a return signal; a fitted signal whose in-sample fit is the whole edge |
 | 6 · Handoff | what each output feeds: the refined panel to `Experiments/`, the IC table to feature selection, the charts to `FINDINGS_N.md` | a measurement living only in a cell output |
 | 7 · Verify | reads back `Data/Analyzer/information_coefficient.csv` and **raises**: a row for every pool and horizon; a finite coefficient, ratio and share of dates with the expected sign on each, the share between 0 and 1; every row averaged over at least one date and over no more dates than have a forward return at its horizon; the eligible pool never counting more dates than the whole panel | a notebook that stopped partway still looks executed; a check that prints *PASS* is one somebody has to read |
+
+### The signal stock by stock
+
+An information coefficient says whether a signal ranks; it does not say what holding a stock only
+while the signal is on would have done to that stock. Take each stock alone: one path owns it every
+counted day, the other only on the days the signal was on at the prior close, cash earning nothing.
+No book, no size, no cost. Report, over every stock and over the pool the book buys from:
+
+- **the share of stocks that earned more** than by always being owned, and **the share whose worst
+  fall was smaller**. These are two answers, and a signal often gives a no and a yes;
+- **the median worst fall** of each path;
+- **a new signal against the one it replaces**: the share of the old one's exits the new one had
+  already made, the median days ahead, and **the exits the old one never followed, with the return
+  after them**, which is what the earlier warning costs.
+
+The worked example's, over 1,843 stocks: the golden cross earned more than holding on 39.8% of them
+and fell less on 80.3%; with the recent high added, 38.7% and 87.4%, the median worst fall going
+from −69.5% to −52.1% and −44.8%. It left a median of 8 days before the cross on 79.7% of the
+cross's exits, and 23.6% of its own exits the cross never followed: those stocks rose a median
+10.4% over the next 63 days. **It protects more than it earns**, and a blueprint written from that
+table predicts a smaller fall first and a higher return only with another source.
+
+A stock enters a period with a year of counted days at least, so a stub is never read as a year, and
+each signal charted this way is a signal looked at: it goes in the count.
 
 ## Rules
 
@@ -83,13 +107,12 @@ are moved into it by hand, then the old file deleted.
 4. **The IC table is a screening tool, not evidence.** An information ratio scales with the square
    root of the number of independent bets, so on a narrow universe read it as directional. A
    feature that fails here does not get a book built on it; one that passes has earned a backtest,
-   not a belief. Orders of magnitude, from the example's measurement of 2026-10-23, over
-   2000-01-03 to 2026-08-14: on the pool its rule selects from, the fifty most traded members, the
-   golden cross as a state reads an IC of +0.0127 at 21 days (IR 0.058), with the expected sign on
-   52.7% of dates, and +0.0259, −0.0027 and +0.0150 in the window's three thirds. The traded-value
-   rank, on the same pool, reads +0.0130 at 252 days over the window, −0.0504 in 2000–2008 and
-   +0.0825 in 2018–2026; across every member it reads −0.0391, with the expected sign on 38.0% of
-   dates. A third of the window can say the opposite of the whole.
+   not a belief. Orders of magnitude, from the example's measurement of 2026-12-14: on the pool
+   its rule selects from, the fifty most traded members, the golden cross as a state reads an IC
+   of +0.0119 at 21 days (ratio 0.055), with a positive sign on 52.4% of dates, and +0.0181 at 63
+   days; with the recent high beside it, +0.0311 at 63 days, positive on 57.3%. The traded-value
+   rank, on the same pool, reads +0.0129 at 252 days, and across every member −0.0408. Inside the
+   pool its sign turns with the period: part of the window can say the opposite of the whole.
 5. **Never choose a parameter on the metric it will be judged by.** A window, a threshold or a
    lookback is chosen on a property of the signal — persistence, coverage, turnover — and the
    sweep is published as a curve, never as its best cell. That rule is the bar's sixth point in

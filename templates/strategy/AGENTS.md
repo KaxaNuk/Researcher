@@ -68,6 +68,27 @@ band back beside it, on two consecutive dates: the held names it leaves as they 
 it lets through, and what stays in cash. The owner's yes, in their words, is the `JOURNAL_N.md`
 entry *the rule read back*, saved before the blueprint. A no means a new draft of *Rules*.
 
+### An experiment iterates until its owner says otherwise
+
+**An experiment is a line of work toward one aim, and it takes as many iterations as its owner
+wants**: a new signal, a band, a window, each the next attempt at the same aim. Only the owner opens
+a new experiment or closes one; the assistant never proposes either because an attempt failed.
+
+**An iteration rewrites the experiment in place**, and keeps the bar while doing it:
+
+- **Before:** the earlier iteration is tagged, `experiment-N-<short-name>`, with its blueprint,
+  notebook and findings as they stood; its figures stay a row of `RESULTS.md`.
+- **The rule read back**, and the owner's yes, as above, in the same `JOURNAL_N.md`, which holds
+  every iteration in order and is never rewritten.
+- **`BLUEPRINT_N.md` rewritten** for the new rule and **committed alone before its code**. It names
+  the iteration it replaces, its tag, and what of the earlier results had been seen: a setting
+  chosen after a result says so.
+- **The notebook edited, not copied**; the earlier outputs deleted, the run started from empty
+  output folders.
+- **`FINDINGS_N.md` rewritten** for the current iteration; the earlier ones are at their tags.
+- **Every book priced is a trial**, the quick looks and the rejected ones included. Keep each
+  one's Sharpe: the deflated figure cannot be computed later without them.
+
 **A document the researcher writes on the owner's go is saved as its own version on that go** — a
 note, `OBJECTIVE.md`, `BLUEPRINT_N.md`, a `JOURNAL_N.md` entry, a line in `Bibliotheca/LOG.md`.
 It takes no `CHANGELOG.md` entry, version bump or ruff gate: the next change-set's entry names it.
@@ -91,14 +112,14 @@ blockquote.
 
 | Document | Who writes it | Changes when |
 | --- | --- | --- |
-| `OBJECTIVE.md` | a person, first | the idea and the claims' wording almost never — a change is a *different* strategy; each claim's evidence and status move as notes arrive (B) and as findings report (H) |
+| `OBJECTIVE.md` | a person, first; its plain-words opening the AI, from `RESULTS.md` | the idea and the claims' wording almost never — a change is a *different* strategy; each claim's evidence and status move as notes arrive (B) and as findings report (H), and the plain words with them |
 | the notes in `Bibliotheca/` | a person, or a researcher made with `init-researcher` from the [KaxaNuk Researcher](https://github.com/KaxaNuk/Researcher), with its `read` skill — one per paper, one per chapter of a book somebody chose, after a plan and a go | a source is read. A later note corrects an earlier one with a callout above the claim, never by smoothing it away |
 | `Bibliotheca/BIBLIOGRAPHY.md` | a person adds the leads; whoever writes a note adds its row | a source is added, or read |
 | `Bibliotheca/LOG.md` | whoever reads a source or audits the folder appends it; the researcher's `read` and `audit` do so themselves | append only. Past entries are never edited |
 | `RESULTS.md` | the AI, from the findings files | a `FINDINGS_N.md` changes |
 | `CHANGELOG.md` | whoever lands a change-set | any change-set lands |
 | `AGENTS.md` | anyone | the process changes |
-| `BLUEPRINT_N.md` | a person, or with the AI | **never, once written.** A hypothesis edited after its test is not a hypothesis |
+| `BLUEPRINT_N.md` | a person, or with the AI | **never, once its iteration runs.** A hypothesis edited after its test is not a hypothesis. A new iteration rewrites it, the earlier one kept at its tag, as *An experiment iterates* says |
 | `JOURNAL_N.md` | the AI, as work proceeds, the thinking before a blueprint included | append only. Earlier entries are corrected by new entries, never edited |
 | `FINDINGS_N.md` | the AI, from the journal | a result changes. It is rewritten, so there is exactly one current answer |
 
@@ -130,7 +151,7 @@ Two standing exceptions, and one that has to be asked for:
   context, and the yardstick every later experiment is also measured against. It is not a null but
   a real strategy with a real return, and it can graduate like any other. **Its rules freeze once
   `FINDINGS_1.md` reports**: a change invalidates every comparison in `RESULTS.md`, so an
-  improvement goes into a new experiment, unless the owner decides to rewrite Experiment 1. A
+  improvement goes into a later experiment, unless the owner decides to rewrite Experiment 1. A
   rewrite is written down as one: a `JOURNAL_1.md` entry, a new `BLUEPRINT_1.md` that names the one
   it replaces, the earlier version kept at a tag and as a row of `RESULTS.md`, and its runs counted
   in the trials.
@@ -168,7 +189,7 @@ Two standing exceptions, and one that has to be asked for:
    only the control says which part did.
 10. **Pre-register what would falsify the experiment.** One condition for the whole experiment, in
     `BLUEPRINT_N.md` before the rule, and the changes that may not rescue it — a holding count, a
-    trigger, a window. A change on that list made after the result is a new experiment, and a trial
+    trigger, a window. A change on that list made after the result is a new iteration, and a trial
     in the count of item 3.
 11. **State the horizon and the overlap.** Forward returns over overlapping windows are not
     independent observations, and neither are the days of two books holding the same names: a
@@ -230,9 +251,8 @@ a job folder it did not write, so the code leaves it these, and nothing else is 
 | The Backtest Engine's results workbook, from a single run | `Experiments/Experiment_N/Backtest/` | imports it as a backtest of its own |
 
 The app keeps its registration in `.kaxanuk/` folders, which the `.gitignore` keeps out of git and
-nothing here edits. Refined files stay Parquet, which the app does not read yet; the rule's own
-per-security signals are therefore also `c_*` columns, as `Data/Curator/custom_calculations.py`
-says.
+nothing here edits. Every file a step writes is CSV, so the app and a spreadsheet open the refined
+ones too.
 
 ---
 
@@ -243,13 +263,19 @@ says.
 | 1 | **Survivorship bias.** A universe built from *today's* members has deleted everything that failed, and the backtest discovers that markets go up | the seed is point-in-time and **retains delisted names**; step 2 quantifies how much of the universe is dead | audit the *last day* of a delisted name. The missing delisting returns are disproportionately the bad ones |
 | 2 | **Look-ahead.** A signal computed from information that did not exist yet always works | every rule is struck on **shifted** data and fills at the next available price; a fitted signal is used in its causal form, and the smoothed form only where it is labelled as not tradable; **a name whose prices stop — a delisting, or a corporate event that leaves a gap — leaves the book by a rule the blueprint states before the run**: sold by the engine at its last price, excluded by name, or sold at t−1 by a re-strike the rule triggers, because the engine refuses a rebalance date on which an open position has no price | remove what that rule leaves: a sale at t−1 needs one day of hindsight, because the day a price series stops is known only the day after, and a last price may be on a venue the account cannot reach |
 | 3 | **Overfitting.** Try enough rules and one looks brilliant. The Sharpe of the best of *N* trials is the maximum of *N* draws | economic reason first, sweeps read as curves, parameters never chosen on the metric they are judged by, **the trial count published beside the winner** | compute the deflated figure. Publishing the count is the minimum, not the answer |
-| 4 | **Costs and capacity.** A backtest with no costs describes a market that does not exist | commission, slippage and the cash's interest priced **inside the engine**, with a second cost row beside the pre-registered one where its model may misread the book's names; integer share counts, a cash reserve, turnover and orders reported, results accepted **net** | model capacity, anywhere. Borrow cost, short rebate and margin are a headline caveat on any long/short book, not a footnote |
+| 4 | **Costs and capacity.** A backtest with no costs describes a market that does not exist | commission, slippage and the cash's interest priced **inside the engine**, its assumption stated beside every result — what a cost a share holds, what it comes to in basis points — with what the book earns under a dearer one; integer share counts, a cash reserve, turnover and orders reported, results accepted **net** | model capacity, anywhere. Borrow cost, short rebate and margin are a headline caveat on any long/short book, not a footnote |
 | 5 | **Dirty data presented as a finding.** An unadjusted split, a stale price, a reused identifier — each produces a plausible number and no error | coverage checked before conclusions; a truncated engine run is caught by the experiment's Verify section, which counts the days the engine valued against the window's trading days, and the variant is excluded **by name**, with its reason; Verify fails a run that is neither read whole nor excluded, and refuses to exclude the rule, its control or the equal-weight arm | catch what nobody thought to check. The instructive case was a run that stopped valuing a book partway and still summarised cleanly over the stub |
 
 **The graduation gate reads these lies first.** Its soundness layer, S1 to S5 in
 `Paper_Trading/BITACORA.md`, asks for the evidence that rows 1 to 4 were handled and that the run
 reproduces from a wiped working copy; a performance figure is read only once every one of them
 holds.
+
+**The gate leaves room for the owner's judgment, written down.** A book whose performance rows do
+not all hold can still go to paper *at the owner's discretion*, so long as the rows that do not
+hold and the owner's reasons are written in its `Paper_Trading/BITACORA.md` section before day one,
+with the same freeze, bands, kill switch and review as a book on probation. A rule the next reader
+cannot question is not a rule; a judgment written down is.
 
 **Every notebook ends in a Verify section, and that is where a strategy's tests live.** A strategy
 has no test suite: it adds a pipeline, and each stage is checked where it produces its output.

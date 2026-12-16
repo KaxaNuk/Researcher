@@ -97,6 +97,52 @@ because a header carries the name a provider gave it rather than the one the loa
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# - Say what is present.  The library needs four inputs: an index's daily holdings and its daily
+#   returns, one or more factor-return files -- all three read through `Data/hand_supplied.py` --
+#   and the book from step 5.  Check for them first and report the gap in a sentence, so a clone
+#   with no licence and no index files pays nothing to find out.
+# - Speak the book's language.  The Factory keys the index and the factor files by its own tickers;
+#   the book, by the symbols its price files are named by.  Every desk file is renamed through the
+#   seed's map before it meets the book, so one security is one name on
+#   both sides, and a listing the seed does not price is left out rather than matched by accident.
+# - Compare against the index this repository can price. A member with no price on a date -- one the
+#   provider does not carry, or a date outside the span its file speaks for -- is dropped from the
+#   index's holdings on that date and the rest renormalised, and the share dropped is reported
+#   beside every table: a member left in at a zero return would hand the book its weight as alpha.
+# - Take the book as a daily series, from `Backtest/`, never from its weight file in `Portfolio/`.
+#   The library rejects a weight file that is not daily once it spans a year, and the rebalance-date
+#   file the engine read is exactly what it refuses.  The book it attributes is the one the engine
+#   held each trading day, drift and cash included; the benchmark's holdings follow the
+#   same rule.
+# - Hand the library its inputs in memory, through its own pipeline, `attribute()`: dates down,
+#   securities across, the date column named `date`, no nulls, and each side's weights summing to
+#   one, the cash the rule leaves uninvested a segment of its own. That is why the shaping lives
+#   here and not in a notebook.
+# - Say what the factor directory has to look like, because every entry in it is read as a factor
+#   file: one CSV per factor, as the KaxaNuk US Equity Factor Models repository writes them -- its
+#   name read from the file name, a date column first with an empty header, and
+#   one column per security after it.  The library reserves four names for the totals, matched
+#   exactly and in lower case, and drops them from the percentage decomposition: `f_market`,
+#   `f_total_factor_returns`, `f_total_excess_returns` and `f_idyo_returns`.  The files arrive
+#   under names of their own -- `KN_US_Equity_Factor_Market_Daily.csv` -- and a total handed over
+#   under its file name would be attributed as an ordinary factor, which is a quiet way to
+#   double-count the market.  So the mapping from file name to the library's name is made once, in
+#   `Data/hand_supplied.py`, and nothing is renamed on disk.
+# - Name the date convention once, so switching to a different index is an edit in
+#   `Data/hand_supplied.py` and no notebook names a file.
+# - Keep the library's numbers, not its pictures.  The notebook writes the tables it reads to
+#   `Attribution/`; the library's own plots are left unshown, so a headless run never waits on a
+#   window.
+#
+# It produces `Attribution/` -- the figures and the two decompositions -- for `FINDINGS_N.md`, and
+# the answer to the gate's criterion P2.
+#
+# It prevents selling factor beta as if it were alpha, and a run that stops at its first file
+# because a header carries the name a provider gave it rather than the one the loader expects.
+
 import concurrent.futures
 import hashlib
 import importlib.util
@@ -168,9 +214,8 @@ RESERVED_FACTOR_NAMES = (
 PRICE_COLUMN = "c_close_dividend_and_split_adjusted"
 # The factor files, read once per process: every book attributed in it reads the same ones.
 FACTOR_CACHE = {}
-# The Curator's files, for the cash proxy and anything else outside the seed.
+# The Curator's files, each cut to the span its symbol speaks for its security.
 CURATOR_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data" / "Curator" / "Time_Series"
-# The refined files, because each is cut to the span its symbol speaks for its security.
 
 
 def attribute_book(
@@ -196,8 +241,10 @@ def attribute_book(
 
     if cache_path is not None and cache_path.is_file():
         cached = pandas.read_pickle(cache_path)
+        # An answer cached before the daily factor series was kept is computed again.
+        daily_in_place = "factor" not in task["layers"] or "factor_daily" in cached
 
-        if _report_in_place(cached, task):
+        if _report_in_place(cached, task) and daily_in_place:
 
             return cached
 
@@ -210,10 +257,12 @@ def attribute_book(
     book = _with_cash(task["book"])
     aligned_benchmark = task["benchmark"].reindex(columns=task["book"].columns)
     benchmark = _with_cash(aligned_benchmark.fillna(0.0))
-    asset_returns = task["asset_returns"].reindex(
-        index=book.index,
-        columns=book.columns,
-    ).fillna(0.0)
+    asset_returns = _lead_row_earning_nothing(
+        task["asset_returns"].reindex(
+            index=book.index,
+            columns=book.columns,
+        ).fillna(0.0),
+    )
     segment_map = {
         **kn_sectors(factors),
         CASH_TICKER: "cash",
@@ -252,6 +301,7 @@ def attribute_book(
         if result.factor_model is not None:
             answer["factor_totals"] = _factor_totals(result.factor_model)
             answer["factor_by_year"] = result.factor_model.by_year.to_pandas()
+            answer["factor_daily"] = _factor_daily(result.factor_model)
 
     if "residual" in layers:
         idiosyncratic = factors["f_idyo_returns"].reindex(
@@ -262,7 +312,7 @@ def attribute_book(
         residual = _attribute(
             book,
             benchmark,
-            idiosyncratic.fillna(0.0),
+            _lead_row_earning_nothing(idiosyncratic.fillna(0.0)),
             factors,
             segment_map,
             True,
@@ -288,7 +338,9 @@ def attribute_books(
     """
     Attribute many books at once, one per worker process, keyed by name.
 
-    A book whose attribution raises comes back with its error rather than stopping the others.
+    A book whose attribution raises comes back with its error rather than stopping the others.  The
+    answers keep the tasks' order, not the order they finish in, so every table is written the same
+    way on every run.
     """
     attributed = {}
 
@@ -309,7 +361,10 @@ def attribute_books(
                     "name": name,
                 }
 
-    return attributed
+    return {
+        str(task["name"]): attributed[str(task["name"])]
+        for task in tasks
+    }
 
 
 def benchmark_coverage(
@@ -319,10 +374,10 @@ def benchmark_coverage(
     """
     The share of the whole index, on each of the book's dates, that this repository can price.
 
-    The rest -- members FMP does not carry, and members on dates outside their file's span -- is
-    what `load_benchmark_weights` drops before it renormalises, and it is reported beside every
-    Brinson-Fachler table: it is the survivorship cost of an FMP-only universe, as attribution
-    sees it.
+    The rest -- members the provider does not carry, and members on dates outside their file's
+    span -- is what `load_benchmark_weights` drops before it renormalises, and it is reported
+    beside every Brinson-Fachler table: it is the survivorship cost of the provider's coverage, as
+    attribution sees it.
     """
     kept = _priced_holdings(
         dates,
@@ -342,11 +397,17 @@ def held_overnight(
     return has moved them, and a weight that already contains a day's move, paired with that day's
     return, credits every book with the cross-section's daily variance -- seven points a year on
     this index.  The library pairs the two tables by date, so the weights are moved one day on:
-    the close of t-1 earns day t.  The first day has no previous close and is dropped.
+    the close of t-1 earns day t.  The first day has no previous close, so it keeps its own weights
+    as a lead row: its returns are zero, because the price window starts there, and the library
+    leaves the first date of its input out of Brinson-Fachler as a first price date with no return.
+    The lead row is that date, so every layer starts on the second day, the engine's first return
+    day; dropping the row instead started the factor model a day late and Brinson-Fachler two
+    (JOURNAL_1, 2026-12-01).
     """
     moved = weights.shift(1)
+    moved.iloc[0] = weights.iloc[0]
 
-    return moved.iloc[1:]
+    return moved
 
 
 def implied_bill(
@@ -550,10 +611,12 @@ def open_dashboard(
     book = _with_cash(task["book"])
     aligned_benchmark = task["benchmark"].reindex(columns=task["book"].columns)
     benchmark = _with_cash(aligned_benchmark.fillna(0.0))
-    asset_returns = task["asset_returns"].reindex(
-        index=book.index,
-        columns=book.columns,
-    ).fillna(0.0)
+    asset_returns = _lead_row_earning_nothing(
+        task["asset_returns"].reindex(
+            index=book.index,
+            columns=book.columns,
+        ).fillna(0.0),
+    )
     segment_map = {
         **kn_sectors(factors),
         CASH_TICKER: "cash",
@@ -658,10 +721,12 @@ def _attribute(
             if name in RESERVED_FACTOR_NAMES:
                 continue
 
-            aligned = frame.reindex(
-                index=book.index,
-                columns=book.columns,
-            ).fillna(0.0)
+            aligned = _lead_row_earning_nothing(
+                frame.reindex(
+                    index=book.index,
+                    columns=book.columns,
+                ).fillna(0.0),
+            )
             factor_returns[name] = entities.factor_returns.FactorReturns(
                 _dated_table(aligned),
                 name,
@@ -775,6 +840,28 @@ def _days_carried(
     return carried.sum()
 
 
+def _factor_daily(
+    factor_model: object,
+) -> "pandas.DataFrame":
+    """
+    The book's daily return over the bill, split into what the factors explain and the residual.
+
+    The library links these days with Carino into the cumulative totals; the daily split is kept so
+    that an error bar can be put on the linked idiosyncratic return, which Carino's factors rebuild
+    from these columns to the last digit (JOURNAL_1, 2026-12-02).
+    """
+    returns = _dated_frame(factor_model.portfolio_returns)["portfolio_returns"]
+    contributions = _dated_frame(factor_model.contributions)
+    factor_returns = contributions.sum(axis=1)
+    idiosyncratic_returns = returns - factor_returns
+
+    return pandas.DataFrame({
+        "portfolio_returns": returns,
+        "factor_returns": factor_returns,
+        "idiosyncratic_returns": idiosyncratic_returns,
+    })
+
+
 def _factor_returns() -> dict[str, "pandas.DataFrame"]:
     """
     The factor files keyed by the book's identifiers, read on the first call in a process.
@@ -820,6 +907,24 @@ def _last_row(
     numbers = frame.select_dtypes("number")
 
     return numbers.iloc[-1]
+
+
+def _lead_row_earning_nothing(
+    returns: "pandas.DataFrame",
+) -> "pandas.DataFrame":
+    """
+    The returns with their first date at zero: the lead row `held_overnight` keeps earns nothing.
+
+    The library leaves the first date of its input out of Brinson-Fachler, and the factor model
+    counts it, so a return on that date would reach one layer and not the other.  Over the window
+    the price series starts there and the return is already zero; a sub-period's first day has a
+    real return, earned by the weights of a close before the sub-period, which its book does not
+    hold: the engine's sub-period book starts fresh on that day.
+    """
+    zeroed = returns.copy()
+    zeroed.iloc[0] = 0.0
+
+    return zeroed
 
 
 def _load_hand_supplied() -> "types.ModuleType":

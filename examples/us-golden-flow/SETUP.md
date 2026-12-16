@@ -19,15 +19,15 @@ of its own — step 1 — and step 5 is skipped: this README is already the stra
   `Data/hand_supplied.py` reads them under the names they were supplied with, from where step 3
   says.
 - **The Backtest Engine and Attribution Analysis licences.** Every performance and attribution
-  figure here came from Backtest Engine 0.67.0 and Attribution Analysis 0.5.0. Without them the
+  figure here came from Backtest Engine 0.68.0 and Attribution Analysis 0.8.0. Without them the
   notebooks still write the portfolios, then report what is missing and skip.
 - **Portfolio Construction is not needed.** It is not installed:
   `Experiments/portfolio_construction.py` sizes the book itself.
 
 | Product | Files | What it holds |
 | --- | --- | --- |
-| KN US Equity Core, of 2026-10-22 | `index_daily_holdings_1998.csv` and `backtest_returns.csv`, with `backtest_components_mask.csv` and `tickers.csv` beside them | the index's daily weights from 1998-12-31, `m_date` first in ISO dates, then one column per listing keyed by Sharadar's ticker; its daily return; and the same membership as 0 and 1 with the listings' tickers, which the universe notebook checks against the two and never reads for a number |
-| KN US Equity Factor Model, its Experiment 1 | one file per factor, `Factors/<Name>.csv` | dates down in an unnamed first column, listings across, keyed like the holdings; momentum skips the latest month; provisional, its owner's review pending |
+| KN US Equity Core, of 2026-11-08 | `KN_US_Equity_Core_Holdings_Daily.csv` and `KN_US_Equity_Core_Returns_Daily.csv`, with `KN_US_Equity_Core_Membership_Daily.csv` and `KN_US_Equity_Core_Tickers.csv` beside them | the index's daily weights, dates down, then one column per listing keyed by Sharadar's ticker; its daily return; and the same membership with the listings' tickers, which the universe notebook checks |
+| KN US Equity Factor Model | one file per factor, `KN_US_Equity_Factor_<Name>_Daily.csv`, in the folder `Data/hand_supplied.py` names | dates down, listings across, keyed like the holdings; provisional, its owner's review pending |
 
 **Without the holdings, nothing past the download runs**: the seed and every later stage read
 membership from them.
@@ -36,6 +36,10 @@ membership from them.
 fetches Sharadar's tickers catalogue into `Universe/Provider_Cache/`, which the universe notebook
 reads for each listing's name and permanent identifier, and writes the seed again from the
 index's holdings and that catalogue. A newer catalogue can move a live listing's last date.
+
+**`Universe/Provider_Renames.csv` is not here.** It records a vendor's permanent identifier. Without
+it the seed builder applies no rename: the one listing whose ticker Sharadar gave away, the index's
+`SIX`, filed now as `SIX1`, is written again under `SIX`.
 
 <!-- example: end -->
 
@@ -180,11 +184,10 @@ The four `PAPER_TRADING_*` lines configure step 7. Once a book is on paper,
 
 <!-- example: begin -->
 
-**In this example one book is on paper, `Paper_Trading_1`**: Experiment 1, sound and
-regime-dependent, on probation from 2026-10-27, which `BOOKS` in `Paper_Trading/daily_update.py`
-names and the `PAPER_TRADING_*` lines configure. In this copy it is a record: its seed keeps
-tickers and dates only and its security master stayed where it was frozen, so the daily run
-stops it; [`Paper_Trading/BITACORA.md`](Paper_Trading/BITACORA.md) registers its terms.
+**In this example no book is on paper**: `BOOKS` in `Paper_Trading/daily_update.py` is empty, so the
+daily run has nothing to run. The book signed on 2026-12-15 is frozen and runs in its owner's own
+repository; [`Paper_Trading/BITACORA.md`](Paper_Trading/BITACORA.md) holds its terms, and
+`Paper_Trading/Paper_Trading_2/paper_trading_2.py` its rule, to read.
 
 <!-- example: end -->
 

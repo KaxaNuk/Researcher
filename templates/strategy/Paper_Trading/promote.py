@@ -2,7 +2,7 @@
 The promotion of an experiment to paper -- step 7 of 8.  Run once, when an experiment graduates --
 every soundness and every performance criterion of the gate in `BITACORA.md` holds, and a person
 has signed it there -- or when a person has signed it there as sound and regime-dependent, on
-probation, its terms registered.  Never again for the same book.
+probation, or at the owner's discretion, its terms registered.  Never again for the same book.
 
 In plain words: freeze the strategy.  Every file the book needs to go from raw prices to a priced
 book is copied byte for byte, from the commit that graduated, into `Paper_Trading/Paper_Trading_N/`
@@ -14,12 +14,13 @@ construction can change the shared modules tomorrow, and the graduated book neve
 What it copies is listed in `FROZEN_FILES`, and it refuses to run on a working tree with changes
 to tracked files: a freeze of code nobody committed is a freeze nobody can reproduce.  It refuses
 too unless the book's section of the committed `BITACORA.md`, headed `### Paper_Trading_N`, holds
-exactly one sign-off line -- a person, a date and one of the two outcomes that put a book on
-paper, graduating or sound and regime-dependent, on paper on probation -- and, for a book on
-probation, the terms it is read against at its review.  It checks that a person signed, never what
-the gate should have said, which is theirs.  The rule itself is not copied here -- it lives in a
-cell of the experiment's marimo notebook -- so `paper_trading_N.py` carries it, written from the
-experiment's cells and committed before the promotion.
+exactly one sign-off line -- a person, a date and one of the three outcomes that put a book on
+paper, graduating, sound and regime-dependent, on paper on probation, or on paper at the owner's
+discretion -- and, for the last two, the terms the book is read against at its review, with the
+blocking items and the reasons where it is the owner's discretion.  It checks that a person
+signed, never what the gate should have said, which is theirs.  The rule itself is not copied here
+-- it lives in a cell of the experiment's marimo notebook -- so `paper_trading_N.py` carries it,
+written from the experiment's cells and committed before the promotion.
 
 Two things cannot be copied, because every book shares them: the raw price files, and the
 calculations the Curator runs while it writes them.  `FREEZE.json` records the hash of those

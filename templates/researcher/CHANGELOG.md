@@ -6,6 +6,16 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 0.36.2 (2026-12-15)
+
+**PATCH** — a change to a tested rule is a new iteration of its experiment, and only the owner says
+when it is a new experiment.
+
+**What to do differently:** say `update` in your home; it brings the line as a diff.
+
+### Changed
+- `AGENTS.md`, *Working in a strategy*: the line on a change to the rules after the blueprint.
+
 ## 0.36.1 (2026-11-25)
 
 **PATCH** — the README names the worked example by its new name, `us-golden-flow`.

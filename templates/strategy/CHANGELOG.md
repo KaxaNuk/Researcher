@@ -41,6 +41,35 @@ for somebody who was not in the room:
 
 ---
 
+## 0.26.0 (2026-12-15)
+
+**MINOR** — an experiment iterates in place, a book can go to paper at its owner's discretion, and
+the documents open with the answer. No result changes.
+
+**What to do differently:** nothing in a new strategy. In one made before, bring
+`Paper_Trading/paper_trading_marimo.py` with `init-strategy`'s script, `--only <path>`; copy the two
+rules by hand from here if you want them.
+
+### Added
+
+- `AGENTS.md`, *An experiment iterates until its owner says otherwise*: the tag, the read-back, the
+  blueprint rewritten and committed alone, and every book priced a trial.
+- `Paper_Trading/BITACORA.md`: the fourth outcome, *on paper at the owner's discretion*, with its
+  blocking items and its reasons, and the last date of the index's files a book starts on.
+- `Paper_Trading/paper_trading_marimo.py`: the page where the owner sees the book.
+
+### Changed
+
+- `OBJECTIVE.md` and `RESULTS.md` open with the answer in plain words; `RESULTS.md` keeps one line
+  per iteration.
+- Every per-security file is a CSV, the refined ones too, so the app and a spreadsheet open them:
+  `AGENTS.md`, `Data/time_series.py` and `Data/refinery.py` say so. A strategy that keeps Parquet
+  keeps working.
+- `BLUEPRINT_1.md` and `FINDINGS_1.md` say what a cost holds and what it comes to in basis points,
+  and what the book earns under a dearer one.
+
+---
+
 ## 0.25.1 (2026-12-10)
 
 **PATCH** — the worked example now sits at `examples/us-golden-flow/` in the package, one folder

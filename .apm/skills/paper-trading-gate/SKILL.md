@@ -5,8 +5,8 @@ description: >
   graduates to paper trading, step 7 — `Paper_Trading/BITACORA.md`, `promote.py`, `daily_update.py`,
   `record.py` and `Paper_Trading_N/paper_trading_N.py`. Use it when the user asks what the
   graduation gate is, how its soundness criteria S1 to S5 and its performance criteria P1 to P3 are
-  evidenced, which of its three outcomes a `FINDINGS_N.md` reaches — graduates, sound and
-  regime-dependent, or not sound — how a graduated book is frozen, what the daily run does and where
+  evidenced, which of its four outcomes a `FINDINGS_N.md` reaches — graduates, sound and
+  regime-dependent, on paper at the owner's discretion, or not sound — how a graduated book is frozen, what the daily run does and where
   it writes, what is registered before day one, why the parameters are frozen, what a promoted
   experiment's folder is named, or what the gate's status section should hold. It covers both
   layers and the usual ways each criterion fails, the outcomes, the freeze, the daily run, and what
@@ -14,7 +14,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`), the documents of an
   experiment (use `experiment-lifecycle`), or step 8, Production, which is outside the repository.
 metadata:
-  version: 0.5.1
+  version: 0.6.0
 ---
 
 # The paper-trading gate — what graduation means, and what has to be true first
@@ -39,7 +39,7 @@ the repository when it is funded.
 - The KaxaNuk Researcher's `challenge` command reaches the gate: it reads `BITACORA.md` only when
   graduation is being claimed, and this skill is how the criteria are read.
 
-## The gate: two layers, three outcomes
+## The gate: two layers, four outcomes
 
 Strong backtest results are necessary and **not sufficient**, and they are read second. The gate
 asks two questions in order: **is the experiment done correctly**, and only then **does it earn
@@ -88,6 +88,14 @@ is no substitute to name, which means there is also no excuse.
   **Paper alone never sends it to production.** Otherwise it may be paired with another signal in
   a later experiment, or used at a portfolio manager's discretion — the decision, and its risk, are
   theirs. Never a recommendation.
+- **On paper at the owner's discretion** — every soundness criterion holds, or the one that does
+  not is partial and named; a performance criterion fails or is not evidenced, and the owner puts
+  the book on paper anyway, for reasons written beside the sign-off. A researcher's judgment has
+  its place as long as the next reader can question it. It asks for what probation asks — frozen
+  unchanged, the regime prediction, at least 12 months, the review date, the bands and the kill
+  switch — and two things more: **the blocking items**, each row that does not hold, and **the
+  reasons**, the owner's. The assistant asks for the reasons, and may write them out clean when
+  asked to; it never supplies one. **Paper alone never sends it to production.**
 - **Not sound** — a soundness criterion fails: no conclusion is drawn; fix it and run again.
 
 The sign-off stays a person's name and date. The assistant never decides a gate.
@@ -101,15 +109,15 @@ book held, what the market did — and never as a forecast of which regime comes
 ## The promotion
 
 An experiment is **promoted, not copied**: one that graduates, or one a person signed off as sound
-and regime-dependent, on probation.
+and regime-dependent, on probation, or at their discretion.
 `Paper_Trading/Paper_Trading_N/` mirrors the `Experiment_N` it came from, so the lineage of a
 paper-traded book is never in question; the experiment's notebook stays where it is, as the record
 of how the rule was chosen. The template ships `Paper_Trading_1/` as the contract of a frozen book,
 named for the experiment it would mirror: it becomes Experiment 1's book if Experiment 1 graduates
 or goes on probation, and a later experiment takes its own number. The worked example's
-Experiment 1 is falsified, so nothing of it is on paper; the book it had on probation from
-2026-10-27, Golden-Flow's, was retired on 2026-11-25 when the example was curated anew, as its
-`BITACORA.md` records.
+Experiment 1 is falsified, so its book is `Paper_Trading_2/`, Experiment 2's: signed on 2026-12-15
+at the owner's discretion, frozen and run in their own repository. The example ships its rule and
+its terms, not the frozen files, as its `BITACORA.md` says.
 
 A strategy's `1.0.0` waits for more than its first graduation: the changelog reserves it for this
 strategy's first book on paper trading, its results reproduced from a clean clone.
@@ -123,17 +131,23 @@ book needs — the refinery and its calculations, the reader of the Analytics Fa
 shared modules the rule calls and the seed — into `Paper_Trading_N/` in the strategy's own layout,
 with the security master from disk. It freezes nothing unless the book's `### Paper_Trading_N`
 section of the committed `BITACORA.md` holds exactly one line `Signed off by <name> on
-<YYYY-MM-DD>, as <outcome>`, the outcome *graduating* or *sound and regime-dependent, on paper on
-probation*, and, on probation, the regime prediction, the probation, the bands and the kill switch,
-each a bold label there: it checks that a person signed, never what the gate should have said. It
-writes `FREEZE.json`: the commit, the freeze date, the hash of every file, the library versions,
-the sign-off, and the hash of what it cannot copy, the Curator's calculations. The security master
-is the provider's data, so `.gitignore` keeps the book's copy out of git: it stays on the machine
-that froze the book, backed up with the record, and is brought across by hand to any other machine
-that runs it. Every module resolves its paths from its own folder, so the copies read and write
-inside the book's folder: an experiment under construction can change the shared modules and the
-book never moves. A frozen book is never frozen again; a new freeze is a new book, with its own
-number.
+<YYYY-MM-DD>, as <outcome>`, the outcome *graduating*, *sound and regime-dependent, on paper on
+probation* or *on paper at the owner's discretion*, and, for the last two, the regime prediction,
+the probation, the bands and the kill switch, with the blocking items and the reasons at the
+owner's discretion, each a bold label there: it checks that a person signed, never what the gate
+should have said. It writes `FREEZE.json`: the commit, the freeze date, the hash of every file, the
+library versions, the sign-off, and the hash of what it cannot copy, the Curator's calculations.
+The security master is the provider's data, so `.gitignore` keeps the book's copy out of git: it
+stays on the machine that froze the book, backed up with the record, and is brought across by hand
+to any other machine that runs it. Every module resolves its paths from its own folder, so the
+copies read and write inside the book's folder: an experiment under construction can change the
+shared modules and the book never moves. A frozen book is never frozen again; a new freeze is a new
+book, with its own number.
+
+**The sign-off is the owner's act, and it is asked for plainly.** Show them the exact line, what it
+accepts — the months, the kill switch, the rows that do not hold — and that a freeze is final, then
+wait. When they say yes in chat and ask for the line to be written, write it with their words quoted
+above it, and tell them it was. A general *go ahead* given before they saw the line is not one.
 
 **The days after the window are the first any code reads**, so the book is tried once before the
 real freeze — frozen in a scratch clone, never committed, and run with `--dry-run` for a day past
@@ -167,6 +181,16 @@ and a book that must move to a new build is frozen again as a new book, with its
 ends before the day, or a bad bar on a day between two runs — an unadjusted corporate action, say —
 passes unflagged, and the book reads it. And a book flagged every day, by a hand-supplied file
 behind the day, hides a new flag among the old ones: read the flags, not only the exit code.
+
+**The index's files arrive later than prices, and a book may start without the newest.** The rule
+then holds the last membership they wrote, and every day is flagged until a newer file comes. That
+is the owner's call, written in the book's section before day one: which file it starts on, its last
+date, and what is refreshed when the next one arrives.
+
+**Where the owner sees the book.** Tell them without being asked: the newest day's holdings and
+weights in `Paper_Trading/Record/books.csv`, the same beside the performance and the flags in
+`uv run marimo run Paper_Trading/paper_trading_marimo.py`. With a monthly rule the names on any day
+are the last rebalance's, drifted; say the date they were struck.
 
 The record has six tables — runs, books, performance, statistics, diagnostics, flags — keyed so a
 second run of a day replaces that day's rows. A past value the engine now prices differently is a
@@ -207,6 +231,7 @@ section, not the passing ones.**
   the named periods where it earned and where it failed, and the condition that tells them apart.
   The sign-off row reads the owner's name and date when they put it on paper on probation, with
   the probation's terms; else *not sought*.
+- **At the owner's discretion:** each row that does not hold, the owner's reasons, and the terms.
 - **Not sound:** the S row that fails, and what will be fixed before the next run. No P row is
   read.
 
@@ -217,9 +242,10 @@ to follow for the second outcome.
 
 - **Decide a gate.** The assistant lays both layers out, each row evidenced or not, names the
   outcome the rows reach and stops; the reading and the sign-off are a person's.
-- **Recommend a sound, regime-dependent book** — for probation, for a portfolio, or for a period it
-  might earn in. Probation is the owner's decision; pairing it with another signal is a later
-  experiment's blueprint; using it at discretion is a portfolio manager's decision and risk.
+- **Recommend a sound, regime-dependent book, or one at the owner's discretion** — for probation,
+  for a portfolio, or for a period it might earn in. Probation is the owner's decision; pairing it
+  with another signal is a later experiment's blueprint; using it at discretion is a portfolio
+  manager's decision and risk.
 - **Move a book on probation toward production.** Paper alone never does: at its review the owner
   decides to continue, stop, or start a new experiment.
 - **Compute a performance number**, a deflated Sharpe included. Every figure is quoted from
@@ -238,12 +264,11 @@ to follow for the second outcome.
 
 - `Paper_Trading/BITACORA.md` in the worked example, `examples/us-golden-flow/` in the
   KaxaNuk Researcher package — the gate read once, both layers, every row evidenced from
-  `FINDINGS_1.md`: Experiment 1 is falsified, P1 and P2 fail at both cost rows and P3 is not
-  evidenced, and no sign-off is asked. Its section `### Paper_Trading_1 — retired on 2026-11-25`
-  records how a book on probation leaves paper when its experiment is replaced; the book on
-  probation it retired, with its regime prediction, bands and kill switch, is the model of one
-  and stays in the package at the tag `v1.38.0`. Its `promote.py`, `daily_update.py`, whose
-  `BOOKS` is empty, and `record.py` are the working step-7 scripts. The template's
+  `FINDINGS_2.md`: S3 holds in part and P3 is not evidenced, so the book does not graduate, and its
+  owner put it on paper *at the owner's discretion*, the blocking items and the reasons written,
+  with its regime prediction, bands, kill switch and review: the model of such a section. Its
+  `promote.py`, `daily_update.py`, whose `BOOKS` is empty, and `record.py` are the working step-7
+  scripts. The template's
   copies are the same files with the example's lines removed.
 - The strategy's `AGENTS.md`, *Research integrity — the five ways a backtest lies* and *What
   attribution must report*, which S1 to S4 and P2 rest on.

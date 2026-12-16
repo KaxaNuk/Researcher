@@ -123,28 +123,27 @@ them**. This is the part of the bibliography that should argue with you.
 
 <!-- example: begin -->
 
-Each paper has *What it says* and *What it implies for US-Golden-Flow*, written for this strategy.
-The example carries public papers only, and no PDF. The claim each note serves is its row below.
+**Every note here is of a paper whose text is public**, the owner's rule of 2026-12-14: three notes
+with no public text were removed (`LOG.md`). *What it says* was carried from the worked
+example the KaxaNuk Researcher ships, on 2026-11-23; *What it implies for US-Golden-Flow* was
+written again on 2026-12-14, for the final version. No PDF is kept for any of them.
 
 | Claim | Source | What it bears on |
 | --- | --- | --- |
 | 1 | [Faber (2007, updated 2013) — *A Quantitative Approach to Tactical Asset Allocation*](Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md) | **for**: a simple moving-average filter as a drawdown control, with an "else cash" leg |
 | 1 | [Hurst, Ooi & Pedersen (2017) — *A Century of Evidence on Trend-Following Investing*](Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md) | **for**: trend is not one sample's artefact; its books are sized by volatility, not by traded value |
 | 1 | [Moskowitz, Ooi & Pedersen (2012) — *Time Series Momentum*](Papers/Moskowitz_Ooi_Pedersen_2012_Time_Series_Momentum.md) | **for**: the family the golden cross belongs to — absolute, not relative |
-| 1 | [Jegadeesh & Titman (1993) — *Returns to Buying Winners and Selling Losers*](Papers/Jegadeesh_Titman_1993_Returns_To_Buying_Winners_And_Selling_Losers.md) | **the contrast**: momentum that is relative and long/short, which US-Golden-Flow does not run |
 | 1 | [Sullivan, Timmermann & White (1999) — *Data-Snooping, Technical Trading Rule Performance, and the Bootstrap*](Papers/Sullivan_Timmermann_White_1999_Data_Snooping_Technical_Trading_Rules.md) | **against**: moving-average crossovers are in the class of rules this paper deflates |
 | 1 | [Han, Zhou & Zhu (2016) — *Taming Momentum Crashes: A Simple Stop-Loss Strategy*](Papers/Han_Zhou_Zhu_2016_Taming_Momentum_Crashes.md) | **against**: the cross is the slowest possible stop |
 | 1 | [Kaminski & Lo (2014) — *When Do Stop-Loss Rules Stop Losses?*](Papers/Kaminski_Lo_2014_When_Do_Stop_Loss_Rules_Stop_Losses.md) | **against**: a stop whipsaws where prices mean-revert |
 | 1 | [Daniel & Moskowitz (2016) — *Momentum Crashes*](Papers/Daniel_Moskowitz_2016_Momentum_Crashes.md) | **against**: after a panic the beaten-down names rip upward, and a trend filter has left them; a key risk of `BLUEPRINT_1.md` |
 | 2 | [Amihud (2002) — *Illiquidity and Stock Returns*](Papers/Amihud_2002_Illiquidity_And_Stock_Returns.md) | **against**: the least traded names earn more |
-| 2 | [Datar, Naik & Radcliffe (1998) — *Liquidity and Stock Returns*](Papers/Datar_Naik_Radcliffe_1998_Liquidity_And_Stock_Returns.md) | **against**: the closest published analogue to ranking by traded value, pointing the other way |
 | 2 | [Ibbotson, Chen, Kim & Hu (2013) — *Liquidity as an Investment Style*](Papers/Ibbotson_Chen_Kim_Hu_2013_Liquidity_As_An_Investment_Style.md) | **against**: the strongest published case |
 | 3 | [Asness, Moskowitz & Pedersen (2013) — *Value and Momentum Everywhere*](Papers/Asness_Moskowitz_Pedersen_2013_Value_And_Momentum_Everywhere.md) | **for**: value and momentum move against each other, so a trend filter screens out value traps |
 
-Four more were read for an earlier form of Golden-Flow's idea and are leads here, with no note:
-Novy-Marx (2012) — *Is Momentum Really Momentum?*; Barroso & Santa-Clara (2015) — *Momentum Has Its
-Moments*; George & Hwang (2004) — *The 52-Week High and Momentum Investing*; and Moreira & Muir
-(2017), Part 3's lead.
+**A lead, the closest published work to the rule's own ingredient**: George & Hwang (2004), *The
+52-Week High and Momentum Investing*. The rule asks that the yearly high be recent; no note here
+supports that, and nothing is claimed on it.
 
 <!-- example: end -->
 
@@ -161,7 +160,6 @@ idiosyncrasy, a futures book one on roll.*
 
 <!-- example: begin -->
 
-| [Brown, Goetzmann, Ibbotson & Ross (1992) — *Survivorship Bias in Performance Studies*](Papers/Brown_Goetzmann_Ibbotson_Ross_1992_Survivorship_Bias_In_Performance_Studies.md) | why the seed must retain delisted names |
 | [Shumway (1997) — *The Delisting Bias in CRSP Data*](Papers/Shumway_1997_The_Delisting_Bias_In_CRSP_Data.md) | why the last day of a delisted name is an open gap here |
 
 <!-- example: end -->
@@ -191,6 +189,7 @@ idiosyncrasy, a futures book one on roll.*
 <!-- example: begin -->
 
 | [Novy-Marx & Velikov (2016) — *A Taxonomy of Anomalies and Their Trading Costs*](Papers/NovyMarx_Velikov_2016_A_Taxonomy_Of_Anomalies_And_Their_Trading_Costs.md) | why results are accepted net only |
+| Corwin & Schultz (2012) — *A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices* | the spread estimator behind a cost row earlier versions used; it charged about 34 bp per dollar traded on these books. *No note yet.* |
 
 <!-- example: end -->
 
@@ -213,7 +212,6 @@ These are not optional reading: each matches something the process does, or admi
 
 <!-- example: begin -->
 
-| [Brown, Goetzmann, Ibbotson & Ross (1992)](Papers/Brown_Goetzmann_Ibbotson_Ross_1992_Survivorship_Bias_In_Performance_Studies.md) | the point-in-time universe retains delisted names |
 | [Shumway (1997)](Papers/Shumway_1997_The_Delisting_Bias_In_CRSP_Data.md) | **a gap, not a control.** The final day of a delisted name is unaudited |
 | [Sullivan, Timmermann & White (1999) — *Data-Snooping, Technical Trading Rule Performance, and the Bootstrap*](Papers/Sullivan_Timmermann_White_1999_Data_Snooping_Technical_Trading_Rules.md) | any rule that was searched for rather than stated first — and the finding that the search is run by the whole investment community, not by one researcher. Its note is also linked from its Part 1 row |
 | [Harvey, Liu & Zhu (2016) — *… and the Cross-Section of Expected Returns*](Papers/Harvey_Liu_Zhu_2016_And_The_Cross_Section_Of_Expected_Returns.md) | the information-coefficient table screens, it does not prove; publish the trial count |

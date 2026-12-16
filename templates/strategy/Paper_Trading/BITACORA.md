@@ -18,7 +18,8 @@ depends on whose desk it is.
 
 ## What graduation means
 
-An experiment is **promoted**, not copied, and only one that graduates.
+An experiment is **promoted**, not copied, and only one its owner signed, below, to put on paper:
+graduating, on probation, or at the owner's discretion.
 `Paper_Trading/Paper_Trading_N/` mirrors the `Experiment_N` it came from, so the lineage of a
 paper-traded book is never in question. The experiment notebook stays where it is, as the record of
 how the rule was chosen.
@@ -69,6 +70,13 @@ figure was also computed.
   **Paper alone never sends it to production.** Otherwise it may be paired with another signal in
   a later experiment, or used at a portfolio manager's discretion — the decision, and its risk, are
   theirs. Never a recommendation.
+- **On paper at the owner's discretion** — every soundness criterion holds, or the one that does
+  not is partial and named; a performance criterion fails or is not evidenced, and the owner puts
+  the book on paper anyway, for reasons written beside the sign-off. It asks for what probation
+  asks — frozen unchanged, the regime prediction, at least 12 months, the review date, the bands
+  and the kill switch, registered before day one — and two things more: **the blocking items**,
+  each row that does not hold, and **the reasons**, the owner's. **Paper alone never sends it to
+  production**, and at the review it is read as a book on probation is.
 - **Not sound** — a soundness criterion fails: no conclusion is drawn; fix it and run again.
 
 The sign-off stays a person's name and date. **Graduation is a decision, not a threshold that trips
@@ -174,9 +182,8 @@ schtasks /Create /SC WEEKLY /D "MON,TUE,WED,THU,FRI" /ST 19:00 /TN "<strategy-na
 On macOS or Linux, add one line with `crontab -e`, in the machine's own time zone. `cron` does not
 read your shell's `PATH`, so give uv by its full path, which `command -v uv` prints.
 
-```bash
-0 19 * * 1-5 cd "<full path of this folder>" && "<full path of uv>" run python Paper_Trading/daily_update.py >> Paper_Trading/Logs/scheduled.log 2>&1
-```
+```bash 0 19 * * 1-5 cd "<full path of this folder>" && "<full path of uv>" run python
+Paper_Trading/daily_update.py >> Paper_Trading/Logs/scheduled.log 2>&1 ```
 
 The run's log is in `Paper_Trading/Logs/`, one file per day. A day whose log does not end in
 `done, exit code` is one to read. The redirect keeps in `scheduled.log` what the run prints outside
@@ -193,22 +200,27 @@ for its first run on 0.67.0, which does not read the older saved check.
 
 ## Before a book's first day
 
-Each graduated book gets a section in *Current status*, written and committed before
+Each book going to paper gets a section in *Current status*, written and committed before
 `daily_update.py` first runs it, and never edited afterwards: a later observation is a new line
 under it, dated. It holds:
 
 - the experiment it mirrors, the variant, the commit and the freeze date;
 - the gate, row by row, both layers, and the sign-off: a person's name and date, in one line,
-  `Signed off by <name> on <YYYY-MM-DD>, as <outcome>`, the outcome *graduating* or *sound and
-  regime-dependent, on paper on probation*: `promote.py` freezes no book without it;
+  `Signed off by <name> on <YYYY-MM-DD>, as <outcome>`, the outcome *graduating*, *sound and
+  regime-dependent, on paper on probation* or *on paper at the owner's discretion*: `promote.py`
+  freezes no book without it. The owner sees the line and its terms before saying yes;
 - **the bands**: for each diagnostic `daily_update.py` reads, the range `FINDINGS_N.md` measured
   over the backtest, which the book's `BANDS` carries too;
 - **the kill switch**: the result that retires the book instead of tuning it;
-- for a book on probation, **the regime prediction** — where it should earn and where it should
-  lag, from its findings — and **the probation**: its length, at least 12 months, its review date
-  and the benchmarks it is read against, its index and its control. `promote.py` looks for each,
-  the bands and the kill switch too, as a bold label in the section;
+- for a book at the owner's discretion, **the blocking items** and **the reasons**, as *The
+  outcomes* says;
+- for a book on probation or at the owner's discretion, **the regime prediction** — where it should
+  earn and where it should lag, from its findings — and **the probation**: its length, at least 12
+  months, its review date and the benchmarks it is read against, its index and its control.
+  `promote.py` looks for each, the bands and the kill switch too, as a bold label in the section;
 - the review dates, and the period it has to be watched before anyone proposes production;
+- **the index's files it starts on**, with their last date: they arrive later than prices, and until
+  a newer one is dropped in, the book holds the last membership they wrote and every day is flagged;
 - what the record cannot show, said before anyone is tempted to read it there.
 
 ## Current status
@@ -226,5 +238,5 @@ fixed.
 
 **A frozen book's folder is named for the experiment it mirrors.** The template ships
 `Paper_Trading_1/` as that contract: it becomes Experiment 1's frozen book if Experiment 1
-graduates or goes on probation, a later experiment takes its own number, and until one does, the folder
-holds the contract and nothing else.
+graduates or goes on probation, a later experiment takes its own number, and until one does, the
+folder holds the contract and nothing else.

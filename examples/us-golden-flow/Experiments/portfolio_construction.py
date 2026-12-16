@@ -53,43 +53,44 @@ as a signal difference because each notebook invented its own sizing.
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# Portfolio construction -- step 4 of 8, the second shared module.  Turns the set of securities a
+# rule calls eligible into the weights a book holds, and the weights a book holds into the book it
+# actually strikes.
+#
+# - The sizing.  `bounded_book` cuts the score once, to the close before each date, and sizes every
+#   date with a weigher: `bounded_by_score`, each name in proportion to its score inside a cap and a
+#   floor that set how many names are held, or `bounded_by_score_and_sector`, the same with no
+#   sector above its cap.  A weigher never sees a date, only a score already cut off, so it cannot
+#   reach into the future even by accident.  This strategy sizes by average daily traded value, a
+#   feature rather than a statistic of the returns, which is why the score exists.
+# - The striking.  `banded_book` leaves a held name whose target barely moved as it drifted -- a
+#   weight that has not moved is not a reason to pay commission, nor an order anyone wants to place
+#   by hand -- and, between rebalances, puts back to work what a name whose prices stop leaves:
+#   two days after its last price, as the engine sold it, or on its last priced day, sold there.
+# - The dates.  The first trading day of each month; the last priced days a book sells on; and the
+#   tradable mask that keeps a name whose prices stop tomorrow out of today's book.
+#
+# It produces the `REBALANCE_DATES x securities` target weights the rule cell hands to the
+# diagnostics, and the struck book written to the weight file.
+
 import collections.abc
-import functools
-import importlib.util
-import pathlib
 
 import numpy
 import pandas
-import pyarrow
 
 __all__ = [
-    "LIBRARY_INSTALLED",
     "banded_book",
     "bounded_book",
     "bounded_by_score",
     "bounded_by_score_and_sector",
-    "bounded_by_score_and_sector_with_library",
-    "bounded_by_score_with_library",
-    "build_weights",
-    "delisting_top_up_dates",
     "exit_before_price_stops",
     "first_trading_days_of_month",
-    "lag_eligibility",
-    "rebalance_dates_on_change",
-    "select_rebalance_dates",
-    "weigh",
+    "last_day_sale_dates",
 ]
 
-# KaxaNuk's own library, installed by hand rather than by `uv sync`.  Equal weight needs nothing,
-# so the module stays usable without it and says so instead of failing on import.
-LIBRARY_INSTALLED = importlib.util.find_spec("kaxanuk.portfolio_construction") is not None
-# The repository's keys, read into the environment by name before the library's first call.
-ENVIRONMENT_PATH = pathlib.Path(__file__).parent.parent / "Config" / ".env"
-# How many times the library's name cap and group cap are applied in turn before the book is read;
-# each pass moves what the other freed, and a few settle any book this rule holds.
-LIBRARY_CAP_PASSES = 50
-# The dimension the library's classification names the sector under.
-SECTOR_DIMENSION = "sector"
 # The sector of a name the sector map does not carry: a group of its own, capped like the rest.
 UNCLASSIFIED_SECTOR = "unclassified"
 
@@ -106,6 +107,7 @@ def banded_book(
     invested: float = 1.0,
     top_up_dates: "pandas.DatetimeIndex | None" = None,
     top_up_scores: "pandas.DataFrame | None" = None,
+    sell_on_last_day: bool = False,
 ) -> "pandas.DataFrame":
     """
     The book actually struck on each rebalance date: the target, except where a trade is too small.
@@ -116,6 +118,12 @@ def banded_book(
     left under `maximum_weight` and each sector under `sector_maximum`.  Every other held name is
     written as it drifted to the fill, so nothing is sold and nothing new is bought.  A name with no
     price that day is valued at its last fill price, the cash the engine sold it for.
+
+    With `sell_on_last_day`, a held name is sold on its last priced day instead -- the last day its
+    fill price exists before the prices' end -- at that day's fill, and its weight poured the same
+    way: the top-up dates are then `last_day_sale_dates`.  A target that holds a name on its last
+    priced day is refused, because the book would buy what it sells: the rule leaves the name out
+    of that day's eligibility with `exit_before_price_stops`.
 
     A name held since the last rebalance and still in the target keeps the weight it drifted to
     when its target differs from that weight by no more than `band`; every other name -- an entry,
@@ -139,6 +147,27 @@ def banded_book(
     all_dates = targets.index.union(extra_dates)
     dates = list(all_dates.sort_values())
     carried_prices = fill_prices.ffill()
+    priced = fill_prices.notna()
+    leaving = (
+        priced & ~exit_before_price_stops(priced)
+        if sell_on_last_day
+        else pandas.DataFrame(
+            False,
+            index=fill_prices.index,
+            columns=fill_prices.columns,
+        )
+    )
+    held_while_leaving = (targets > 0) & leaving.reindex(
+        index=targets.index,
+        columns=targets.columns,
+        fill_value=False,
+    )
+
+    if held_while_leaving.to_numpy().any():
+        message = "a target holds a name on its last priced day; leave it out first"
+
+        raise ValueError(message)
+
     sector_of = _sector_labels(
         targets.columns,
         sectors or {},
@@ -159,7 +188,7 @@ def banded_book(
                 previous_weights,
                 carried_prices.loc[previous_date],
                 carried_prices.loc[date],
-                fill_prices.loc[date].notna(),
+                priced.loc[date] & ~leaving.loc[date],
                 None if top_up_scores is None else top_up_scores.loc[date],
                 maximum_weight,
                 sector_of,
@@ -212,8 +241,7 @@ def bounded_book(
     is moved one row down its own calendar, which is the panel's trading calendar -- so no notebook
     writes a `.shift(1)` of its own.  Each date is then sized by `bounded_by_score`.  The book on
     every date, not only on rebalance dates, is what lets a rule re-strike exactly when the held set
-    changes.  `weigher` sizes each date, `bounded_by_score` when none is named;
-    `bounded_by_score_with_library` builds the same book with the Portfolio Construction library.
+    changes.  `weigher` sizes each date, `bounded_by_score` when none is named.
     """
     sizing = bounded_by_score if weigher is None else weigher
     scores_before = scores.shift(1)
@@ -344,174 +372,6 @@ def bounded_by_score_and_sector(
     )
 
 
-def bounded_by_score_and_sector_with_library(
-    score: "pandas.Series",
-    maximum_weight: float,
-    minimum_weight: float,
-    sectors: "collections.abc.Mapping[str, str]",
-    sector_maximum: float,
-) -> "pandas.Series":
-    """
-    The names `bounded_by_score_and_sector` holds, sized by the Portfolio Construction library.
-
-    The library's `feature_weighting`, proportional to the score, then `Weights.cap` and
-    `Weights.cap_groups` in turn until neither moves a weight.  The library has no floor that picks
-    names, so the names are the notebook's; what is checked is the sizing.  The library places
-    every dollar or refuses, so a book whose caps cannot hold it all -- too few names outside a
-    capped sector -- keeps the notebook's own weights, which leave the rest in cash.  A date on
-    which the two disagree is a finding.
-    """
-    notebook_book = bounded_by_score_and_sector(
-        score,
-        maximum_weight,
-        minimum_weight,
-        sectors,
-        sector_maximum,
-    )
-    labels = _sector_labels(
-        notebook_book.index,
-        sectors,
-    )
-
-    return _library_capped_by_name_and_sector(
-        score.reindex(notebook_book.index),
-        labels,
-        maximum_weight,
-        sector_maximum,
-    )
-
-
-def bounded_by_score_with_library(
-    score: "pandas.Series",
-    maximum_weight: float,
-    minimum_weight: float,
-) -> "pandas.Series":
-    """
-    `bounded_by_score`, with each count sized by the KaxaNuk Portfolio Construction library.
-
-    The walk is the same -- names in order of score, ties by name, the count growing while the
-    smallest weight stays at or above `minimum_weight` -- because the library has no floor that sets
-    a count.  What the library does is the sizing: its `feature_weighting` method, proportional to
-    the score, then `Weights.cap`, which spreads what the cap frees over the other names until none
-    is above it.  With too few names for the cap to place every dollar, the cap cannot hold and the
-    library refuses it, so each name takes the cap and the rest is left uninvested, as the
-    blueprint says.  It exists to check that the library builds this book: a date on which the two
-    weighers disagree is a finding.
-    """
-    usable = score[score > 0].dropna()
-    by_name = usable.sort_index()
-    ordered = by_name.sort_values(
-        ascending=False,
-        kind="mergesort",
-    )
-    counts = range(1, len(ordered) + 1)
-    first_failing = next(
-        (
-            count
-            for count in counts
-            if _library_capped_proportional(ordered.iloc[:count], maximum_weight).min()
-            < minimum_weight
-        ),
-        None,
-    )
-    held_count = len(ordered) if first_failing is None else first_failing - 1
-    weights = _library_capped_proportional(
-        ordered.iloc[:held_count],
-        maximum_weight,
-    )
-
-    return weights
-
-
-def build_weights(
-    eligibility: "pandas.DataFrame",
-    returns: "pandas.DataFrame",
-    rebalance_dates: "pandas.DatetimeIndex",
-    method: str,
-    maximum_weight: float | None,
-    minimum_holdings: int,
-    scores: "pandas.DataFrame | None" = None,
-) -> "pandas.DataFrame":
-    """
-    Build the target book on each rebalance date, one weigher call per date.
-
-    The history handed to the weigher is cut off strictly before the date it is sizing, so a method
-    that estimates anything from returns cannot reach into the future even by accident; the score
-    a feature-sized method reads is cut the same way, in the same place, and is the last row
-    strictly before the date.  A date with fewer eligible securities than the minimum holds nothing
-    at all: a book of four names is not a small version of a book of thirty, it is a different bet.
-    """
-    rows = {}
-
-    for date in rebalance_dates:
-        eligible = eligibility.loc[date]
-        selected = tuple(eligible[eligible].index)
-
-        if len(selected) < minimum_holdings:
-            rows[date] = pandas.Series(
-                0.0,
-                index=eligibility.columns,
-            )
-
-            continue
-
-        history = returns.loc[returns.index < date, list(selected)]
-        scores_before = None if scores is None else scores.loc[scores.index < date]
-        has_score = scores_before is not None and len(scores_before) > 0
-        score = scores_before.iloc[-1] if has_score else None
-        sized = weigh(
-            selected,
-            history,
-            method,
-            maximum_weight,
-            score,
-        )
-        aligned = sized.reindex(eligibility.columns)
-        rows[date] = aligned.fillna(0.0)
-
-    return pandas.DataFrame(rows).transpose()
-
-
-def delisting_top_up_dates(
-    targets: "pandas.DataFrame",
-    fill_prices: "pandas.DataFrame",
-) -> "pandas.DatetimeIndex":
-    """
-    The days a book puts a delisted name's cash back to work: two trading days after its last price.
-
-    A name held on a target date whose prices stop before the next one is sold by the engine at its
-    last price, on day L.  That the price stopped is known only at the close of L+1, when none came,
-    so the top-up's orders go in at the open of L+2.  A top-up that would fall on or after the next
-    target date is that date's rebalance, and a name still priced on the last day of the prices is
-    not delisted.  The held names are the target's: the band only ever holds a name in the target.
-    """
-    calendar = fill_prices.index
-    last_priced = fill_prices.apply(pandas.Series.last_valid_index)
-    starts = list(targets.index)
-    ends = [*starts[1:], pandas.Timestamp.max]
-    found = set()
-
-    for start, end in zip(
-        starts,
-        ends,
-        strict=True,
-    ):
-        held = targets.columns[targets.loc[start].to_numpy() > 0]
-
-        for name in held:
-            last = last_priced.get(name)
-
-            if last is None or pandas.isna(last) or last >= calendar[-1] or last < start:
-                continue
-
-            position = calendar.get_loc(last) + 2
-
-            if position < len(calendar) and calendar[position] < end:
-                found.add(calendar[position])
-
-    return pandas.DatetimeIndex(sorted(found))
-
-
 def exit_before_price_stops(
     tradable: "pandas.DataFrame",
 ) -> "pandas.DataFrame":
@@ -540,7 +400,7 @@ def first_trading_days_of_month(
     """
     The first trading day of every month in the calendar, the first day of the calendar included.
 
-    A monthly book is decided on the month's last close and filled at the next open, so it is dated
+    A monthly book is decided on the month's last close and filled at the next close, so it is dated
     on the first trading day of the next month: the weight file's date is the day the orders go in,
     and everything the rule reads on that date was known at the close before it.
     """
@@ -551,155 +411,44 @@ def first_trading_days_of_month(
     return calendar[starts]
 
 
-def lag_eligibility(
-    eligibility: "pandas.DataFrame",
-) -> "pandas.DataFrame":
-    """
-    Shift the eligible set by one day, so a book struck on date t uses what was known at t-1.
 
-    This is the one causal cut in the whole pipeline, and it lives here because a rule cell that
-    has to remember it is a rule cell that will one day forget.
-    """
-
-    shifted = eligibility.shift(
-        1,
-        fill_value=False,
-    )
-
-    return shifted.astype(bool)
-
-
-def rebalance_dates_on_change(
-    eligibility: "pandas.DataFrame",
+def last_day_sale_dates(
+    targets: "pandas.DataFrame",
+    fill_prices: "pandas.DataFrame",
 ) -> "pandas.DatetimeIndex":
     """
-    Keep only the dates on which the target set differs from the one before it.
+    The days a book sells a held name on its last price: the last day its fill price exists.
 
-    The event-driven rule: the first day anything is held counts as a change, because going from
-    holding nothing to holding something is a trade, and between changes the book drifts and nothing
-    is done.  A calendar rebalance on an unchanged set is pure cost.
+    The rule's own answer to a delisting, in place of the engine's sale and a top-up two days
+    later: the book sells the name at the fill of its last priced day and pours its weight into
+    the names it still holds, so no day of cash waits for an order.  It needs one day of hindsight
+    -- that a series stops is in the data only after it stops -- which the experiment discloses
+    and measures.  A last priced day on or after the next target date is that date's rebalance,
+    where the rule leaves the name out; a name priced on the prices' last day is not leaving.
     """
-    previous = eligibility.shift(
-        1,
-        fill_value=False,
-    )
-    changed = eligibility.ne(previous).any(axis=1)
+    calendar = fill_prices.index
+    last_priced = fill_prices.apply(pandas.Series.last_valid_index)
+    starts = list(targets.index)
+    ends = [*starts[1:], pandas.Timestamp.max]
+    found = set()
 
-    return eligibility.index[changed.to_numpy()]
+    for start, end in zip(
+        starts,
+        ends,
+        strict=True,
+    ):
+        held = targets.columns[targets.loc[start].to_numpy() > 0]
 
+        for name in held:
+            last = last_priced.get(name)
 
-def select_rebalance_dates(
-    eligibility: "pandas.DataFrame",
-    band: float,
-    held: "pandas.DataFrame | None" = None,
-) -> "pandas.DatetimeIndex":
-    """
-    Keep only the dates on which the target set has moved far enough from the one before it.
+            if last is None or pandas.isna(last) or last >= calendar[-1]:
+                continue
 
-    Distance is the share of the book a move would trade: with equal weights, three names out of
-    thirty is ten percent.  A signal that has not moved is not a reason to pay commission, which is
-    what the band is for; `held` is accepted so a later experiment can measure drift against the
-    book actually held rather than against the previous target.
-    """
-    reference = eligibility if held is None else held
-    previous = reference.shift(1)
-    changed = (reference != previous).sum(axis=1)
-    holdings = reference.sum(axis=1)
-    # A date holding nothing has no book to measure a move against, so it always counts as a move:
-    # dividing by it would be a zero denominator, and treating it as "nothing changed" would leave
-    # the book stuck out of the market.
-    measurable = holdings.where(holdings > 0)
-    turnover = (changed / measurable).fillna(1.0)
-    triggered = turnover >= band
-    triggered.iloc[0] = True
+            if start < last < end:
+                found.add(last)
 
-    return eligibility.index[triggered]
-
-
-def weigh(
-    selected: tuple[str, ...],
-    history: "pandas.DataFrame",
-    method: str,
-    maximum_weight: float | None,
-    score: "pandas.Series | None" = None,
-) -> "pandas.Series":
-    """
-    Size one date's eligible set, by the named method, on the history and the score already cut.
-
-    Equal weight is computed here because it needs nothing but the set, and proportional-to-score
-    because it needs nothing but the score -- a security with no usable score, null or not
-    positive, is dropped rather than guessed at and the rest renormalised over what remains.  Every
-    other method is the library's, built fresh for this date.  A cap is applied by trimming and
-    leaving the excess in cash rather than redistributing it, so a cap can never quietly
-    concentrate the book further.
-    """
-    if method == "equal_weight":
-        weights = pandas.Series(
-            1.0 / len(selected),
-            index=list(selected),
-        )
-    elif method == "proportional_to_score":
-        if score is None:
-            missing_score_message = (
-                "proportional_to_score needs a score: pass scores= to build_weights"
-            )
-
-            raise ValueError(missing_score_message)
-
-        chosen = list(selected)
-        raw = score.reindex(chosen).astype("float64")
-        usable = raw[raw.notna() & (raw > 0.0)]
-
-        if len(usable) == 0:
-
-            return pandas.Series(dtype="float64")
-
-        weights = usable / usable.sum()
-    elif not LIBRARY_INSTALLED:
-        missing_library_message = (
-            f"{method!r} needs the Portfolio Construction library; only equal_weight runs alone"
-        )
-
-        raise ModuleNotFoundError(missing_library_message)
-    else:
-
-        import kaxanuk.portfolio_construction.entities
-        import kaxanuk.portfolio_construction.sizing
-
-        # The library reads a wide table -- a `date` column, then one column per security -- and
-        # sizes the snapshot of tickers it is handed.  Every argument is keyword-only.
-        dated_history = history.rename_axis("date")
-        history_table = pyarrow.Table.from_pandas(
-            dated_history.reset_index(),
-            preserve_index=False,
-        )
-        allocator = kaxanuk.portfolio_construction.sizing.build_allocator(
-            name=method,
-            returns=history_table,
-        )
-        eligible_table = pyarrow.table(
-            {
-                "ticker": list(selected),
-            }
-        )
-        snapshot = kaxanuk.portfolio_construction.entities.UniverseSnapshot(
-            table=eligible_table,
-        )
-        allocated = allocator.allocate(
-            snapshot=snapshot,
-        )
-        allocated_weights = kaxanuk.portfolio_construction.entities.Weights.from_allocated(
-            allocated=allocated,
-        )
-        weights = pandas.Series(
-            allocated_weights.as_mapping(),
-        )
-
-    if maximum_weight is None:
-
-        return weights
-
-    return weights.clip(upper=maximum_weight)
+    return pandas.DatetimeIndex(sorted(found))
 
 
 def _capped_by_name_and_sector(
@@ -827,165 +576,6 @@ def _drifted(
     shares = grown / total
 
     return shares.reindex(weights.index)
-
-
-def _library_capped_by_name_and_sector(
-    score: "pandas.Series",
-    groups: "numpy.ndarray",
-    maximum_weight: float,
-    sector_maximum: float,
-) -> "pandas.Series":
-    """
-    The library's book for one count: proportional, then the name cap and the group cap in turn.
-
-    Where the caps cannot hold the whole book, the library refuses, and the count is sized by
-    `_capped_by_name_and_sector` instead, which leaves the rest in cash.
-    """
-    if len(score) == 0:
-
-        return pandas.Series(dtype=float)
-
-    names_per_group = pandas.Series(groups).value_counts()
-    group_room = names_per_group.clip(upper=sector_maximum / maximum_weight)
-    capacity = float(group_room.sum()) * maximum_weight
-
-    if capacity < 1.0 or len(score) * maximum_weight < 1.0:
-        own = _capped_by_name_and_sector(
-            score.to_numpy(dtype=float),
-            groups,
-            maximum_weight,
-            sector_maximum,
-        )
-
-        return pandas.Series(
-            own,
-            index=score.index,
-            dtype=float,
-        )
-
-    import kaxanuk.portfolio_construction.entities
-
-    proportional = _library_capped_proportional(
-        score,
-        maximum_weight,
-    )
-    classification = kaxanuk.portfolio_construction.entities.Classification(
-        assignments={
-            SECTOR_DIMENSION: {
-                str(identifier): str(group)
-                for identifier, group in zip(
-                    score.index,
-                    groups,
-                    strict=True,
-                )
-            },
-        },
-    )
-    limits = {
-        str(group): sector_maximum
-        for group in sorted(set(groups))
-    }
-    passes = [
-        kaxanuk.portfolio_construction.entities.Weights.from_table(
-            table=_weight_table(proportional),
-            weight_column="weight",
-        ),
-    ]
-
-    for _ in range(LIBRARY_CAP_PASSES):
-        grouped = passes[-1].cap_groups(
-            classification=classification,
-            dimension=SECTOR_DIMENSION,
-            limits=limits,
-        )
-        passes.append(grouped.cap(maximum=maximum_weight))
-        before = pandas.Series(passes[-2].as_mapping())
-        after = pandas.Series(passes[-1].as_mapping())
-        difference = (after - before).abs()
-
-        if float(difference.max()) < 1e-12:
-            break
-
-    weights = pandas.Series(
-        passes[-1].as_mapping(),
-        dtype=float,
-    )
-
-    return weights.reindex(score.index)
-
-
-def _library_capped_proportional(
-    score: "pandas.Series",
-    maximum_weight: float,
-) -> "pandas.Series":
-    """
-    Weights proportional to the score, none above the cap, sized by the Portfolio Construction
-    library: `feature_weighting`, proportional, then `Weights.cap`.  Too few names for the cap to
-    place every dollar take the cap each; an empty score is an empty book.
-    """
-    if len(score) == 0:
-
-        return pandas.Series(dtype=float)
-
-    if len(score) * maximum_weight < 1.0:
-
-        return pandas.Series(
-            maximum_weight,
-            index=score.index,
-            dtype=float,
-        )
-
-
-    import kaxanuk.portfolio_construction.entities
-    import kaxanuk.portfolio_construction.enums.weighting_method
-    import kaxanuk.portfolio_construction.sizing
-
-    _load_licence()
-    snapshot_table = pyarrow.table({
-        "ticker": [
-            str(identifier)
-            for identifier in score.index
-        ],
-        "score": score.to_numpy(dtype=float),
-    })
-    snapshot = kaxanuk.portfolio_construction.entities.UniverseSnapshot(table=snapshot_table)
-    configuration = kaxanuk.portfolio_construction.sizing.FeatureWeightingAllocatorConfig(
-        feature_column="score",
-        method=kaxanuk.portfolio_construction.enums.weighting_method.WeightingMethod.PROPORTIONAL,
-    )
-    allocator = kaxanuk.portfolio_construction.sizing.build_allocator(
-        name="feature_weighting",
-        config=configuration,
-    )
-    allocated = allocator.allocate(snapshot=snapshot)
-    proportional = kaxanuk.portfolio_construction.entities.Weights.from_allocated(
-        allocated=allocated,
-    )
-    capped = proportional.cap(maximum=maximum_weight)
-    weights = pandas.Series(
-        capped.as_mapping(),
-        dtype=float,
-    )
-
-    return weights.reindex(score.index)
-
-
-@functools.cache
-def _load_licence() -> bool:
-    """
-    Put the repository's `Config/.env` in the environment once, where the library reads its key.
-
-    The library looks for `KNPC_API_KEY_KAXANUK` in the environment or a `.kaxanuk_license` file,
-    never in `Config/.env`; a variable already set wins.  Nothing is printed.
-    """
-    import dotenv
-
-    loaded = dotenv.load_dotenv(
-        ENVIRONMENT_PATH,
-        override=False,
-    )
-
-    return loaded
 
 
 def _ordered_by_score(
@@ -1172,21 +762,5 @@ def _traded_into_room(
     weights[trading] = filled
 
     return weights
-
-
-def _weight_table(
-    weights: "pandas.Series",
-) -> "pyarrow.Table":
-    """
-    A book as the table `Weights.from_table` reads: a ticker and a weight column.
-    """
-
-    return pyarrow.table({
-        "ticker": [
-            str(identifier)
-            for identifier in weights.index
-        ],
-        "weight": weights.to_numpy(dtype=float),
-    })
 
 # --- example: end ---

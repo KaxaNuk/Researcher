@@ -16,16 +16,12 @@ device.
 
 ## What it implies for US-Golden-Flow
 
-> Written on 2026-11-23 for this strategy, after `FINDINGS_1.md` reported on version 0.4.0,
-> run of 2026-11-20.
+> Written on 2026-12-14 for the final version, Experiment 2's iteration 22.
 >
-> **Claim 1, the signal.** The paper reads a moving-average filter as a drawdown control, and that
-> is prediction 2 of `BLUEPRINT_1.md`, which held. The book's worst drawdown is −81.5%, against
-> −90.6% for the control, the same rule with the golden cross removed, and its volatility 24.69%
-> against 27.97%, at the pre-registered costs
-> ([`FINDINGS_1.md`](../../Experiments/Experiment_1/FINDINGS_1.md), prediction 2). The filter also
-> added return, which the paper does not promise: 5.58% a year against 4.93%. >
-> Two things it does not license. Its filter runs on asset-class indices, not on single names, and a
-> drawdown of −81.5% is no bond-like drawdown: read once a month, the cross left the bubble's most
-> traded names late. And its "else cash" leg has no counterpart: the book is struck 99.5% invested,
-> and its daily cash averages 1.49%.
+> **Claim 1, the signal.** The paper reads a moving average as a control on falls, on asset classes.
+> On single stocks it was one here too: the golden cross fell −76.4% against −89.8% without it
+> ([`FINDINGS_1.md`](../../Experiments/Experiment_1/FINDINGS_1.md)), and asking also for a recent
+> yearly high brought it to −59.6% against −79.2%
+> ([`FINDINGS_2.md`](../../Experiments/Experiment_2/FINDINGS_2.md)). The paper's own filter, the
+> close above its 200-day average, was iteration 1 and was falsified
+> ([`RESULTS.md`](../../RESULTS.md)).

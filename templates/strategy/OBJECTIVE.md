@@ -10,6 +10,10 @@
 >
 > In a new strategy, everything in italics below is guidance: replace it, keep the plain text,
 > then delete this blockquote.
+>
+> **Once an experiment reports**, the first four sections carry the answer for somebody who was not
+> there, in plain words and with drawings, SVG text in `Images/`; the terms, the claims and their
+> evidence come after them.
 
 ## The main idea
 
@@ -19,6 +23,22 @@
 *Two or three sentences naming the signal and the sizing; the column each reads goes under "Where
 each half is named". Neither half needs to be clever; both need to be explainable in a sentence,
 because that is what lets attribution later say which half earned the return.*
+
+## Why it should work
+
+*The economic reason, in two or three sentences a newcomer follows, with the note in `Bibliotheca/`
+behind each; and what the reading does not support, said here.*
+
+## One month, step by step
+
+*Written once the rule exists: one real date, from every security it could hold to the ones it
+holds, with their weights, and what is bought or sold a month later. Say it is simulated.*
+
+## Does it work?
+
+*Until an experiment reports, **not yet tested**. Then three or four figures against the index and
+the control, and beside them what went wrong: the worst fall, the years it trailed, what a dearer
+cost does. Copied from `RESULTS.md`, never worked out here.*
 
 ## The objective
 

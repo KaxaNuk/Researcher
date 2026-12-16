@@ -6,6 +6,41 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.45.0] - 2026-12-15
+A new skill, `pitch-deck`, explains a strategy slide by slide, and the strategy skills now carry
+what building US-Golden-Flow to its final version taught.
+
+**What to do differently:** say `update` in your home. To present a strategy, ask for its pitch
+deck; for any other presentation, `deck` now asks what the audience should do and orders the slides
+by it. In a strategy, another attempt at the same aim is an iteration of the same experiment.
+### Added
+- **`pitch-deck` 0.1.0**: a strategy's presentation, its flow of slides, what each one answers, the
+  file behind each figure, the disclosures, and the checks before the owner gets it. `deck` gives
+  it its look and builds it.
+- **`walk_deck.py`, in `deck`**: the one HTML file walked with the arrow key, offline, forward and
+  back, against the deck's own list. A file with 8 slides of 33 had passed every other check.
+- `templates/strategy/Paper_Trading/paper_trading_marimo.py`: the page where the owner sees a book.
+### Changed
+- **`deck` 0.6.0**: *The flow*, the order of the slides by what the audience should do — decide,
+  know, understand, learn —, and *The look*, the style of every deck with no brand of its own.
+- **`experiment-lifecycle` 0.18.0**: *An experiment iterates*, with the tag, the read-back, the
+  blueprint committed alone and the trial count of each attempt; documents that open with the
+  answer, in plain words and with drawings.
+- **`backtest-engine-runs` 0.8.0**: a commission in dollars a share, checked on 0.68.0 order by
+  order; what to say of a cost a share.
+- **`data-curator-custom-calculations` 0.9.2**: since template 0.26.0 a refined file is a CSV too.
+- **`data-analyzer-runs` 0.4.0**: the signal stock by stock, what it earns apart from what it saves.
+- **`alpha-decomposition` 0.6.0**: two versions of a strategy side by side, and where in the market
+  cycle each earned, as a description only.
+- **`paper-trading-gate` 0.6.0**: a fourth outcome, *on paper at the owner's discretion*; how the
+  sign-off is asked for; a book that starts on an older index file; where the owner sees the book.
+- **`next` 1.10.4** and the `blueprint` and `challenge` commands: an iteration is allowed, and only
+  the owner says whether an idea is one or a new experiment.
+- **The worked example, `us-golden-flow` 2.0.0**: US-Golden-Flow 0.47.3, with Experiments 1 and 2,
+  curated on the owner's word; every figure of 1.x is replaced. The skills that quote it quote the
+  new figures, `portfolio-construction-runs` 0.9.2 and `init-example` 0.6.1 among them.
+- The strategy template 0.26.0 and the home template, as their changelogs say.
+
 ## [1.44.0] - 2026-12-11
 `experiment-lifecycle` now says which books an experiment shows in the KaxaNuk Lab: the ones the
 verdict reads, never the benchmark against itself.

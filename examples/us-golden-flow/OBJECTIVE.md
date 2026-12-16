@@ -10,167 +10,219 @@
 >
 > In a new strategy, everything in italics below is guidance: replace it, keep the plain text,
 > then delete this blockquote.
+>
+> **Once an experiment reports**, the first four sections carry the answer for somebody who was not
+> there, in plain words and with drawings, SVG text in `Images/`; the terms, the claims and their
+> evidence come after them.
 
 <!-- example: begin -->
 
-> **Written on 2026-11-23, after the fact, and said so.** The idea is the owner's, in their words
-> for Golden-Flow, the strategy this one rebuilds in the Investment Lab: *"invest in the top 35
-> stocks ranked and weighted by traded value of 63d and use the 50 vs 200 sma golden cross signal to
-> become elegible"*; asked why 35, they retired the count: *"Maybe we can invest in the Top names
-> meanwhile non weight more than 20% and less than 1%"* (the worked example's `OBJECTIVE.md`, in
-> the KaxaNuk Researcher). This version adds, on their decisions of 2026-11-16, a cap of half the
-> book on each KN sector and the signals as Data Curator `c_*` columns
-> ([`BLUEPRINT_1.md`](Experiments/Experiment_1/BLUEPRINT_1.md)). The order this file asks for — the
-> objective before any paper and any result — was not kept: the notes in `Bibliotheca/` were read
-> for Golden-Flow, and Experiment 1 had reported three times before this was written. The claims are
-> Golden-Flow's, word for word where the rule did not change; only their status and evidence are
-> this repository's.
+**Build a portfolio of large US stocks that anyone can explain in one sentence, and find out how
+much of its return is the idea and how much is just the market.**
+
+The sentence: **once a month, own the stocks that are rising and whose yearly high is recent, and
+put more money in the ones that trade the most.**
 
 ## The main idea
 
-> **Own the KN US Equity Core stocks the market is trading most, while their trend is up, in
-> proportion to what they trade** — none above a fifth of the book, none too small to matter, and
-> no sector above half of it.
+![Three questions: is it rising, is its high fresh, how much is it traded](Images/the_idea.svg)
 
-The signal is the **golden cross**: a member is eligible while its 50-day simple moving average sits
-above its 200-day one, `c_golden_cross_50_200` at 1, read at the prior close. The sizing is
-**traded value**: the 63-day average of each day's close times its volume, both split-adjusted —
-the dollars traded — `c_traded_value_sma_63d`, which ranks the eligible names and weights them in
-proportion. The book holds as many as fit the owner's bounds — no weight above 20%, none below 1%,
-no KN sector above 50% — so the market's own distribution of trading sets how many names it owns,
-and nobody chooses a count.
+The name is the idea: **golden** for the golden cross, **flow** for the dollars that change hands.
 
-Neither half is clever, and that is the design. The name keeps Golden-Flow's — golden cross,
-dollar-volume flow — and the two columns are named here so that attribution can say which half
-earned the return.
+## Why it should work
 
-## The objective
+| The piece | The logic | What the evidence says |
+| --- | --- | --- |
+| **It is rising** | News takes time to reach prices, and large investors take time to build a position. A stock that is rising can keep rising, and one in a downtrend never gets in | **In favour**, but studied on futures and asset classes, not on single stocks |
+| **Its high is fresh** | Averages are slow: a stock can fall for months while they still say *rising*. With no new high in about three months, it is let go | The owner's idea; no study here supports it. **Our own backtest does** |
+| **It trades a lot** | Money goes where the market is active, and where it is easy to buy and sell | **Against**: across the whole market, the most traded stocks have earned less. It helped here, and why is not known |
+| **It is simple** | Each piece has to beat the version without it, so when the strategy fails we can say which part failed | The way we work, not a result |
 
-**Build a long-only US-equity book whose every decision can be explained in one sentence, and find
-out how much of its return is the idea rather than the market.** The deliverable is not a number; it
-is a rule simple enough that when it works, we can say *why*, and when it fails, we can say *which
-part* failed — run end to end in the Investment Lab, from the Data Curator's columns to the Backtest
-Engine and Attribution Analysis, so the KaxaNuk app shows what the rule reads.
+The logic is why we tested it, not proof that it works. The studies, for and against, are under each
+claim below.
 
-Concretely, an acceptable end state is: *on any date, the strategy names the stocks it holds, gives
-a one-sentence reason for each, and can point at an attribution that says how much of the return
-came from the signal rather than from beta, size or sector.*
+## One month, step by step
 
-**The constraint is radical simplicity.** Complexity is added one lever at a time, and each addition
-must beat the simpler baseline to earn its place.
+![From 690 stocks to 284 that pass both questions to 35 owned](Images/one_month.svg)
 
-## The claims inside that sentence
+The last stock in was PFE, at 1.04%; the next, FCX, stayed out because it would have been under 1%.
+Of the 29 stocks held the month before, 16 were sold and 22 new ones bought
+([`JOURNAL_2.md`](Experiments/Experiment_2/JOURNAL_2.md), 2026-12-14).
 
-They are tested separately and **their status is not the same.** This table is the only place a
-reader sees which parts of the idea have survived contact with the data, so it is kept honest.
+## Does it work?
+
+![Sharpe ratio and worst fall as each piece is added](Images/what_each_piece_added.svg)
+
+**In the backtest each piece helped, and the result ends a little ahead of the index.**
+
+| 1999-12-31 to 2026-10-30, after commissions | A year | Sharpe | Worst fall |
+| --- | ---: | ---: | ---: |
+| **The strategy** | **10.18%** | **0.323** | **−59.6%** |
+| Its control, without the recent high | 7.14% | 0.194 | −79.2% |
+| KN US Equity Core, the index | 7.93% | 0.306 | −54.0% |
+
+*Hypothetical: a backtest on the past prices the strategy was designed on, one of 524 portfolios
+tested. Past returns do not guarantee future returns. This is research, never investment advice.*
+
+[`FINDINGS_2.md`](Experiments/Experiment_2/FINDINGS_2.md). Sharpe is the return above cash for each
+unit of risk; the control is the same book with one piece removed. **Four things to know before
+liking these results:**
+
+1. **The edge over the index is small and depends on the cost.** With a tenth of a percent lost on
+   each trade, the Sharpe is 0.299, under the index's 0.306.
+2. **The lead is recent.** At the end of 2019 the book was a third poorer than the index, and it was
+   behind again at the end of 2021, 2022 and 2023.
+3. **It falls harder than the index**, and took until November 2014 to pass its peak of March 2000.
+4. **It is the best of 524 tries**, and its cost, its 25% limit and its closing price were set after
+   results were seen.
+
+## The rule, part by part
+
+| Part | What it is | Why |
+| --- | --- | --- |
+| The stocks it may own | the members of the KN US Equity Core index on each date, those that later disappeared included | a test on today's members only would have deleted every failure |
+| The trend | the 50-day average price above the 200-day average: the **golden cross** | the stock has been rising |
+| The recent high | the highest price of the last 252 trading days was made 63 trading days ago or less | the last high is fresh: the cross alone can hold a stock for months after it turned |
+| The size | in proportion to the dollars traded over the last 63 days, 1% to 25% a stock when bought; a price can carry it higher | money goes where it can be bought and sold easily |
+| The day | the first trading day of the month, at the close, on what was known the day before | the order can be sent before the price it fills at |
+| The band | a stock whose target moved half a point or less is left alone | trading less costs less |
+| The cash | 99% invested, 1% held back | the engine needs cash to pay for each trade |
+
+### How it was found
+
+Two experiments, each with its hypothesis written and saved before its code.
+
+- **Experiment 1**, the golden cross alone, is the yardstick. It beats the same book without it and
+  loses to the index. It is falsified.
+- **Experiment 2** looked for a better trend condition in twenty-two attempts. The fifth found the
+  recent high. The later ones added switches, filters and a special book for market panics, and each
+  was taken away again. **The final version is the simple one that was left.**
+
+### What it costs
+
+Each trade pays \$0.0075 a share: \$0.005 for the broker's commission and \$0.0025 for slippage, the
+difference between the price expected and the price paid. Over the window the book paid \$36,774 on
+a first \$1,000,000, about a hundredth of a percent of what it traded. The slippage part is small: a
+real order could cost more.
+
+### Is it skill?
+
+**Nobody can say yet.** Three quarters of its return above cash is what known factors explain: the
+market first, then technology and momentum. The rest, 209 of 813 points, is above zero in every pass
+of the attribution, and no test was run that survives 524 tries. Paper trading will show whether the
+book behaves like its backtest; a year of it cannot show skill either.
+
+### The five ways a backtest lies
+
+| The lie | What was done | What is still open |
+| --- | --- | --- |
+| **Survivors only** | the index as it was each day, dead companies kept | the last day of each one is not audited |
+| **Seeing the future** | every signal is read the day before the trade; the hypothesis is saved before the code | selling a stock on its last priced day needs one day of hindsight; all 42 such sales were mergers |
+| **Trying until it works** | every try counted and published; a control on the same dates | no sweep and no deflated Sharpe |
+| **Ignoring costs** | commission and a small slippage a share inside the engine; trades, turnover and capacity stated | a larger slippage, and the order's own effect on the price |
+| **Bad data** | a review before any experiment; names with faults excluded by name | what nobody thought to check |
+
+### Where every number comes from
+
+`Universe/` lists every stock the index ever held → `Data/` downloads prices and computes the
+signals → each experiment's notebook builds the book, the KaxaNuk Backtest Engine prices it and
+Attribution Analysis explains it → `FINDINGS_N.md` → [`RESULTS.md`](RESULTS.md) → this file. There
+is one simulator and no second opinion to pick from.
+
+## The claims inside the idea
+
+The main idea as it was first written: *own the KN US Equity Core stocks the market is trading most,
+while their trend is up, in proportion to what they trade*, with no stock above a fifth and no
+sector above half. The recent high, the 25% limit and the end of the sector limit came later, on the
+owner's word. Claims 1 to 3 keep the first wording, because that is what was tested first.
+
+They are tested separately and **their status is not the same.**
 
 | | Claim | Status |
 | --- | --- | --- |
-| **1. The signal** | Holding only members in a confirmed uptrend — the golden cross — produces a better book than the same rule without it | **falsified** inside the sector cap, as `BLUEPRINT_1.md` words it: over 1999-12-31 to 2026-10-30 the rule beats its control, a Sharpe of 0.143 against 0.102 net (0.207 against 0.124 at a flat 5 bp), but on both Sharpe and CAGR in only 1 of 3 sub-periods, where 2 were required, and it loses to the Core's 0.306 ([`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md)). In sample |
-| **2. The sizing** | Ranking and weighting by 63-day traded value, inside the 20% and 1% bounds, tilts capital toward what the market is buying, and that is worth return | **confirmed against its control only**: 0.143 against 0.069 for the same names equally weighted (0.207 against 0.145 at a flat 5 bp), and the book loses to its benchmarks ([`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md), prediction 3). Against random draws, not priced in this version. In sample |
-| **3. The construction** | A trend filter is a value-trap screen — a falling stock can never enter — and the bounds guarantee no name above 20%, none below 1% and no KN sector above 50% | **true by construction on the targets**; under the half-point band, 572 struck weights sat outside the name bounds, and every struck sector was at or under 50% on all 323 rebalance dates. The sector cap held as a risk limit: lower volatility and drawdown than the same rule uncapped, at the same Sharpe ([`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md), prediction 4). As a source of return the screen is measured only through claim 1's control |
+| **1. The signal** | Holding only members in a confirmed uptrend — the golden cross — produces a better book than the same rule without it | **falsified**, as `BLUEPRINT_1.md` words it. Over the window the cross beats its control, 0.207 of Sharpe against 0.126; it had done so in only 1 of 3 sub-periods where 2 were asked, which was not priced again, and it loses to the index's 0.306 ([`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md)). In sample |
+| **2. The sizing** | Ranking and weighting by 63-day traded value, inside the 20% and 1% bounds, tilts capital toward what the market is buying, and that is worth return | **confirmed against its control only**: 0.207 against 0.148 for the same names equally weighted in Experiment 1; 0.323 against 0.256 in the final version, at a 25% bound ([`FINDINGS_2.md`](Experiments/Experiment_2/FINDINGS_2.md)). In sample |
+| **3. The construction** | A trend filter is a value-trap screen — a falling stock can never enter — and the bounds guarantee no name above 20%, none below 1% and no KN sector above 50% | **true by construction on the targets in Experiment 1; in part in the final version**: the trend and the 1% hold, the 20% and the sector limit were dropped |
 
-Status vocabulary, so it means the same across strategies: **untested** · **measured** (the analyzer
-says something; no book has been run) · **falsified** · **confirmed as a book** (it beats its
-benchmarks through the engine) · **confirmed as a factor** (attribution assigns it the return) ·
-**unexplained** (confirmed as a book, not as a factor — the usual state, and the interesting one) ·
-**true by construction** · **confirmed against its control only** (it beats the same rule with the
-claim's ingredient removed, and loses to its benchmarks).
+Status vocabulary: **untested** · **measured** (no book has been run) · **falsified** · **confirmed
+as a book** (it beats its benchmarks) · **confirmed as a factor** (attribution assigns it the
+return) · **unexplained** (a book, not a factor) · **true by construction** · **confirmed against
+its control only**.
 
 ### Claim 1 — the signal
 
 **The question that settles it:** does the book beat the same rule with the golden cross switched
-off — same bounds, same sector cap, same traded-value ranking, on the book's own rebalance dates —
-by the margins `Experiments/Experiment_1/BLUEPRINT_1.md` fixes before the run? The control differs
-in one ingredient, so the margin is the cross's and nothing else's.
+off, on the same dates, by the margins the blueprint fixes before the run?
 
-**What the library says.** The trend-following notes — Faber's moving-average timing
-([note](Bibliotheca/Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md)), the
-century of trend evidence
-([note](Bibliotheca/Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md)) and
-time-series momentum
-([note](Bibliotheca/Papers/Moskowitz_Ooi_Pedersen_2012_Time_Series_Momentum.md)) — find an absolute
-trend rule earns its keep by cutting drawdowns more than by adding return. Relative momentum
-([Jegadeesh &
-Titman](Bibliotheca/Papers/Jegadeesh_Titman_1993_Returns_To_Buying_Winners_And_Selling_Losers.md))
-is the contrast, not the support. **Against it:** a moving-average rule found to work is the maximum
-of many tried ([Sullivan, Timmermann &
+**What the library says.** Trend rules earn their keep by cutting falls more than by adding return:
+[Faber](Bibliotheca/Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md),
+[Hurst, Ooi &
+Pedersen](Bibliotheca/Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md) and
+[Moskowitz, Ooi & Pedersen](Bibliotheca/Papers/Moskowitz_Ooi_Pedersen_2012_Time_Series_Momentum.md),
+all on asset classes or futures, not single stocks. A faster exit has support in a neighbouring
+case: a stop on the losers of a momentum book ([Han, Zhou &
+Zhu](Bibliotheca/Papers/Han_Zhou_Zhu_2016_Taming_Momentum_Crashes.md)). **Against it:** a
+moving-average rule found to work is the best of many tried ([Sullivan, Timmermann &
 White](Bibliotheca/Papers/Sullivan_Timmermann_White_1999_Data_Snooping_Technical_Trading_Rules.md));
-a stop whipsaws where prices mean-revert ([Kaminski &
+an exit loses where prices recover ([Kaminski &
 Lo](Bibliotheca/Papers/Kaminski_Lo_2014_When_Do_Stop_Loss_Rules_Stop_Losses.md)); and after a panic
 a trend filter misses the rebound ([Daniel &
 Moskowitz](Bibliotheca/Papers/Daniel_Moskowitz_2016_Momentum_Crashes.md)).
 
-**What the run found**, in [`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md), version
-0.4.0. The rule beats its control by 0.040 of Sharpe and 0.66 points of CAGR at the pre-registered
-costs, 0.083 and 1.62 at the flat 5 bp row, and beats it on both only in 1999–2008; in 2009–2017
-the control wins, and in 2018–2026 the rule wins on Sharpe and loses on CAGR. The cross is a
-drawdown control, as the trend notes say: −81.5% against the control's −90.6%. The experiment is
-falsified on its sub-period limb, for the third time on the same limb.
+**What the runs found.** The cross controls falls: −76.4% against −89.8% without it. The recent
+high, tested in Experiment 2 against the cross alone, controls them more: −59.6% against −79.2%,
+with 0.129 more of Sharpe. And the rebound is missed, as the notes warn: +4.4% in 2009 against the
+index's +27.9%. The recent high is the owner's idea; no note here supports it.
 
 ### Claim 2 — the sizing
 
 **The question that settles it:** does the rule's own selection, weighted by traded value, beat the
-same selection equally weighted, and does the ranking beat random draws of the same size from the
-same members? The analyzer measures the traded-value rank's information coefficient before any
-book exists ([`RESULTS.md`](RESULTS.md), *Before any experiment*).
+same selection equally weighted?
 
-**What the library says.** Every note on liquidity finds the most traded names *underperform*
-across the whole cross-section —
-[Amihud](Bibliotheca/Papers/Amihud_2002_Illiquidity_And_Stock_Returns.md),
-[Datar, Naik &
-Radcliffe](Bibliotheca/Papers/Datar_Naik_Radcliffe_1998_Liquidity_And_Stock_Returns.md), [Ibbotson,
-Chen, Kim & Hu](Bibliotheca/Papers/Ibbotson_Chen_Kim_Hu_2013_Liquidity_As_An_Investment_Style.md).
-The argument for this sizing is that inside the most traded names, where the rule ranks, the sign
-can differ, and a weight with no forecast behind it is still open to question — its source, a book,
-is not in this example: a contradiction kept visible.
+**What the library says.** The most traded names *underperform* across the whole market
+([Amihud](Bibliotheca/Papers/Amihud_2002_Illiquidity_And_Stock_Returns.md), [Ibbotson, Chen, Kim &
+Hu](Bibliotheca/Papers/Ibbotson_Chen_Kim_Hu_2013_Liquidity_As_An_Investment_Style.md)). The sizing
+goes against that evidence, and the contradiction is kept visible.
 
-**What the run found**, in [`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md). The book's
-Sharpe is 0.143 against 0.069 for the same names equally weighted, 0.207 against 0.145 at the flat
-row, more than the 0.03 the blueprint allowed, so its prediction 3 fails and the sizing wins.
-Against random draws it is not evidenced: the twenty random books are not priced in this version.
+**What the runs found.** It beats equal weight in both experiments, and in the final version most of
+the return no factor explains comes with it: 209 points against 15 for the same names held equally.
+Why is not known. Against random draws it is not evidenced.
 
 ### Claim 3 — the construction
 
-True by construction: a name that is falling cannot pass the cross, so no valuation model is
-needed, and the weigher cannot write a target outside the bounds or a sector above half the book
+True by construction: a stock that is falling cannot pass the cross, so no valuation model is needed
 ([Asness, Moskowitz &
 Pedersen](Bibliotheca/Papers/Asness_Moskowitz_Pedersen_2013_Value_And_Momentum_Everywhere.md) for
-why a trend filter screens out value traps). As a *source of return* the screen is measured only
-through claim 1's control — what the screen excludes is what the control holds — and the sector cap
-through the uncapped arm: 0.1428 against 0.1430 of Sharpe, with lower volatility and drawdown
-([`FINDINGS_1.md`](Experiments/Experiment_1/FINDINGS_1.md), prediction 4).
-
----
+why a trend filter screens out value traps). In Experiment 1 the sector limit lowered volatility and
+the worst fall at about the same Sharpe. The final version has none, and by today's labels
+technology averaged 64.5% of it in 2026.
 
 ## What is not claimed
 
-- **Not that the parameters are right.** The 50/200 pair is the most widely known one and has never
-  been tuned; the 63-day window is the Curator's own; the 20% and 1% bounds and the 50% sector cap
-  are the owner's numbers. None was chosen on the metric it is judged by. That is a defence against
-  data-snooping, not evidence of optimality — and the window, the cap and its level were set after
-  the first pass was seen, disclosed and counted among the 339 trials.
+- **Not that the parameters are right.** The 50 and 200 days are the best-known pair and were never
+  tuned. The 63 days of the recent high are the best of the ages priced, and the 25% limit the best
+  of four.
 - **Not that this is out of sample.** Nothing is, until a book has days on paper after its freeze.
-- **Not that the universe is free of survivorship.** The seed keeps the delisted; how much of the
-  index the curated files price is measured in [`RESULTS.md`](RESULTS.md), *Before any experiment*.
-- **Not that the sector map is point in time.** The cap reads today's KN sector for every date, a
-  deliberate look-ahead, as a `current_*` column is.
-- **Not that the sector cap earns return.** It is a risk limit, and was claimed as one.
-- **Not that Golden-Flow's results carry over.** Golden-Flow's figures were measured with other
-  rules, windows and code; this repository's are the only ones it quotes.
+- **Not that it will beat the index after real costs.** At 10 bp of slippage its Sharpe fell below
+  the index's.
+- **Not that the sector map is point in time.** It is today's, for every date.
+
+## Where each part is named
+
+| Part | Column | Built by |
+| --- | --- | --- |
+| the golden cross | `c_golden_cross_50_200` | `Data/Curator/custom_calculations.py` |
+| the cross with the recent high | `r_golden_cross_exit_no_peak_63`; with membership, `r_eligible_golden_cross_exit_no_peak_63` | `Data/Refinery/custom_calculations.py` |
+| the sizing | `c_traded_value_sma_63d` | `Data/Curator/custom_calculations.py` |
+| the price it fills and is valued at | `c_close_dividend_and_split_adjusted` | `Data/curator.py` |
 
 ---
 
-## Where each half is named
-
-| Half | Column | Built by | Read by |
-| --- | --- | --- | --- |
-| the signal | `c_golden_cross_50_200` — 1 while the 50-day average of `c_close_dividend_and_split_adjusted` is above the 200-day, 0 otherwise; and `c_eligible_golden_cross_50_200` — 1 when the name was a Core member with the cross at 1 at the prior close | `Data/Curator/custom_calculations.py`, and again in `Data/curator.py`'s completion pass, which adds the membership | the rule's eligibility, and `Data/analyzer_marimo.py` |
-| the sizing | `c_traded_value_sma_63d` — the 63-day simple average of `c_traded_value`, the close times the volume, both split-adjusted, with the volume Sharadar adjusted twice corrected | `Data/Curator/custom_calculations.py`, beside its 21- and 126-day siblings | the rule's ranking and weighting |
-| the sector cap | the KN sector of the KN US Equity Factor Model, today's map for every date | `Experiments/attribution_analysis.py`, `kn_sectors` | the sizing's 50% cap |
-
-Two columns for the two halves, built in the Curator so the KaxaNuk app charts what the rule reads,
-and attribution and the counterfactual books can say which half earned the return.
+**Where the main idea comes from.** The owner's idea for Golden-Flow, the strategy this one rebuilds
+in the Investment Lab: the 35 most traded stocks by 63-day traded value, weighted by it, once in a
+50/200 golden cross; then no fixed count, only weights between 1% and 20%. This file was first
+written on 2026-11-23, after Experiment 1 had reported, and says so: the order it asks for was not
+kept.
 
 <!-- example: end -->
 

@@ -13,7 +13,7 @@ description: >
   reading what sizing earned (use `alpha-decomposition`), or the documents around the experiment
   (use `experiment-lifecycle`).
 metadata:
-  version: 0.9.1
+  version: 0.9.2
   library_version: 2.1.0
 ---
 
@@ -310,9 +310,10 @@ lever a later experiment has to earn against the simpler baseline. Bounds the bl
 cap and a floor on each weight — are the design, not levers to earn, and the control holds them
 too. The library's richer machinery — a `Mandate` with group limits, a tracking-error budget,
 Black-Litterman views — is a lever of the same kind: one at a time, each beating the book without
-it. The worked example sizes by traded value inside a 20% cap and a 1% floor, by the owner's
-design, and in its in-sample backtest the equal-weight arm lost: at the flat 5 bp row, 5.30% a year
-at a Sharpe of 0.145, against 7.14% at 0.207.
+it. The worked example sizes by traded value inside a cap and a 1% floor, by the owner's design,
+and in its in-sample backtests, hypothetical, the equal-weight arm lost: 5.35% a year at a Sharpe of
+0.148 against 7.16% at 0.207 in Experiment 1, with a 20% cap, and 7.83% at 0.256 against 10.18% at
+0.323 in Experiment 2, with a 25% one.
 
 ## 7. The weight file
 
@@ -350,8 +351,8 @@ name the benchmark could not is a bug wearing a Sharpe.
 
 **Every one of the fourteen methods passes them on 2.1.0, with three settings to know**, checked
 by running each on four dates of the KN US Equity Core, the year of returns before each date
-(US-Golden-Flow's `validate_sizing_methods.py`, in `Experiments/` since its 0.9.0, 2026-11-16;
-reported as KaxaNuk/Portfolio-Construction#6):
+(US-Golden-Flow's run of 2026-11-16, by a script the example no longer ships; reported as
+KaxaNuk/Portfolio-Construction#6):
 
 - **`cvar`, `cdar` and `constrained_mean_variance` short without a mandate.** Give them a long-only
   `Mandate`, `default_bounds=Bounds(minimum=0.0, maximum=1.0)`; a cap such as 20% goes in the same

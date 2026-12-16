@@ -13,7 +13,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`,
   `paper-trading-gate`, or branches and changelogs (`how-we-work`).
 metadata:
-  version: 0.17.0
+  version: 0.18.0
 ---
 
 # The research process — how a strategy repository is worked in
@@ -93,6 +93,14 @@ them.
 of logic goes. `Paper_Trading/BITACORA.md` is the graduation gate — a contract, deliberately not
 named `JOURNAL`, because a journal here is an append-only dated log.
 
+**Written to be read by someone who was not there.** `OBJECTIVE.md`, `README.md` and `RESULTS.md`
+open with the answer in plain words — what the strategy does, why it should work, whether it did —
+before a table or a term, and each technical section of `RESULTS.md` opens with one line, *In
+short*. `RESULTS.md` then says the uncomfortable part before the good one. A drawing carries what a
+paragraph cannot: the idea, one real month, what each piece added. Drawings are SVG text in
+`Images/`, committed, each with a title and a description, and a figure in one is copied from a
+findings file and changes with it.
+
 **When a number changes, change it in `FINDINGS_N.md` first, then `RESULTS.md`.** One exception:
 findings from step 3 go straight into `RESULTS.md`, because a marimo notebook saves no output and
 a measurement seen only on the screen of a run does not survive it.
@@ -104,7 +112,7 @@ output folders (`Portfolio/`, `Backtest/`, `Attribution/`, each kept by a `.gitk
 
 | File | Holds | Who writes it | Changes when | Template |
 | --- | --- | --- | --- | --- |
-| `BLUEPRINT_N.md` | **the hypothesis** — thesis, the claim it moves, rules with the control, predictions, success criteria, the one condition that would falsify it and the changes that may not rescue it, risks | a person, or with the AI | **never, once written** | `references/blueprint-template.md` |
+| `BLUEPRINT_N.md` | **the hypothesis** — thesis, the claim it moves, rules with the control, predictions, success criteria, the one condition that would falsify it and the changes that may not rescue it, risks | a person, or with the AI | **never, once its iteration runs**; a new iteration rewrites it, as *An experiment iterates* says | `references/blueprint-template.md` |
 | `JOURNAL_N.md` | **the running log**, dated, oldest first, the thinking before a blueprint included | the AI, as work proceeds | append only; a correction is a new entry | `references/journal-template.md` |
 | `FINDINGS_N.md` | **the latest results worth keeping**, and the claim they moved | the AI, from the journal | rewritten when a result changes; feeds `RESULTS.md` | `references/findings-template.md` |
 
@@ -126,6 +134,32 @@ Experiment 1 can graduate like any other; its rules freeze once its findings rep
 the owner decides is written down as one, as the strategy's `AGENTS.md` says. A rule with a band
 reads the band back beside the rule, on two consecutive dates: the held names left as they drifted,
 the orders let through and the cash left over.
+
+### An experiment iterates
+
+**An experiment is one aim, and it takes as many attempts as its owner wants**: a new signal, a
+band, a window, each the next iteration of the same experiment. Only the owner opens a new
+experiment or closes one; a failed attempt is no reason to propose either. The worked example's
+Experiment 2 took twenty-two. Each iteration, in this order:
+
+1. **The one before is tagged**, `experiment-N-<short-name>`, with its blueprint, notebook and
+   findings as they stood, and keeps a row of `RESULTS.md`. Nothing of it is lost by a rewrite.
+2. **The new rule is read back** and the owner's yes entered in the same `JOURNAL_N.md`.
+3. **`BLUEPRINT_N.md` is rewritten and committed alone**, before any code. It names the iteration
+   it replaces, its tag, and **what of the earlier results had been seen when this was written**: a
+   setting chosen after a result is said to be one.
+4. **The notebook is edited, not copied**, the earlier outputs deleted, and the run starts from
+   empty output folders.
+5. **`FINDINGS_N.md` is rewritten**, then `RESULTS.md`: one current answer, every earlier one a row
+   and a tag.
+
+**Every book priced is a trial, and the count only rises**: an iteration's, a quick look's, a
+rejected one's. `RESULTS.md` publishes the total beside the winner and how it was reached. Keep
+each trial's Sharpe from the first one on: without them the deflated Sharpe cannot be computed
+later, which is where the worked example stands.
+
+**`RESULTS.md` keeps a list of what is closed**, each idea with the figure that rejected it, so no
+later session proposes it again without a new argument.
 
 ## 4. The notebook — one section contract, one cell that is the strategy
 
@@ -244,11 +278,12 @@ Then the gate — `Paper_Trading/BITACORA.md`, `paper-trading-gate` — or the n
 gate has two layers, read in order.** Soundness, S1 to S5: no survivorship bias, no look-ahead, no
 overfitting, costs and capacity stated, reproducible from a working copy whose data folders were
 emptied first. Then performance, P1 to P3: beats the benchmarks and its control over the whole
-window, idiosyncratic alpha in both layers, conclusions that survive perturbation. Three outcomes:
+window, idiosyncratic alpha in both layers, conclusions that survive perturbation. Four outcomes:
 it graduates, and is frozen and paper traded once a person signs; it is sound and regime-dependent,
 its periods named, and may go to paper on probation once a person signs, never to production from
-paper alone; or it is not sound, and no conclusion is drawn. A person reads the gate; the assistant
-never decides it.
+paper alone; it does not meet every performance row and goes to paper at the owner's discretion,
+the rows and the reasons written down; or it is not sound, and no conclusion is drawn. A person
+reads the gate; the assistant never decides it.
 
 Every file those parts name is in the template, and so in a strategy made from it: each a
 description of what belongs in it, to be filled in — the worked example's drivers, modules,
@@ -289,7 +324,7 @@ is two rules, and the copies drift. Read them where they are.
 | Committed results, bad runs, binaries, Production, `Config/.env`, example markers | `AGENTS.md`, *Other standing rules* |
 | The five ways a backtest lies, what look-ahead costs a fitted signal, and the Verify section every notebook ends in | `AGENTS.md`, *Research integrity — the five ways a backtest lies* |
 | What attribution must report | `AGENTS.md`, *What attribution must report*; reading it is `alpha-decomposition` |
-| The graduation gate: soundness S1 to S5, performance P1 to P3, three outcomes | `Paper_Trading/BITACORA.md`, in the template; reading it is `paper-trading-gate` |
+| The graduation gate: soundness S1 to S5, performance P1 to P3, four outcomes | `Paper_Trading/BITACORA.md`, in the template; reading it is `paper-trading-gate` |
 | What a version number means | `CHANGELOG.md`, *What a version number means here* |
 
 ## References

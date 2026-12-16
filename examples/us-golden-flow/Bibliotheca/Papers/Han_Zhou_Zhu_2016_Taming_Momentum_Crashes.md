@@ -1,7 +1,7 @@
 ---
-source: "link not recorded. Add it the next time this source is opened; a wrong link is worse than
-none." citation: "Working paper, SSRN id 2407199. Cited from that reference only; the copy linked on
-2026-08-20 was a third-party mirror, not the authors', and is not carried." local_copy: none
+source: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2407199
+citation: "Working paper, SSRN id 2407199. Cited from that reference only; the copy linked on 2026-08-20 was a third-party mirror, not the authors', and is not carried."
+local_copy: none
 read: "2026-09-02; what was read: not recorded"
 ---
 
@@ -15,16 +15,11 @@ rather than from better selection.
 
 ## What it implies for US-Golden-Flow
 
-> Written on 2026-11-23 for this strategy, after `FINDINGS_1.md` reported on version 0.4.0,
-> run of 2026-11-20.
+> Written on 2026-12-14 for the final version, Experiment 2's iteration 22.
 >
-> **Claim 1, the signal, and against it.** On this paper's argument the death cross — the 50-day
-> average falling back under the 200-day — is the slowest possible stop: it confirms a fall that has
-> already happened. US-Golden-Flow reads it once a month, which makes it slower still, and runs no
-> other stop, by design ([`BLUEPRINT_1.md`](../../Experiments/Experiment_1/BLUEPRINT_1.md), *Rules*
-> and *Key risks*). >
-> The record shows the cost where the paper says it would be. In 1999–2008 the book lost 11.15% a
-> year at the flat 5 bp row, against 3.41% for the KN US Equity Core, holding the bubble's most
-> traded names into the fall ([`FINDINGS_1.md`](../../Experiments/Experiment_1/FINDINGS_1.md),
-> *Where it earned and where it failed*). The faster crosses of the sweep are not priced in this
-> version. This paper is the case for a faster exit in a later experiment, against this rule.
+> **Claim 1, and the case for a faster exit.** The golden cross is a slow stop: it confirms a fall
+> that has already happened. The final version leaves when the yearly high is more than 63 days old,
+> which is faster, and fell 19.6 points less than the cross alone
+> ([`FINDINGS_2.md`](../../Experiments/Experiment_2/FINDINGS_2.md)). The paper's stop is a loss
+> limit on each position of a momentum book, not an age of the high, so it is a neighbouring case
+> and not support.

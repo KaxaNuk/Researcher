@@ -1,7 +1,7 @@
 ---
-source: "not recorded. Add it the next time this source is opened; a wrong link is worse than none."
-citation: "Journal of Financial Markets 18, 234-254. The journal version is paywalled and no open
-link was captured when this note was written." local_copy: none
+source: https://dspace.mit.edu/handle/1721.1/114876
+citation: "Journal of Financial Markets 18, 234-254. The journal version is paywalled; the link is MIT's open copy, found after this note was written."
+local_copy: none
 read: "2026-09-02; what was read: not recorded"
 ---
 
@@ -15,16 +15,10 @@ futures raised monthly returns by roughly 1.5% while cutting volatility substant
 
 ## What it implies for US-Golden-Flow
 
-> Written on 2026-11-23 for this strategy, after `FINDINGS_1.md` reported on version 0.4.0,
-> run of 2026-11-20.
+> Written on 2026-12-14 for the final version, Experiment 2's iteration 22.
 >
-> **Claim 1, the signal, and against it.** The golden cross works as a stop: a name leaves when its
-> trend turns. On this paper's argument such a stop helps where returns trend, and hurts where they
-> mean-revert, by whipsawing out of names that then recover.
->
-> The sub-periods read that way. The cross beat its control on both Sharpe and CAGR in 1999–2008 and
-> lost in 2009–2017 ([`FINDINGS_1.md`](../../Experiments/Experiment_1/FINDINGS_1.md), prediction 1).
-> The sweep that would show what moving the stop costs is not priced in this version; in the
-> replaced version 0 of 8 settings beat the Core
-> ([`FINDINGS_1.md`](../../Experiments/Experiment_1/FINDINGS_1.md), P3). The pair was never tuned,
-> and this paper is a reason to leave it so: a stop's distance is a risk choice, not a return knob.
+> **Against claim 1.** An exit helps where returns trend and hurts where they recover. Of the recent
+> high's exits, 23.6% were of names the cross never left, and those rose 10.4% at the median over
+> the next 63 days ([`RESULTS.md`](../../RESULTS.md), *The signal's diagnosis*). In the book the
+> exit still paid: 0.323 of Sharpe against 0.194 for the cross alone
+> ([`FINDINGS_2.md`](../../Experiments/Experiment_2/FINDINGS_2.md)).

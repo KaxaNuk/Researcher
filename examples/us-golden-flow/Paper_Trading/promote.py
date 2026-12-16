@@ -2,7 +2,7 @@
 The promotion of an experiment to paper -- step 7 of 8.  Run once, when an experiment graduates --
 every soundness and every performance criterion of the gate in `BITACORA.md` holds, and a person
 has signed it there -- or when a person has signed it there as sound and regime-dependent, on
-probation, its terms registered.  Never again for the same book.
+probation, or at the owner's discretion, its terms registered.  Never again for the same book.
 
 In plain words: freeze the strategy.  Every file the book needs to go from raw prices to a priced
 book is copied byte for byte, from the commit that graduated, into `Paper_Trading/Paper_Trading_N/`
@@ -14,12 +14,13 @@ construction can change the shared modules tomorrow, and the graduated book neve
 What it copies is listed in `FROZEN_FILES`, and it refuses to run on a working tree with changes
 to tracked files: a freeze of code nobody committed is a freeze nobody can reproduce.  It refuses
 too unless the book's section of the committed `BITACORA.md`, headed `### Paper_Trading_N`, holds
-exactly one sign-off line -- a person, a date and one of the two outcomes that put a book on
-paper, graduating or sound and regime-dependent, on paper on probation -- and, for a book on
-probation, the terms it is read against at its review.  It checks that a person signed, never what
-the gate should have said, which is theirs.  The rule itself is not copied here -- it lives in a
-cell of the experiment's marimo notebook -- so `paper_trading_N.py` carries it, written from the
-experiment's cells and committed before the promotion.
+exactly one sign-off line -- a person, a date and one of the three outcomes that put a book on
+paper, graduating, sound and regime-dependent, on paper on probation, or on paper at the owner's
+discretion -- and, for the last two, the terms the book is read against at its review, with the
+blocking items and the reasons where it is the owner's discretion.  It checks that a person
+signed, never what the gate should have said, which is theirs.  The rule itself is not copied here
+-- it lives in a cell of the experiment's marimo notebook -- so `paper_trading_N.py` carries it,
+written from the experiment's cells and committed before the promotion.
 
 Two things cannot be copied, because every book shares them: the raw price files, and the
 calculations the Curator runs while it writes them.  `FREEZE.json` records the hash of those
@@ -39,6 +40,42 @@ It prevents a graduated book changing because somebody improved the code it was 
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# The promotion of an experiment to paper -- step 7 of 8.  Run once, when a person has signed a book
+# onto paper in `BITACORA.md`: graduating, sound and regime-dependent on probation, or on paper at
+# the owner's discretion, its terms registered.  Never again for the same book.
+#
+#     uv run python Paper_Trading/promote.py 2
+#
+# What it copies is listed in `FROZEN_FILES`, and it refuses to run on a working tree with changes
+# to tracked files: a freeze of code nobody committed is a freeze nobody can reproduce. It refuses
+# too unless the book's section of the committed `BITACORA.md`, headed `### Paper_Trading_N`, holds
+# exactly one sign-off line -- `Signed off by <name> on <YYYY-MM-DD>, as <outcome>`, one of the
+# three outcomes that put a book on paper -- and the terms its outcome is read against, each a bold
+# label in the section: the bands and the kill switch always; the regime prediction and the
+# probation on probation or at the owner's discretion; the blocking items and the reasons at the
+# owner's discretion. It checks that a person signed, never what the gate should have said, which is
+# theirs. The rule itself is not copied here -- it lives in a cell of the experiment's marimo
+# notebook -- so `paper_trading_N.py` carries it, written from the experiment's cells and committed
+# before the promotion.
+#
+# Two things cannot be copied, because every book shares them: the raw price files, and the
+# calculations the Curator runs while it writes them.  `FREEZE.json` records the hash of those
+# calculations -- `Data/curator.py` and `Data/Curator/custom_calculations.py` -- and the Curator's
+# version, and `daily_update.py` refuses to run a book whose shared inputs no longer match.
+#
+# Two frozen files are not in the commit: the security master and the data-issues register, which
+# the universe notebook writes from the provider's data. They are copied from disk and hashed like
+# the rest, and `.gitignore` keeps the book's copies out of git, as it keeps the ones in
+# `Universe/`: they stay on the machine that froze the book, backed up with the record.
+#
+# It produces `Paper_Trading_N/` with its frozen files and `FREEZE.json` -- the sign-off it froze on
+# among them -- committed by a person, all but the two files from disk.
+#
+# It prevents a book on paper changing because somebody improved the code it was frozen on.
+
 import argparse
 import datetime
 import hashlib
@@ -54,12 +91,10 @@ __all__ = [
     "main",
 ]
 
-PAPER_TRADING_DIRECTORY = pathlib.Path(__file__).parent
-REPOSITORY_ROOT = PAPER_TRADING_DIRECTORY.parent
+REPOSITORY_DIRECTORY = pathlib.Path(__file__).resolve().parent.parent
 BITACORA_PATH = "Paper_Trading/BITACORA.md"
 
-# Everything between the raw price files and the priced book, from the commit: the refinery and its
-# calculations, the reader of the desk's files, the shared modules the rule calls, and the seed.
+# Every file a book needs from raw prices to a priced book, copied from the signed commit.
 FROZEN_FILES = (
     "Data/Refinery/custom_calculations.py",
     "Data/hand_supplied.py",
@@ -70,123 +105,241 @@ FROZEN_FILES = (
     "Experiments/securities_panel.py",
     "Universe/Investable_Universe.csv",
 )
-# Written by the universe notebook from the provider's data, so never in a commit: copied from
-# disk, hashed so the copy can be told from a later one, and kept out of git by `.gitignore`.
-GENERATED_FILES = (
+# Written by the universe notebook from the provider's data: copied from disk, never committed.
+FROZEN_FROM_DISK = (
+    "Universe/Data_Issues.csv",
     "Universe/Security_Master.csv",
 )
+# Shared by every book and run before any of them: hashed, never copied.
+SHARED_INPUTS = (
+    "Data/Curator/custom_calculations.py",
+    "Data/curator.py",
+)
 LIBRARIES = (
-    "kaxanuk-backtest-engine",
-    "kaxanuk-data-curator",
-    "numpy",
+    "kaxanuk-attribution_analysis",
+    "kaxanuk-backtest_engine",
+    "kaxanuk.data_curator",
+    "kaxanuk.portfolio_construction",
     "pandas",
     "pyarrow",
 )
-# The two outcomes of the gate that put a book on paper, as a sign-off line in the book's section
-# of `BITACORA.md` says them: "Signed off by <name> on <YYYY-MM-DD>, as <outcome>".
-SIGN_OFF_OUTCOMES = (
-    "graduating",
-    "sound and regime-dependent, on paper on probation",
+
+# The three outcomes that put a book on paper, and the bold labels each must register.
+DISCRETION = "on paper at the owner's discretion"
+GRADUATING = "graduating"
+PROBATION = "sound and regime-dependent, on paper on probation"
+LABELS_ALWAYS = (
+    "The bands",
+    "The kill switch",
 )
+LABELS_BY_OUTCOME = {
+    DISCRETION: (
+        "The blocking items",
+        "The probation",
+        "The reasons",
+        "The regime prediction",
+    ),
+    GRADUATING: (),
+    PROBATION: (
+        "The probation",
+        "The regime prediction",
+    ),
+}
 SIGN_OFF_PATTERN = re.compile(
-    r"Signed off by (?P<person>[^*]+?) on (?P<date>\d{4}-\d{2}-\d{2}), as (?P<outcome>[^*.]+)",
+    r"^Signed off by (?P<name>\S.*?) on (?P<date>\d{4}-\d{2}-\d{2}), as (?P<outcome>.+?)\.?\s*$",
 )
-# What a book on probation registers beside its sign-off, each a bold label in its section.
-PROBATION_TERMS = (
-    "**The regime prediction.**",
-    "**The probation.**",
-    "**The kill switch",
-    "**The bands**",
-)
-SHARED_CALCULATIONS = "Data/Curator/custom_calculations.py"
+
+
+def bitacora_section(
+    bitacora: str,
+    number: int,
+) -> str:
+    """The book's section of `BITACORA.md`: from its heading to the next heading or rule."""
+    heading = f"### Paper_Trading_{number}"
+    lines = bitacora.splitlines()
+    starts = [
+        position
+        for position, line in enumerate(lines)
+        if line == heading or line.startswith(f"{heading} ")
+    ]
+
+    if len(starts) != 1:
+        message = f"BITACORA.md holds {len(starts)} sections headed {heading}, not one"
+
+        raise ValueError(message)
+
+    section = []
+
+    for line in lines[starts[0] + 1:]:
+        if line.startswith(("### ", "## ")) or line.strip() == "---":
+            break
+
+        section.append(line)
+
+    return "\n".join(section)
+
+
+def committed_bytes(
+    commit: str,
+    path: str,
+) -> bytes:
+    """A file's bytes as the commit holds them."""
+    completed = subprocess.run(
+        [
+            "git",
+            "show",
+            f"{commit}:{path}",
+        ],
+        cwd=REPOSITORY_DIRECTORY,
+        capture_output=True,
+        check=False,
+    )
+
+    if completed.returncode != 0:
+        message = f"{path} is not in commit {commit}"
+
+        raise FileNotFoundError(message)
+
+    return completed.stdout
+
+
+def file_hash(
+    content: bytes,
+) -> str:
+    """The SHA-256 of a file's bytes, the hash `FREEZE.json` and `daily_update.py` compare."""
+    digest = hashlib.sha256(content)
+
+    return digest.hexdigest()
+
+
+def git_output(
+    arguments: list[str],
+) -> str:
+    """What one git command prints, stripped; it raises when git fails."""
+    completed = subprocess.run(
+        ["git", *arguments],
+        cwd=REPOSITORY_DIRECTORY,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+
+    return completed.stdout.strip()
+
+
+def library_versions() -> dict[str, str]:
+    """The installed version of every library the book runs on, or `missing`."""
+    versions = {}
+
+    for library in LIBRARIES:
+        try:
+            versions[library] = importlib.metadata.version(library)
+        except importlib.metadata.PackageNotFoundError:
+            versions[library] = "missing"
+
+    return versions
 
 
 def main() -> int:
-    """
-    Freeze book N and say what to commit.
-    """
-    parser = argparse.ArgumentParser(description="Freeze a graduated experiment as a paper book.")
+    """Freeze one book, after checking the tree is clean and the book is signed."""
+    parser = argparse.ArgumentParser(description="Freeze a signed experiment onto paper.")
     parser.add_argument(
         "number",
         type=int,
-        help="the experiment's number, which the book takes",
-    )
-    parser.add_argument(
-        "--freeze-date",
-        default=datetime.date.today().isoformat(),
-        help="the first day the book is on paper, ISO; today when omitted",
+        help="the experiment's number, N in Paper_Trading_N",
     )
     arguments = parser.parse_args()
-    book_directory = PAPER_TRADING_DIRECTORY / f"Paper_Trading_{arguments.number}"
-    rule_path = book_directory / f"paper_trading_{arguments.number}.py"
+    number = arguments.number
+    book_directory = REPOSITORY_DIRECTORY / "Paper_Trading" / f"Paper_Trading_{number}"
     freeze_path = book_directory / "FREEZE.json"
 
-    if freeze_path.is_file():
-        frozen_message = f"{freeze_path} exists: a frozen book is never frozen again"
+    if freeze_path.exists():
+        frozen_message = f"{freeze_path} exists: a book is frozen once; a new freeze is a new book"
 
-        raise SystemExit(frozen_message)
+        raise FileExistsError(frozen_message)
 
-    if not rule_path.is_file():
-        missing_message = f"{rule_path} is missing: write it from the experiment, then commit"
-
-        raise SystemExit(missing_message)
-
-    changes = _git(
+    changed = git_output([
         "status",
         "--porcelain",
         "--untracked-files=no",
+    ])
+
+    if changed:
+        dirty_message = f"the working tree has changes to tracked files:\n{changed}"
+
+        raise RuntimeError(dirty_message)
+
+    commit = git_output(["rev-parse", "HEAD"])
+    bitacora = committed_bytes(
+        commit,
+        BITACORA_PATH,
+    ).decode("utf-8")
+    section = bitacora_section(
+        bitacora,
+        number,
     )
-
-    if changes.strip() != "":
-        dirty_message = "the working tree has changes to tracked files: commit them before a freeze"
-
-        raise SystemExit(dirty_message)
-
-    sign_off = _read_sign_off(
-        arguments.number,
-        _git_bytes(f"HEAD:{BITACORA_PATH}").decode("utf-8"),
+    sign_off = read_sign_off(section)
+    rule_path = f"Paper_Trading/Paper_Trading_{number}/paper_trading_{number}.py"
+    rule_content = committed_bytes(
+        commit,
+        rule_path,
     )
-    commit = _git(
-        "rev-parse",
-        "HEAD",
-    ).strip()
+    # Every input is checked before the first file is written, so a refusal leaves no half-made
+    # book behind it.
+    missing_on_disk = [
+        disk_path
+        for disk_path in FROZEN_FROM_DISK
+        if not (REPOSITORY_DIRECTORY / disk_path).is_file()
+    ]
+
+    if missing_on_disk:
+        missing_message = f"{missing_on_disk} missing: run Universe/universe_marimo.py first"
+
+        raise FileNotFoundError(missing_message)
+
+    committed = {
+        path: committed_bytes(
+            commit,
+            path,
+        )
+        for path in FROZEN_FILES
+    }
+    from_disk = {
+        disk_path: (REPOSITORY_DIRECTORY / disk_path).read_bytes()
+        for disk_path in FROZEN_FROM_DISK
+    }
+    every_file = {
+        **committed,
+        **from_disk,
+    }
     hashes = {}
 
-    for relative in FROZEN_FILES:
-        committed = _git_bytes(f"HEAD:{relative}")
-        hashes[relative] = _write(
-            book_directory / relative,
-            committed,
+    for path, content in every_file.items():
+        write_frozen(
+            book_directory / path,
+            content,
         )
+        hashes[path] = file_hash(content)
 
-    for generated_relative in GENERATED_FILES:
-        generated = (REPOSITORY_ROOT / generated_relative).read_bytes()
-        hashes[generated_relative] = _write(
-            book_directory / generated_relative,
-            generated,
-        )
-
-    libraries = {
-        name: importlib.metadata.version(name)
-        for name in LIBRARIES
+    shared = {
+        path: file_hash((REPOSITORY_DIRECTORY / path).read_bytes())
+        for path in SHARED_INPUTS
     }
-    shared_bytes = (REPOSITORY_ROOT / SHARED_CALCULATIONS).read_bytes()
-    shared_hash = hashlib.sha256(shared_bytes)
     freeze = {
-        "book": arguments.number,
+        "book": f"Paper_Trading_{number}",
         "commit": commit,
-        "freeze_date": arguments.freeze_date,
-        "files": hashes,
-        "libraries": libraries,
+        "freeze_date": datetime.date.today().isoformat(),
+        "frozen_files": hashes,
+        "frozen_from_disk": list(FROZEN_FROM_DISK),
+        "libraries": library_versions(),
+        "rule": rule_path,
+        "rule_hash": file_hash(rule_content),
+        "shared_inputs": shared,
         "sign_off": sign_off,
-        "shared_inputs": {
-            SHARED_CALCULATIONS: shared_hash.hexdigest(),
-            "kaxanuk-data-curator": libraries["kaxanuk-data-curator"],
-        },
     }
     freeze_text = json.dumps(
         freeze,
-        indent=1,
+        indent=2,
         sort_keys=True,
     )
     freeze_path.write_text(
@@ -194,160 +347,93 @@ def main() -> int:
         encoding="utf-8",
         newline="\n",
     )
-    print(f"froze Paper_Trading_{arguments.number} at {commit[:12]}")
-    print(f"on paper from {arguments.freeze_date}")
-    print(f"signed off by {sign_off['person']} on {sign_off['date']}, as {sign_off['outcome']}")
-    relative_book = book_directory.relative_to(REPOSITORY_ROOT)
-    print(f"commit it: git add {relative_book.as_posix()}")
-    generated_names = ", ".join(GENERATED_FILES)
-    print(f"{generated_names} stays on this machine, out of git: back it up with the record")
+    report = ", ".join([
+        f"froze Paper_Trading_{number} at {commit[:12]}: {len(hashes)} files",
+        f"signed by {sign_off['name']} on {sign_off['date']}",
+        f"as {sign_off['outcome']}",
+    ])
+    print(report)
+    print("commit the folder and FREEZE.json; the two files from disk stay out of git")
 
     return 0
 
 
-def _git(
-    *arguments: str,
-) -> str:
-    """
-    Run git in the repository and return what it printed.
-    """
-    completed = subprocess.run(
-        [
-            "git",
-            *arguments,
-        ],
-        capture_output=True,
-        check=True,
-        cwd=REPOSITORY_ROOT,
-        text=True,
-    )
-
-    return completed.stdout
-
-
-def _git_bytes(
-    revision_path: str,
-) -> bytes:
-    """
-    A file's bytes as the commit holds them, never as the working tree does.
-    """
-    completed = subprocess.run(
-        [
-            "git",
-            "show",
-            revision_path,
-        ],
-        capture_output=True,
-        check=True,
-        cwd=REPOSITORY_ROOT,
-    )
-
-    return completed.stdout
-
-
-def _read_sign_off(
-    number: int,
-    bitacora: str,
+def read_sign_off(
+    section: str,
 ) -> dict[str, str]:
     """
-    The sign-off of book N, read from its sections of the committed `BITACORA.md`, or a refusal.
+    The one sign-off line of the section, and the terms its outcome must register.
 
-    A section of book N is one headed `### Paper_Trading_N`, up to the next heading of its level or
-    above; a folder retired and later reused keeps its earlier section, never edited, so there may
-    be several.  Exactly one sign-off line must name a person, a date and one of the two outcomes
-    that put a book on paper, its lines read as one, however the paragraph wraps; a book on
-    probation must also carry, in that section, the terms it is read against at its review.
+    A line that only describes the format -- inside a sentence, or with a placeholder -- does not
+    start the line, so it is not read as one.  A line in backticks, or with a typographic
+    apostrophe, is read as the plain line it stands for.
     """
-    sections = _sections_of_book(
-        number,
-        bitacora,
-    )
+    stripped_lines = [
+        line.strip().strip("`")
+        for line in section.splitlines()
+    ]
+    plain_lines = [
+        line.replace("\u2019", "'")
+        for line in stripped_lines
+    ]
+    matches = [
+        SIGN_OFF_PATTERN.match(line)
+        for line in plain_lines
+        if line.startswith("Signed off by ")
+    ]
     signed = [
-        (match, section)
-        for section in sections
-        for match in SIGN_OFF_PATTERN.finditer(section)
-        if match.group("outcome").strip() in SIGN_OFF_OUTCOMES
+        match
+        for match in matches
+        if match is not None and "<" not in match.group(0)
     ]
 
     if len(signed) != 1:
-        sign_off_message = " ".join([
-            f"{BITACORA_PATH} holds no single sign-off for Paper_Trading_{number}, as graduating",
-            "or as sound and regime-dependent, on paper on probation: a person signs first",
-        ])
+        message = f"the section holds {len(signed)} sign-off lines, not one: nothing is frozen"
 
-        raise SystemExit(sign_off_message)
+        raise ValueError(message)
 
-    match, section = signed[0]
-    sign_off = {
-        "person": match.group("person").strip(),
-        "date": match.group("date"),
-        "outcome": match.group("outcome").strip(),
-    }
+    outcome = signed[0].group("outcome")
+
+    if outcome not in LABELS_BY_OUTCOME:
+        outcome_message = f"the outcome {outcome!r} is not one that puts a book on paper"
+
+        raise ValueError(outcome_message)
+
+    datetime.date.fromisoformat(signed[0].group("date"))
     missing = [
-        term
-        for term in PROBATION_TERMS
-        if term not in section
+        label
+        for label in (*LABELS_ALWAYS, *LABELS_BY_OUTCOME[outcome])
+        if f"**{label}**" not in section
     ]
 
-    if sign_off["outcome"] != SIGN_OFF_OUTCOMES[0] and len(missing) > 0:
-        missing_terms = ", ".join(missing)
-        terms_message = f"Paper_Trading_{number} is on probation and lacks {missing_terms}"
+    if len(missing) > 0:
+        labels_message = f"the section does not register, as bold labels: {', '.join(missing)}"
 
-        raise SystemExit(terms_message)
+        raise ValueError(labels_message)
 
-    return sign_off
-
-
-def _sections_of_book(
-    number: int,
-    bitacora: str,
-) -> list[str]:
-    """
-    Every section of `BITACORA.md` headed for book N, each with its lines joined by single spaces.
-    """
-    heading = re.compile(rf"^### Paper_Trading_{number}(?!\d)")
-    lines = bitacora.splitlines()
-    boundaries = [
-        position
-        for position, line in enumerate(lines)
-        if line.startswith("## ") or line.startswith("### ")
-    ]
-    ends = [
-        *boundaries[1:],
-        len(lines),
-    ]
-    sections = []
-
-    for start, end in zip(
-        boundaries,
-        ends,
-        strict=True,
-    ):
-        if not heading.match(lines[start]):
-            continue
-
-        joined = " ".join(lines[start:end])
-        words = joined.split()
-        sections.append(" ".join(words))
-
-    return sections
+    return {
+        "date": signed[0].group("date"),
+        "line": signed[0].group(0).strip(),
+        "name": signed[0].group("name"),
+        "outcome": outcome,
+    }
 
 
-def _write(
+def write_frozen(
     path: "pathlib.Path",
     content: bytes,
-) -> str:
-    """
-    Write one frozen file and return the hash of what was written.
-    """
+) -> None:
+    """Write one frozen file, byte for byte, refusing to overwrite one already there."""
+    if path.exists():
+        message = f"{path} exists: a book is frozen once"
+
+        raise FileExistsError(message)
+
     path.parent.mkdir(
         parents=True,
         exist_ok=True,
     )
     path.write_bytes(content)
-    digest = hashlib.sha256(content)
-
-    return digest.hexdigest()
 
 
 if __name__ == "__main__":

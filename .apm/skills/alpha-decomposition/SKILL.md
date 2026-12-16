@@ -12,7 +12,7 @@ description: >
   attribution library's inputs and calling it is `attribution-analysis-runs`; pricing a book is
   `backtest-engine-runs`.
 metadata:
-  version: 0.5.1
+  version: 0.6.0
 ---
 
 # Alpha decomposition — is the signal doing anything?
@@ -221,60 +221,73 @@ the signal contributes as a filter**, which a factor model cannot measure.
 sizing rule's own selection, and the honest description of the strategy is "top-N by the sizing
 column". That is worth knowing and belongs in `OBJECTIVE.md` as a falsified claim.
 
+### Two versions of a strategy, side by side
+
+When one experiment improves on another, the question is which part improved. Put both rules, and
+each one's control, in one attribution table: same window, same factor files, same benchmark, same
+library build. Then read down it:
+
+- **Where the gain landed**: factors, or the residual. A higher return that is all market and
+  momentum is more exposure, not a better signal.
+- **The control's column beside the rule's**, since a control that improved as much says the
+  construction changed and not the signal.
+- **The same names held equally**, beside the residual. In the worked example's Experiment 2 the
+  rule's residual is +208.99 points and the same names at equal weight keep +15.35: most of it
+  comes with the sizing.
+- **The factor contributions by period**, which show a failure the total hides: that rule lost
+  30.5 points to momentum in 2009 alone.
+
+**Where in the market cycle it earned** is a description for the owner, read from the daily values
+already priced: the bear markets, the first six months after each low, the months after. The
+example's misses the first bounce and leads from the seventh month. **Say with it that the cuts were
+chosen after the results and that a low is known only afterwards**, count how many cuts were looked
+at, and say how few months carry the lead: without its best five of 322, the example's 91 points
+are 6. It is never a rule to trade on, nor a regime to register after the fact.
+
 ## 5. The worked example — `us-golden-flow`
 
 The KaxaNuk Strategy Template works one strategy through the process in its worked example,
-`examples/us-golden-flow/` in `KaxaNuk/Researcher`, which `init-example` copies into a
-folder of its own. Its strategy, **US-Golden-Flow**, owns once a month the KN US Equity Core
-members whose 50-day simple moving average is above the 200-day, ranked and weighted by 63-day
-traded value, none above 20%, none below 1% and no KN sector above half the book, a held name left
-alone when its target moved by half a point or less. Steps 1 to 6 have run, and the experiment is
-**falsified as its blueprint words it**: the cross beats its control over the window but in only
-one of three sub-periods, and the book loses to its index. So the numbers below are measured, not
-made up for illustration: the example's in-sample backtest over 1999-12-31 to 2026-10-30, priced by
-the engine at the flat 5 bp half-spread the gate is read at, and attributed by Attribution Analysis
-0.7.0 over 2000-01-03 to 2026-10-30 — Brinson-Fachler by KN sector, every cumulative effect linked,
-in points of compounded return over the bill — as reported in
-`Experiments/Experiment_1/FINDINGS_1.md`; hypothetical, never traded.
+`examples/us-golden-flow/` in `KaxaNuk/Researcher`, which `init-example` copies into a folder of its
+own. Its final version, Experiment 2's, owns once a month the KN US Equity Core members with a
+50/200 golden cross whose 252-day high is 63 trading days old or younger, weighted by 63-day traded
+value, none above 25% and none below 1%. The numbers below are measured, not made up for
+illustration: an in-sample backtest over 1999-12-31 to 2026-10-30, priced by the engine at \$0.0075
+a share and filled at the close, and attributed by Attribution Analysis 0.8.0 — Brinson-Fachler by
+KN sector, linked, in points of compounded return over the bill — as reported in
+`Experiments/Experiment_2/FINDINGS_2.md`. Hypothetical, the best of 524 portfolios tested, never
+traded; past returns do not guarantee future returns.
 
 | Arm | What it removes | CAGR | Sharpe | **Idiosyncratic** |
 | --- | --- | ---: | ---: | ---: |
-| The rule | — | 7.14% | 0.207 | **+58.67** |
-| The control | the golden cross | 5.53% | 0.124 | **+29.91** |
-| Equal weight | traded-value sizing | 5.30% | 0.145 | **−29.77** |
-| Random, twenty seeds | the cross and the ranking together | — | — | **−97.01 to +161.79**, median +16.88 |
+| The rule | — | 10.18% | 0.323 | **+208.99** |
+| The control | the recent high | 7.14% | 0.194 | **+87.30** |
+| Equal weight | traded-value sizing | 7.83% | 0.256 | **+15.35** |
+| No signal | the golden cross and the recent high | 4.74% | 0.090 | **+17.35** |
 
 What the arms teach this skill:
 
-- **The control prices a filter whatever the model shows.** The golden cross adds +0.083 of Sharpe
-  and +1.62 points of CAGR over the control, with a maximum drawdown of −76.6% against −89.8%. In
-  the factor model the rule carries less negative beta than the control, −130.06 against −146.39,
-  and less momentum, +42.75 against +52.37: the exclusion-filter test of section 4 measured what
-  the factor split does not show. Read the arms, not the name, before saying what a signal does.
-- **A positive residual is not yet selection.** The rule's +58.67 is above 14 of the 20 random
-  books, short of the gate's 16, and the random books' own residuals run from −97.01 to +161.79.
-  Alpha is the residual's *expected* value: read it against the random books, never by its level.
-  Each draw replaces both the cross and the ranking, so section 3b credits the two together; no arm
-  isolated the ranking.
+- **The control prices a filter whatever the model shows.** The recent high adds +0.129 of Sharpe
+  over the golden cross alone, with a maximum drawdown of −59.6% against −79.2%. Read the arms, not
+  the name, before saying what a signal does.
+- **A positive residual is not yet selection.** The rule's +208.99 falls to +15.35 when the same
+  names are held equally: the residual comes with the sizing by traded value. The third pass's
+  selection, +26.23, is small beside it.
 - **Sizing is measured here, not assumed.** Traded-value weighting against the same names equally
-  weighted: 0.207 against 0.145 of Sharpe, +58.67 against −29.77 idiosyncratic. A rule that weights
-  equally across whatever passes its screen has sizing skill zero by construction — report it as
-  zero, not as a finding.
-- **Timing was never priced, and the findings say so.** No shifted-entry arm was run, so section 3c
-  reports nothing. An arm you did not run is reported as not run, never inferred from the ones you
-  did.
-- **Read the sub-periods, not only the window.** The rule beats its control on both Sharpe and
-  CAGR in 1999–2008 only, which is why the experiment is falsified. Its residual is above 19 of the
-  20 random books in 2018–2026 and below most of them in 1999–2008: a decomposition that read the
-  whole window alone would miss both. A period singled out after it was seen is information, never
-  the test.
-- **Four fifths of the holdings' return is factor exposure.** Of 314.81 compounded points over the
-  bill, 256.14 are factors — the market 351.16, technology +63.86, momentum +42.75 the largest
-  style, beta −130.06 — and 58.67 idiosyncratic. Report both parts, as section 1 asks.
-- **By sector, interaction offsets the bets**: allocation −57.33, selection −102.82, interaction
-  +76.59 in the first cut — the book is heavier where its picks did better — and the third pass's
-  selection is −0.01. A positive idiosyncratic return beside a negative selection is not a
-  contradiction: the two layers ask different questions. Say so beside any selection figure.
+  weighted: 0.323 against 0.256 of Sharpe. A rule that weights equally across whatever passes its
+  screen has sizing skill zero by construction — report it as zero, not as a finding.
+- **What was never priced is said to be missing.** This version has no random books and no shifted
+  entries, so nothing separates its picking from luck, and sections 3b and 3c report nothing. An arm
+  you did not run is reported as not run, never inferred from the ones you did.
+- **Three quarters of the excess is factor exposure.** Of 812.87 points over the bill, 603.88 are
+  factors — the market 581.28, technology +118.28, momentum +106.84 the largest style, beta −118.54
+  — and 208.99 idiosyncratic. Report both parts, as section 1 asks.
+- **The first cut names the lever.** Allocation −14.23, selection +244.33, interaction +181.14: the
+  sectors it leans into earn it nothing, the names inside them do. In the control, selection is
+  −75.80 and allocation −124.14 beside a positive residual, which is not a contradiction: the two
+  layers ask different questions.
+- **The same example holds a falsified book.** Experiment 1, the golden cross with a 50% sector
+  limit: 7.16% a year, 0.207 of Sharpe against 0.126 without the cross and 0.306 for the index.
+  `FINDINGS_1.md` reports it as loudly.
 
 ## What this skill will not let you do
 
@@ -283,7 +296,8 @@ What the arms teach this skill:
 - **Run one random draw.** K is a trial count. Publish it, and report the percentile, not the best
   draw.
 - **Tune on the counterfactuals.** They measure the rule you stated in `BLUEPRINT_N.md`. A rule
-  changed to look better against its own counterfactual is a new experiment with a new blueprint.
+  changed to look better against its own counterfactual is a new iteration with a new blueprint,
+  and a trial.
 - **Quote a number that did not come from the engine.** Every counterfactual is priced by
   `backtest_engine.run_backtest` over the shared window, never approximated.
 - **Use a live KaxaNuk strategy as a worked example.** Examples in this package come only from

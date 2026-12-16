@@ -36,28 +36,47 @@ returned, and nothing else.
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# A performance row keeps the value it was first written with and, beside it, the latest value the
+# engine priced; a restatement is the latest moving, flagged once on the day it moves.
+#
+# `window` is `whole`, from the experiment's first day, `after_window`, from the day after its last,
+# or `since_freeze`, from the day the book was frozen; `series` is `book`, `control` or `benchmark`.
+# Every performance and statistics row also carries `cost_row`, the cost model it was priced at, so
+# the key of each reads that column too.
+#
+# Nothing here computes a performance figure: `performance` and `statistics` hold what the engine
+# returned, and nothing else.  The connection string is never printed.
+
+import contextlib
+import os
 import pathlib
+import typing
 
 import duckdb
+import numpy
 import pandas
 
 __all__ = [
-    "RESTATEMENT_TOLERANCE",
-    "TABLE_KEYS",
-    "export_market_data",
+    "KEYS",
+    "MARKET_DATA_TABLE",
+    "download_market_data",
     "publish_market_data",
     "read_table",
-    "separate_restatements",
-    "write_tables",
+    "shaped",
+    "write_record",
 ]
 
-MARKET_DATA_TABLE = "market_data"
+RECORD_DIRECTORY = pathlib.Path(__file__).resolve().parent / "Record"
+DEFAULT_DATABASE = pathlib.Path(__file__).resolve().parent / "paper_trading.duckdb"
 POSTGRES_PREFIX = "postgres:"
-# A past daily value may move by rounding when the provider rebases an adjusted price -- integer
-# share counts are recomputed from it -- and by nothing else.  A move larger than this is a
-# restatement: the provider changed a price the book was already valued on.
-RESTATEMENT_TOLERANCE = 0.001
-TABLE_KEYS = {
+ATTACHED_NAME = "paper_record"
+MARKET_DATA_TABLE = "market_data"
+IDENTIFIER_COLUMN = "main_identifier"
+
+KEYS = {
     "books": (
         "book",
         "as_of",
@@ -79,6 +98,7 @@ TABLE_KEYS = {
         "book",
         "window",
         "series",
+        "cost_row",
         "date",
     ),
     "runs": (
@@ -90,353 +110,576 @@ TABLE_KEYS = {
         "as_of",
         "window",
         "series",
+        "cost_row",
         "statistic",
     ),
 }
-# A day's flags and holdings are replaced whole when the day is run again: a flag the new run no
-# longer raises, or a name it no longer holds, must not survive from the earlier run.
-DAY_REPLACED_TABLES = (
-    "books",
-    "flags",
-)
-DAY_KEY = (
-    "book",
+# The rows a new run replaces: every row of the same book on the same day.
+REPLACED_BY = {
+    "books": (
+        "book",
+        "as_of",
+    ),
+    "diagnostics": (
+        "book",
+        "date",
+    ),
+    "flags": (
+        "book",
+        "as_of",
+    ),
+    "runs": (
+        "book",
+        "as_of",
+    ),
+    "statistics": (
+        "book",
+        "as_of",
+    ),
+}
+# Every column of each table: the keys, then what each row holds.  A performance row keeps the value
+# it was first written with and, beside it, the latest the engine priced, so a restatement is
+# flagged once, on the day it appears, and the first value is never overwritten.
+VALUE_COLUMNS = {
+    "books": (
+        "weight",
+        "struck_on",
+    ),
+    "diagnostics": ("value",),
+    "flags": (),
+    "performance": (
+        "value",
+        "daily_return",
+        "latest_value",
+        "latest_daily_return",
+    ),
+    "runs": (
+        "commit",
+        "status",
+        "summary",
+        "manifest",
+    ),
+    "statistics": ("value",),
+}
+# Two engine values closer than this are the same value: the engine's arithmetic, not a change.
+RESTATEMENT_TOLERANCE = 1e-6
+DATE_COLUMNS = (
     "as_of",
+    "date",
 )
 
 
-def export_market_data(
+def download_market_data(
     database: str,
     directory: "pathlib.Path",
 ) -> int:
     """
-    Write the published price files back out, one per identifier, where the stages read them.
-
-    This is the input side of a machine that does not download: the files are the ones another
-    run published, in their columns, so every stage downstream reads what it always reads.
+    Write every identifier's series from the published `market_data` table into `directory`, one
+    CSV a file, as the Curator writes them; the count of files written.
     """
-    connection = _connect(database)
-    table = _qualified(database, MARKET_DATA_TABLE)
     directory.mkdir(
         parents=True,
         exist_ok=True,
     )
-    listed = connection.execute(f"SELECT DISTINCT identifier FROM {table} ORDER BY identifier")
-    identifiers = [
-        row[0]
-        for row in listed.fetchall()
-    ]
 
-    for identifier in identifiers:
-        selected = connection.execute(
-            f"SELECT * EXCLUDE (identifier) FROM {table} WHERE identifier = ? ORDER BY m_date",
-            [identifier],
+    with _connected(database) as connection:
+        table = _qualified(
+            database,
+            MARKET_DATA_TABLE,
         )
-        frame = selected.df()
-        frame.to_csv(
-            directory / f"{identifier}.csv",
-            index=False,
-        )
+        identifiers = connection.execute(
+            f"SELECT DISTINCT {IDENTIFIER_COLUMN} FROM {table}",  # noqa: S608 - names, not input
+        ).fetchall()
 
-    connection.close()
+        for (identifier,) in identifiers:
+            frame = connection.execute(
+                f"SELECT * FROM {table} WHERE {IDENTIFIER_COLUMN} = ? ORDER BY m_date",  # noqa: S608
+                [identifier],
+            ).df()
+            series = frame.drop(columns=[IDENTIFIER_COLUMN]).dropna(
+                axis=1,
+                how="all",
+            )
+            series.to_csv(
+                directory / f"{identifier}.csv",
+                index=False,
+            )
 
     return len(identifiers)
 
 
+def merge_performance(
+    existing: "pandas.DataFrame",
+    incoming: "pandas.DataFrame",
+    as_of: "pandas.Timestamp",
+) -> "dict[str, pandas.DataFrame]":
+    """
+    The performance table with a run's rows merged in, and one flag for each series restated.
+
+    A row of the run's own day takes the run's values.  A row of another day the record already
+    holds keeps the value it was first written with, and its latest value becomes the run's; when
+    the run prices it differently from the latest, beyond the tolerance, that is a restatement --
+    flagged once, on the day it appears, one flag a book, window, series and cost row, never an
+    overwrite of the first value.  A row the run does not price, before or after the day, is kept.
+    A row the record does not hold yet is added.
+    """
+    keys = list(KEYS["performance"])
+    recorded = shaped(
+        "performance",
+        existing,
+    )
+    recorded_latest = recorded.assign(
+        latest_value=recorded["latest_value"].fillna(recorded["value"]),
+        latest_daily_return=recorded["latest_daily_return"].fillna(recorded["daily_return"]),
+    )
+    priced = shaped(
+        "performance",
+        incoming,
+    )[[*keys, "value", "daily_return"]].rename(
+        columns={
+            "daily_return": "new_daily_return",
+            "value": "new_value",
+        },
+    )
+    joined = recorded_latest.merge(
+        priced,
+        on=keys,
+        how="outer",
+        indicator=True,
+    )
+    is_new = (joined["_merge"] == "right_only").to_numpy()
+    is_today = (joined["_merge"] == "both").to_numpy() & (joined["date"] == as_of).to_numpy()
+    is_repriced = (joined["_merge"] == "both").to_numpy() & ~is_today
+    restated = is_repriced & (
+        _moved(
+            joined["new_value"],
+            joined["latest_value"],
+        ).to_numpy()
+        | _moved(
+            joined["new_daily_return"],
+            joined["latest_daily_return"],
+        ).to_numpy()
+    )
+    takes_run_value = is_new | is_today
+    takes_run_latest = takes_run_value | is_repriced
+    merged = joined[keys].assign(
+        value=numpy.where(
+            takes_run_value,
+            joined["new_value"],
+            joined["value"],
+        ),
+        daily_return=numpy.where(
+            takes_run_value,
+            joined["new_daily_return"],
+            joined["daily_return"],
+        ),
+        latest_value=numpy.where(
+            takes_run_latest,
+            joined["new_value"],
+            joined["latest_value"],
+        ),
+        latest_daily_return=numpy.where(
+            takes_run_latest,
+            joined["new_daily_return"],
+            joined["latest_daily_return"],
+        ),
+    )
+
+    return {
+        "flags": restatement_flags(
+            joined[restated],
+            as_of,
+        ),
+        "performance": merged.sort_values(keys).reset_index(drop=True),
+    }
+
+
 def publish_market_data(
-    directory: "pathlib.Path",
     database: str,
+    directory: "pathlib.Path",
 ) -> int:
     """
-    Replace the database's copy of the price files with this run's, and say how many rows it holds.
+    Replace the `market_data` table with every refreshed price file in `directory`, keyed by the
+    identifier each file is named for; the count of rows published.
     """
-    connection = _connect(database)
-    table = _qualified(database, MARKET_DATA_TABLE)
     pattern = (directory / "*.csv").as_posix()
-    statement = " ".join([
-        f"CREATE OR REPLACE TABLE {table} AS",
-        "SELECT parse_filename(filename, true) AS identifier, * EXCLUDE (filename)",
-        f"FROM read_csv('{pattern}', filename = true, union_by_name = true, header = true)",
-    ])
-    connection.execute(statement)
-    counted = connection.execute(f"SELECT count(*) FROM {table}")
-    rows = counted.fetchone()[0]
-    connection.close()
 
-    return rows
+    with _connected(database) as connection:
+        table = _qualified(
+            database,
+            MARKET_DATA_TABLE,
+        )
+        connection.execute(f"DROP TABLE IF EXISTS {table}")
+        connection.execute(
+            " ".join([
+                f"CREATE TABLE {table} AS SELECT",
+                f"regexp_extract(filename, '([^/\\\\]+)\\.csv$', 1) AS {IDENTIFIER_COLUMN}, *",
+                "EXCLUDE (filename) FROM read_csv(?, filename = true, union_by_name = true)",
+            ]),
+            [pattern],
+        )
+        count = connection.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608
+
+    return int(count[0])
 
 
 def read_table(
     name: str,
     sinks: tuple[str, ...],
-    record_directory: "pathlib.Path",
     database: str,
 ) -> "pandas.DataFrame":
     """
-    What the record already holds for one table, from the database when it is a sink.
+    One table as the record holds it: from the database when it is a sink, else from the files.
 
-    The database is read first because it is the durable copy; the local files are read when it is
-    not configured.  An empty frame means the book has no history yet.
+    A table never written reads empty, with its key columns.
     """
     if "database" in sinks:
+        with _connected(database) as connection:
+            table = _qualified(
+                database,
+                name,
+            )
+            exists = connection.execute(
+                "SELECT count(*) FROM duckdb_tables() WHERE table_name = ?",
+                [name],
+            ).fetchone()
 
-        return _read_database_table(
+            if int(exists[0]) > 0:
+                frame = connection.execute(f"SELECT * FROM {table}").df()  # noqa: S608
+
+                return _normalized_dates(frame)
+
+        return shaped(
             name,
-            database,
+            pandas.DataFrame(),
         )
 
-    path = record_directory / f"{name}.csv"
+    path = RECORD_DIRECTORY / f"{name}.csv"
 
     if not path.is_file():
 
-        return pandas.DataFrame()
-
-    return pandas.read_csv(
-        path,
-        dtype=str,
-    )
-
-
-def separate_restatements(
-    previous: "pandas.DataFrame",
-    current: "pandas.DataFrame",
-    as_of: str,
-) -> dict[str, "pandas.DataFrame"]:
-    """
-    Split today's performance rows into those that may be written and the restatements.
-
-    A row whose key the record already holds, and whose value moved by more than the tolerance, is
-    a restatement: it is flagged, and it is kept out of what is written, so the record goes on
-    holding the value it held.  Every other row is written, which is how a new day enters and how
-    an unchanged day is replaced by itself.
-    """
-    keys = list(TABLE_KEYS["performance"])
-
-    if len(previous) == 0:
-
-        return {
-            "flags": pandas.DataFrame(),
-            "writable": current,
-        }
-
-    earlier = previous[keys + ["value"]].rename(columns={"value": "recorded"})
-    typed = earlier.astype({"recorded": float})
-    joined = current.merge(
-        typed,
-        on=keys,
-        how="left",
-    )
-    ratio = joined["value"] / joined["recorded"]
-    moved = (ratio - 1).abs() > RESTATEMENT_TOLERANCE
-    restated_mask = joined["recorded"].notna() & moved
-    restated = joined[restated_mask]
-    details = [
-        " ".join([
-            f"{row.window} {row.series} {row.date}:",
-            f"recorded {row.recorded:.2f}, now {row.value:.2f}",
-        ])
-        for row in restated.itertuples()
-    ]
-    flags = pandas.DataFrame({
-        "book": restated["book"],
-        "as_of": as_of,
-        "kind": "restatement",
-        "detail": details,
-        "severity": "flag",
-    })
-    writable = joined[~restated_mask].drop(columns=["recorded"])
-
-    return {
-        "flags": flags,
-        "writable": writable,
-    }
-
-
-def write_tables(
-    tables: dict[str, "pandas.DataFrame"],
-    sinks: tuple[str, ...],
-    record_directory: "pathlib.Path",
-    database: str,
-) -> None:
-    """
-    Upsert every table into every configured sink: rows with a key already held are replaced, and a
-    day's flags and holdings are replaced whole when the day is run again.
-    """
-    for name, frame in tables.items():
-        if len(frame) == 0:
-            continue
-
-        key_types = dict.fromkeys(
-            TABLE_KEYS[name],
-            str,
+        return shaped(
+            name,
+            pandas.DataFrame(),
         )
-        text_frame = frame.astype(key_types)
 
-        if "local" in sinks:
-            _write_local(
-                name,
-                text_frame,
-                record_directory,
-            )
+    written = pandas.read_csv(path)
 
-        if "database" in sinks:
-            _write_database(
-                name,
-                text_frame,
-                database,
-            )
+    return _normalized_dates(written)
 
 
-def _connect(
-    database: str,
-) -> "duckdb.DuckDBPyConnection":
+def replace_rows(
+    name: str,
+    existing: "pandas.DataFrame",
+    incoming: "pandas.DataFrame",
+    book: str,
+    as_of: "pandas.Timestamp",
+) -> "pandas.DataFrame":
     """
-    Open the database: a DuckDB file, or a PostgreSQL server attached through DuckDB as `paper`.
+    A keyed table with a run's rows in place of the rows of the same book and day, so a second run
+    of a day replaces that day's rows instead of adding to them -- a day re-run with no flag clears
+    the flags the first run wrote.
+    """
+    groups = list(REPLACED_BY[name])
+    recorded = shaped(
+        name,
+        existing,
+    )
+    written = shaped(
+        name,
+        incoming,
+    )
+    run_day = pandas.DataFrame([{
+        "as_of": as_of,
+        "book": book,
+    }])
+    replaced_by_run = written[groups].drop_duplicates()
+    replaced = (
+        pandas.concat(
+            [
+                replaced_by_run,
+                run_day[groups],
+            ],
+            ignore_index=True,
+        ).drop_duplicates()
+        if groups == ["book", "as_of"]
+        else replaced_by_run
+    )
+    marked = recorded.merge(
+        replaced,
+        on=groups,
+        how="left",
+        indicator=True,
+    )
+    kept = marked.loc[marked["_merge"] == "left_only", list(recorded.columns)]
+
+    return pandas.concat(
+        [
+            kept,
+            written,
+        ],
+        ignore_index=True,
+    )
+
+
+def restatement_flags(
+    restated: "pandas.DataFrame",
+    as_of: "pandas.Timestamp",
+) -> "pandas.DataFrame":
+    """
+    One flag for each book, window, series and cost row whose past values the run priced anew:
+    how many dates moved, the first, and the largest move in value.
+    """
+    if restated.empty:
+
+        return shaped(
+            "flags",
+            pandas.DataFrame(),
+        )
+
+    groups = [
+        "book",
+        "window",
+        "series",
+        "cost_row",
+    ]
+    rows = []
+
+    for (book, window, series, cost_row), group in restated.groupby(groups):
+        moves = (group["new_value"] - group["latest_value"]).abs()
+        first_timestamp = pandas.Timestamp(group["date"].min())
+        first_date = first_timestamp.date()
+        detail = " ".join([
+            f"{window} {series} {cost_row}: {len(group)} past dates repriced,",
+            f"the first {first_date}, the largest move {float(moves.max()):.2f} in value",
+        ])
+        rows.append({
+            "book": book,
+            "as_of": as_of,
+            "kind": "restatement",
+            "detail": detail,
+        })
+
+    return shaped(
+        "flags",
+        pandas.DataFrame(rows),
+    )
+
+
+def shaped(
+    name: str,
+    frame: "pandas.DataFrame",
+) -> "pandas.DataFrame":
+    """
+    A table with exactly its columns, in order, its dates as timestamps: an empty run writes a
+    header the next run can read, and two frames of one table always line up.
+    """
+    columns = [
+        *KEYS[name],
+        *VALUE_COLUMNS[name],
+    ]
+    text_keys = {
+        column: "object"
+        for column in KEYS[name]
+        if column not in DATE_COLUMNS
+    }
+    ordered = frame.reindex(columns=columns).astype(text_keys)
+
+    return _normalized_dates(ordered)
+
+
+def write_record(
+    tables: "dict[str, pandas.DataFrame]",
+    as_of: "pandas.Timestamp",
+    sinks: tuple[str, ...],
+    database: str,
+) -> "pandas.DataFrame":
+    """
+    Merge one run's tables into the record and write it to every sink; the restatement flags.
+
+    The merged tables are read from the database when it is a sink, so the database is the source
+    of truth when both are on.  The restatements are added to the run's flags before they are
+    written, so the record carries them as it carries any flag.  `tables["runs"]` names the book.
+    """
+    book = str(tables["runs"]["book"].iloc[0])
+    performance = merge_performance(
+        read_table(
+            "performance",
+            sinks,
+            database,
+        ),
+        tables["performance"],
+        as_of,
+    )
+    every_flag = pandas.concat(
+        [
+            shaped(
+                "flags",
+                tables["flags"],
+            ),
+            performance["flags"],
+        ],
+        ignore_index=True,
+    )
+    merged = {"performance": performance["performance"]}
+
+    for name in REPLACED_BY:
+        incoming = every_flag if name == "flags" else tables[name]
+        merged[name] = replace_rows(
+            name,
+            read_table(
+                name,
+                sinks,
+                database,
+            ),
+            incoming,
+            book,
+            as_of,
+        )
+
+    for sink in sinks:
+        _write_sink(
+            sink,
+            merged,
+            database,
+        )
+
+    return performance["flags"]
+
+
+@contextlib.contextmanager
+def _connected(
+    database: str,
+) -> "typing.Iterator[duckdb.DuckDBPyConnection]":
+    """
+    A DuckDB connection to the record's database: a file, or a PostgreSQL server attached through
+    the `postgres` extension under one name.
+
+    A server that refuses the attachment is reported without its connection string, which holds
+    a password and never reaches a log.
     """
     if database.startswith(POSTGRES_PREFIX):
-        server_connection = duckdb.connect()
-        server_connection.execute("INSTALL postgres")
-        server_connection.execute("LOAD postgres")
-        connection_string = database.removeprefix(POSTGRES_PREFIX)
-        server_connection.execute(
-            "ATTACH ? AS paper (TYPE postgres)",
-            [connection_string],
+        connection = duckdb.connect()
+        connection.execute("INSTALL postgres")
+        connection.execute("LOAD postgres")
+
+        try:
+            connection.execute(
+                f"ATTACH '{database[len(POSTGRES_PREFIX):]}' AS {ATTACHED_NAME} (TYPE postgres)",
+            )
+        except duckdb.Error:
+            connection.close()
+            attach_message = "the PostgreSQL database PAPER_TRADING_DATABASE names refused"
+
+            raise ConnectionError(attach_message) from None
+    else:
+        target = pathlib.Path(database)
+        target.parent.mkdir(
+            parents=True,
+            exist_ok=True,
         )
+        connection = duckdb.connect(str(target))
 
-        return server_connection
+    try:
+        yield connection
+    finally:
+        connection.close()
 
-    path = pathlib.Path(database)
-    path.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
 
-    return duckdb.connect(str(path))
+def _moved(
+    current: "pandas.Series",
+    recorded: "pandas.Series",
+) -> "pandas.Series":
+    """Whether each value the engine returns now differs from the recorded one, past tolerance."""
+    current_values = current.astype(float)
+    recorded_values = recorded.astype(float)
+    difference = (current_values - recorded_values).abs()
+    scale = recorded_values.abs().clip(lower=1.0)
+
+    return difference > RESTATEMENT_TOLERANCE * scale
+
+
+def _normalized_dates(
+    frame: "pandas.DataFrame",
+) -> "pandas.DataFrame":
+    """The frame with its `date` and `as_of` columns as timestamps, so keys compare as written."""
+    normalized = frame.copy()
+
+    for column in DATE_COLUMNS:
+        if column in normalized.columns:
+            normalized[column] = pandas.to_datetime(normalized[column])
+
+    return normalized
 
 
 def _qualified(
     database: str,
     name: str,
 ) -> str:
-    """
-    A table's name as a query writes it: inside the attached server, or in the file itself.
-    """
+    """A table's name as the connection reads it: inside the attached server, or as it is."""
     if database.startswith(POSTGRES_PREFIX):
 
-        return f"paper.{name}"
+        return f"{ATTACHED_NAME}.{name}"
 
     return name
 
 
-def _read_database_table(
-    name: str,
-    database: str,
-) -> "pandas.DataFrame":
-    """
-    One table from the database, or an empty frame before the table's first row.
-    """
-    connection = _connect(database)
-    table = _qualified(database, name)
-
-    try:
-        selected = connection.execute(f"SELECT * FROM {table}")
-        frame = selected.df()
-    except duckdb.CatalogException:
-        frame = pandas.DataFrame()
-
-    connection.close()
-
-    return frame
-
-
-def _replace_rows(
-    name: str,
-    existing: "pandas.DataFrame",
-    arriving: "pandas.DataFrame",
-) -> "pandas.DataFrame":
-    """
-    The rows on file whose keys do not arrive, followed by every row that does.
-    """
-    keys = list(_replacement_keys(name))
-    arriving_keys = arriving[keys].apply(tuple, axis=1)
-    held_keys = existing[keys].apply(tuple, axis=1)
-    replaced = held_keys.isin(set(arriving_keys))
-    kept = existing[~replaced]
-
-    return pandas.concat(
-        [
-            kept,
-            arriving,
-        ],
-        ignore_index=True,
-    )
-
-
-def _replacement_keys(
-    name: str,
-) -> tuple[str, ...]:
-    """
-    The columns a row is replaced by: the whole day for a day's flags and holdings, else its key.
-    """
-    if name in DAY_REPLACED_TABLES:
-
-        return DAY_KEY
-
-    return TABLE_KEYS[name]
-
-
-def _write_database(
-    name: str,
-    frame: "pandas.DataFrame",
+def _write_sink(
+    sink: str,
+    tables: "dict[str, pandas.DataFrame]",
     database: str,
 ) -> None:
     """
-    Upsert one table in the database: delete the rows whose keys arrive, then insert them.
+    Write every merged table to one sink, whole, so a crash part way leaves the record as it was:
+    `local` writes each CSV beside its file and renames it over, `database` replaces every table
+    inside one transaction.
     """
-    connection = _connect(database)
-    table = _qualified(database, name)
-    connection.register("incoming", frame)
-    connection.execute(f"CREATE TABLE IF NOT EXISTS {table} AS SELECT * FROM incoming WHERE false")
-    matches = " AND ".join([
-        f"{table}.{key} = incoming.{key}"
-        for key in _replacement_keys(name)
-    ])
-    connection.execute(f"DELETE FROM {table} USING incoming WHERE {matches}")
-    connection.execute(f"INSERT INTO {table} BY NAME SELECT * FROM incoming")
-    connection.unregister("incoming")
-    connection.close()
-
-
-def _write_local(
-    name: str,
-    frame: "pandas.DataFrame",
-    record_directory: "pathlib.Path",
-) -> None:
-    """
-    Upsert one table in its CSV file: the rows whose keys arrive replace the ones on file.
-    """
-    record_directory.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-    path = record_directory / f"{name}.csv"
-
-    if path.is_file():
-        existing = pandas.read_csv(
-            path,
-            dtype=str,
+    if sink == "local":
+        RECORD_DIRECTORY.mkdir(
+            parents=True,
+            exist_ok=True,
         )
-        combined = _replace_rows(
-            name,
-            existing,
-            frame.astype(str),
-        )
-    else:
-        combined = frame
 
-    combined.to_csv(
-        path,
-        index=False,
-    )
+        for name, frame in tables.items():
+            final_path = RECORD_DIRECTORY / f"{name}.csv"
+            partial_path = RECORD_DIRECTORY / f"{name}.csv.partial"
+            frame.to_csv(
+                partial_path,
+                index=False,
+            )
+            os.replace(
+                partial_path,
+                final_path,
+            )
+
+        return
+
+    if sink != "database":
+        message = f"unknown sink {sink!r}: local or database"
+
+        raise ValueError(message)
+
+    with _connected(database) as connection:
+        connection.execute("BEGIN TRANSACTION")
+
+        try:
+            for name, frame in tables.items():
+                table = _qualified(
+                    database,
+                    name,
+                )
+                connection.register(
+                    "incoming_frame",
+                    frame,
+                )
+                connection.execute(f"DROP TABLE IF EXISTS {table}")
+                connection.execute(f"CREATE TABLE {table} AS SELECT * FROM incoming_frame")  # noqa: S608
+                connection.unregister("incoming_frame")
+        except duckdb.Error:
+            connection.execute("ROLLBACK")
+
+            raise
+
+        connection.execute("COMMIT")
 
 # --- example: end ---

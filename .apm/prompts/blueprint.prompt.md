@@ -34,7 +34,11 @@ first, when:
   hypothesis written after its test is not a hypothesis.
 - **`BLUEPRINT_N.md` is already filled** — it carries the line this command writes under the
   experiment's heading, `**Written YYYY-MM-DD, before any rule was coded.**` It does not change once
-  written; a new idea is Experiment N+1.
+  written. The one exception is **a new iteration the owner asks for**: the same aim, a new attempt.
+  Then check that the earlier one's findings have reported and that it is tagged
+  `experiment-N-<short-name>`, and draft over it as `experiment-lifecycle`'s *An experiment
+  iterates* says, naming the iteration it replaces, its tag and what of its results had been seen.
+  Whether an idea is an iteration or a new experiment is the owner's to say: ask, never propose one.
 
 **For Experiment 1 the blueprint is already there to fill.** The template ships
 `Experiments/Experiment_1/BLUEPRINT_1.md` as the headings and what belongs under each. Never write

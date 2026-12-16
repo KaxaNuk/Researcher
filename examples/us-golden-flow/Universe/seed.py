@@ -21,7 +21,10 @@ this script checks instead is that Sharadar's catalogue knows each listing at al
   `Universe/Provider_Cache/` under the date it was fetched.  The newest cached catalogue is read,
   so a rerun reads the same answer and a reader can see which day's catalogue a seed came from;
   `--refresh` asks Sharadar for today's.  The cache may hold the full export, every table and
-  column, as Sharadar writes it: only the `SEP` rows and the columns named here are read.
+  column, as Sharadar writes it: only the equity prices' rows and the columns named here are read.
+  Sharadar names that table `SEP` in catalogues fetched until November 2026 and `stocks` since; both
+  are read, and a catalogue with neither stops the seed rather than writing every member as not in
+  it.
 - **The span.**  `valid_from` and `valid_to` are the listing's first and last price dates in that
   catalogue; outside them a file under the same symbol is another security's history, and the
   panel reads no price there.  A listing Sharadar does not mark as delisted has no `valid_to`: its
@@ -41,7 +44,9 @@ The provider key comes from `Config/.env`, is read by name and is never printed.
 It produces `Universe/Investable_Universe.csv`: `main_identifier`, `index_identifier`,
 `valid_from`, `valid_to`.  The worked example's seed is public, so it holds tickers and dates only,
 never a name, a permanent identifier or another vendor field; the name, the permaticker and the
-match it builds each row from stay in memory and in the app's universe, which git ignores.
+match it builds each row from stay in memory and in the app's universe, which git ignores.  For the
+same reason `Provider_Renames.csv` is not shipped with the example: without it no rename is applied,
+and a listing whose ticker the provider gave away is written under the index's own ticker.
 
 It prevents a member silently missing from the download, and a dead company's prices read past the
 day it stopped trading.
@@ -95,6 +100,18 @@ APP_CLASSIFICATION_COLUMNS = {
     "scalemarketcap": "size",
     "currency": "currency",
 }
+# The equity prices' table, under each name Sharadar's catalogue has given it.
+EQUITY_TABLES = (
+    "SEP",
+    "stocks",
+)
+# The columns the seed file keeps: tickers and dates only, since the example's seed is public.
+WRITTEN_COLUMNS = (
+    "main_identifier",
+    "index_identifier",
+    "valid_from",
+    "valid_to",
+)
 LINE_END = "\n"
 
 # The catalogue's columns this seed reads, and nothing else: a lean request is a fast one.
@@ -132,13 +149,6 @@ SEED_COLUMNS = (
     "valid_to",
     "match",
 )
-# The columns the seed file keeps: tickers and dates only, since the example's seed is public.
-WRITTEN_COLUMNS = (
-    "main_identifier",
-    "index_identifier",
-    "valid_from",
-    "valid_to",
-)
 
 
 def fetch_catalogue(
@@ -160,9 +170,9 @@ def fetch_catalogue(
             dtype=str,
             keep_default_na=False,
         )
-        equities = catalogue[catalogue["table"] == "SEP"] if "table" in catalogue else catalogue
+        cached_equities = _equity_rows(catalogue)
 
-        return equities[list(CATALOGUE_COLUMNS)]
+        return cached_equities[list(CATALOGUE_COLUMNS)]
 
     cache_path = CACHE_DIRECTORY / f"sharadar_tickers_{datetime.date.today().isoformat()}.csv"
     archive = _download_catalogue(api_key)
@@ -186,11 +196,7 @@ def fetch_catalogue(
         index=False,
         lineterminator="\n",
     )
-    downloaded_equities = (
-        downloaded[downloaded["table"] == "SEP"]
-        if "table" in downloaded
-        else downloaded
-    )
+    downloaded_equities = _equity_rows(downloaded)
 
     return downloaded_equities[list(CATALOGUE_COLUMNS)]
 
@@ -321,6 +327,30 @@ def _download_catalogue(
     message = "Sharadar's catalogue did not answer; nothing was written"
 
     raise RuntimeError(message)
+
+
+def _equity_rows(
+    catalogue: "pandas.DataFrame",
+) -> "pandas.DataFrame":
+    """
+    The catalogue's equity listings, and a stop when it has none.
+
+    Sharadar renamed the table between two downloads, and a filter on the old name returned no
+    rows without an error: every member then became a seed row with no span, and the stages after
+    it ran on that seed. An empty answer is therefore a failure, never a seed.
+    """
+    if "table" not in catalogue:
+        return catalogue
+
+    equities = catalogue[catalogue["table"].isin(EQUITY_TABLES)]
+
+    if equities.empty:
+        found_tables = sorted(catalogue["table"].unique())
+        message = f"the catalogue has no {EQUITY_TABLES} rows; its tables are {found_tables}"
+
+        raise ValueError(message)
+
+    return equities
 
 
 def _load_hand_supplied() -> "types.ModuleType":

@@ -13,7 +13,7 @@ description: >
   composition, wiring the column into the output, for configuration files and runs of `main()`,
   and whether a wrong value is the provider's or the library's.
 metadata:
-  version: 0.9.1
+  version: 0.9.2
   library_version: 0.51.0
 ---
 
@@ -140,8 +140,8 @@ as descriptions — a docstring each — to be filled in. In a strategy made fro
 `init-strategy`'s script run from the strategy's root —
 `scaffold.py strategy . --only Data/curator.py` and `--only Data/Curator/custom_calculations.py`,
 which never overwrite. Every per-security file is written and read through `Data/time_series.py`:
-since template 0.22.0 a curated file is a CSV, the format the KaxaNuk app and the engine read, and
-a refined one Parquet (from 0.20.0 to 0.21.0 both were Parquet); a strategy made earlier gets that
+since template 0.26.0 every one is a CSV, the format the KaxaNuk app and the engine read (a refined
+one was Parquet from 0.20.0 to 0.25.1); a strategy made earlier gets that
 description the same way, `--only Data/time_series.py`. Two kinds of column are not `c_*`
 columns, even when asked for as a "signal". One compares securities on a date (a rank, a breadth
 reading); the other has a setting an experiment will sweep (a fitted model, or a window such as

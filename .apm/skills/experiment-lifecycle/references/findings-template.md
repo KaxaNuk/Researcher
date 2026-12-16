@@ -40,7 +40,7 @@ pricing the blueprint or the owner named, and says which pricing the reading sta
 
 A criterion that needs a run excluded by name reads *not evidenced*, which is not *holds*.
 
-**The outcome, one of three:**
+**The outcome, one of four:**
 
 - **Graduates** — every soundness and performance criterion holds, and the owner signs it off in
   `BITACORA.md`: the book is frozen and paper traded.
@@ -51,6 +51,8 @@ A criterion that needs a run excluded by name reads *not evidenced*, which is no
   paper alone never sends it to production. Otherwise it may be paired with another signal in a
   later experiment, or used at a portfolio manager's discretion — the decision, and its risk, are
   theirs. Never a recommendation.
+- **On paper at the owner's discretion** — a performance criterion does not hold, and the owner puts
+  the book on paper anyway, the rows that do not hold and their reasons written in `BITACORA.md`.
 - **Not sound** — a soundness criterion fails: no conclusion is drawn; fix it and run again.
 
 The sign-off stays a person's name and date. The assistant never decides a gate: it reads each row
@@ -73,7 +75,9 @@ window. Then the book against every benchmark it reports against, and against th
 blueprint names, on the rule's own rebalance dates: CAGR, volatility, Sharpe, Sortino, maximum
 drawdown — at every cost row the blueprint names, with the commission, the slippage and the cash
 interest the engine charged and paid, and every sub-period, each priced from its first rebalance
-date. Name the runs excluded by name, and the cash rate Sharpe ratios are measured in excess of.
+date. **Say what the cost holds and what it comes to in basis points**, commissions over dollars
+traded, and what the book earns under a dearer one. Name the runs excluded by name, and the cash
+rate Sharpe ratios are measured in excess of.
 
 ## What the book is, structurally — and can a person trade it?
 
@@ -97,6 +101,12 @@ backtest.
 **What it settles**, and **what it does not** — naming the counterfactual book that would settle
 what is left: the same holdings with the signal off, positions equalised, a random draw at the same
 sizes, entry dates shifted.
+
+**When this experiment improves on another**, put both rules and both controls in one table, over
+the same window and factor files, and say where the gain landed: in factors or in the residual.
+
+**Where in the market cycle it earned**, if the owner asks: from the daily values already priced,
+with the number of cuts looked at, and said to be a description chosen after the results.
 
 ## What is open, ranked
 

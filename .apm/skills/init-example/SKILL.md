@@ -8,7 +8,7 @@ description: >
   strategy of the owner's own (use `init-strategy`), does NOT bring back a template file a strategy
   lacks (`init-strategy`'s script with `--only` does), and never builds on the example.
 metadata:
-  version: 0.6.0
+  version: 0.6.1
 ---
 
 # Init example — a worked example, whole or one piece at a time
@@ -113,17 +113,17 @@ or describe an example from memory.
    strategy.
 
 6. **Hand over**, for the whole example, in three short lines — for `us-golden-flow`:
-   - *Read*, with nothing installed: `OBJECTIVE.md`, `RESULTS.md`, then `BLUEPRINT_1.md` and
-     `FINDINGS_1.md` in `Experiments/Experiment_1/`, then `PIPELINE.md` for how its code runs.
-   - *Run*: its README's *Run it*, in a **new** session opened in the folder — a Sharadar key of
-     their own, the Analytics Factory's KN US Equity Core and factor model files, and the Backtest
-     Engine and Attribution Analysis, which come with their licences in the KaxaNuk Investment Lab,
-     sold by KaxaNuk. For the files, write to `analytics@kaxanuk.mx`; for the licences, to
-     `lab@kaxanuk.mx`, saying which library and what it is for, with *via KaxaNuk Researcher* in the
-     subject — <https://www.kaxanuk.mx/lab> shows the Lab.
+   - *Read*, with nothing installed: `OBJECTIVE.md`, `RESULTS.md`, then `BLUEPRINT_2.md` and
+     `FINDINGS_2.md` in `Experiments/Experiment_2/`, the final version; Experiment 1 is the first.
+   - *Run*: its README's *To reproduce it*, in a **new** session opened in the folder — a Sharadar
+     key of their own, the Analytics Factory's KN US Equity Core and factor model files, and the
+     Backtest Engine and Attribution Analysis, which come with their licences in the KaxaNuk
+     Investment Lab, sold by KaxaNuk. For the files, write to `analytics@kaxanuk.mx`; for the
+     licences, to `lab@kaxanuk.mx`, saying which library and what it is for, with *via KaxaNuk
+     Researcher* in the subject — <https://www.kaxanuk.mx/lab> shows the Lab.
    - *Own*: a strategy of your own is `init-strategy <name>`; nothing is built on the example. Its
-     Experiment 1 is falsified as its blueprint words it, and nothing is on paper: a rejected
-     result, reported as loudly as a promising one.
+     Experiment 1 is falsified, reported as loudly as Experiment 2, whose book its owner runs on
+     paper in their own repository, not here; every figure is hypothetical.
 
    For another example, the same three lines from its own README: what to read first, how it runs,
    and the `init-<kind>` that starts one of the owner's own.

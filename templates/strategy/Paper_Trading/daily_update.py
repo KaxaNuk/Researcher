@@ -6,7 +6,8 @@ exactly as it was frozen, price it with the engine, and write down what happened
 how the book is doing over its whole history and since the day it was frozen, and anything that
 does not look like the backtest said it would.
 
-A book on paper, graduated or on probation, is a frozen copy of the strategy, made once by
+A book on paper -- graduated, on probation or at its owner's discretion --
+is a frozen copy of the strategy, made once by
 `promote.py`: the files it needs, copied byte for byte into `Paper_Trading_N/` in the strategy's
 own layout, with `FREEZE.json` naming the commit, the date and the hash of each.  Every path in
 those copies resolves inside the book's folder, so an experiment under construction can change

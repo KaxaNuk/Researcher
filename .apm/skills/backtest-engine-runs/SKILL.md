@@ -14,7 +14,7 @@ description: >
   `attribution-analysis-runs`), reading attribution output (use `alpha-decomposition`), or authoring
   Data Curator `c_*` columns (use `data-curator-custom-calculations`).
 metadata:
-  version: 0.7.1
+  version: 0.8.0
   library_version: 0.68.0
 ---
 
@@ -188,6 +188,10 @@ example's, run on 0.67.0:
 - **Commission in basis points of the notional:** `commission_model = "basis_points"` and
   `commission_basis_points`. `Configuration` still requires `commission_cents` whatever the model —
   without it, a `TypeError` (on 0.66.0) — so the example passes `0.0`, unused.
+- **Commission in dollars a share:** `commission_model = "per_share"`, with the dollars in
+  `commission_cents`, which is dollars despite its name: `0.0075` charges $0.0075. Counted on the
+  price in `user_column_commission_price`, so the unadjusted one. Checked on 0.68.0 over the 11,067
+  orders of a US-Golden-Flow book; *A dollar cost a share*, below.
 - **Slippage from the day's range and volume:** `slippage_model = "spread_plus_impact"`, a
   half-spread estimated from the day's high and low (`spread_estimator = "corwin_schultz"`; the
   engine's other estimator, Abdi–Ranaldo, also reads the close) plus square-root impact from the
@@ -206,9 +210,22 @@ example's, run on 0.67.0:
 Corwin–Schultz estimate charged the rule $362,502 of slippage against $15,573 of commission at 1 bp
 — about 23 bp a trade, 40 to 55 bp on some dates, on AAPL, MSFT and NVDA — and Abdi–Ranaldo was no
 better, 7 to 40 bp, median by year (measured on 0.66.0; no engine figure of a book moved on 0.67.0).
-Its stress row, 5 bp commission and 10 bp flat, came out cheaper than the base. So **price every
-book again at a flat half-spread beside the model**, and register that row in the blueprint before
-the run, so it is never a forking path afterwards.
+Its stress row, 5 bp commission and 10 bp flat, came out cheaper than the base. So **a
+range model is never the only row**: price the book at a flat half-spread too, or at the owner's own
+cost, and register the row in the blueprint before the run, so it is never a forking path
+afterwards.
+
+**A dollar cost a share: say what is inside it and what it comes to.** A broker's price for US
+stocks is cents a share, and an owner may add a slippage to it in the same unit. The worked
+example's is $0.0075, $0.005 of commission and $0.0025 of slippage, charged whole as the engine's
+commission with its own slippage setting at zero. Three things are then written beside the result:
+
+- **The split, in words.** A setting that reads *slippage 0* is misread as *no slippage* by whoever
+  did not choose it, so the blueprint says what the figure holds.
+- **Its size in basis points**, commissions over dollars traded. A cost a share weighs less as
+  prices rise: the example's came to about 1.1 bp over the window, 4.8 in 2002 and 0.4 in 2026.
+- **What the book earns under a dearer row.** With 10 bp of slippage the example's margin over its
+  index is gone. A cost chosen after the results were seen is said to be so.
 
 ## 5. Run it
 
@@ -336,7 +353,9 @@ book trades off its own dates (`portfolio-construction-runs`).
 the worked example now charges basis points. On one stock bought once, a setting of `0.05` charged
 $0.041 a share on SPY and $0.035 on KO, and `0.006` charged $0.0049 and $0.0042: neither a flat
 amount per share nor a share of the price. Before a per-share figure is frozen in a blueprint, run
-it once and compare `Total_commissions` with the shares traded in `orders_df`.
+it once and compare `Total_commissions` with the shares traded in `orders_df`. On 0.68.0, with
+`commission_model = "per_share"` set, that check gave dollars a share, exits aside, as section 4
+says: the two readings are of different builds and settings.
 
 **Two traps of the inputs, met by the worked example.** The engine reads weights as fixed-scale
 decimals and refuses a value it cannot hold exactly, so a third written as 0.3333333333333333 fails

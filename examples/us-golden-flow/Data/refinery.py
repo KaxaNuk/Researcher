@@ -12,7 +12,7 @@ say which columns it is skipping and carry on -- the right behaviour and the wro
     Data/Curator/Time_Series/<id>.csv      m_* + c_*                       per security
             |
             v   stack, compute per date across the cross-section, join the master
-    Data/Refinery/Time_Series/<id>.parquet m_* + c_* + r_* + current_*     rows in span, more cols
+    Data/Refinery/Time_Series/<id>.csv     m_* + c_* + r_* + current_*     rows in span, more cols
 
 What is expected here is loading, ordering and writing, every file read and written through
 `Data/time_series.py`.  The calculations live in `Data/Refinery/custom_calculations.py`.
@@ -48,6 +48,33 @@ It prevents a rank or a breadth reading that was quietly taken over the wrong se
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# In plain words: the Curator sees one security at a time; this stage sees all of them on one date.
+# It stacks every Curator file into one panel, computes the `r_*` columns across it, and writes the
+# files back out with the rows inside each security's span and more columns.
+#
+# What is expected here is loading, ordering and writing.  The calculations live in
+# `Data/Refinery/custom_calculations.py`, which holds only what the final strategy reads: the golden
+# cross, the peak and the Experiment 2 signal built on them.  The panel
+# loads only the columns those functions name, so a column removed there is no longer read here
+# either; the columns of earlier iterations are at their tags.
+#
+# - Membership is an allowlist taken from `Universe/Investable_Universe.csv`, so the benchmarks in
+#   the Curator folder never enter a rank. There is no second list to forget.
+# - Keep each security's rows inside the span the seed gives it, `valid_from` to `valid_to`: outside
+#   it a file under the same symbol is another company's history, and no stage may read it.
+# - Attach the index's weight on each date, `r_index_weight`, read through `Data/hand_supplied.py`
+#   and keyed by the price files, so every cross-sectional column is taken over the day's members
+#   and a name outside the index never moves another name's rank.
+#
+# This is the seam the KaxaNuk Data Refinery library replaces.  Keep the contract -- Curator files
+# in, `r_*` functions resolved by name, Refinery files out with the same rows -- and the swap is a
+# one-file change.
+#
+# It prevents a signal that was quietly taken over the wrong set of securities.
+
 import csv
 import importlib.util
 import inspect
@@ -64,7 +91,6 @@ sys.path.insert(0, str(DATA_DIRECTORY))
 import time_series  # noqa: E402 - the path above has to exist first
 
 __all__ = [
-    "attach_idiosyncratic_return",
     "attach_index_weight",
     "attach_security_master",
     "load_custom_calculations",
@@ -81,7 +107,6 @@ CUSTOM_CALCULATIONS_PATH = pathlib.Path(__file__).parent / "Refinery" / "custom_
 DATE_COLUMN = "m_date"
 HAND_SUPPLIED_PATH = pathlib.Path(__file__).parent / "hand_supplied.py"
 IDENTIFIER_COLUMN = "main_identifier"
-IDIOSYNCRATIC_RETURN_COLUMN = "r_idiosyncratic_return"
 INDEX_WEIGHT_COLUMN = "r_index_weight"
 REFINERY_DIRECTORY = pathlib.Path(__file__).parent / "Refinery" / "Time_Series"
 # What a security is classified as **today**, joined for grouping and reporting only.  The prefix
@@ -94,34 +119,6 @@ SECURITY_MASTER_PATH = pathlib.Path(__file__).parent.parent / "Universe" / "Secu
 SEED_PATH = pathlib.Path(__file__).parent.parent / "Universe" / "Investable_Universe.csv"
 
 
-def attach_idiosyncratic_return(
-    panel: "pandas.DataFrame",
-) -> "pandas.DataFrame":
-    """
-    Map the factor model's specific return on each date onto the panel, keyed by the price files.
-
-    Unlike the index's weight, a missing value stays null: a day the model gives no specific return
-    is not a day the name earned none, and a rolling column must count it as missing.
-    """
-    hand_supplied = _load_hand_supplied()
-    returns = hand_supplied.read_idiosyncratic_returns()
-    stacked = returns.stack()
-    long_returns = stacked.rename(IDIOSYNCRATIC_RETURN_COLUMN).reset_index()
-    long_returns.columns = [
-        DATE_COLUMN,
-        IDENTIFIER_COLUMN,
-        IDIOSYNCRATIC_RETURN_COLUMN,
-    ]
-
-    return panel.merge(
-        long_returns,
-        on=[
-            DATE_COLUMN,
-            IDENTIFIER_COLUMN,
-        ],
-        how="left",
-        validate="one_to_one",
-    )
 
 
 def attach_index_weight(
@@ -223,8 +220,7 @@ def load_panel(
     spans = read_valid_spans()
     frames = []
 
-    curated_suffix = time_series.suffix_for(CURATOR_DIRECTORY)
-    curated_paths = sorted(CURATOR_DIRECTORY.glob(f"*{curated_suffix}"))
+    curated_paths = sorted(CURATOR_DIRECTORY.glob(f"*{time_series.CSV_SUFFIX}"))
 
     for path in curated_paths:
         if path.stem not in investable:
@@ -282,15 +278,17 @@ def main() -> int:
         for name in inputs
         if name.startswith("r_")
     }
+    # The date is always loaded: every row is placed by it and kept inside its security's span by
+    # it, whether or not a column reads it.
+    requested = inputs - built_columns - {IDENTIFIER_COLUMN}
     panel_columns = tuple(
-        sorted(inputs - built_columns - {IDENTIFIER_COLUMN})
+        sorted(requested | {DATE_COLUMN})
     )
     panel = load_panel(panel_columns)
     securities = panel[IDENTIFIER_COLUMN].nunique()
     print(f"panel: {len(panel):,} rows from {securities} securities")
     weighted = attach_index_weight(panel)
-    with_residual = attach_idiosyncratic_return(weighted)
-    enriched = attach_security_master(with_residual)
+    enriched = attach_security_master(weighted)
     refined = refine_panel(
         enriched,
         calculations,
@@ -382,8 +380,7 @@ def remove_stale_files(
     the folder would average two incompatible cross-sections without raising.
     """
     current = set(refined[IDENTIFIER_COLUMN].unique())
-    refined_suffix = time_series.suffix_for(REFINERY_DIRECTORY)
-    refined_paths = sorted(REFINERY_DIRECTORY.glob(f"*{refined_suffix}"))
+    refined_paths = sorted(REFINERY_DIRECTORY.glob(f"*{time_series.CSV_SUFFIX}"))
     stale_paths = [
         path
         for path in refined_paths

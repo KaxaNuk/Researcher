@@ -484,7 +484,8 @@ table; a letter is always a part of the order of work.
 strategy whose `OBJECTIVE.md` has no claims points at `objective`; `blueprint` with no claims, or
 with no investable universe, points at the part that is missing. Going back is how A to D are meant
 to work — a claim sharpened by a paper, a universe widened — until the blueprint is written. After
-it, a change to the claims or the rules is a new experiment, not an edit. One part may come early:
+it, a change to the rules is a new iteration of the experiment, and the owner says when it is a new
+experiment instead; it is never an edit. One part may come early:
 the entry of `JOURNAL_1.md` choosing the benchmark, written before Experiment 1's blueprint because
 the blueprint states what "beat" means.
 

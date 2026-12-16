@@ -166,8 +166,8 @@ yet. This replaces the owner's own commit an older home's `AGENTS.md` asks for.
 
 **What it never does, whatever the argument:**
 
-- **`BLUEPRINT_N.md` — never, once written.** A prediction worded better after its test is not a
-  prediction. A wording problem becomes a lead for the next blueprint.
+- **`BLUEPRINT_N.md` — never, once its iteration runs.** A prediction worded better after its test
+  is not a prediction. A wording problem becomes a lead for the next blueprint.
 - **`FINDINGS_N.md` and `RESULTS.md`** belong to the experiment's own writer, and a challenger that
   rewrites what it challenges is both hands at once. Report the discrepancy and stop.
 - **`OBJECTIVE.md`** — a claim's status is `objective`'s to change, and its wording is the owner's.

@@ -38,7 +38,8 @@ could beat every benchmark and settle nothing is a measurement, not a test.
 - **Cash:** what the weights leave uninvested is cash, which the engine holds and pays interest
   on: name the rate file, the spread a broker keeps below it, and the cash reserve. The same rate
   is the risk-free rate of every Sharpe ratio the engine reports.
-- **Costs, inside the engine:** commission in basis points of the notional; the slippage model and
+- **Costs, inside the engine:** commission in basis points of the notional or in dollars a share,
+  saying what that figure holds; the slippage model and
   the half-spread it falls back on; and, registered now so it is never a forking path later, the
   flat half-spread every book is priced again at beside the model, a stress row and a small
   account. Then **what the cost model does not do**, by name.

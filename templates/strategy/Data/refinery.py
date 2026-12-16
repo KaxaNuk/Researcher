@@ -12,7 +12,7 @@ say which columns it is skipping and carry on -- the right behaviour and the wro
     Data/Curator/Time_Series/<id>.csv      m_* + c_*                       per security
             |
             v   stack, compute per date across the cross-section, join the master
-    Data/Refinery/Time_Series/<id>.parquet m_* + c_* + r_* + current_*     rows in span, more cols
+    Data/Refinery/Time_Series/<id>.csv     m_* + c_* + r_* + current_*     rows in span, more cols
 
 What is expected here is loading, ordering and writing, every file read and written through
 `Data/time_series.py`.  The calculations live in `Data/Refinery/custom_calculations.py`.

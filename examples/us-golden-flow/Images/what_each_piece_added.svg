@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 658" role="img" aria-label="Sharpe ratio and worst fall: most traded 0.09 and -92%, plus the golden cross 0.19 and -79%, plus the recent high 0.32 and -60%">
+<title>Sharpe ratio and worst fall: most traded 0.09 and -92%, plus the golden cross 0.19 and -79%, plus the recent high 0.32 and -60%</title>
+<rect width="1600" height="658" rx="28" fill="#F2F0EB"/>
+<text x="50" y="92" font-size="50" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >What each piece <tspan fill="#E84328">added</tspan>.</text>
+<rect x="50" y="140" width="468" height="380" rx="22" fill="#E3E0DA"/>
+<text x="82" y="190" font-size="22" fill="#E84328" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700" letter-spacing="1.5">START</text>
+<text x="82" y="240" font-size="34" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >Most traded</text>
+<text x="78" y="360" font-size="100" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >0.09</text>
+<text x="82" y="400" font-size="24" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" >Sharpe ratio</text>
+<text x="82" y="472" font-size="44" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >−92%</text>
+<text x="250" y="470" font-size="24" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" >worst fall</text>
+<rect x="566" y="140" width="468" height="380" rx="22" fill="#E3E0DA"/>
+<text x="598" y="190" font-size="22" fill="#E84328" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700" letter-spacing="1.5">+ RISING</text>
+<text x="598" y="240" font-size="34" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >Golden cross</text>
+<text x="594" y="360" font-size="100" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >0.19</text>
+<text x="598" y="400" font-size="24" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" >Sharpe ratio</text>
+<text x="598" y="472" font-size="44" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >−79%</text>
+<text x="766" y="470" font-size="24" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" >worst fall</text>
+<rect x="1082" y="140" width="468" height="380" rx="22" fill="#E84328"/>
+<text x="1114" y="190" font-size="22" fill="#F2F0EB" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700" letter-spacing="1.5">+ FRESH HIGH</text>
+<text x="1114" y="240" font-size="34" fill="#F2F0EB" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >The strategy</text>
+<text x="1110" y="360" font-size="100" fill="#F2F0EB" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >0.32</text>
+<text x="1114" y="400" font-size="24" fill="#F2F0EB" font-family="Archivo,Arial,Helvetica,sans-serif" >Sharpe ratio</text>
+<text x="1114" y="472" font-size="44" fill="#F2F0EB" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >−60%</text>
+<text x="1282" y="470" font-size="24" fill="#F2F0EB" font-family="Archivo,Arial,Helvetica,sans-serif" >worst fall</text>
+<path d="M524,330 h34 m-13,-13 l13,13 l-13,13" fill="none" stroke="#E84328" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1040,330 h34 m-13,-13 l13,13 l-13,13" fill="none" stroke="#E84328" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="580" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" >The index: 0.31 and −54%. Sharpe ratio: return above cash for each unit of risk; higher is better.</text>
+<text x="50" y="628" font-size="22" fill="#5E5A53" font-family="Archivo,Arial,Helvetica,sans-serif" >Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</text>
+</svg>

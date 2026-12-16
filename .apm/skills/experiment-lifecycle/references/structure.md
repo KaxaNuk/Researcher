@@ -70,6 +70,7 @@ Template version: **0.20.0**. The template ships `Experiments/Experiment_1/` and
     ├── BITACORA.md              #   the graduation gate: soundness S1-S5, performance P1-P3
     ├── promote.py               #   freezes an experiment that graduated into Paper_Trading_N/
     ├── daily_update.py          #   runs every frozen book each day; record.py keeps the record
+    ├── paper_trading_marimo.py  #   what each book holds and how it has done, read from the record
     ├── record.py                #   the six tables, to CSV files, a DuckDB database or both
     └── Paper_Trading_N/         #   one frozen book: paper_trading_N.py, its files, FREEZE.json
 ```

@@ -12,7 +12,7 @@ description: >
   figure, give advice, upload a deck the owner did not ask to publish, or write in the home or a
   strategy.
 metadata:
-  version: 0.5.2
+  version: 0.6.0
 ---
 
 # Deck — an interactive presentation from your own work
@@ -45,14 +45,53 @@ Ask only what the owner has not said:
   and HyperFrames' files.
 
 Read the sources, then show the plan in chat: the `BRIEF.md` it will write, whole; the outline,
-slide by slide, each with its title and the file it draws on; what is installed in *Step 3*; and
-the folder. Ask `Go?` — *Go*, *Change something*, *Stop* — and build on *Go* only; in chat, any of
-the go words in the home's `AGENTS.md` is the go.
+slide by slide, in the order *The flow* gives, each with its title and the file it draws on; what
+is installed in *Step 3*; and the folder. Ask `Go?` — *Go*, *Change something*, *Stop* — and build
+on *Go* only; in chat, any of the go words in the home's `AGENTS.md` is the go.
 
 `BRIEF.md` is the shape HyperFrames' `slideshow` reads as the confirmed intent: YAML front matter —
 `workflow: slideshow`, `message`, `destination`, `aspect`, `language`, `length` — then `## Intent`,
 `## Assets`, the files the deck uses, and `## Notes`, which carries the rules of *Step 2* that
 apply, so they hold in every later session on the deck.
+
+### The flow: what the audience should do decides the order
+
+Ask what the owner wants to happen when the last slide is over, and take its row. Every one opens
+with the answer, since an audience that has to wait for it stops listening.
+
+| The audience should | The order | Slides |
+| --- | --- | --- |
+| **decide** — approve, choose, fund | the decision asked for · why now · the options, with what each costs and gives · the one the owner proposes and why · what could go wrong · what happens the day after a yes | 8 to 10 |
+| **know** — a report, an update | the one thing that changed · three or four results, each against what was expected · what went badly · what comes next, with names and dates | 6 to 10 |
+| **understand** — a study, a paper, an idea | the question · the answer in one sentence · up to three reasons, each with its evidence · what argues against it · what is not known · what it changes for them | 10 to 14 |
+| **learn to do it** — a class, a workshop | what they will be able to do · a real case · one step a slide, with its result · the usual mistake · their turn · where to look later | 15 to 25 |
+| **believe in a strategy** — a pitch | **load `pitch-deck`**, which has its own flow, and comes back here for the building | 12 or 30 |
+
+Whatever the row, the first slide is a cover with the message, the second can stand alone for
+whoever sees no other, and the last says what to do next. Sources close it when there are any. No
+row is a form to fill: a slide with nothing to say is left out.
+
+**One idea is three things, on one slide or on three in a row**: what is claimed, what shows it, and
+why it matters to this audience.
+
+### The look
+
+Where the owner has no brand of their own; with one, theirs wins on colour and type.
+
+- **The title is the slide's conclusion**, in plain words and two short lines: *Costs doubled in
+  March*, never *Cost analysis*. Read alone and in order, the titles tell the whole story.
+- **One idea a slide**: one picture or one table, and at most three short texts. If it needs a
+  smaller letter, it is two slides. Many light slides read better than a few full ones.
+- **Text for the back of the room**: at 1920 by 1080, nothing under 24 pixels but a chart's axis
+  and the foot.
+- **Three colours**: the ink, the paper and one accent, kept for what the deck is about. A thing
+  keeps its colour from the first chart to the last.
+- **A drawing where a paragraph would go.** A chart is drawn from the owner's file and its printed
+  figure equals the file's; a drawing that is not data says *illustration*.
+- **The section on every slide**, small, at the top, so nobody is lost.
+- **Vary the shape**: a chart that fills the slide, one huge number, a table, a before and after;
+  never three cards on every one.
+- **Presenter notes** hold what to say, in two or three sentences, and the source.
 
 ## Step 2: What a slide may say
 
@@ -63,7 +102,7 @@ apply, so they hold in every later session on the deck.
   its date or its experiment, rounded no further than the file rounds it. A backtest's figure is
   marked hypothetical, and in sample where it is; a worked example's, such as US-Golden-Flow's, is
   named as the example's, never as the owner's. A performance figure appears only when the owner
-  asks for it by name.
+  asks for it by name; asking for a strategy's pitch deck is asking.
 - **No advice.** No slide says buy, sell, trim, add or hold, or recommends a product or a data
   provider.
 - **What is not the owner's to show** — a client's name, a price, a document of their employer's
@@ -102,8 +141,9 @@ apply, so they hold in every later session on the deck.
    point the harness reference's *Imperative entrances on slide-activate* is not followed. Seen on
    HyperFrames 0.10.15: `check` and the PDF passed on a deck that was blank live, and the classes
    fixed it, under `present` and in the one file.
-4. **The look.** The owner's brand files are copied into the project's assets on their go; with
-   none, a plain style. A logo or a font that is not the owner's to use is never fetched.
+4. **The look**, as *Step 1* sets it. The owner's brand files are copied into the project's assets
+   on their go; with none, its plain style. A logo or a font that is not the owner's to use is
+   never fetched.
 5. **The check.** `npx hyperframes check` passes before the owner sees it.
 
 ## Step 4: Review it with the owner
@@ -147,6 +187,16 @@ owner, slide by slide; each change is theirs, every changed figure read again fr
   internet on, and step through every slide before it is shared: a file that shows nothing was
   written by a `one_file.py` older than the HyperFrames that served it — update, and save it again;
   one that shows only its first slide was built with a tween, against *Step 3*.
+- **Walk the HTML file before the owner gets it**, with the third script, which opens it offline,
+  presses the arrow from the first slide to the last and back, and compares what it saw with the
+  deck's own list:
+
+  ```bash
+  uv run --no-project --with playwright python -I <this skill's folder>/scripts/walk_deck.py "<folder>/export/<deck-name>.html" "<folder>/index.html"
+  ```
+
+  Exit 2 names a slide that never showed, and the file is not handed over. A deck once went out
+  with 8 slides of 33, because an older deck still held the port. The PDF has as many pages.
 - **A PDF beside it**, one page a slide, each at its last step, printed by Chrome or Edge with no
   window while `present` serves the deck — checked on HyperFrames 0.8.183 by running it:
 

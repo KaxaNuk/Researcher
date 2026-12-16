@@ -56,26 +56,40 @@ strategy skill.
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# - Write the weight file the engine reads: `Portfolio/<book>.csv`, wide, keyed by the
+#   identifier the market-data files are named by, dates across the columns, every column summing to
+#   at most 1.0.  Since 0.16.0 there is no cash fund: what the rule leaves uninvested stays as **US
+#   dollar cash** in the engine, which pays it the cash rate named below, less the spread a broker
+#   keeps, as Interactive Brokers pays on a dollar balance.  A security that changed identifier
+#   mid-history occupies two rows, each non-zero only while that listing was live.
+# - Price every cost inside the engine, never beside it: commission in dollars a share or in
+#   basis points of the notional, slippage as a flat rate or from the engine's spread-and-impact
+#   model, the interest the cash earns from a rate file in the market-data folder, and a delisted
+#   position sold at its last price.
+# - Name the benchmarks a strategy is reported against, in one place.
+# - Price many books at once in the engine's batch mode, each answer cached under the hash of its
+#   weight file and its settings, so a notebook run again prices only what changed.
+#
+# It prevents paper returns that real trading would have erased, and a difference in cost model or
+# window showing up as strategy skill.
+
 import concurrent.futures
 import dataclasses
 import datetime
 import decimal
 import enum
+import functools
 import hashlib
 import importlib.util
 import json
 import os
 import pathlib
-import sys
 import tempfile
 
 import pandas
-
-# Every per-security file is read through the one module that writes it, in `Data/`.
-DATA_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data"
-sys.path.insert(0, str(DATA_DIRECTORY))
-
-import time_series  # noqa: E402 - the path above has to exist first
 
 __all__ = [
     "BENCHMARK_IDENTIFIERS",
@@ -84,19 +98,14 @@ __all__ = [
     "COMMISSION_PRICE_COLUMN",
     "ENGINE_INSTALLED",
     "EXECUTION_PRICE_COLUMN",
-    "INDEX_IDENTIFIER",
     "MARKET_DATA_DIRECTORY",
     "PORTFOLIO_FOLDER",
     "VARIANTS_FOLDER",
-    "align_variants",
     "build_configuration",
-    "describe_window",
-    "earliest_priceable_date",
+    "market_data_fingerprint",
     "open_dashboard",
-    "price_book",
     "price_books",
     "price_batch",
-    "read_daily_weights",
     "run_backtest",
     "write_weight_file",
 ]
@@ -118,26 +127,26 @@ CASH_INTEREST_SPREAD = -0.005
 # The engine installs from a licensed index rather than PyPI, so a clone without it still runs
 # every other step and says which one it skipped.
 ENGINE_INSTALLED = importlib.util.find_spec("kaxanuk.backtest_engine") is not None
-# The fill, on the total-return series every return in the experiment uses: the day's open, a
-# market-on-open order on the first trading day after the signal's close.  Commission and the order
-# ticket are written in the unadjusted open.
-COMMISSION_PRICE_COLUMN = "c_open"
-EXECUTION_PRICE_COLUMN = "c_open_dividend_and_split_adjusted"
-# The day's range and volume the engine's spread and impact model reads: the range is a ratio, so
-# split-adjusted prices give the same estimate as the tape, and the volume is on the fill's basis.
+# The fill, on the total-return series every return in the experiment uses: the day's close, a
+# market-on-close order on the first trading day after the close the signal read.  Commission and
+# the order ticket are written in the unadjusted close.
+COMMISSION_PRICE_COLUMN = "m_close"
+EXECUTION_PRICE_COLUMN = "c_close_dividend_and_split_adjusted"
+# The day's range and volume the engine's spread and impact model reads, when a run asks for it:
+# the range is a ratio, so split-adjusted prices give the same estimate as the tape, and
+# the volume is on the fill's basis.
 CLOSE_COLUMN = "m_close_split_adjusted"
 HIGH_COLUMN = "m_high_split_adjusted"
 LOW_COLUMN = "m_low_split_adjusted"
 VOLUME_COLUMN = "c_volume_dividend_and_split_adjusted"
-INDEX_IDENTIFIER = BENCHMARK_IDENTIFIERS[0]
 # The books one batch prices: the engine loads the market data once per batch, then prices each
 # book in about ten seconds, so a batch is sized to keep a load worth its books while several run
 # side by side.
 BOOKS_PER_BATCH = 12
 # The curated files, CSV, which the engine reads in place, each column by the role named below:
 # no second copy of them is kept (2026-11-30: the rule priced from them gives the published book
-# to the last digit).  Engine 0.66.0 refused the curated Parquet files; the CSV it reads.
-CURATED_DIRECTORY = DATA_DIRECTORY / "Curator" / "Time_Series"
+# to the last digit).
+CURATED_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data" / "Curator" / "Time_Series"
 MARKET_DATA_DIRECTORY = CURATED_DIRECTORY
 # The licence file, loaded by its own path before a worker leaves the repository's folder.
 ENVIRONMENT_PATH = pathlib.Path(__file__).parent.parent / "Config" / ".env"
@@ -149,32 +158,6 @@ VARIANTS_FOLDER = "Portfolio/variants"
 # a third written as 0.3333333333333333 fails before the first fill.  Six places is a hundredth of
 # a basis point, far below anything a book can trade.
 WEIGHT_DECIMALS = 6
-
-
-def align_variants(
-    returns_by_variant: dict[str, "pandas.Series"],
-) -> dict[str, "pandas.Series"]:
-    """
-    Clip every variant to the window they all share, before any of them are ranked.
-
-    A variant that starts a year later is not comparable on its own dates, and the difference shows
-    up as skill.
-    """
-    first_dates = [
-        series.index.min()
-        for series in returns_by_variant.values()
-    ]
-    last_dates = [
-        series.index.max()
-        for series in returns_by_variant.values()
-    ]
-    common_start = max(first_dates)
-    common_end = min(last_dates)
-
-    return {
-        name: series.loc[common_start:common_end]
-        for name, series in returns_by_variant.items()
-    }
 
 
 def build_configuration(
@@ -190,6 +173,9 @@ def build_configuration(
     benchmark_identifiers: tuple[str, ...] = BENCHMARK_IDENTIFIERS,
     execution_price_column: str = EXECUTION_PRICE_COLUMN,
     spread_estimator: str = "corwin_schultz",
+    commission_price_column: str = COMMISSION_PRICE_COLUMN,
+    commission_model: str = "basis_points",
+    commission_dollars_per_share: float = 0.0,
 ) -> object:
     """
     Describe the simulation, including which column of the market data plays which role.
@@ -197,7 +183,8 @@ def build_configuration(
     The roles are declared rather than inferred from a column's name, which is what lets commission
     be charged on the unadjusted price while the fill and the mark run on the total-return series.
     Costs are arguments because a result is accepted net or not at all, and a default nobody chose
-    is how a cost assumption goes unexamined.  Commission is in basis points of the notional, and
+    is how a cost assumption goes unexamined.  Commission is in basis points of the notional, or
+    with the model `per_share` in dollars a share, counted on the unadjusted price, and
     slippage is either the engine's spread-and-impact model, with `slippage_basis_points` as the
     half-spread it falls back on where a day's range is missing, or a flat number of basis points.
 
@@ -208,7 +195,8 @@ def build_configuration(
 
     The benchmarks are an argument for a paper book: the index arrives by hand and can lag the day,
     and a run past its last date has to be priced against a benchmark that reached it.  The fill
-    price is one so the same configuration can price a check filled at the close.
+    price and the commission's price are arguments so that each caller names its own: both
+    experiments fill at the close.
     """
     import kaxanuk.backtest_engine.entities
 
@@ -218,9 +206,9 @@ def build_configuration(
         end_date=end_date,
         cash_reserve_percentage=cash_reserve_percentage,
         commission_basis_points=commission_basis_points,
-        # The engine asks for a per-share rate whatever the model; basis points leave it unused.
-        commission_cents=0.0,
-        commission_model="basis_points",
+        # Dollars a share, despite the engine's name for it, and unused with basis points.
+        commission_cents=commission_dollars_per_share,
+        commission_model=commission_model,
         market_data_input_format="csv",
         portfolio_name=portfolio_name,
         portfolio_input_format="csv",
@@ -230,7 +218,7 @@ def build_configuration(
         backtest_results_output_directory=str(experiment_directory / "Backtest"),
         user_column_date="m_date",
         # Commission and the order's share count are written in the price a person paid that day.
-        user_column_commission_price=COMMISSION_PRICE_COLUMN,
+        user_column_commission_price=commission_price_column,
         # Fills and marks run on the total-return series every return in the experiment uses.
         user_column_trade_execution_price=execution_price_column,
         user_column_mark_to_market_price="c_close_dividend_and_split_adjusted",
@@ -255,54 +243,24 @@ def build_configuration(
     )
 
 
-def describe_window(
-    result: object,
-    end_date: "datetime.date",
-) -> str:
+@functools.cache
+def market_data_fingerprint() -> str:
     """
-    Compare the window the engine actually valued with the one it was asked for.
+    The market data as the cache sees it: every price file's name, size and modification time.
 
-    A run that stops valuing the book partway still returns success and still summarises cleanly
-    over the stub.  This is the check that catches it, and a variant that fails it is excluded by
-    name with its reason rather than quietly dropped.
+    A Curator refresh rewrites the files it changes, so their fingerprint moves and every answer
+    priced on the old prices is priced again; reading the names and sizes alone takes a fraction of
+    a second, where hashing gigabytes of prices would take minutes.  Read once a process.
     """
-    valued_end = result.data.get("end_date")
-    years = result.data.get("years")
+    described = [
+        f"{entry.name}:{entry.stat().st_size}:{entry.stat().st_mtime_ns}"
+        for entry in os.scandir(MARKET_DATA_DIRECTORY)
+        if entry.is_file()
+    ]
+    joined = "\n".join(sorted(described))
+    digest = hashlib.sha256(joined.encode("utf-8"))
 
-    if valued_end is None:
-
-        return "the engine returned no end date: treat every figure from this run as unverified"
-
-    valued_date = pandas.Timestamp(valued_end).date()
-
-    if valued_date < end_date - datetime.timedelta(days=7):
-
-        return f"TRUNCATED: valued to {valued_date}, asked for {end_date} ({years} years)"
-
-    return f"complete: valued to {valued_date} ({years} years)"
-
-
-def earliest_priceable_date() -> "pandas.Timestamp":
-    """
-    The first date on which every benchmark has a price and the cash rate has an observation.
-
-    A book cannot start before the instruments it is measured against, nor before the rate its cash
-    earns: the engine fails on a position it cannot price, and it fails in the middle of a
-    data-integrity check rather than at the window it was given.  Clipping here means the window
-    is a decision rather than a crash — and the reason is a fact about an instrument, not about
-    the strategy.
-    """
-    first_dates = []
-
-    for identifier in (*BENCHMARK_IDENTIFIERS, CASH_RATE_IDENTIFIER):
-        path = time_series.path_for(CURATED_DIRECTORY, identifier)
-        dates = time_series.read_frame(
-            path,
-            ("m_date",),
-        )["m_date"]
-        first_dates.append(dates.min())
-
-    return max(first_dates)
+    return digest.hexdigest()
 
 
 def open_dashboard(
@@ -314,7 +272,7 @@ def open_dashboard(
     Price one book again and serve the engine's own dashboard for it, until the kernel stops.
 
     It is a way to look at a run, never a source of numbers: the figures the experiment reports
-    come from `run_backtest`, and this blocks, so no pipeline calls it.
+    come from `price_books`, and this blocks, so no pipeline calls it.
     """
     if not ENGINE_INSTALLED:
         missing_engine_message = "the KaxaNuk Backtest Engine is not installed: no dashboard"
@@ -378,6 +336,9 @@ def price_batch(
         tuple(first.get("benchmark_identifiers", BENCHMARK_IDENTIFIERS)),
         str(first.get("execution_price_column", EXECUTION_PRICE_COLUMN)),
         str(first.get("spread_estimator", "corwin_schultz")),
+        str(first.get("commission_price_column", COMMISSION_PRICE_COLUMN)),
+        str(first.get("commission_model", "basis_points")),
+        float(first.get("commission_dollars_per_share", 0.0)),
     )
     defaults = _batch_defaults(configuration)
     portfolios = [
@@ -441,105 +402,6 @@ def price_batch(
     return priced
 
 
-def price_book(
-    task: dict[str, object],
-) -> dict[str, object]:
-    """
-    Price one weight file in the engine and hand back its tables as plain pandas objects.
-
-    Written to run in a worker process, so a notebook can price many books at once: everything it
-    takes and returns can be pickled.  The answer is cached under the hash of the weight file and
-    the settings, so a notebook re-run after a late failure skips the books already priced -- and a
-    weight file that changed by one digit is priced again, because its hash changed.
-    """
-    experiment_directory = pathlib.Path(str(task["experiment_directory"]))
-    portfolio_name = str(task["portfolio_name"])
-    weight_path = _weight_path(task)
-    cache_path = _cache_path(
-        experiment_directory,
-        weight_path,
-        task,
-    )
-
-    if cache_path.is_file():
-
-        return pandas.read_pickle(cache_path)
-
-    end_date = datetime.date.fromisoformat(str(task["end"]))
-    configuration = build_configuration(
-        experiment_directory,
-        datetime.date.fromisoformat(str(task["start"])),
-        end_date,
-        int(task["initial_capital"]),
-        float(task["commission_basis_points"]),
-        str(task["slippage_model"]),
-        float(task["slippage_basis_points"]),
-        float(task["cash_reserve_percentage"]),
-        portfolio_name,
-        tuple(task.get("benchmark_identifiers", BENCHMARK_IDENTIFIERS)),
-        str(task.get("execution_price_column", EXECUTION_PRICE_COLUMN)),
-        str(task.get("spread_estimator", "corwin_schultz")),
-    )
-    # The engine draws its report's charts into a file of one fixed name in the working folder, so
-    # two engines in one folder overwrite each other's; each run gets a folder of its own, after the
-    # licence is loaded from the repository's.
-    import kaxanuk.backtest_engine
-
-    kaxanuk.backtest_engine.load_config_env(ENVIRONMENT_PATH)
-    home = pathlib.Path.cwd()
-
-    with tempfile.TemporaryDirectory() as scratch:
-        os.chdir(scratch)
-
-        try:
-            result = run_backtest(
-                experiment_directory,
-                configuration,
-            )
-        finally:
-            os.chdir(home)
-
-    if not result.success:
-        failed = {
-            "error": str(result.error),
-            "name": portfolio_name,
-            "success": False,
-        }
-
-        return failed
-
-    data = result.data
-    priced = {
-        "benchmark_stats": dict(data.get("benchmark_stats") or {}),
-        "benchmarks_stats": _plain_benchmarks(data.get("benchmarks_stats")),
-        "commissions": _to_pandas(data["Commission_df"]),
-        "daily_weights": _to_pandas(data["Daily_Weights"]),
-        "end_date": str(data.get("end_date")),
-        "error": None,
-        "execution_costs": _to_pandas(data["Execution_costs_df"]),
-        "financing": _to_pandas(data["Financing_df"]),
-        "name": portfolio_name,
-        "orders": _to_pandas(data["orders_df"]),
-        "portfolio_stats": dict(data["portfolio_stats"]),
-        "register": _to_pandas(data["Register_df"]),
-        "risk_free_rate": data.get("Risk_free_rate"),
-        "slippage": _to_pandas(data["Slippage_df"]),
-        "start_date": str(data.get("start_date")),
-        "success": True,
-        "window": describe_window(
-            result,
-            end_date,
-        ),
-        "years": data.get("years"),
-    }
-    pandas.to_pickle(
-        priced,
-        cache_path,
-    )
-
-    return priced
-
-
 def price_books(
     tasks: list[dict[str, object]],
     workers: int,
@@ -592,24 +454,6 @@ def price_books(
     return priced
 
 
-def read_daily_weights(
-    result: object,
-) -> "pandas.DataFrame":
-    """
-    Read the book as the engine held it each trading day, which is what step 6 attributes.
-
-    The weight file holds the rebalance dates alone; this is the drifted book between them, and the
-    attribution library refuses the former once it spans a year.
-    """
-    daily_weights = result.data["Daily_Weights"]
-
-    if hasattr(daily_weights, "to_pandas"):
-
-        return daily_weights.to_pandas()
-
-    return pandas.DataFrame(daily_weights)
-
-
 def run_backtest(
     experiment_directory: "pathlib.Path",
     configuration: object,
@@ -617,8 +461,9 @@ def run_backtest(
     """
     Run the licensed engine over the weight file already written, and hand back its result.
 
-    Every performance figure in this repository comes through here: there is deliberately no second
-    simulator, because one that disagreed would only let a reader pick the number they preferred.
+    `price_books` prices the experiments' figures in the engine's batch mode; this runs one book,
+    for the app's workbook.  There is deliberately no second simulator: one that disagreed would
+    only let a reader pick the number they preferred.
     """
     if not ENGINE_INSTALLED:
         missing_engine_message = "the KaxaNuk Backtest Engine is not installed: step 5 skipped"
@@ -805,7 +650,8 @@ def _cache_path(
     task: dict[str, object],
 ) -> "pathlib.Path":
     """
-    Where one engine run's answer is kept: named by the hash of its weight file and its settings.
+    Where one engine run's answer is kept: named by the hash of its weight file, its settings and
+    the market data's fingerprint, so a refreshed price file is never answered from the cache.
     """
     settings = {
         key: str(value)
@@ -814,6 +660,8 @@ def _cache_path(
     }
     digest = hashlib.sha256()
     digest.update(weight_path.read_bytes())
+    fingerprint = market_data_fingerprint()
+    digest.update(fingerprint.encode("utf-8"))
     settings_text = json.dumps(
         settings,
         sort_keys=True,
@@ -871,23 +719,6 @@ def _inline_weights(
             if weight > 0
         }
         for column in weights.columns
-    }
-
-
-def _plain_benchmarks(
-    benchmarks: object,
-) -> dict[str, dict]:
-    """
-    The engine's statistics for every benchmark, as plain dictionaries, empty when it gave none.
-    """
-    if not isinstance(benchmarks, dict):
-
-        return {}
-
-    return {
-        str(identifier): dict(statistics)
-        for identifier, statistics in benchmarks.items()
-        if isinstance(statistics, dict)
     }
 
 

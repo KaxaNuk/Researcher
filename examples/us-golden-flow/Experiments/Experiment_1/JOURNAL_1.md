@@ -19,31 +19,6 @@ experiments' journals point here rather than copying it.
 **Entry format:**
 
 ```
-
-<!-- example: begin -->
-
-> **Append-only, dated, oldest first.** Every iteration of this experiment, in the order it
-> happened. Maintained by the AI as work proceeds.
->
-> **Earlier entries are never edited.** The one exception is correcting an error, and the correction
-> is written as a new entry saying what was wrong — not by rewriting the original.
->
-> The hypothesis is in [`BLUEPRINT_1.md`](BLUEPRINT_1.md); the results that survive are in
-> [`FINDINGS_1.md`](FINDINGS_1.md); what to try next is in each entry's open threads.
-
-**Paths and figures inside entries are as they were written.** Where a path has since moved the
-entry is left alone — it was correct on its date.
-
-**Repository-level history belongs here** — choosing the benchmark, the data step, the architecture.
-Experiment 1 is the first rule tested against the benchmark and therefore the shared context; later
-experiments' journals point here rather than copying it.
-
-**Entry format:**
-
-```
-
-<!-- example: end -->
-
 ## YYYY-MM-DD — short topic
 
 - Idea / question:
@@ -72,29 +47,11 @@ and which are traded.
 
 <!-- example: begin -->
 
-- Idea / question:
-- What we tried / considered:
-- Outcome / decision:
-- Open threads:
-```
-
----
-
-The first entry is usually *repository instantiated from the template*: what this repository is for,
-which template version it was created from, the strategy name, and everything `OBJECTIVE.md` still
-leaves open.
-
-Two entries come before `BLUEPRINT_1.md`. The first is *choosing the benchmark*: what every
-experiment will be measured against, which candidates were considered, and the one property that
-decided between them — a benchmark is chosen for being transparent, liquid and stable, not for
-being clever. `blueprint` reads the benchmark from it.
-
-The second, saved before the blueprint, is *the rule read back*: the rule in one plain sentence,
-one worked date's book — the names it holds that day, each one's rank and signal value, and why the
-last name in and the first name out fall where they do — and the owner's yes, in their words. Where
-the rule has a no-trade band, **the band is read back beside it**, on the worked date and the
-rebalance before it: the names it holds on both, and which held names keep their drifted weights
-and which are traded.
+**A curated copy**, from US-Golden-Flow's own repository, which is private. The entries to
+2026-11-30 are that journal's, as this example first published them. Of the later ones it keeps
+those that changed the experiment or its data, the owner's words in English and not literal; it
+leaves out the tests for alpha of 2026-12-02, dropped from the final version, and the notes on
+tools. Tags and commits named live in that repository.
 
 ## 2026-11-16 — repository instantiated inside the KaxaNuk app's project
 
@@ -147,7 +104,7 @@ and which are traded.
   live strategy only on the owner's word; this entry records it.
 - Open threads:
   - Golden-Flow's `Paper_Trading_1`, on probation since 2026-10-27, keeps running in
-    `D:\Research\Golden-Flow`; the new example starts with no book on paper until one graduates
+    its own folder; the new example starts with no book on paper until one graduates
     here.
   - Golden-Flow's figures quoted in the skills and the workshops change with the example, in the
     same release.
@@ -185,7 +142,7 @@ and which are traded.
   logic a 50% sector max weight constraint", "download all columns available in sharadar ... so we
   can use those columns for further experiments", "a 1,0 50 vs 200 signal to know when we have to
   buy or sell the stocks and could be in the eligible universe point in time", "from 31/12/1999 to
-  31/10/2026". His go on the plan came the same night, before he left it running.
+  31/10/2026". Their go on the plan came the same night, before they left it running.
 - What we tried / considered: a one-name Curator run (AAPL, 1998-01-02 to 2026-10-31) with every
   column the Curator's Sharadar page lists, the fundamentals block mapped to Sharadar, quarterly.
   On Data Curator 0.51.0, the newest: every column comes back and is filled, the fundamentals point
@@ -202,7 +159,7 @@ and which are traded.
   every variant carry the sector cap too, and one more arm, the rule without it, measures the cap;
   the attribution starts on the factor model's first day, 2000-01-03.
 - Open threads:
-  - The owner's yes on the rule as read back below, in his words, in the morning.
+  - The owner's yes on the rule as read back below, in their words, in the morning.
 
 ## 2026-11-16 — the rule read back, awaiting the owner's yes
 
@@ -230,7 +187,7 @@ and which are traded.
     point or less keep their drift — AAPL 4.48% → 4.21%, AVGO 2.51% → 2.24%, JPM 2.14% → 1.74%,
     AMAT 1.13% → 1.47%; entries and larger moves trade to target.
   - Over all 323 dates: the sector cap binds on 17.6% of them, and every date is fully invested.
-- Outcome / decision: **awaiting the owner's yes, in his words.** The night's run goes ahead on
+- Outcome / decision: **awaiting the owner's yes, in their words.** The night's run goes ahead on
   this rule; a *no* means a new draft of *Rules*, and the night's books count as trials.
 - Open threads:
   - The skip in the count walk is new; it is the first thing to confirm.
@@ -240,7 +197,7 @@ and which are traded.
 - Idea / question: the owner's words, 2026-11-16, after the night's run had started: "para este
   primer experimento creo que todo lo podemos correr usando solo el curator y los custom
   calculations ahi", and "ya para el experimento 2 vemos si usamos el refinery".
-- What we tried / considered: the run started at 21:26 was stopped about 15 minutes in, on his
+- What we tried / considered: the run started at 21:26 was stopped about 15 minutes in, on their
   yes. Every signal the rule and its sweep read became a Curator column: `c_golden_cross_20_100`,
   `_50_200`, `_100_300` and `c_traded_value_sma_21d`, `_63d`, `_126d`. Membership is not a
   provider column, so a final pass of `Data/curator.py`, `complete_files`, cuts each listing's file
@@ -308,7 +265,7 @@ and which are traded.
   first pass stays a row of `RESULTS.md`. None of the changes the blueprint lists as unable to
   rescue it is proposed here.
 - Open threads:
-  - The owner's sign-off on the outcome, and his yes on the read-back and the Verify fix.
+  - The owner's sign-off on the outcome, and their yes on the read-back and the Verify fix.
   - A run from a wiped working copy before any commit of the result.
   - The uncapped arm's sub-periods and attribution, the blueprint's watched item, not measured.
 
@@ -320,11 +277,11 @@ and which are traded.
   awaiting the owner's word.
 - What we tried / considered: asked both together, after the second pass reported.
 - Outcome / decision: the owner's words, 2026-11-17: "Yes, both". The rule as committed in
-  `BLUEPRINT_1.md` (`107768f`) and run on 2026-11-17 is the one he read back. **His yes came after
-  the blueprint's commit and after the run**, not before them as `AGENTS.md` asks; recorded here as
-  it happened.
+  `BLUEPRINT_1.md` (`107768f`) and run on 2026-11-17 is the one they read back. **Their yes came
+  after the blueprint's commit and after the run**, not before them as `AGENTS.md` asks; recorded
+  here as it happened.
 - Open threads:
-  - His sign-off on the outcome, falsified, is not given yet.
+  - Their sign-off on the outcome, falsified, is not given yet.
   - A run from a wiped working copy before the result's commit.
 
 ## 2026-11-17 — Experiment 1 rewritten: the band reinvests, 0.5% cash in total
@@ -448,7 +405,8 @@ and which are traded.
   falsified on the same condition as the version it replaces. Not yet written into
   `FINDINGS_1.md`.
 - Open threads:
-  - Rewrite `FINDINGS_1.md` and `RESULTS.md` from this run, the second pass a row; on the owner's go.
+  - Rewrite `FINDINGS_1.md` and `RESULTS.md` from this run, the second pass a row; on the owner's
+    go.
   - Nine random books priced at the pre-registered costs ran out of cash with a 1% reserve.
 
 ## 2026-11-18 — the findings written, and the run from a wiped working copy
@@ -463,14 +421,14 @@ and which are traded.
   experiment to 23:03 and the eight workbooks to 23:47.
 - Outcome / decision: Verify passed 77 checks; the same 93 runs read and the same 11 excluded by
   name. `gate.csv`, `sub_periods.csv`, `benchmarks.csv`, both sweeps, `tradeability.csv` and
-  `excluded_runs.csv` are byte for byte the earlier run's; attribution's three tables agree to
-  1e-10 for every published book. Three random books at the flat row — 04, 13 and 19 — moved in
-  the seventh significant digit of CAGR, and their factor-model rows by up to 0.012 points; none
-  changes a count published. 27 of the 2,206 curated files differ from the earlier download, ACM to
-  WAB, which is where those books' drift can come from; which columns differ, and why, is not
-  measured (`RESULTS.md`'s limitation 5 is the likely reason). The library sizing check reports the same 22 of 646 book-dates over
-  its tolerance, largest difference 1.4e-6, as `FINDINGS_1.md` already says; it exits non-zero by
-  design and does not block. S5 holds.
+  `excluded_runs.csv` are byte for byte the earlier run's; attribution's three tables agree to 1e-10
+  for every published book. Three random books at the flat row — 04, 13 and 19 — moved in the
+  seventh significant digit of CAGR, and their factor-model rows by up to 0.012 points; none changes
+  a count published. 27 of the 2,206 curated files differ from the earlier download, ACM to WAB,
+  which is where those books' drift can come from; which columns differ, and why, is not measured
+  (`RESULTS.md`'s limitation 5 is the likely reason). The library sizing check reports the same 22
+  of 646 book-dates over its tolerance, largest difference 1.4e-6, as `FINDINGS_1.md` already says;
+  it exits non-zero by design and does not block. S5 holds.
 - Open threads:
   - The owner's sign-off on the outcome; the eight new workbooks imported into the app.
 
@@ -740,5 +698,231 @@ and which are traded.
     brought to 0.8.0 in the package's 1.40.0, the same day.
   - Keep the Analytics Factory's files out of a spreadsheet; asking for a fresh copy of the
     holdings would confirm the repair.
+
+## 2026-12-10 — a rewrite: a held name sold on its last priced day, on the owner's word
+
+- Idea / question: the owner, working on Experiment 2's iteration 13, decided this experiment takes
+  the same change, and, asked which part of it, the sale at t−1 alone. Their reason, in Experiment
+  2's journal of the same date: the book should be as fully invested as it can be, so that whether
+  it beats its benchmark is not decided by days its cash sat waiting. A question to them first said
+  this experiment's signal almost never leaves fewer than 50 members; measured, under 50 on 5 of 323
+  monthly dates, 2008-12-01 to 2009-04-01, the fewest 28 on 2009-01-02, and they chose the sale
+  alone again with the figure (`JOURNAL_2.md`, *iteration 13 opened*). **The rules froze when
+  `FINDINGS_1.md` reported, so this is a rewrite**, written down as `AGENTS.md` asks: this entry, a
+  new `BLUEPRINT_1.md` naming the version it replaces, that version at the tag
+  `experiment-1-two-day-top-up` and as a row of `RESULTS.md`, and its runs in the trials.
+- What we tried / considered: **the rule read back**, on the Curator's files of 2026-11-16, from
+  the shared modules in a scratch script. **In one sentence**: every rule of the version of
+  2026-11-24, and on a held name's last priced day the book sells it at the open and pours its
+  weight into the names it holds, by traded value inside the caps; a name whose last price falls
+  on a monthly date is left out of that date's book. **The worked date**: BUD1's last price,
+  2008-11-17. The book struck on 2008-11-05 held 33 names, BUD1 at 3.79%; on 2008-11-17 it sells
+  BUD1 at the open and holds 32 names, 0.54% in cash, the largest additions against the book of
+  2008-11-05, drift included, PG +0.81, WMT +0.67 and ABT +0.65 points. As struck today the cash
+  waits for the top-up of 2008-11-19. Over the window, 36 names whose prices stop while held. It
+  needs one day of hindsight: the day a series stops is in the data only after it; for an
+  acquisition the closing date is announced, for a bankruptcy or a halt it is not, and the exits
+  that were not acquisitions are counted and that day's move in them reported, as in Experiment 2.
+- Outcome / decision: the owner's yes. `BLUEPRINT_1.md` is rewritten for it and committed alone,
+  before the code. Experiment 1 is run again in the final run on the new download, with its books
+  renamed: `golden_cross_50_200`, `no_cross`, `equal_weight`, `no_sector_cap`.
+
+## 2026-12-10 — a look across, for the rewrite's cash and its read-back
+
+- Idea / question: the rewrite's blueprint draws on Experiment 2 in two places, so the look-across
+  is written down, as *One experiment at a time* asks.
+- What we tried / considered: **the cash**. Experiment 2's feasibility test of 2026-12-10 priced
+  its rule and its signal alone at 100% invested with 0.5% held back, 99.5% with 0.5%, and 99.5%
+  with 1%, reading only each run's valued window: at the pre-registered costs only 99.5% with 1%
+  ran whole (`JOURNAL_2.md`, *what the engine can price*). It is read here as a fact about the
+  engine, not about a rule: this rewrite keeps the replaced version's 99.5% and 1%, and names its
+  own fallback, 99.0%, half a point below, the step the replaced version took from 100%. **The
+  read-back**: its prior book, struck on 2008-11-05, was the replaced version's top-up date for UB1,
+  whose last price fell on the monthly date 2008-11-03; under the rewrite UB1 is left out of the
+  book of 2008-11-03 and no 2008-11-05 date arises, so the book before BUD1's sale is that one,
+  one name apart from the book read back. The cold review of the rewrite's draft found both.
+- Outcome / decision: both written into `BLUEPRINT_1.md`, with the review's other points: the
+  changes from the replaced version listed in full, this repository's claims and notes, Shumway's
+  note on the sale's hindsight, the library's case against the rule, the search bars at N = 448.
+
+## 2026-12-10 — the rewrite's code, reviewed before the run; the data review's checks
+
+- Idea / question: the rewrite's notebook, and six new checks of the prices before any experiment,
+  written for the final run on the owner's plan of 2026-12-10.
+- What we tried / considered: the notebook run cell by cell to the engine on the data of
+  2026-11-16: 40 sale dates shared by the rule and its control, targets of 18 to 58 names, struck
+  99.3% to 99.5% invested, every invariant passing. A review cold against `BLUEPRINT_1.md`, each
+  finding tried by a second reader, confirmed and fixed: the exits table missed a name sold on a
+  monthly date, the blueprint's own UB1 on 2008-11-03; the sale-date cap check would fail a correct
+  book whose held name drifted past the cap; an excluded `equal_weight` or `no_sector_cap` run
+  raised in later cells; a reading on an excluded run's figure read False where it is "not
+  evidenced"; the fallback now waits for a stop for cash. The universe notebook's section 4.1 adds
+  six checks, their thresholds fixed before the first run on the new download: a spike that
+  reverses, a frozen price, a gap in the dates, an open outside the day's range, zero or missing
+  volume, and the KN US Equity Core rebuilt from its weights against the desk's returns. Tried on
+  the earlier data: the index rebuilt within 0.66 bp a day on average, no day over half a percent,
+  so the alignment of a weight at the close of t−1 with the return of t holds; no gap, no open
+  outside the range; spikes, frozen prices and days without volume, most on names after they left
+  the index.
+- Outcome / decision: the gap check is **blocking**, as this blueprint's *Delistings and gaps* and
+  `BLUEPRINT_2.md` say; the other five are **reported**, read with the owner before any experiment,
+  and one becomes blocking only on the owner's word. `r_eligible` stays in the Refinery, the
+  blueprint naming it; the notebook reads the Curator's `c_eligible_golden_cross_50_200`, the same
+  flag, as it did before the rewrite. The four other unread `r_eligible_*` columns of Experiment 2's
+  iterations 6, 7 and 9 are removed.
+
+## 2026-12-10 — the data review of the new download, and the owner's three blocked names
+
+- Idea / question: the download of 2026-12-10 read with the owner before the Refinery or any
+  experiment ran on it, as the plan of the day asked, so that what the data gets wrong is decided
+  before a result could make it a rescue.
+- What we tried / considered: the download: 2,203 files to 2026-10-31, none refused; Sharadar no
+  longer carries ANSS (Ansys, acquired in 2025), a member at 0.086% of the index at most and never
+  held, now a survivorship row by name. The universe notebook on it: the window, 1999-12-31 to
+  2026-10-31, and the coverage on its floor, 98.30%, as before; the same eight blocking names
+  without a usable signal. Section 4.1's six checks: no gap in the dates, no open outside the
+  day's range; the index rebuilt from its weights within 0.66 bp a day on average and never more
+  than half a percent from the desk's returns; 106 spikes that reverse on a member's day, the 20
+  that touch a book of the dry runs all market events — 2001-01-02, Lehman, Wachovia, AIG and
+  Morgan Stanley in 2008, C and JPM on 2009-01-20, UBER on 2020-03-18; 79 runs without volume and
+  7 frozen prices on a member's day, all halts or cash takeovers but two. Against the download of
+  2026-11-16, name by name: Sharadar restated 25 names, most on one day each — spin-offs (TWX
+  2009, XRX 2017, MTCH 2008, SGID 2000, QCOM 1998), dividends (AES, LYB, TEL, CSC, CAL1, CBSH,
+  VLY), a day's price (AMD, DIS, MRK, NEBLQ) — moving the golden cross on 376 name-days of 9 names,
+  and RBAK's first date from 1999 to 2004. **Two faults read by hand**: KMG1 (Kerr-McGee), whose
+  2-for-1 split of 2006-06-15 Sharadar now records, but whose split-adjusted close it adjusts on
+  2006-06-02 to 2006-06-14 and not after, so that from 2006-06-02 to its last day, 2006-08-09, the
+  total-return open the engine fills at is half the total-return close it values at: a fill there
+  books +100% or −50% that never happened, and the rewritten rule sells KMG1 at the open of
+  2006-08-09, inside those days. The earlier download had no split at all, so its adjusted close
+  fell 48% on 2006-06-15; the published books of both experiments held KMG1 that day, Experiment
+  1's rule at 1.6% and Experiment 2's E at 1.2%, so their published figures carried that false
+  day. And CYH and CYN1, whose unadjusted closes stand still for 21 trading days from 2006-06-20
+  while their shares trade every day: a stale print, not a halt, never held by a book of the dry
+  runs.
+- Outcome / decision: the owner's word, 2026-12-10: to block the three, and the analysis of the
+  data's errors documented so that it does not touch the validity of the results. Two checks are
+  added to section 4.1 and are **blocking** for a name with a finding on a day it was a member:
+  the **open off the close's scale** (the total-return open over close against the split-adjusted
+  open over close, more than a tenth in logs apart), which finds KMG1 alone over the whole
+  download, and the **frozen price while the volume trades** (a frozen price of ten days or more
+  with volume on every one), which finds CYH and CYN1 alone on a member's day, 36 names on a
+  file's tail after the index let them go. Both were written on the review, to find what it read
+  by hand, and run before any experiment on this download; the experiments read the register's
+  blocking rows as their exclusions, so the three names are never held. MNST, whose open and close
+  differ by up to 5.6% in logs in early 1998 at prices of 0.008, is Sharadar's three decimals and
+  stays under the check's tenth. The other five checks stay reported. The published figures of
+  both experiments move with this download and the two rewrites together; `CHANGELOG.md` names
+  each number that moved, and `RESULTS.md`, *Before any experiment*, carries this review.
+
+## 2026-12-11 — the rewrite's run, on the download of 2026-12-10
+
+- Idea / question: does selling a held name at the open of its last priced day, its weight poured
+  into the names held, keep the book invested without changing what the cross adds, read on the
+  new download with KMG1, CYH and CYN1 blocked?
+- What we tried / considered: the four books of `BLUEPRINT_1.md` (`bce8361`) at both cost rows, the
+  rule and the control by sub-period, 20 engine runs, run 2026-12-10 to 2026-12-11 from output
+  folders emptied of every notebook output and with no cache; the KaxaNuk app's job folders of the
+  replaced version stayed in place, read by nothing. Verify passed 65 checks; 20 runs read, none
+  excluded; no "Cash error", so the 99.0% fallback was not taken. Struck 99.3% to 99.5% invested; 39
+  sale dates, the rule's 35 exits all acquisitions, the control's 17 with WorldCom and Lehman among
+  them. The run's log also prints a reference list of exclusions naming MDLN, Q and TXCCQ: a
+  constant from version 0.3.0, never checked; the eight short-history names are the same on both
+  downloads and their files identical.
+- Outcome / decision: **falsified as worded, for the fourth time on the sub-period limb**: Sharpe
+  0.141 against the control's 0.103 at the pre-registered costs and 0.205 against 0.125 flat, the
+  margins held, the control beaten on both Sharpe and CAGR in 1999–2008 alone. Predictions 2 and 4
+  hold, 3 fails; lead 10 misses its 3% mark on 2 days pre-registered and 27 flat, none above 5%,
+  not diagnosed by name. P1 and P2 fail at both rows; P3 and P2's random-book limb not evidenced,
+  not priced. The sale and the new data cannot be told apart: no run prices one without the other.
+  A review on five lenses before the commit found wording that still read the replaced version as
+  current and one misread, the sector cap's allocation, fixed in `FINDINGS_1.md`; no figure moved.
+  The gate is the owner's; nothing is on paper.
+
+## 2026-12-14 — one cost row, flat 15 bp, and every file in CSV
+
+- Idea / question: the owner, before 1.0.0, asked for 15 bp in place of 5, as more realistic, for
+  both experiments to be run again so that they compare, for the pre-registered cost row to go, and
+  for only the same four books in each.
+- **A rewrite of Experiment 1 in one thing, its cost row**, on the owner's word, as `AGENTS.md`
+  allows: the rule, its control and the two descriptive books unchanged, priced once over the
+  window at a flat 15 bp a side with 1 bp of commission, in place of the pre-registered
+  `spread_plus_impact` row and the flat 5 bp row. `BLUEPRINT_1.md` is not edited; it registered
+  the two earlier rows, and their figures stay published in `RESULTS.md` and at the tag of this
+  version. The sub-periods and the alpha tests of section 6.1 are not run again. **The row was
+  chosen after every earlier figure was seen**, with the aim stated in `JOURNAL_2.md` of the same
+  date, where the decision is written in full. A cost row adds no trial.
+- **Every per-security file in CSV**, the owner's word. This corrects the entry
+  of 2026-11-16, which kept refined files in Parquet: the Refinery now writes CSV, the format the
+  KaxaNuk app reads, through `Data/time_series.py`.
+
+## 2026-12-14 — a rewrite: at the close, $0.0075 a share and no slippage
+
+- Idea / question: the owner chose Experiment 2's final version at the close, with a commission of
+  $0.0075 a share and no slippage (`JOURNAL_2.md`, the same date). Asked whether this experiment is
+  run again so the two can be compared, and at which price, the owner answered: the same costs, and
+  at the close.
+- **A rewrite of Experiment 1 in its fill and its cost row**, as `AGENTS.md` allows: the rule, its
+  control and the two descriptive books keep their signal, sizing, caps, band, cash and dates. It
+  replaces the version of 2026-12-10, at the tag `experiment-1-two-cost-rows`, whose rule ran again
+  on 2026-12-14 at a flat 15 bp row: 0.186 of Sharpe, 6.64% a year and -78.0% at the worst, its
+  control 0.120, 5.40% and -89.9%, equal weight 0.122, no sector cap 0.184.
+- **The rule read back**: on the first trading day of each month, at the close, own the members with
+  the 50/200 golden cross on at the close before, the most traded first, 1% to 20% a name and no KN
+  sector above half, a band of 0.5 points, 99.5% invested. **The book of 2026-10-01**, struck at the
+  open: 38 names, MU 9.4%, AMZN 7.9%, NVDA 7.9%, GOOGL 7.6%. **The band from 2026-09-01**: of 36
+  held, AAL sold and DELL, MRK and PLTR bought. The targets do not read the fill, so at the close
+  only the weights the band leaves as they drifted move.
+- **The owner's yes**: the plan that held this read-back said that approving it was the yes to it,
+  and the owner approved the plan on 2026-12-14.
+- **The sub-periods are no longer priced**, the owner's word of 2026-12-14. Prediction 1's
+  sub-period limb is the one that falsified every earlier version, so dropping it must not read as a
+  rescue: the blueprint says this version cannot lift that verdict.
+- **The four books are new trials**, the fill moving the book: 370 in this experiment and, with
+  iteration 22's four, 524 in the repository.
+
+## 2026-12-14 — what the read-back left out
+
+- **The book of 2026-10-01, the edge**: 451 members in a golden cross, ranked by traded value at the
+  close of 2026-09-30. MU is first, US$31.6 billion a day, at 9.4%, then NVDA and SNDK. Technology
+  is at its 50%, so LRCX, the 19th most traded, is the first out; ABBV, the 54th, is the last in, at
+  1.05%.
+- **The band from 2026-09-01**: of the 35 names held before and after, 27 are left as they drifted
+  and 8 traded; 0.5% in cash beside the engine's 1%.
+- **The owner's words for this rewrite** are *the same costs, and at the close*, and their approval
+  of the plan that held the read-back; no other sentence was given.
+
+## 2026-12-14 — the rewrite's run, and two more
+
+- **The run**, at the close and $0.0075 a share, from empty folders: Verify passed 64 checks, 4
+  engine runs read whole, none excluded. The rule 0.207 of Sharpe, 7.16% a year and -76.4% at the
+  worst; `no_cross` 0.126, 5.59% and -89.8%; `equal_weight` 0.148; `no_sector_cap` 0.199; the KN US
+  Equity Core 0.306. **It stays falsified**, as the blueprint said it would.
+- **Two more runs gave the same numbers**, the last on the code as committed. No trial is added.
+- **Its attribution workbooks now go to `Attribution/reports/`**, the one folder the app imports
+  from.
+
+## 2026-12-15 — the clean clone of the final version
+
+- **Commit `e5861cb` was cloned into an empty folder and run from a new download.** This notebook
+  passed its 64 checks, 4 engine runs read, none excluded. The rule 0.2071 to 0.2072 of Sharpe,
+  7.16% a year both times, -76.37% to -76.40% at the worst. **It stays falsified.**
+- **Its weights moved on 47 of 362 dates**, by at most 1.30 points, and the names held on one. The
+  cause is Sharadar's corrections, listed in `JOURNAL_2.md` under the same date. The benchmarks are
+  identical.
+- **The published figures stay those of the download of 2026-12-10**, and no trial is added.
+
+## 2026-12-15 — curated into the KaxaNuk Researcher again, with Experiment 2
+
+- Idea / question: on the owner's word of 2026-12-15, the worked example becomes US-Golden-Flow
+  0.47.3, both experiments in it.
+- What we tried / considered: every shared file keeps the template's text, and this strategy's code
+  and documents sit beside it between the example's markers, put there by a script. Three changes
+  for the example being public: the seed keeps tickers and dates only;
+  `Universe/Provider_Renames.csv`, which records a vendor's permanent identifier, is not shipped;
+  and the book signed for paper on 2026-12-15 stays in the owner's repository, so `BOOKS` is empty
+  here.
+- Outcome / decision: the example is version 2.0.0. Its figures are the owner's repository's; this
+  copy was not run.
 
 <!-- example: end -->

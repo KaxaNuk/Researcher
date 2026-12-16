@@ -29,6 +29,7 @@ anywhere else, say it.
 
 | You want to | Say or type | You get |
 | --- | --- | --- |
+| explain a strategy to a client, a committee or a class | `pitch-deck` | its story slide by slide, with a result at every step, what failed and what is not known; one HTML file that opens offline and a PDF |
 | build a strategy | `init-strategy <name>`, then `objective`, `blueprint`, `challenge` | a folder on the KaxaNuk Strategy Template: claims before any test, numbers from the Lab's engines |
 | see a strategy worked end to end | `init-example` | `us-golden-flow`, one finished strategy to read (with more examples, it asks which); running it needs keys and licences |
 | follow a KaxaNuk Training Workshop | the session, *Bootcamp S03*; *practice Bootcamp S03, beginner* | your researcher as tutor: where you are in the session, your prediction first, hints in levels, nothing done for you while the AI is off; practice problems from the session at your level |
@@ -52,7 +53,7 @@ anywhere else, say it.
 | `next [strategy]` | the one next thing; at home, it offers to save what you changed by hand |
 | `workshop [session]` | your tutor in a session of a KaxaNuk Training Workshop, read from the course each time, never from memory; *practice* sets problems at your level |
 | `known-answer [method]` | one notebook beside your strategy that checks your method gives back a truth you set, on simulated data, before it touches real data, and shows one way it fails; never saved as a version |
-| `deck` | an interactive presentation from your own work, in a folder of its own, built with HyperFrames' `slideshow`: every claim cited, every figure quoted, published only when you ask |
+| `deck` | an interactive presentation from your own work, its slides in the order that suits what the audience should do — decide, know, understand or learn —, in a folder of its own, built with HyperFrames' `slideshow`: every claim cited, every figure quoted, published only when you ask |
 | `backup` | a copy of your home, or of a strategy, on a private GitHub repository, only when you ask; on a new computer, brings it back |
 | `bring-home` | what an assistant remembered on its own, sorted into your home on your go, so every assistant has it |
 | `security [check]` | checks a home, strategy or library before you share or push it — keys, `.env` files, personal e-mail, `.gitignore` gaps, a public copy — values never shown; and what to do if a key leaked |
@@ -83,7 +84,8 @@ In a strategy's order of steps. The assistant loads each one when the work calls
 | `backtest-engine-runs` | pricing a book with the Backtest Engine, and reading its report |
 | `attribution-analysis-runs` | running Attribution Analysis on a book, and getting its tables out |
 | `alpha-decomposition` | reading attribution: is the signal doing anything, or is it a factor exposure |
-| `paper-trading-gate` | step 7, graduation: soundness S1 to S5, performance P1 to P3, the three outcomes, the freeze, and the daily run and its record |
+| `pitch-deck` | a strategy explained in slides: the flow, what each slide answers, the file behind each figure; built by `deck` |
+| `paper-trading-gate` | step 7, graduation: soundness S1 to S5, performance P1 to P3, the four outcomes, the freeze, and the daily run and its record |
 
 The researcher needs nothing beyond this package. A strategy can use KaxaNuk's libraries:
 

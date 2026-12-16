@@ -55,6 +55,57 @@ error.
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# - Each returns a column of the same length.
+# - A column is registered by listing it among the output columns `Data/curator.py` requests.
+#
+# **Sharadar rounds every price to three decimals, its adjusted ones included,** and only its
+# unadjusted close is exact: on 1998-01-02 its AAPL rows read a close of 16.25, a split-adjusted
+# close of 0.145 and an adjusted close of 0.121, a series that can only move in steps of 0.8%. So
+# the adjustment is rebuilt here from the exact close and the provider's own dividends and splits,
+# read through their joined column names -- `d_ex_dividend_date_dividend_split_adjusted` (cash a
+# share, in today's split-adjusted shares, on its ex-date) and `s_split_date_numerator` /
+# `s_split_date_denominator` (new shares to old, on the split's date).
+#
+# **A split after the requested window is in Sharadar's split-adjusted prices and dividends, but not
+# in the window's split columns** (NFE's 1-for-50 of 2026-09-14), and one security's split-adjusted
+# prices carry a factor no split records at all (NVTP). Both are a constant between Sharadar's basis
+# and the window's splits, taken from Sharadar's own split-adjusted close over the exact close, so
+# the rebuilt price, Sharadar's volume and its dividends stay on one basis. `Data/curator.py` checks
+# every file against Sharadar's adjusted close where its decimals allow.
+#
+# **Sharadar's volume is adjusted twice at some splits**: traded value steps by the split's own
+# factor while the shares the tape printed do not move. `c_traded_value` divides the earlier volume
+# by that factor where both hold.
+#
+# The columns, and why each exists:
+#
+# - `c_split_ratio` and `c_dividend_and_split_ratio`, the factors between the day's quoted price and
+#   the split-adjusted and total-return series;
+# - `c_close_dividend_and_split_adjusted`, the total-return close every signal, return and mark
+#   reads, and `c_log_returns_total`, its one-day log return;
+# - `c_open` and `c_open_dividend_and_split_adjusted`, the day's open, unadjusted and on
+#   the total-return basis, for the price checks of the universe notebook;
+# - `c_traded_value`, the day's dollars traded, and `c_volume_dividend_and_split_adjusted`, the
+#   volume in the shares of the total-return basis, which an impact model would divide by;
+# - `c_golden_cross_50_200` and `c_traded_value_sma_63d`, the rule's state as 1 or 0 and its score,
+#   per security, so the KaxaNuk app shows them beside the prices, and their neighbours, for the
+#   Analyzer -- `c_golden_cross_20_100`, `c_golden_cross_100_300`, `c_traded_value_sma_21d` and
+#   `c_traded_value_sma_126d`.  Experiment 1 reads the Curator alone, by the owner's decision of
+#   2026-11-16; Experiment 2 reads the Refinery's `r_*` columns as well.  `Data/curator.py`
+#   computes them again once a file is cut to its listing's dates, with `golden_cross_of_closes`
+#   and `traded_value_average`.
+# - `c_market_cap` is the library's own, from the unadjusted close and the latest filing's diluted
+#   shares, so the app can size a universe by it; the rule does not read it.
+#
+# The library ships `c_daily_traded_value` and `c_log_returns_dividend_and_split_adjusted` of its
+# own, read from columns Sharadar leaves empty or rounds, and which of two functions of one name a
+# run uses is not documented; so these carry names of their own.
+#
+# Widening the schema changes every file's header, so the next run refetches every identifier.
+
 import numpy
 import pandas
 
@@ -91,7 +142,7 @@ SPLIT_SHARES_TOLERANCE = 0.15
 SPLIT_SIGNATURE_TOLERANCE = 0.10
 SPLIT_SMALLEST_LOG_FACTOR = 0.2
 SPLIT_WINDOW_DAYS = 30
-# The rule's windows and their sweep neighbours, the owner's choice of 2026-11-16: every signal
+# The rule's windows and their neighbours, the owner's choice of 2026-11-16: every signal
 # Experiment 1 reads is computed here, per security, so the KaxaNuk app shows it beside the prices.
 GOLDEN_CROSS_WINDOWS = {
     "c_golden_cross_100_300": (100, 300),
@@ -231,7 +282,7 @@ def c_open_dividend_and_split_adjusted(
     c_dividend_and_split_ratio: "kaxanuk.data_curator.DataColumn",
 ) -> "kaxanuk.data_curator.DataColumn":
     """
-    The open on the total-return basis, the price a fill is booked at.
+    The open on the total-return basis.
 
     No dividend goes ex between a day's open and its close, so the two share the day's factor.
     """
@@ -380,7 +431,7 @@ def c_volume_dividend_and_split_adjusted(
     """
     The day's volume in the shares of the total-return series, which the book is traded in.
 
-    The engine measures an order's market impact as its shares over the day's volume; on a
+    An impact model measures an order as its shares over the day's volume; on a
     dividend-adjusted fill those are more shares than the tape printed, so the volume is put on the
     same basis: the day's dollars over the adjusted close.
     """

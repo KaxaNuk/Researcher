@@ -41,6 +41,41 @@ for somebody who was not in the room:
 
 ---
 
+## 2.0.0 (2026-12-15)
+
+**MAJOR** — US-Golden-Flow 0.47.3 curated, on the owner's word of 2026-12-15, with its two
+experiments. **Every figure of 1.x is replaced**: Experiment 1 is priced again, at the close and
+\$0.0075 a share, and Experiment 2, the golden cross with a recent high, is new and the final
+version.
+
+**What to do differently:** quote nothing from 1.x. Start at `OBJECTIVE.md`, then `RESULTS.md`. It
+follows the strategy template 0.26.0.
+
+### Added
+
+- **Experiment 2**, twenty-two iterations in one folder: its blueprint, findings, notebook, and a
+  curated journal. `Data/signal_universe.py`, which its signals are screened with.
+- `Images/`, the drawings `OBJECTIVE.md`, `RESULTS.md` and `README.md` show.
+- `Paper_Trading/Paper_Trading_2/paper_trading_2.py` and `Paper_Trading/paper_trading_marimo.py`:
+  the rule as it was frozen and the page that shows it. The book runs in the owner's repository;
+  `BOOKS` is empty.
+
+### Changed
+
+- **Experiment 1**: a held name is sold on its last priced day, the books fill at the close, one
+  cost row. It stays falsified, 0.207 of Sharpe against the index's 0.306.
+- The documents open with the answer, in plain words. The trials are 524.
+- `Experiments/app_workbooks.py` replaces Experiment 1's own, for both experiments. Refined files
+  are CSV.
+- The seed is rebuilt, tickers and dates only; the vendor's renames file is not shipped.
+
+### Removed
+
+- `PIPELINE.md`, `compare_library_sizing.py` and `validate_sizing_methods.py`; `Paper_Trading_1`,
+  the book retired on 2026-11-25; and three notes with no public text.
+
+---
+
 ## 1.1.1 (2026-12-10)
 
 **PATCH** — the example now sits at `examples/us-golden-flow/` in the package, one folder less; it

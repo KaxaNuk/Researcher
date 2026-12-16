@@ -36,5 +36,13 @@
 - no PDF: the example ships none, every note's `local_copy` is `none`, and none was downloaded
 - left as leads: Novy-Marx (2012), Barroso & Santa-Clara (2015), George & Hwang (2004) and
   Moreira & Muir (2017) — no note
+## [2026-12-14] audit | public papers only, and the final version
+- removed, on the owner's word that only public papers stay: `Papers/Jegadeesh_Titman_1993…`,
+  `Papers/Datar_Naik_Radcliffe_1998…` and `Papers/Brown_Goetzmann_Ibbotson_Ross_1992…`, none with a
+  public text recorded
+- updated: the fifteen notes left, each *What it implies for US-Golden-Flow* written again for the
+  final version, Experiment 2's iteration 22; *What it says* untouched
+- updated: `BIBLIOGRAPHY.md`, their rows out, and the leads of signals no longer tried
+- checked: every note left is linked from a blueprint, `OBJECTIVE.md` or `RESULTS.md`
 
 <!-- example: end -->

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 830" role="img" aria-label="On October 1, 2026, 690 stocks in the index, 284 rising with a fresh high, 35 owned">
+<title>On October 1, 2026, 690 stocks in the index, 284 rising with a fresh high, 35 owned</title>
+<rect width="1600" height="830" rx="28" fill="#F2F0EB"/>
+<text x="50" y="92" font-size="50" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >One month: from 690 stocks to <tspan fill="#E84328">35</tspan>.</text>
+<rect x="50" y="140" width="468" height="250" rx="22" fill="#E3E0DA"/>
+<text x="82" y="190" font-size="22" fill="#E84328" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700" letter-spacing="1.5">IN THE INDEX</text>
+<text x="78" y="298" font-size="100" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >690</text>
+<text x="82" y="350" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" >large US stocks that day</text>
+<rect x="566" y="140" width="468" height="250" rx="22" fill="#E3E0DA"/>
+<text x="598" y="190" font-size="22" fill="#E84328" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700" letter-spacing="1.5">RISING, WITH A FRESH HIGH</text>
+<text x="594" y="298" font-size="100" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >284</text>
+<text x="598" y="350" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" >pass both questions</text>
+<rect x="1082" y="140" width="468" height="250" rx="22" fill="#E84328"/>
+<text x="1114" y="190" font-size="22" fill="#F2F0EB" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700" letter-spacing="1.5">OWNED</text>
+<text x="1110" y="298" font-size="100" fill="#F2F0EB" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >35</text>
+<text x="1114" y="350" font-size="26" fill="#F2F0EB" font-family="Archivo,Arial,Helvetica,sans-serif" >trade enough to get at least 1%</text>
+<path d="M524,265 h34 m-13,-13 l13,13 l-13,13" fill="none" stroke="#E84328" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1040,265 h34 m-13,-13 l13,13 l-13,13" fill="none" stroke="#E84328" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="456" font-size="30" fill="#121110" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-weight="900" >The five largest</text>
+<text x="50" y="514" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">AAPL</text>
+<rect x="170" y="484" width="1180" height="40" rx="8" fill="#E84328"/>
+<text x="1370.0" y="514" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">15.9%</text>
+<text x="50" y="568" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">AMD</text>
+<rect x="170" y="538" width="965" height="40" rx="8" fill="#E84328"/>
+<text x="1154.7798742138364" y="568" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">13.0%</text>
+<text x="50" y="622" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">AMZN</text>
+<rect x="170" y="592" width="787" height="40" rx="8" fill="#E84328"/>
+<text x="976.6666666666666" y="622" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">10.6%</text>
+<text x="50" y="676" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">DELL</text>
+<rect x="170" y="646" width="289" height="40" rx="8" fill="#121110"/>
+<text x="479.4339622641509" y="676" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">3.9%</text>
+<text x="50" y="730" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">LLY</text>
+<rect x="170" y="700" width="230" height="40" rx="8" fill="#121110"/>
+<text x="420.062893081761" y="730" font-size="26" fill="#121110" font-family="Archivo,Arial,Helvetica,sans-serif" font-weight="700">3.1%</text>
+<text x="50" y="800" font-size="22" fill="#5E5A53" font-family="Archivo,Arial,Helvetica,sans-serif" >Simulated portfolio of October 1, 2026, as a share of the total. Not a recommendation.</text>
+</svg>

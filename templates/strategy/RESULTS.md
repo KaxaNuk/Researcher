@@ -12,11 +12,20 @@
 > Until the first experiment reports, every table below except *Known limitations* is empty: the
 > shape is fixed, and the numbers come from the pipeline.
 
-## The project in three sentences
+> **Each technical section opens with one line, *In short***, that a reader can stop at.
 
-Does Experiment 1's book beat its benchmark and its control, with its headline numbers. What
-attribution says about where the return comes from. Which lever earned its place after Experiment 1,
-and which was rejected.
+## Where it stands
+
+The answer first, in plain words: does the current book beat its benchmark and its control, with its
+headline figures; where attribution says the return comes from; whether it is on paper. Then **the
+uncomfortable part**: what qualifies the idea itself, before anybody has to look for it.
+
+## How it got here: every iteration in one line
+
+One row per iteration of every experiment, oldest first: the idea, its figure against its control
+and the index, kept or rejected, and its tag. An earlier figure stays here when its blueprint and
+findings are rewritten, so the path is never lost. Costs or windows that differ between rows are
+said beside them.
 
 ---
 
@@ -63,7 +72,8 @@ third decimal is the re-pull's rebasing, limitation 5 below, not a strategy chan
 ### The trial count
 
 **How many variants were ranked in each experiment, plus any excluded run**, published as item 3 of
-the bar in `AGENTS.md` asks.
+the bar in `AGENTS.md` asks: every book priced, in every iteration, how the total was reached, and
+which settings were chosen after a result was seen. Keep each trial's Sharpe beside it.
 
 ---
 

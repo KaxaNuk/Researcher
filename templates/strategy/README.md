@@ -47,7 +47,7 @@ notebook as its markdown cells — to be filled in with the strategy's own.
 | 2 | **Universe** | `Universe/` | `Investable_Universe.csv`, **the seed**, one row per security, delisted names kept; `universe_marimo.py`, which writes `Security_Master.csv` and `Data_Issues.csv` | survivorship bias |
 | 3 | **Data** | `Data/` | the drivers `curator.py`, `refinery.py`, `analyzer_marimo.py`; `hand_supplied.py` for the index and factor files; `c_*` columns in `Curator/custom_calculations.py`, `r_*` in `Refinery/custom_calculations.py` | results that came from broken inputs |
 | 4–6 | **Portfolio, Backtest, Attribution** | `Experiments/` | the four shared modules; one `Experiment_N/` per idea, with its three documents, its notebook and its `Portfolio/`, `Backtest/` and `Attribution/` outputs; beside the notebook, the scripts that check its sizing against the library, attribute its books apart and write the KaxaNuk app's workbooks | a book nobody could hold, paper returns, factor beta sold as alpha |
-| 7 | **Paper trading** | `Paper_Trading/` | `BITACORA.md`, the gate; `promote.py`, `daily_update.py`, `record.py`; one frozen book per `Paper_Trading_N/` | plumbing problems on day one of funding |
+| 7 | **Paper trading** | `Paper_Trading/` | `BITACORA.md`, the gate; `promote.py`, `daily_update.py`, `record.py`; `paper_trading_marimo.py`, the page where the book is seen; one frozen book per `Paper_Trading_N/` | plumbing problems on day one of funding |
 | 8 | Production | **elsewhere** | real capital, real monitoring, a real drawdown policy | research that stays research forever |
 | — | | `Config/` | `.env.template`, copied to `.env` with the keys and licences | |
 

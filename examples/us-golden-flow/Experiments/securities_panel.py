@@ -36,6 +36,21 @@ about how the panel was loaded.
 
 # --- example: begin ---
 
+# What US-Golden-Flow's copy of this file does. The docstring above is the template's, kept as
+# it is; where the two differ, this is what the code below does.
+#
+# Runs inside an experiment notebook, after `Data/curator.py` has written
+# `Data/Curator/Time_Series/`. Experiment 1 reads the Curator alone, by the owner's decision of
+# 2026-11-16: every signal it needs is a `c_*` column, each file already cut to its listing's dates.
+# Experiment 2 reads the Refinery's folder as well, `REFINED_PANEL_DIRECTORY`, for its `r_*`
+# columns.
+#
+# - Pivot the long panel into one wide `dates x securities` matrix per column the notebook asks for:
+#   the signal, the mark price, the fill price, and whatever else the rule reads. A matrix per input
+#   is what lets the whole rule be a handful of whole-matrix statements instead of a loop over
+#   files.
+
+import collections
 import csv
 import operator
 import pathlib
@@ -52,18 +67,106 @@ sys.path.insert(0, str(DATA_DIRECTORY))
 import time_series  # noqa: E402 - the path above has to exist first
 
 __all__ = [
+    "classify_exits",
     "expand_to_identifiers",
     "load_matrices",
     "read_investable_identifiers",
     "read_position_keys",
 ]
 
+# Sharadar's actions table, the whole of it, cached by `Data/curator.py` under the date fetched.
+ACTIONS_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data" / "Curator" / "Actions"
+# The actions that name an exit announced before it happens: every `acquisition*` row of the
+# company bought -- `acquisitionof` is the buyer's row, and is not one -- and the two merger rows
+# of the company merged away; and those that name an exit nobody announced.
+ACQUISITION_PREFIX = "acquisition"
+BUYER_ACTION = "acquisitionof"
+MERGER_ACTIONS = frozenset({
+    "mergerto",
+    "spacmerger",
+})
+FAILURE_ACTIONS = frozenset({
+    "bankruptcyliquidation",
+    "regulatorydelisting",
+})
+# How far from a name's last price an action is read as the reason it stopped.
+EXIT_WINDOW_DAYS = 30
 DATE_COLUMN = "m_date"
 IDENTIFIER_COLUMN = "main_identifier"
-# The folder the panel is read from: the Curator's for Experiment 1.
+# The folders a panel is read from: the Curator's for Experiment 1, the Refinery's, with its `r_*`
+# columns, for Experiment 2 and the Analyzer's study of it.
 PANEL_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data" / "Curator" / "Time_Series"
+REFINED_PANEL_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data" / "Refinery" / "Time_Series"
 SECURITY_MASTER_PATH = pathlib.Path(__file__).parent.parent / "Universe" / "Security_Master.csv"
 SEED_PATH = pathlib.Path(__file__).parent.parent / "Universe" / "Investable_Universe.csv"
+
+
+def classify_exits(
+    exits: "pandas.DataFrame",
+) -> "pandas.DataFrame":
+    """
+    Why each name a book sold on its last priced day stopped trading, from Sharadar's actions.
+
+    `exits` holds a `position` and its `last_day`.  An acquisition or a merger was announced
+    before it closed, so selling on the last day used nothing the market did not know; a
+    bankruptcy or a regulatory delisting was not, and there the sale escapes a day the book could
+    not have escaped -- the hindsight an experiment discloses and measures.  An action inside
+    `EXIT_WINDOW_DAYS` of the last day, on any listing of the position, names the reason; an
+    acquisition wins over a failure when both appear, and a name with neither is "not named".
+    """
+    cached = sorted(ACTIONS_DIRECTORY.glob("sharadar_actions_*.csv"))
+
+    if not cached:
+        message = f"no Sharadar actions table in {ACTIONS_DIRECTORY}; run Data/curator.py first"
+
+        raise FileNotFoundError(message)
+
+    actions = pandas.read_csv(
+        cached[-1],
+        usecols=[
+            "date",
+            "action",
+            "ticker",
+        ],
+        parse_dates=["date"],
+    )
+    acquired = (
+        actions["action"].str.startswith(ACQUISITION_PREFIX)
+        & (actions["action"] != BUYER_ACTION)
+    ) | actions["action"].isin(MERGER_ACTIONS)
+    actions["kind"] = "failure"
+    actions.loc[acquired, "kind"] = "acquisition"
+    named = actions[acquired | actions["action"].isin(FAILURE_ACTIONS)]
+    listings_by_position = collections.defaultdict(set)
+
+    for identifier, position in read_position_keys().items():
+        listings_by_position[position].add(identifier)
+
+    window = pandas.Timedelta(
+        EXIT_WINDOW_DAYS,
+        unit="D",
+    )
+    reasons = []
+
+    for exit_row in exits.itertuples(index=False):
+        listings = listings_by_position.get(exit_row.position, set()) | {exit_row.position}
+        near = named[
+            named["ticker"].isin(listings)
+            & ((named["date"] - exit_row.last_day).abs() <= window)
+        ]
+        found = set(near["kind"])
+
+        if "acquisition" in found:
+            reasons.append("acquisition or merger")
+        elif "failure" in found:
+            reasons.append("bankruptcy or regulatory delisting")
+        else:
+            reasons.append("not named")
+
+    classified = exits.copy()
+    classified["reason"] = reasons
+
+    return classified
 
 
 def expand_to_identifiers(
@@ -148,6 +251,7 @@ def expand_to_identifiers(
 
 def load_matrices(
     columns: tuple[str, ...],
+    directory: "pathlib.Path" = PANEL_DIRECTORY,
 ) -> dict[str, "pandas.DataFrame"]:
     """
     Return one `dates x securities` matrix per column the notebook asks for.
@@ -156,12 +260,13 @@ def load_matrices(
     loop over files, and every matrix comes back on the same calendar and the same positions, so a
     rule can combine them without aligning them first.  Listings that share an identity are
     stitched into one position first, so a renamed security is one column rather than two
-    half-filled ones, and where two legs overlap the one still reporting later wins.
+    half-filled ones, and where two legs overlap the one still reporting later wins.  The panel is
+    the Curator's unless a stage's folder is named, as an experiment on the Refinery's `r_*`
+    columns names `Data/Refinery/Time_Series/`.
     """
     investable = read_investable_identifiers()
     position_keys = read_position_keys()
-    panel_suffix = time_series.suffix_for(PANEL_DIRECTORY)
-    panel_paths = sorted(PANEL_DIRECTORY.glob(f"*{panel_suffix}"))
+    panel_paths = sorted(directory.glob(f"*{time_series.CSV_SUFFIX}"))
     paths = [
         path
         for path in panel_paths
@@ -170,7 +275,7 @@ def load_matrices(
 
     if len(paths) == 0:
         empty_folder_message = (
-            f"no panel files in {PANEL_DIRECTORY}: run Data/curator.py first"
+            f"no panel files in {directory}: run the stage that writes them first"
         )
 
         raise FileNotFoundError(empty_folder_message)
