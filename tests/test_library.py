@@ -20,6 +20,27 @@ CONCEPT_PAGE = '\n'.join([
     '# Señales de momentum',
     '',
 ])
+MIRROR = '\n'.join([
+    '---',
+    'type: mirror',
+    'source: Sources/Courses/Señales/S01/Clase 1.pdf',
+    'citation: "Pérez, A. (2021). Señales, clase 1."',
+    'local_copy: Sources/Courses/Señales/S01/Clase 1.pdf',
+    'read: whole, 2026-12-15',
+    '---',
+    '# Clase 1',
+    '',
+])
+NOTE = '\n'.join([
+    '---',
+    'source: Sources/Courses/Señales/S01/Clase 1.pdf',
+    'citation: "Pérez, A. (2021). Señales, clase 1."',
+    'local_copy: Sources/Courses/Señales/S01/Clase 1.pdf',
+    'read: whole, 2026-12-15',
+    '---',
+    '# Señales',
+    '',
+])
 SYNTHESIS_PAGE = '\n'.join([
     '---',
     'type: Synthesis',
@@ -149,6 +170,53 @@ def test_file_kind_names_each_markdown_file_of_a_strategy(
         'Bibliotheca/LOG.md': library.LOG,
         'Bibliotheca/Notes/Recorte, (2020).md': library.STRAY,
         'Bibliotheca/Papers/Pérez_2021_Señales.md': library.PAPER,
+    }
+
+
+def test_file_kind_reads_the_frontmatter_of_a_home_file_deeper_than_a_book(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    Past a book's folder, where the owner keeps a layout of their own, a page is known by its type
+    and a note by its local_copy, whatever the depth; a file with neither is a stray file. A mirror,
+    a source converted to markdown, says so in its type and is a mirror at any depth.
+    """
+    found = _home(tmp_path)
+    concept = library.parse_frontmatter(CONCEPT_PAGE)
+    mirror = library.parse_frontmatter(MIRROR)
+    note = library.parse_frontmatter(NOTE)
+    plain = library.parse_frontmatter('# A file\n')
+    synthesis = library.parse_frontmatter(SYNTHESIS_PAGE)
+    course = 'Knowledge/Courses/Señales'
+    fronts = {
+        f'{course}/Léeme.md': mirror,
+        f'{course}/S01/Clase 1.md': mirror,
+        f'{course}/S01/Notes&Concepts/Momentum.md': concept,
+        f'{course}/S01/Notes&Concepts/Pérez_2021_Señales.md': note,
+        f'{course}/S01/Notes&Concepts/Suelta.md': plain,
+        f'{course}/S01/Resumen.md': synthesis,
+        'Knowledge/Courses/Espejo.md': mirror,
+        'Knowledge/Courses/Señales/Momentum.md': note,
+    }
+    kinds = {
+        relative: library.file_kind(
+            found,
+            found.root / relative,
+            front,
+        )
+        for relative, front
+        in fronts.items()
+    }
+
+    assert kinds == {
+        f'{course}/Léeme.md': library.MIRROR,
+        f'{course}/S01/Clase 1.md': library.MIRROR,
+        f'{course}/S01/Notes&Concepts/Momentum.md': library.CONCEPT,
+        f'{course}/S01/Notes&Concepts/Pérez_2021_Señales.md': library.PAPER,
+        f'{course}/S01/Notes&Concepts/Suelta.md': library.STRAY,
+        f'{course}/S01/Resumen.md': library.SYNTHESIS,
+        'Knowledge/Courses/Espejo.md': library.MIRROR,
+        'Knowledge/Courses/Señales/Momentum.md': library.CHAPTER,
     }
 
 

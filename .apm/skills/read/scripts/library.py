@@ -27,6 +27,7 @@ CHAPTER = 'chapter'
 CONCEPT = 'concept'
 INDEX = 'index'
 LOG = 'log'
+MIRROR = 'mirror'
 PAPER = 'paper'
 STRAY = 'stray'
 STUDY = 'study'
@@ -573,7 +574,8 @@ def source_files(
     """
     Every source of the library: at home, every file under `Sources/`; in a strategy, every file
     under `Bibliotheca/Papers/` and `Bibliotheca/Books/` that is not a note, and every file under
-    `Bibliotheca/Notes/`. What a file manager leaves, and a hidden file, is never a source.
+    `Bibliotheca/Notes/`. What a file manager leaves, a hidden file, and whatever a hidden folder
+    holds — the `.git/` of a course kept as a clone — is never a source.
     """
     if library.kind == 'home':
         folders_and_note_rule = [
@@ -597,6 +599,10 @@ def source_files(
         and _is_source_name(
             path,
             notes_beside,
+        )
+        and not _in_hidden_folder(
+            folder,
+            path,
         )
     )
 
@@ -664,6 +670,9 @@ def _home_kind(
     """
     What a markdown file at home is: the index or the log at the top of `Knowledge/`, a paper or a
     page in a domain folder, a book's index or a chapter one folder down, a study under `Studies/`.
+    Deeper than that the layout is the owner's, so the frontmatter says: a page by its `type`, a
+    note by its `local_copy`, and a stray file with neither. A source converted to markdown, `type:
+    mirror`, is a mirror wherever it sits in a domain: neither a note nor a page.
     """
     try:
         parts = path.relative_to(library.notes_root).parts
@@ -683,14 +692,35 @@ def _home_kind(
 
     if len(parts) == 1:
         kind = top_names.get(parts[0], STRAY)
+    elif page_type == MIRROR:
+        kind = MIRROR
     elif len(parts) == 2:
         kind = page_type if page_type in PAGE_KINDS else PAPER
     elif len(parts) == 3:
         kind = BOOK_INDEX if parts[2] == 'INDEX.md' else CHAPTER
+    elif page_type in PAGE_KINDS:
+        kind = page_type
     else:
-        kind = STRAY
+        kind = PAPER if 'local_copy' in front.fields else STRAY
 
     return kind
+
+
+def _in_hidden_folder(
+    folder: pathlib.Path,
+    path: pathlib.Path,
+) -> bool:
+    """
+    Whether a hidden folder stands between a folder of sources and a file in it.
+    """
+    parents = path.relative_to(folder).parts[:-1]
+    is_hidden = any(
+        name.startswith('.')
+        for name
+        in parents
+    )
+
+    return is_hidden
 
 
 def _is_source_name(

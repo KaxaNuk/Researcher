@@ -45,11 +45,14 @@ file; at home, a chapter note no concept page names, a page's claim that links n
 whose first line gives no state; every source no note's `local_copy` names, whatever its name or
 its date; and the notes whose `local_copy` is not on this computer, as one line with their count,
 since PDFs are ignored by git and a fresh clone or a copy `init-example` made holds none —
-`--verbose` lists them. At home it also finds **a clipping behind its project**: a note on a
-project in `RESEARCHER.md`'s projects table, a KaxaNuk library say — its file name names the
-project, or its citation or `source` the project's repository, `KaxaNuk/Backtest-Engine`; a library
-its text only mentions, as another one's pin, does not count — that states a version older than the
-newest in the `CHANGELOG.md` at the project's path, the only file of the project it opens. Of the
+`--verbose` lists them. Deeper than a book's folder a file is judged by its frontmatter, and a
+source the owner converted to markdown is left alone once it says `type: mirror`; a hidden folder in
+`Sources/`, such as a clone's `.git/`, holds no source. At home it also finds **a clipping behind
+its project**: a note on a project in `RESEARCHER.md`'s projects table, a KaxaNuk library say — its
+file name names the project, or its citation or `source` the project's repository,
+`KaxaNuk/Backtest-Engine`; a library its text only mentions, as another one's pin, does not count —
+that states a version older than the newest in the `CHANGELOG.md` at the project's path, the only
+file of the project it opens. Of the
 notes on copies of one file, `README.md` and `README_2026-10-18.md`, only the one stating the
 highest version is checked. A note states the version its citation writes right after the
 project's repository, *in KaxaNuk/Researcher 1.32.1*, whatever the file's own version, else the

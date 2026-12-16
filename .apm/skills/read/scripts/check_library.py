@@ -29,7 +29,8 @@ What it checks — each a kind of finding, printed under its name
                       link; a claim under a page's What the sources say that links no note
     study             at home, a study whose first line is not its state, in italics
     stray file        a markdown file where no note belongs: beside the index at the top of
-                      Knowledge/, or deeper than a book's folder
+                      Knowledge/, or deeper than a book's folder with neither a local_copy, which
+                      makes it a note, nor type concept or synthesis, which makes it a page
     unread source     a source no note's local_copy names, as unread_sources.py finds it
     stale clipping    at home, a note on a project in RESEARCHER.md's projects table — its file name
                       names the project, or its citation or source the project's repository,
@@ -46,6 +47,10 @@ What it checks — each a kind of finding, printed under its name
                       report names every row it could not check
     missing copies    notes whose local_copy names a file that is not on this computer: one finding
                       with the count, since a fresh clone holds no PDF; --verbose lists them
+
+A source converted to markdown and kept in Knowledge/, its frontmatter's type mirror, is neither a
+note nor a page at any depth: nothing in it is checked, its links being the source's own, and its
+source is unread until a note names it.
 
 A link's text may hold brackets, entry *[0.3.0]*, as CommonMark allows; an escaped bracket, \\[,
 opens no link.
@@ -540,12 +545,13 @@ def link_findings(
 ) -> list[Finding]:
     """
     Every link that is broken, leaves the repository, or reaches an extract or a PDF it should not,
-    and every path into `Extracts/` a note, page or study names.
+    and every path into `Extracts/` a note, page or study names. A mirror's links are its source's.
     """
     link_problems = [
         finding
         for linking
         in files
+        if linking.kind != library.MIRROR
         for link
         in library.markdown_links(linking.text)
         if library.is_local_target(link.target)
@@ -843,7 +849,7 @@ def stray_findings(
         Finding(
             kind=STRAY_FILE,
             line=None,
-            message='a markdown file where no note belongs: beside the index, or deeper than a book',
+            message='a markdown file where no note belongs, and its frontmatter makes it no note or page',
             path=library.relative_name(found, stray.path),
         )
         for stray

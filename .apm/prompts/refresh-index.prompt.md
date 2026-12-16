@@ -16,7 +16,10 @@ The library's `INDEX.md` is its one index, and the first thing every query reads
 the files.
 
 1. Scan every `.md` under `Knowledge/` except its own `INDEX.md` and `LOG.md`. Group by domain
-   folder. A book folder is one entry: its `INDEX.md`, and beneath it its chapter files.
+   folder. A book folder is one entry: its `INDEX.md`, and beneath it its chapter files. A file
+   deeper than a book's folder, where the owner keeps a layout of their own, is an entry of its
+   domain too when its frontmatter makes it one: a note by its `local_copy`, a page by its `type`.
+   Leave out every `type: mirror`, a source converted to markdown.
 2. For each note take its title from the first heading and its one-line description from
    `## What it changes`, or from the opening paragraph if the note predates that convention. For a
    book, the description says which chapters were read of how many, from its `INDEX.md` table. For

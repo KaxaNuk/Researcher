@@ -21,6 +21,32 @@ PAPER_SOURCE = 'Sources/Papers/Pérez, Ana (2021) Señales.pdf'
 UNREAD_SOURCE = 'Sources/Papers/Nadie, Uno (2022) Sin leer, (borrador).pdf'
 
 
+def test_a_mirror_is_not_a_note_that_read_its_source(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A source converted to markdown is the source in another form: until a note names the source, it
+    is unread, whatever the mirror's local_copy says.
+    """
+    front = '\n'.join([
+        '---',
+        'type: mirror',
+        'local_copy: Sources/Courses/Señales/Clase 1.pdf',
+        '---',
+        '# Clase 1',
+        '',
+    ])
+    found = _home(
+        tmp_path,
+        {
+            'Knowledge/Courses/Señales/Clase 1.md': front,
+            'Sources/Courses/Señales/Clase 1.pdf': '',
+        },
+    )
+
+    assert unread_sources.main([str(found.root)]) == 2
+
+
 def test_a_scan_is_read_through_its_searchable_copy(
     tmp_path: pathlib.Path,
 ) -> None:
@@ -250,6 +276,36 @@ def test_what_a_file_manager_leaves_is_never_a_source(
 
     assert exit_code == 0
     assert lines == [f'home {found.root.as_posix()}: 0 sources, 0 read, 0 read through an OCR copy, 0 unread']
+
+
+def test_what_a_hidden_folder_holds_is_never_a_source(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A course kept as a git clone has no source in its .git/, and one whose clone sits in a hidden
+    folder has only the files copied out of it; a home that itself sits under a hidden folder keeps
+    its sources.
+    """
+    found = _home(
+        tmp_path / '.casa' / 'Arya',
+        {
+            'Sources/Courses/Señales/.git/HEAD': '',
+            'Sources/Courses/Señales/.git/objects/pack/pack-1.idx': '',
+            'Sources/Courses/Señales/Clase 1.pdf': '',
+            'Sources/Courses/Riesgo/.repo/S01/Clase 1.pdf': '',
+            'Sources/Courses/Riesgo/S01/Clase 1.pdf': '',
+        },
+    )
+    sources = [
+        library.relative_name(found, source)
+        for source
+        in library.source_files(found)
+    ]
+
+    assert sources == [
+        'Sources/Courses/Riesgo/S01/Clase 1.pdf',
+        'Sources/Courses/Señales/Clase 1.pdf',
+    ]
 
 
 def _home(

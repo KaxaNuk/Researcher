@@ -11,9 +11,11 @@ What it reads
                 which holds Bibliotheca/
     a source    at home, every file under Sources/; in a strategy, every file under
                 Bibliotheca/Papers/ and Books/ that is not a note, and every file under
-                Bibliotheca/Notes/. Never a .gitkeep, a hidden file or what a file manager leaves
+                Bibliotheca/Notes/. Never a .gitkeep, a hidden file, anything inside a hidden
+                folder, such as a clone's .git/, or what a file manager leaves
     a note      every markdown file under Knowledge/ at home, or under Bibliotheca/Papers/ and
-                Books/ in a strategy, by its frontmatter's local_copy
+                Books/ in a strategy, by its frontmatter's local_copy; not a mirror, a source
+                converted to markdown whose type is mirror, which has read nothing
 
 A source is read when a note's local_copy names it by its full path — from the library's root,
 `Sources/Papers/Markowitz, H. (1952) Portfolio Selection.pdf`, or, in a strategy, from the note's

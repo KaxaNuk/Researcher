@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.46.0] - 2026-12-15
+`audit` now follows a library you organise your own way: notes kept in deeper folders are checked as
+notes, and a course kept as a git clone no longer fills the list of unread sources.
+
+**What to do differently:** say `update` in your home. If you keep sources converted to markdown in
+`Knowledge/`, add `type: mirror` to their frontmatter, so they are not checked as notes.
+### Added
+- **`type: mirror`**, for a source converted to markdown and kept in `Knowledge/`: neither a note
+  nor a page at any depth, so nothing in it is checked, `refresh-index` leaves it out, and its
+  source stays unread until a note names it.
+### Fixed
+- **`library.py`, deeper than a book's folder**: a file is a note when its frontmatter has a
+  `local_copy`, and a page when its `type` is `concept` or `synthesis`; only a file with neither is
+  a stray file. Until now every file that deep was. The template's own layout is read as it was
+  (KaxaNuk/Researcher#42).
+- **`library.py`, sources**: whatever a hidden folder holds, the `.git/` of a clone above all, is
+  not a source, for `audit`, `brief`'s *Health* and `unread_sources.py` alike.
+- `audit` and `refresh-index` say both.
+
 ## [1.45.1] - 2026-12-15
 The worked example now downloads the right prices for Six Flags when you run it yourself, and a
 strategy's paper-trading page no longer asks for a check that a real record fails.

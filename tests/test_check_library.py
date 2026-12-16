@@ -409,6 +409,75 @@ def test_a_clipping_the_same_at_the_newest_version_is_not_stale(
     assert len(stale) == len(clauses)
 
 
+def test_a_course_kept_as_a_clone_with_its_notes_by_session_has_no_finding(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A layout of the owner's own: the course's clone in a hidden folder, its deck copied out by
+    session, its mirror beside the notes, and the note and its concept page deeper than a book. The
+    mirror, whose links are the course's, asks for nothing once its type says what it is; without
+    that type it is a note the index lacks.
+    """
+    found = _clean_home(tmp_path)
+    course = 'Courses/Señales/S01'
+    deck = f'Sources/{course}/Clase_1.pdf'
+    mirror = f'Knowledge/{course}/Clase_1.md'
+    note = f'{course}/Notas/Pérez_2026_Clase_1.md'
+    page = f'{course}/Notas/Tendencia.md'
+    fields = '\n'.join([
+        f'source: {deck}',
+        'citation: "Pérez, A. (2026). Señales, clase 1."',
+        f'local_copy: {deck}',
+        'read: whole, 2026-12-15',
+    ])
+    _write_files(
+        found.root,
+        {
+            'Sources/Courses/Señales/.repo/.git/HEAD': 'ref: refs/heads/main\n',
+            'Sources/Courses/Señales/.repo/Clase_1.pdf': '',
+            deck: '',
+            f'Knowledge/{note}': f'---\n{fields}\n---\n# Clase 1\n\n[Tendencia](Tendencia.md)\n',
+            f'Knowledge/{page}': '\n'.join([
+                '---',
+                'type: concept',
+                'updated: 2026-12-15',
+                'sources:',
+                '  - Pérez_2026_Clase_1.md',
+                '---',
+                '# Tendencia',
+                '',
+                '[Clase 1](Pérez_2026_Clase_1.md)',
+                '',
+            ]),
+            mirror: f'---\ntype: mirror\n{fields}\n---\n# Clase 1\n\n[Ejercicios](../ejercicios.ipynb)\n',
+        },
+    )
+    index = found.root / 'Knowledge' / 'INDEX.md'
+    _add_line(
+        index,
+        f'- [Clase 1]({note}) — a class.',
+    )
+    _add_line(
+        index,
+        f'- [Tendencia]({page}) — a concept.',
+    )
+    marked = _findings(found)
+    _replace(
+        found.root / mirror,
+        'type: mirror\n',
+        '',
+    )
+    unmarked_kinds = {
+        finding.kind
+        for finding
+        in _findings(found)
+        if finding.path == mirror
+    }
+
+    assert marked == []
+    assert check_library.INDEX in unmarked_kinds
+
+
 def test_a_duplicate_is_found_when_two_notes_read_one_file(
     tmp_path: pathlib.Path,
 ) -> None:
