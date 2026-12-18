@@ -13,7 +13,7 @@ description: >
   composition, wiring the column into the output, for configuration files and runs of `main()`,
   and whether a wrong value is the provider's or the library's.
 metadata:
-  version: 0.9.2
+  version: 0.9.3
   library_version: 0.51.0
 ---
 
@@ -284,7 +284,9 @@ Curator's issues. Before anyone reports a bug, tell them apart:
    <https://github.com/KaxaNuk/Data-Curator/issues>, with the Curator's version, the provider,
    the input and the output.
 
-**Known provider faults** are register checks, so a run finds them on its own. FMP's unadjusted
+**Known provider faults** are register checks, so a run finds them on its own, and each is an
+answer on the provider's card, `Universe/Providers/<provider>.md`, as `universe-point-in-time`
+says. FMP's unadjusted
 volume before some 2025 splits is already in post-split shares — ORLY 15:1 on 2025-06-10, NOW
 5:1 on 2025-12-18, TPL 3:1 on 2025-12-23 — so `m_volume_split_adjusted` and
 `c_daily_traded_value` adjust it twice. The Data Curator's maintainers confirmed it is FMP's

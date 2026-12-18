@@ -41,6 +41,19 @@ for somebody who was not in the room:
 
 ---
 
+## 2.2.0 (2026-12-18)
+
+**MINOR** — Sharadar's provider card. No figure moves.
+
+**What to do differently:** nothing. It follows the strategy template 0.28.0.
+
+### Added
+
+- `Universe/Providers/Sharadar.md`: the ten questions answered, each by the file of this repository
+  that showed it.
+
+---
+
 ## 2.1.0 (2026-12-18)
 
 **MINOR** — the sealed period of the strategy template 0.27.0, in code, and why this example keeps

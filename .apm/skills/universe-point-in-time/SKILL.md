@@ -14,7 +14,7 @@ description: >
   `portfolio-construction-runs`), or the research process around the stage (use
   `experiment-lifecycle`).
 metadata:
-  version: 0.5.0
+  version: 0.6.0
 ---
 
 # The Universe — the eligible list, rebuilt for each date rather than for today
@@ -136,6 +136,16 @@ makes the whole section offline, so a run can report what the cache holds and to
 **The adapter declares what it can supply.** The columns a provider does not carry are a permanent
 gap for that provider, not a fetch failure, and saying which is which is the difference between a
 known limitation and a mystery.
+
+**Each provider gets a card before its adapter is written**: `references/provider-card.md` holds
+ten questions — its identifier and whether it recycles it, how a rename shows, how its tickers
+differ from the index's, what its adjusted prices hold, whether it keeps delisted names and why
+each stopped, restated fundamentals, its calendar, what it does not carry, how it is fetched, and
+what may be published from it. The strategy keeps the answers in `Universe/Providers/<provider>.md`,
+from the provider's public documentation and its own runs, each answer naming what showed it; a
+question nobody has checked is *not checked*. The flow then follows the provider rather than one
+vendor's habits: a second source is a second card and a second adapter. The worked example's is
+`Universe/Providers/Sharadar.md`.
 
 ### The seed wins on identity
 

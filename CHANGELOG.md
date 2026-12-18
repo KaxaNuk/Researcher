@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.48.0] - 2026-12-18
+Each data provider a strategy uses now gets a card of ten questions — its identifiers, renames,
+adjustments, delistings and licence — so the flow follows your provider, whichever it is.
+
+**What to do differently:** say `update` in your home. In a strategy, before your researcher writes
+the code for a new provider, it answers the card with you in `Universe/Providers/<provider>.md`.
+### Added
+- `universe-point-in-time` 0.6.0, `references/provider-card.md`: the ten questions and why each
+  matters, answered from the provider's public documentation and the strategy's own runs, never
+  from a licensed payload.
+- The worked example 2.2.0, `Universe/Providers/Sharadar.md`, each answer naming the file that
+  showed it. The strategy template 0.28.0 names the folder.
+### Changed
+- `data-curator-custom-calculations` 0.9.3: a known provider fault is an answer on the card.
+- `experiment-lifecycle` 0.19.1: the folder in `references/structure.md`.
+
 ## [1.47.0] - 2026-12-18
 A strategy can now keep part of its history unseen, a sealed period, to test a finished rule on
 data it never touched before waiting months on paper trading.

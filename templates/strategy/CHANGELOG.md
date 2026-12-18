@@ -41,6 +41,21 @@ for somebody who was not in the room:
 
 ---
 
+## 0.28.0 (2026-12-18)
+
+**MINOR** — a card for each data provider: its identifiers, renames, adjustments and licence, the
+answers the strategy's adapter is written from. No result changes.
+
+**What to do differently:** before writing a provider's adapter, answer the ten questions of the
+`universe-point-in-time` skill's provider card in `Universe/Providers/<provider>.md`.
+
+### Added
+
+- `README.md`, step 2: `Universe/Providers/<provider>.md`, one card per data provider, made with
+  the first.
+
+---
+
 ## 0.27.0 (2026-12-18)
 
 **MINOR** — a strategy can keep part of its history back, a sealed period, to confirm a frozen rule

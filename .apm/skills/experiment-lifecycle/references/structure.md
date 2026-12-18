@@ -39,6 +39,7 @@ Template version: **0.20.0**. The template ships `Experiments/Experiment_1/` and
 │   └── Extracts/                #   the text a researcher's script pulls out of the PDFs, gitignored
 ├── Universe/                    # step 2
 │   ├── Investable_Universe.csv  #   THE SEED, committed: main_identifier is the only required column
+│   ├── Providers/               #   one card per data provider, committed; made with the first
 │   ├── seed.py                  #   only in the worked example: how its seed was built
 │   └── universe_marimo.py       #   -> Security_Master.csv, Data_Issues.csv, Provider_Cache/ (gitignored)
 ├── Data/                        # step 3
