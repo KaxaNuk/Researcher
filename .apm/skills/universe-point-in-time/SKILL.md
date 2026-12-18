@@ -14,7 +14,7 @@ description: >
   `portfolio-construction-runs`), or the research process around the stage (use
   `experiment-lifecycle`).
 metadata:
-  version: 0.4.0
+  version: 0.5.0
 ---
 
 # The Universe — the eligible list, rebuilt for each date rather than for today
@@ -210,13 +210,36 @@ US Equity Core, and never less than 96.5% after, so the window opens on the floo
 coverage per date to `Universe/Coverage.csv` and the window to `Universe/Window.csv`, which the
 analyzer and the experiment read rather than retype.
 
+### The sealed period, decided before the analyzer looks
+
+**The same file says which part of the window no experiment sees**, as `sealed_from`, empty for
+none. Every screen and every iteration spends the dates it runs on, so the choice is made here,
+before the analyzer runs: a feature screened over the whole window has already seen its end. There
+is no default share, and the assistant proposes from the strategy's own facts, printed by the
+notebook:
+
+- **how long the window is**, and how many rebalances a candidate period would hold at the
+  strategy's frequency — a period too short to reject anything is no evidence, and saying so is the
+  honest answer;
+- **which regimes each candidate covers** — the benchmark's drawdowns and recoveries — since a
+  period of one regime confirms only that regime;
+- **what the rule is**: a final block of time for most rules; a holdout of names, part of the seed
+  drawn at random with a fixed seed and kept in a file beside the window, for a rule that ranks
+  across names; walk-forward or purged cross-validation with an embargo for one that is refitted.
+
+The owner chooses, or chooses none, and the choice and its reason go to `RESULTS.md`, under *The
+sealed period*. The panel module gives every notebook the last day it may read, the day before
+`sealed_from`, unless an experiment's setup opens it as its blueprint does; a paper book trades
+after the window and reads every date. The worked example keeps none: its window was fixed, and
+both experiments had run over all of it, before the template kept one.
+
 ## 5. What the stage hands on
 
 | Output | Consumed by |
 | --- | --- |
 | `Universe/Security_Master.csv` | `Data/refinery.py`, which joins its columns onto the panel as `current_*` |
 | `Universe/Data_Issues.csv` | the caveats table of every `FINDINGS_N.md`, the Data stage's work list, and each experiment's exclusions: the names its blocking rows list |
-| The usable date — the example's `Universe/Window.csv` | the analyzer and the experiment, which read it from the file, and `BLUEPRINT_N.md`, as the declared window |
+| The usable date and the sealed period — the example's `Universe/Window.csv` | the analyzer and the experiment, which read both from the file and stop before the sealed period, and `BLUEPRINT_N.md`, as the declared window |
 | The coverage per date — the example's `Universe/Coverage.csv` | the survivorship row of `RESULTS.md` and every `FINDINGS_N.md` |
 
 Every table the notebook writes and the provider cache are **regenerable and therefore

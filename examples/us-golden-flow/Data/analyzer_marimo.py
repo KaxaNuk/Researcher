@@ -86,7 +86,9 @@ def _(mo):
     Read the refined panel, and name **the columns this notebook reads, once, in this cell** — the
     eligibility column, the features it eats, the cross-sectional candidates to screen. Everything
     below re-runs unchanged when they change. Read the window the universe notebook fixed from the
-    file it wrote, never retyped.
+    file it wrote, never retyped, and stop the day before its sealed period, `sealed_from`: the
+    analyzer screens the development period only, so a feature it keeps has not seen the dates that
+    will confirm it.
 
     | Column family | Built by | Scope |
     | --- | --- | --- |
@@ -165,10 +167,14 @@ def _():
     ANALYZER_DIRECTORY = pathlib.Path("Data/Analyzer")
     # The window the universe notebook fixed, read from what it wrote, and read in the three
     # sub-periods the earlier blueprints judged the book on: a signal that pays in one regime only is read as
-    # such. ANALYSIS_END is the last date of the Core and of the factor model: nothing later exists.
+    # such. ANALYSIS_END is the last date of the Core and of the factor model, nothing later exists,
+    # or the day before the sealed period, which the analyzer never opens; US-Golden-Flow keeps none.
     window = pandas.read_csv("Universe/Window.csv")
     WINDOW_START = pandas.Timestamp(window["window_start"].iloc[0])
-    ANALYSIS_END = pandas.Timestamp(window["window_end"].iloc[0])
+    ANALYSIS_END = securities_panel.last_readable_day(
+        pandas.Timestamp(window["window_end"].iloc[0]),
+        False,
+    )
     PERIODS = (
         ("1999 to 2008", WINDOW_START, pandas.Timestamp("2008-12-31")),
         ("2009 to 2017", pandas.Timestamp("2009-01-01"), pandas.Timestamp("2017-12-31")),

@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.47.0] - 2026-12-18
+A strategy can now keep part of its history unseen, a sealed period, to test a finished rule on
+data it never touched before waiting months on paper trading.
+
+**What to do differently:** say `update` in your home. In a strategy, before the analyzer runs,
+ask your researcher to propose a sealed period from your data; it suggests, you choose, and none is
+a valid choice once its reason is written. A new strategy starts from the strategy template
+0.27.0; the worked example is 2.1.0.
+### Added
+- **The sealed period**, in the strategy template 0.27.0: chosen at step 2 from the facts the
+  universe notebook prints, with no default share; written to `Universe/Window.csv` as
+  `sealed_from` and to `RESULTS.md` with its reason; opened only by a blueprint, once per frozen
+  rule, each opening counted beside the trials. The analyzer and every experiment stop before it,
+  and an experiment's Verify raises on a date of it its setup does not open.
+- The worked example 2.1.0 carries it in code and keeps none, saying why.
+### Changed
+- `experiment-lifecycle` 0.19.0, `universe-point-in-time` 0.5.0, `data-analyzer-runs` 0.5.0,
+  `paper-trading-gate` 0.7.0 and `next` 1.11.0 say it; soundness criterion S3 asks for it.
+- `blueprint` writes *The sealed period* under *Rules*, never proposing an opening; `challenge`
+  checks the run kept it; `blueprint-critic` objects to an opening without its reason.
+
 ## [1.46.0] - 2026-12-15
 `audit` now follows a library you organise your own way: notes kept in deeper folders are checked as
 notes, and a course kept as a git clone no longer fills the list of unread sources.

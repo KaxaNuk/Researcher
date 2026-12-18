@@ -14,7 +14,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`), the documents of an
   experiment (use `experiment-lifecycle`), or step 8, Production, which is outside the repository.
 metadata:
-  version: 0.6.1
+  version: 0.7.0
 ---
 
 # The paper-trading gate — what graduation means, and what has to be true first
@@ -54,7 +54,7 @@ Each row cites its evidence; a row without evidence does not hold.
 | --- | --- | --- | --- |
 | S1 | **No survivorship bias** | the point-in-time universe: departed names kept in the seed, the security master, the usable date | a seed of today's members; departed names the provider does not price dropped without their share of the index published; a window opened before the date the universe can be priced |
 | S2 | **No look-ahead** | signals lagged, next-open fills, the blueprint's rule and predictions registered before any result | a signal struck on the same close it trades at; a `current_*` column selected on; a blueprint committed with or after the rule cell, or a prediction added once a number was seen |
-| S3 | **No overfitting** | the trial count published, the sweep read as a curve, the control and the random books priced | a count nobody wrote down; a single best cell read instead of the curve; a setting the blueprint said may not rescue the experiment moved after the result and counted as an edit rather than a trial; a control on its own dates, which differs in two things; random books truncated and never priced whole |
+| S3 | **No overfitting** | the trial count published, the sweep read as a curve, the control and the random books priced, the sealed period kept or opened once | a count nobody wrote down; a single best cell read instead of the curve; a setting the blueprint said may not rescue the experiment moved after the result and counted as an edit rather than a trial; a control on its own dates, which differs in two things; random books truncated and never priced whole |
 | S4 | **Costs and capacity stated** | turnover, commission, slippage, cash, and every assumption the engine does not model | costs modelled, capacity not stated; a cost model that misreads the book's names, with no second row beside it; borrow cost of a long/short book in a footnote |
 | S5 | **Reproducible** | the pipeline ran from a working copy whose data folders were emptied first, every Verify passing | a figure from a run on yesterday's cache; a Verify section skipped, or one that prints rather than raises; a truncated engine run neither read whole nor excluded by name |
 

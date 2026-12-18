@@ -41,6 +41,25 @@ for somebody who was not in the room:
 
 ---
 
+## 2.1.0 (2026-12-18)
+
+**MINOR** — the sealed period of the strategy template 0.27.0, in code, and why this example keeps
+none. No figure moves.
+
+**What to do differently:** run the universe notebook again before the experiments, so
+`Universe/Window.csv` holds `sealed_from`, empty here. It follows the strategy template 0.27.0.
+
+### Added
+
+- `Experiments/securities_panel.py`: `read_sealed_from` and `last_readable_day`. The analyzer and
+  both experiments read through them, and each experiment's Verify raises on a date of the sealed
+  period its setup does not open.
+- `Universe/universe_marimo.py` writes `sealed_from`, empty, and checks it.
+- `RESULTS.md`, `FINDINGS_1.md` and `BLUEPRINT_1.md` say why there is none: the window was fixed,
+  and both experiments had run over all of it, before the template kept a sealed period.
+
+---
+
 ## 2.0.1 (2026-12-15)
 
 **PATCH** — brought level with US-Golden-Flow 1.0.0, its first book on paper. No figure moves.

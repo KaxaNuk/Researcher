@@ -188,6 +188,26 @@ def _(mo):
 
     Write the coverage per date, and the date itself, to files of their own beside the master, so the
     analyzer and every experiment read the same first date rather than retype it.
+
+    ### The sealed period
+
+    **Decide here, before the analyzer looks, which part of the history no experiment sees.** Every
+    screen and every iteration spends the dates it runs on: a feature screened over the whole window
+    has already seen its end. A sealed period is kept back to confirm a rule once it is frozen, so
+    the strategy has evidence out of sample before months of paper trading.
+
+    **There is no default share.** Print the facts the choice rests on — how long the window is, how
+    many rebalances a candidate period would hold at the strategy's frequency, which of the
+    benchmark's drawdowns and regimes each candidate covers — and the owner chooses: a final block of
+    time, long enough to reject something; a holdout of names, part of the seed drawn at random with
+    a fixed seed and kept in a file beside the window, for a rule that ranks across names;
+    walk-forward or purged cross-validation with an embargo, for a rule that is refitted; or none,
+    with the reason. A period too short to reject anything is no evidence, and saying so is the
+    honest answer.
+
+    Write its first date to the window file as `sealed_from`, empty for none, and the choice and its
+    reason to `RESULTS.md`, under *The sealed period*. The analyzer and every experiment stop the day
+    before it unless a blueprint opens it.
     """)
     return
 
@@ -201,7 +221,7 @@ def _(mo):
     | --- | --- |
     | `Universe/Security_Master.csv` | `Data/refinery.py`, which joins its columns onto the panel as `current_*` |
     | `Universe/Data_Issues.csv` | the caveats section of every `FINDINGS_N.md`; its blocking rows are each experiment's exclusions |
-    | the usable date | the analyzer and the experiment, and `BLUEPRINT_N.md` before any rule exists |
+    | the usable date, and the sealed period | the analyzer and the experiment, which stop before the sealed period, and `BLUEPRINT_N.md` before any rule exists |
 
     ## Open items to carry forward
 
@@ -229,6 +249,7 @@ def _(mo):
     - `Universe/Data_Issues.csv` has a row for every check section 4 runs, each with a count;
     - the downloaded files and the register's missing ones account for the whole seed;
     - section 5 found a date from which the universe is usable;
+    - the window file holds the sealed period the owner chose, `sealed_from`, or says there is none;
     - for a seed taken from an index: every listing the index weights from the window's floor, the
       earliest date it may open, is a row of the seed under `index_identifier`; every row with no
       `main_identifier` is named in the register; no `main_identifier` or `index_identifier` appears

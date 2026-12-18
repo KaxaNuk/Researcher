@@ -75,6 +75,13 @@ third decimal is the re-pull's rebasing, limitation 5 below, not a strategy chan
 the bar in `AGENTS.md` asks: every book priced, in every iteration, how the total was reached, and
 which settings were chosen after a result was seen. Keep each trial's Sharpe beside it.
 
+### The sealed period
+
+**The choice made at step 2, and every opening since**: the first sealed date, a holdout of names,
+or none, and why, in the owner's words. Then one line per opening — the date, the experiment and
+its iteration, the book, and its figure beside the development period's. Append only. A period
+opened twice for one rule is no longer sealed for it: say so.
+
 ---
 
 ## What stands — reuse, do not rebuild

@@ -26,7 +26,7 @@ pricing the blueprint or the owner named, and says which pricing the reading sta
 | --- | --- | --- | --- | --- |
 | S1 | **No survivorship bias** | the point-in-time universe: departed names kept in the seed, the security master, the usable date | holds, or does not | the figure, file or section that shows it |
 | S2 | **No look-ahead** | signals lagged, next-open fills, the blueprint's rule and predictions registered before any result | | |
-| S3 | **No overfitting** | the trial count published, the sweep read as a curve, the control and the random books priced | | |
+| S3 | **No overfitting** | the trial count published, the sweep read as a curve, the control and the random books priced, the sealed period kept or opened once | | |
 | S4 | **Costs and capacity stated** | turnover, commission, slippage, cash, and every assumption the engine does not model | | |
 | S5 | **Reproducible** | the pipeline ran from a working copy whose data folders were emptied first, every Verify passing | | |
 
@@ -91,6 +91,13 @@ How many variants were ranked to reach the book above, and every run excluded by
 reason, as `Backtest/excluded_runs.csv` lists them. `RESULTS.md` compiles this: a reader cannot
 discount a best-of-N result without knowing N, and soundness criterion S3 says whether the deflated
 figure was also computed.
+
+## The sealed period
+
+Whether this rule was confirmed on the sealed period, and what it showed there beside the
+development period's figure; or that the period stayed sealed, or that the strategy keeps none,
+and why. `RESULTS.md` keeps every opening: a second look at the same dates is a trial, not a
+confirmation.
 
 ## Attribution — is this the signal, or a factor exposure wearing its name?
 

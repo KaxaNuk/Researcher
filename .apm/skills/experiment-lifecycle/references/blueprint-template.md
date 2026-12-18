@@ -50,6 +50,9 @@ could beat every benchmark and settle nothing is a measurement, not a test.
   and name any no-trade band: how far a held name's target may move before it is traded, read
   back beside the rule in `JOURNAL_N.md` before this file is written.
 - **Lag:** how many days between the signal and the fill, and what the engine adds on top.
+- **The sealed period:** stays sealed, or opened here, and why — once, to confirm a rule frozen
+  before this file, on the dates `Universe/Window.csv` seals. An opening is counted in `RESULTS.md`
+  beside the trials, and the notebook's setup says it too.
 - **Control:** the same rule with exactly one ingredient removed — name which — trading on this
   rule's own rebalance dates, so that the ingredient is the only difference. A control left to find
   its own dates differs in when it trades as well.

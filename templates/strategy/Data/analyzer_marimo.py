@@ -56,7 +56,9 @@ def _(mo):
     Read the refined panel, and name **the columns this notebook reads, once, in this cell** — the
     eligibility column, the features it eats, the cross-sectional candidates to screen. Everything
     below re-runs unchanged when they change. Read the window the universe notebook fixed from the
-    file it wrote, never retyped.
+    file it wrote, never retyped, and stop the day before its sealed period, `sealed_from`: the
+    analyzer screens the development period only, so a feature it keeps has not seen the dates that
+    will confirm it.
 
     | Column family | Built by | Scope |
     | --- | --- | --- |

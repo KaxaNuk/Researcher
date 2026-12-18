@@ -23,6 +23,10 @@ What is expected here:
   Return every matrix on one calendar and one set of positions, so the rule combines them without
   aligning them first: a pivot drops any date on which a column is null for every security -- the
   first days of a moving average -- and two matrices then disagree about which days exist.
+- Give every notebook the last day it may read: the window's end, or the day before the sealed
+  period, `sealed_from` in `Universe/Window.csv`, unless the notebook's setup opens it, as a
+  blueprint that opens the sealed period says.  A paper book trades after the window and reads
+  every date.
 - Name no strategy column.  The columns to load arrive as arguments from the notebook's setup cell.
   A signal declared here becomes every later experiment's default without anyone deciding it.
 - Fail readably: a column the files do not carry is named in the error, not discovered inside a
@@ -69,9 +73,11 @@ import time_series  # noqa: E402 - the path above has to exist first
 __all__ = [
     "classify_exits",
     "expand_to_identifiers",
+    "last_readable_day",
     "load_matrices",
     "read_investable_identifiers",
     "read_position_keys",
+    "read_sealed_from",
 ]
 
 # Sharadar's actions table, the whole of it, cached by `Data/curator.py` under the date fetched.
@@ -99,6 +105,8 @@ PANEL_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data" / "Curator" / "T
 REFINED_PANEL_DIRECTORY = pathlib.Path(__file__).parent.parent / "Data" / "Refinery" / "Time_Series"
 SECURITY_MASTER_PATH = pathlib.Path(__file__).parent.parent / "Universe" / "Security_Master.csv"
 SEED_PATH = pathlib.Path(__file__).parent.parent / "Universe" / "Investable_Universe.csv"
+# The window the universe notebook fixed, with its sealed period, `sealed_from`, empty for none.
+WINDOW_PATH = pathlib.Path(__file__).parent.parent / "Universe" / "Window.csv"
 
 
 def classify_exits(
@@ -249,6 +257,21 @@ def expand_to_identifiers(
     return expanded[held]
 
 
+def last_readable_day(
+    window_end: "pandas.Timestamp",
+    open_sealed: bool,
+) -> "pandas.Timestamp":
+    """
+    Return the last day a notebook may read: the window's end, or the day before the sealed period
+    when the strategy keeps one and the notebook's setup does not open it.
+    """
+    sealed_from = read_sealed_from()
+    is_sealed = sealed_from is not None and not open_sealed
+    last_day = min(window_end, sealed_from - pandas.Timedelta(days=1)) if is_sealed else window_end
+
+    return last_day
+
+
 def load_matrices(
     columns: tuple[str, ...],
     directory: "pathlib.Path" = PANEL_DIRECTORY,
@@ -395,4 +418,19 @@ def read_position_keys() -> dict[str, str]:
 
     return position_keys
 
+
+def read_sealed_from() -> "pandas.Timestamp | None":
+    """
+    Return the first date of the sealed period the universe notebook wrote, or None when the
+    strategy keeps none or its window file was written before the column existed.
+    """
+    window = pandas.read_csv(
+        WINDOW_PATH,
+        dtype=str,
+        keep_default_na=False,
+    )
+    written = window["sealed_from"].iloc[0] if "sealed_from" in window.columns else ""
+    sealed_from = pandas.Timestamp(written) if written != "" else None
+
+    return sealed_from
 # --- example: end ---

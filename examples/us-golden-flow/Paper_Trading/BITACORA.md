@@ -39,7 +39,7 @@ Each row cites its evidence; a row without evidence does not hold.
 | --- | --- | --- |
 | S1 | **No survivorship bias** | the point-in-time universe: departed names kept in the seed, the security master, the usable date |
 | S2 | **No look-ahead** | signals lagged, next-open fills, the blueprint's rule and predictions registered before any result |
-| S3 | **No overfitting** | the trial count published, the sweep read as a curve, the control and the random books priced |
+| S3 | **No overfitting** | the trial count published, the sweep read as a curve, the control and the random books priced, the sealed period kept or opened once |
 | S4 | **Costs and capacity stated** | turnover, commission, slippage, cash, and every assumption the engine does not model |
 | S5 | **Reproducible** | the pipeline ran from a working copy whose data folders were emptied first, every Verify passing |
 

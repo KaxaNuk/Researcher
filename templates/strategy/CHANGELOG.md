@@ -41,6 +41,36 @@ for somebody who was not in the room:
 
 ---
 
+## 0.27.0 (2026-12-18)
+
+**MINOR** — a strategy can keep part of its history back, a sealed period, to confirm a frozen rule
+out of sample before paper trading. No result changes.
+
+**What to do differently:** at step 2, before the analyzer runs, choose the sealed period from the
+facts the universe notebook prints — a final block of time, a holdout of names, walk-forward or
+none — and write it to `Universe/Window.csv` as `sealed_from` and to `RESULTS.md`, with its reason.
+A strategy whose experiments have already seen the whole window says so there.
+
+### Added
+
+- `Universe/universe_marimo.py`, section 5, *The sealed period*: how to choose it, with no default
+  share, and `sealed_from` in the window file; section 7 checks it was written.
+- `RESULTS.md` and `FINDINGS_1.md`, *The sealed period*: the choice and every opening, and what the
+  rule showed there.
+- `BLUEPRINT_1.md`, *Rules*: *The sealed period*, stays sealed or opened here, and why.
+- `AGENTS.md`: the iteration bullet *The sealed period stays sealed*, and row 3 of *Research
+  integrity*.
+
+### Changed
+
+- `Experiments/securities_panel.py` gives every notebook the last day it may read; the analyzer
+  stops before the sealed period, and an experiment's Verify raises on a date of it its setup does
+  not open.
+- Soundness criterion S3, in `Paper_Trading/BITACORA.md` and `FINDINGS_1.md`: the sealed period kept
+  or opened once.
+
+---
+
 ## 0.26.1 (2026-12-15)
 
 **PATCH** — the page that shows a book no longer asks for a check that a real record fails. No

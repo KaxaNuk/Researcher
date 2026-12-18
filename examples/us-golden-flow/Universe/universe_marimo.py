@@ -178,6 +178,9 @@ def _():
     # earlier than the last trading day of 1999, and closes on the last day of October 2026, inside
     # what the Core and the factor model reach.
     WINDOW_FLOOR = pandas.Timestamp("1999-12-31")
+    # The sealed period, the owner's choice of 2026-12-18: none. The window was fixed, and both
+    # experiments had run over all of it, before the template kept one (RESULTS.md).
+    SEALED_FROM = None
     PANEL_END = pandas.Timestamp("2026-10-31")
     # The owner's rule of 2026-10-05, kept: the window opens on the first date from which the
     # members Sharadar prices, with a signal, hold at least this share of the index's weight on
@@ -251,6 +254,7 @@ def _():
     print(f"seed: {len(seed_rows)} index listings, {len(priced_rows)} with a price key")
     print(seed_rows["match"].value_counts().to_string())
     return (
+        SEALED_FROM,
         BENCHMARK_DIRECTORY,
         CALENDAR_FILES,
         CATALOGUE_DIRECTORY,
@@ -1265,6 +1269,26 @@ def _(mo):
 
     Write the coverage per date, and the date itself, to files of their own beside the master, so the
     analyzer and every experiment read the same first date rather than retype it.
+
+    ### The sealed period
+
+    **Decide here, before the analyzer looks, which part of the history no experiment sees.** Every
+    screen and every iteration spends the dates it runs on: a feature screened over the whole window
+    has already seen its end. A sealed period is kept back to confirm a rule once it is frozen, so
+    the strategy has evidence out of sample before months of paper trading.
+
+    **There is no default share.** Print the facts the choice rests on — how long the window is, how
+    many rebalances a candidate period would hold at the strategy's frequency, which of the
+    benchmark's drawdowns and regimes each candidate covers — and the owner chooses: a final block of
+    time, long enough to reject something; a holdout of names, part of the seed drawn at random with
+    a fixed seed and kept in a file beside the window, for a rule that ranks across names;
+    walk-forward or purged cross-validation with an embargo, for a rule that is refitted; or none,
+    with the reason. A period too short to reject anything is no evidence, and saying so is the
+    honest answer.
+
+    Write its first date to the window file as `sealed_from`, empty for none, and the choice and its
+    reason to `RESULTS.md`, under *The sealed period*. The analyzer and every experiment stop the day
+    before it unless a blueprint opens it.
     """)
     return
 
@@ -1292,6 +1316,7 @@ def _(mo):
 
 @app.cell
 def _(
+    SEALED_FROM,
     COVERAGE_PATH,
     COVERAGE_REQUIRED,
     PANEL_END,
@@ -1349,11 +1374,13 @@ def _(
     print(f"coverage on the floor, {WINDOW_FLOOR.date()}: {coverage_share.iloc[0]:.2%}")
     print(f"dates below {COVERAGE_REQUIRED:.0%}: {len(_short)}")
     print(f"THE WINDOW OPENS ON {window_start.date()} and closes on {PANEL_END.date()}")
+    print(f"the sealed period: {'none' if SEALED_FROM is None else f'from {SEALED_FROM.date()}'}")
     pandas.DataFrame([{
         "window_start": window_start.date().isoformat(),
         "window_end": PANEL_END.date().isoformat(),
         "coverage_required": COVERAGE_REQUIRED,
         "coverage_on_floor": round(float(coverage_share.iloc[0]), 6),
+        "sealed_from": "" if SEALED_FROM is None else SEALED_FROM.date().isoformat(),
     }]).to_csv(WINDOW_PATH, index=False)
     by_year = coverage.groupby(coverage.index.year).agg(
         members=("members", "mean"),
@@ -1378,7 +1405,7 @@ def _(mo):
     | --- | --- |
     | `Universe/Security_Master.csv` | `Data/refinery.py`, which joins its columns onto the panel as `current_*` |
     | `Universe/Data_Issues.csv` | the caveats section of every `FINDINGS_N.md`; its blocking rows are each experiment's exclusions |
-    | the usable date | the analyzer and the experiment, and `BLUEPRINT_N.md` before any rule exists |
+    | the usable date, and the sealed period | the analyzer and the experiment, which stop before the sealed period, and `BLUEPRINT_N.md` before any rule exists |
 
     ## Open items to carry forward
 
@@ -1405,7 +1432,7 @@ def _(mo):
     | `Universe/Data_Issues.csv` | the caveats of every `FINDINGS_N.md`; its blocking rows are the experiment's exclusions |
     | `Universe/Coverage.csv` | the survivorship row of `RESULTS.md` and `FINDINGS_1.md` |
     | `Universe/Price_Findings.csv`, `Universe/Index_Reconstruction.csv` | the owner's review before any experiment; `RESULTS.md`, *Before any experiment* |
-    | `Universe/Window.csv` | the analyzer, which screens over the same window, and the experiment |
+    | `Universe/Window.csv` | the analyzer, which screens over the same window, and the experiment; its `sealed_from` is empty, since US-Golden-Flow keeps no sealed period |
     | the window's first date | `JOURNAL_1.md`, then `BLUEPRINT_1.md`, before any rule exists |
 
     | # | Item | Why it matters |
@@ -1435,6 +1462,7 @@ def _(mo):
     - `Universe/Data_Issues.csv` has a row for every check section 4 runs, each with a count;
     - the downloaded files and the register's missing ones account for the whole seed;
     - section 5 found a date from which the universe is usable;
+    - the window file holds the sealed period the owner chose, `sealed_from`, or says there is none;
     - for a seed taken from an index: every listing the index weights from the window's floor, the
       earliest date it may open, is a row of the seed under `index_identifier`; every row with no
       `main_identifier` is named in the register; no `main_identifier` or `index_identifier` appears
@@ -1481,6 +1509,7 @@ def _(mo):
 
 @app.cell
 def _(
+    SEALED_FROM,
     COVERAGE_PATH,
     COVERAGE_REQUIRED,
     DATA_ISSUES_PATH,
@@ -1538,6 +1567,10 @@ def _(
         "the window opens no earlier than the floor": window_start >= WINDOW_FLOOR,
         "the window file says the same": (
             pandas.read_csv(WINDOW_PATH)["window_start"].iloc[0] == window_start.date().isoformat()
+        ),
+        "the window file names the sealed period chosen, none here": (
+            pandas.read_csv(WINDOW_PATH, dtype=str, keep_default_na=False)["sealed_from"].iloc[0]
+            == ("" if SEALED_FROM is None else SEALED_FROM.date().isoformat())
         ),
         "coverage holds the owner's share on every window date": bool(
             (_in_window >= COVERAGE_REQUIRED).all()

@@ -13,7 +13,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`,
   `paper-trading-gate`, or branches and changelogs (`how-we-work`).
 metadata:
-  version: 0.18.0
+  version: 0.19.0
 ---
 
 # The research process — how a strategy repository is worked in
@@ -49,7 +49,7 @@ outputs and reads only from the stage above it.
 | # | Step | In plain words | It produces | It prevents | Where |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Bibliotheca** | the idea and its claims first, then the literature that argues with them | a referenced hypothesis, dated | backtesting a hunch you cannot defend | `OBJECTIVE.md`, `Bibliotheca/` |
-| 2 | **Universe** | the eligible list, rebuilt for each date rather than for today | a point-in-time membership table | survivorship bias | `Universe/` |
+| 2 | **Universe** | the eligible list, rebuilt for each date rather than for today, and the part of the history no experiment sees | a point-in-time membership table, the window and its sealed period | survivorship bias, and a holdout spent before the rule is frozen | `Universe/` |
 | 3 | **Data** | curation, then refinery, then analysis | a reproducible dataset, and evidence a feature carries signal | beautiful results from broken inputs | `Data/` |
 | 4 | **Portfolio** | how much of what, and how often you change your mind | weights with position and turnover limits | a good signal in a book nobody could hold | `Experiments/Experiment_N/` |
 | 5 | **Backtest** | the simulation, run by the Backtest Engine | a cost-aware track record | paper returns real trading would erase | `Experiments/Experiment_N/Backtest/` |
@@ -157,6 +157,17 @@ Experiment 2 took twenty-two. Each iteration, in this order:
 rejected one's. `RESULTS.md` publishes the total beside the winner and how it was reached. Keep
 each trial's Sharpe from the first one on: without them the deflated Sharpe cannot be computed
 later, which is where the worked example stands.
+
+**The sealed period stays sealed while the experiment iterates.** Chosen at step 2 and written to
+`Universe/Window.csv` as `sealed_from`, it is the part of the history kept back to confirm a rule
+once it is frozen, so a strategy has evidence out of sample before months of paper trading. There
+is no default share: the universe notebook prints the facts the choice rests on — the window's
+length, the rebalances a candidate period holds, the regimes it covers — and the owner chooses a
+final block of time, a holdout of names, walk-forward or purged cross-validation, or none, with the
+reason in `RESULTS.md`. Every iteration runs on the development period. Opening the sealed period
+is a blueprint's decision of its own, its *The sealed period* line and the notebook's setup saying
+so; each opening is a line in `RESULTS.md` beside the trial count, and a second look at the same
+dates is a trial, not a confirmation. The worked example keeps none, and says why.
 
 **`RESULTS.md` keeps a list of what is closed**, each idea with the figure that rejected it, so no
 later session proposes it again without a new argument.

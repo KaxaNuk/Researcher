@@ -162,6 +162,10 @@ def _(mo):
     **Declare them here, not in a shared module**, so a signal never becomes every later
     experiment's default without anyone deciding it. Read only the columns the strategy consumes.
 
+    **And the sealed period**: the last day the panel is read is the day before `sealed_from` in
+    `Universe/Window.csv`, unless the blueprint's *The sealed period* opens it — then, and only
+    then, this setup says so. An iteration never opens it on its own.
+
     **And the exclusions**: the names the blocking rows of `Universe/Data_Issues.csv` list, read from
     the register and never typed — typed once more beside them, as the blueprint names them, only so
     section 8 can check that the two agree. A blocking row is a label until a stage reads it; this is
@@ -251,13 +255,19 @@ def _():
 
 
 @app.cell
-def _(attribution_analysis, backtest_engine, pandas):
+def _(attribution_analysis, backtest_engine, pandas, securities_panel):
     import functools
     import time
 
     # The window, the bounds, the band and the columns, as BLUEPRINT_1.md fixed them.
     WINDOW_START = pandas.Timestamp("1999-12-31")
-    WINDOW_END = pandas.Timestamp("2026-10-31")
+    # The sealed period: the blueprint keeps it sealed, and US-Golden-Flow keeps none. Only a
+    # blueprint that opens it sets this to True; the window then ends the day before it.
+    OPEN_SEALED_PERIOD = False
+    WINDOW_END = securities_panel.last_readable_day(
+        pandas.Timestamp("2026-10-31"),
+        OPEN_SEALED_PERIOD,
+    )
     MAXIMUM_WEIGHT = 0.20
     MINIMUM_WEIGHT = 0.01
     BAND = 0.005
@@ -334,6 +344,7 @@ def _(attribution_analysis, backtest_engine, pandas):
     print(f"engine installed: {backtest_engine.ENGINE_INSTALLED}; "
           f"attribution installed: {attribution_analysis.LIBRARY_INSTALLED}")
     return (
+        OPEN_SEALED_PERIOD,
         ATTRIBUTION_WORKERS,
         BAND,
         BOOK_NAMES,
@@ -2532,6 +2543,8 @@ def _(mo):
     the last cell is one whose book and numbers hold. At the least:
 
     - every invariant of section 2.1 holds, and the window and the exclusions are the blueprint's;
+    - **no date of the sealed period is read** unless this setup opens it, as the blueprint does: the
+      window file is read again here, so a sealed period written after the setup ran still counts;
     - **no name a blocking row of `Universe/Data_Issues.csv` lists is held by any book** — the rule,
       the control or any arm;
     - every weight file, read back, has one column per rebalance date, none summing to more than one
@@ -2576,6 +2589,8 @@ def _(mo):
 
 @app.cell
 def _(
+    OPEN_SEALED_PERIOD,
+    securities_panel,
     ATTRIBUTION_READY,
     BOOK_NAMES,
     EXCLUDED,
@@ -2607,6 +2622,11 @@ def _(
     }
     verifications["the window is the universe notebook's"] = (
         window_written["window_start"].iloc[0] == WINDOW_START.date().isoformat()
+    )
+    # The window file is read again, so a sealed period written after the setup ran still counts.
+    _sealed_from = securities_panel.read_sealed_from()
+    verifications["no date of the sealed period is read, or the setup opens it"] = (
+        _sealed_from is None or OPEN_SEALED_PERIOD or window_days.max() < _sealed_from
     )
     # The exclusions are a rule, the register's blocking rows (the owner's ruling of 2026-11-08):
     # the register is read again here, so one changed after the setup cell read it fails.

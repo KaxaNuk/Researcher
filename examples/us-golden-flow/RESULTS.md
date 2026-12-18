@@ -382,6 +382,21 @@ all kept.
 
 <!-- example: end -->
 
+### The sealed period
+
+**The choice made at step 2, and every opening since**: the first sealed date, a holdout of names,
+or none, and why, in the owner's words. Then one line per opening — the date, the experiment and
+its iteration, the book, and its figure beside the development period's. Append only. A period
+opened twice for one rule is no longer sealed for it: say so.
+
+<!-- example: begin -->
+
+**None.** The window, 1999-12-31 to 2026-10-31, was fixed, and both experiments had run over all of
+it, before the template kept a sealed period, at example 2.1.0. Sealing part of it now would seal
+dates already seen, so `sealed_from` is empty. Its evidence out of sample is paper trading.
+
+<!-- example: end -->
+
 ---
 
 ## What stands — reuse, do not rebuild

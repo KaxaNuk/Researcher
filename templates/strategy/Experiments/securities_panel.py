@@ -23,6 +23,10 @@ What is expected here:
   Return every matrix on one calendar and one set of positions, so the rule combines them without
   aligning them first: a pivot drops any date on which a column is null for every security -- the
   first days of a moving average -- and two matrices then disagree about which days exist.
+- Give every notebook the last day it may read: the window's end, or the day before the sealed
+  period, `sealed_from` in `Universe/Window.csv`, unless the notebook's setup opens it, as a
+  blueprint that opens the sealed period says.  A paper book trades after the window and reads
+  every date.
 - Name no strategy column.  The columns to load arrive as arguments from the notebook's setup cell.
   A signal declared here becomes every later experiment's default without anyone deciding it.
 - Fail readably: a column the files do not carry is named in the error, not discovered inside a

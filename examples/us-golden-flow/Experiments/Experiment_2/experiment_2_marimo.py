@@ -144,7 +144,13 @@ def _():
 
     # The window, the bounds, the band and the columns, as BLUEPRINT_2.md fixed them.
     WINDOW_START = pandas.Timestamp("1999-12-31")
-    WINDOW_END = pandas.Timestamp("2026-10-31")
+    # The sealed period: the blueprint keeps it sealed, and US-Golden-Flow keeps none. Only a
+    # blueprint that opens it sets this to True; the window then ends the day before it.
+    OPEN_SEALED_PERIOD = False
+    WINDOW_END = securities_panel.last_readable_day(
+        pandas.Timestamp("2026-10-31"),
+        OPEN_SEALED_PERIOD,
+    )
     MAXIMUM_WEIGHT = 0.25
     MINIMUM_WEIGHT = 0.01
     BAND = 0.005
@@ -239,6 +245,7 @@ def _():
     print(f"engine installed: {backtest_engine.ENGINE_INSTALLED}; "
           f"attribution installed: {attribution_analysis.LIBRARY_INSTALLED}")
     return (
+        OPEN_SEALED_PERIOD,
         ATTRIBUTED_BOOKS,
         ATTRIBUTION_WORKERS,
         BAND,
@@ -2410,6 +2417,8 @@ def _(mo):
 
 @app.cell
 def _(
+    OPEN_SEALED_PERIOD,
+    securities_panel,
     ATTRIBUTED_BOOKS,
     ATTRIBUTION_READY,
     BOOKS,
@@ -2457,6 +2466,11 @@ def _(
     }
     verifications["the window is the universe notebook's"] = (
         window_written["window_start"].iloc[0] == WINDOW_START.date().isoformat()
+    )
+    # The window file is read again, so a sealed period written after the setup ran still counts.
+    _sealed_from = securities_panel.read_sealed_from()
+    verifications["no date of the sealed period is read, or the setup opens it"] = (
+        _sealed_from is None or OPEN_SEALED_PERIOD or window_days.max() < _sealed_from
     )
     # The exclusions are a rule, the register's blocking rows (the owner's ruling of 2026-11-08):
     # the register is read again here, so one changed after the setup cell read it fails.

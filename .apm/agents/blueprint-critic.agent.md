@@ -59,6 +59,10 @@ the note's path and what it does say, the section of `RESULTS.md`, or the item o
 - **A falsifier that could never fire.** One that no outcome of the run could meet, or one worded so
   that every outcome meets the prediction; a table of things that will obviously happen is not a
   hypothesis. A falsifier with two limbs is read limb by limb.
+- **A sealed period opened without its reason.** *The sealed period* says opened, and the rule it
+  confirms is not one frozen before this draft — a rule new in this draft, or changed since the
+  opening it names; or the strategy's `RESULTS.md` already holds an opening for this rule. An
+  iteration that opens it is an objection too.
 - **A tuned parameter not declared.** A window, a threshold or a lag with no reason written beside
   it, or one chosen on the metric the experiment will be judged by rather than on a property of the
   signal.

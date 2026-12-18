@@ -78,7 +78,7 @@ pricing the blueprint or the owner named, and says which pricing the reading sta
 | --- | --- | --- | --- | --- |
 | S1 | **No survivorship bias** | the point-in-time universe: departed names kept in the seed, the security master, the usable date | holds, or does not | the figure, file or section that shows it |
 | S2 | **No look-ahead** | signals lagged, next-open fills, the blueprint's rule and predictions registered before any result | | |
-| S3 | **No overfitting** | the trial count published, the sweep read as a curve, the control and the random books priced | | |
+| S3 | **No overfitting** | the trial count published, the sweep read as a curve, the control and the random books priced, the sealed period kept or opened once | | |
 | S4 | **Costs and capacity stated** | turnover, commission, slippage, cash, and every assumption the engine does not model | | |
 | S5 | **Reproducible** | the pipeline ran from a working copy whose data folders were emptied first, every Verify passing | | |
 
@@ -216,6 +216,20 @@ figure was also computed.
 <!-- example: begin -->
 
 **370 in this experiment and 524 in the repository.** `RESULTS.md` has the chain.
+
+<!-- example: end -->
+
+## The sealed period
+
+Whether this rule was confirmed on the sealed period, and what it showed there beside the
+development period's figure; or that the period stayed sealed, or that the strategy keeps none,
+and why. `RESULTS.md` keeps every opening: a second look at the same dates is a trial, not a
+confirmation.
+
+<!-- example: begin -->
+
+**None.** Experiment 1 ran over the whole window before the template kept a sealed period, at
+example 2.1.0. Its evidence out of sample is paper trading.
 
 <!-- example: end -->
 

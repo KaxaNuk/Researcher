@@ -105,6 +105,10 @@ def _(mo):
     **Declare them here, not in a shared module**, so a signal never becomes every later
     experiment's default without anyone deciding it. Read only the columns the strategy consumes.
 
+    **And the sealed period**: the last day the panel is read is the day before `sealed_from` in
+    `Universe/Window.csv`, unless the blueprint's *The sealed period* opens it — then, and only
+    then, this setup says so. An iteration never opens it on its own.
+
     **And the exclusions**: the names the blocking rows of `Universe/Data_Issues.csv` list, read from
     the register and never typed — typed once more beside them, as the blueprint names them, only so
     section 8 can check that the two agree. A blocking row is a label until a stage reads it; this is
@@ -364,6 +368,8 @@ def _(mo):
     the last cell is one whose book and numbers hold. At the least:
 
     - every invariant of section 2.1 holds, and the window and the exclusions are the blueprint's;
+    - **no date of the sealed period is read** unless this setup opens it, as the blueprint does: the
+      window file is read again here, so a sealed period written after the setup ran still counts;
     - **no name a blocking row of `Universe/Data_Issues.csv` lists is held by any book** — the rule,
       the control or any arm;
     - every weight file, read back, has one column per rebalance date, none summing to more than one

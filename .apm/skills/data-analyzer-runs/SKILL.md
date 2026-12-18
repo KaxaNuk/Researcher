@@ -14,7 +14,7 @@ description: >
   security master (`universe-point-in-time`), sizing (`portfolio-construction-runs`), the engine
   (`backtest-engine-runs`), or the documents around the stage (`experiment-lifecycle`).
 metadata:
-  version: 0.4.0
+  version: 0.5.0
 ---
 
 # The Data Analyzer — where a feature earns a backtest or is dropped
@@ -63,7 +63,7 @@ are moved into it by hand, then the old file deleted.
 
 | Section | Measures | The trap it catches |
 | --- | --- | --- |
-| 0 · Setup | the refined panel, and **the columns this notebook reads, named once in this cell** — eligibility, the features, the candidates to screen — and the window, read from the file the universe notebook wrote | a column named in three cells is three places to change; a window retyped is one that drifts from the universe's |
+| 0 · Setup | the refined panel, and **the columns this notebook reads, named once in this cell** — eligibility, the features, the candidates to screen — and the window, read from the file the universe notebook wrote, ending the day before its sealed period: **the analyzer screens the development period only** | a column named in three cells is three places to change; a window retyped is one that drifts from the universe's |
 | 1 · What each stage contributed | the refined file is the curator file plus columns, its rows inside each security's span; then **coverage per column**; where the Curator rebuilt a provider's adjustment, what the provider's rounding is and what the rebuild changed — the example's section 1.1 | a column at 60% coverage quietly averaged over the 60%; say whether the gap is a warm-up, a late listing or a broken input; a provider's rounding read as the market |
 | 2 · What diversification is available | buy-and-hold return, volatility and worst day per security; the correlation matrix, its mean off-diagonal and the extreme pairs | **if everything is one trade, choosing between securities is theatre** — this is the measurement that says how much a selection rule can possibly add |
 | 3 · Are the cross-sectional columns what they claim | that every rank is a percentile **inside a single date**, checked as an identity: a per-date percentile over *n* untied values has mean exactly `(n + 1) / (2n)` | a rank pooled across dates drifts as the universe changes and raises no error; testing against 0.5 fails on every date of a narrow universe and passes on a wide one |
@@ -117,6 +117,8 @@ each signal charted this way is a signal looked at: it goes in the count.
    lookback is chosen on a property of the signal — persistence, coverage, turnover — and the
    sweep is published as a curve, never as its best cell. That rule is the bar's sixth point in
    the strategy's `AGENTS.md`.
+   **Nor on the sealed period.** The analyzer never opens it: a feature kept because it screened
+   well over the dates that will confirm it has spent them.
 6. **If the signal is fitted, measure what look-ahead costs before anything else.** The causal and
    the smoothed series agree on most days and differ exactly at the turning points, which is where
    the money is. It is the cheapest audit in the process and routinely the largest number in it.

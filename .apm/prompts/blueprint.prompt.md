@@ -100,9 +100,11 @@ as the example's.
   seven, is what the draft must meet.
 - **The claim this moves** — one claim of `OBJECTIVE.md`, by number, and the status it reaches if
   the predictions hold and if they fail.
-- **Rules** — selection, sizing, cash, timing, lag, the control, screens deliberately absent — each
-  naming the column it reads and the shared module that implements it. The control differs from the
-  book in exactly one ingredient and trades on the rule's own rebalance dates.
+- **Rules** — selection, sizing, cash, timing, lag, the sealed period, the control, screens
+  deliberately absent — each naming the column it reads and the shared module that implements it.
+  The control differs from the book in exactly one ingredient and trades on the rule's own
+  rebalance dates. *The sealed period* stays sealed unless the owner says to open it, once, for a
+  rule frozen before; the draft never proposes an opening, and an iteration never makes one.
 - **Predictions** — the table the template gives. **Every row's *where it comes from* is a note in
   `Bibliotheca/` or an analyzer section with its number.** A prediction with neither is written as a
   lead — *read X, or run analyzer section Y, before predicting this* — and counted separately.

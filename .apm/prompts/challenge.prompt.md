@@ -83,7 +83,11 @@ is quoted from `FINDINGS_N.md` or `RESULTS.md`, with its source named.
 7. **The trial count.** `FINDINGS_N.md` owes it, under *The trial count*: how many variants were
    ranked to reach the book, and every run excluded by name with its reason. `RESULTS.md` compiles
    it. A count missing from the findings is a finding whether or not graduation is claimed, and one
-   present in `RESULTS.md` but not in `FINDINGS_N.md` is a summary leading its source.
+   present in `RESULTS.md` but not in `FINDINGS_N.md` is a summary leading its source. **The
+   sealed period** too: the run read no date of it unless the blueprint's *The sealed period* opened
+   it; an opening is a line of `RESULTS.md`, and a second opening for one rule is a trial, not a
+   confirmation. `FINDINGS_N.md` says, under *The sealed period*, what it showed or why there is
+   none.
 8. **Closure.** Every falsified prediction and every falsified claim reaches `RESULTS.md` under
    *What is closed* or *Known limitations*, and the claim's status in `OBJECTIVE.md` moves. Where
    the blueprint names a claim under *The claim this moves*, that is the claim to follow:
