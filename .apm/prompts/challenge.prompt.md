@@ -49,6 +49,11 @@ command asks whether the run treated them that way. `${input:experiment}` is the
 7. `AGENTS.md` in that repository — the bar a result has to clear, and who writes each document.
 8. `Paper_Trading/BITACORA.md` only when the gate is being read.
 
+**A second reader, where there is one.** Where the assistant can call a subagent and the
+`findings-critic` agent is installed, hand it the findings, the experiment number and the
+strategy's path as well, and fold its objections into the report under the check each belongs to,
+saying they are the critic's. It reads cold; the checks below are still made here.
+
 **Not the engine's workbooks.** `Backtest/` and `Attribution/` are gitignored outputs: a fresh
 clone has none, and they can differ from what the findings published. Every number in the report
 is quoted from `FINDINGS_N.md` or `RESULTS.md`, with its source named.

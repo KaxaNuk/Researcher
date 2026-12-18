@@ -13,7 +13,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`,
   `paper-trading-gate`, or branches and changelogs (`how-we-work`).
 metadata:
-  version: 0.19.1
+  version: 0.20.0
 ---
 
 # The research process — how a strategy repository is worked in
@@ -121,6 +121,12 @@ append-only so the path is recoverable, and each entry's open threads look forwa
 never mistaken for history. `FINDINGS` is rewritten so there is one current answer. **Every
 prediction in a blueprint cites where it comes from** — a note in `Bibliotheca/` or a section of
 the analyzer — and a prediction with no source is a lead to read first, not a prediction.
+
+**A drafted `FINDINGS_N.md` goes to its critic before the owner's go**, as a blueprint does.
+Where the assistant can call a subagent and the `findings-critic` agent is installed, hand it the
+draft, the experiment number and the strategy's path, and show its objections beside the draft; it
+reads the frozen blueprint, the trial count, the sealed period and the gate, and writes nothing.
+Where it cannot, review the draft against the same ground yourself and say that you did.
 
 Repository-level history — the benchmark and the choice of it, the data step, the architecture —
 belongs in `JOURNAL_1.md`, Experiment 1 being the first rule tested against that benchmark and the

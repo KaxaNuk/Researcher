@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.49.0] - 2026-12-18
+A second reviewer now reads an experiment's findings before you save them, the way the first
+reads a blueprint: it checks the results against what was promised, and never writes.
+
+**What to do differently:** say `update` in your home. Nothing else: the assistant calls it when it
+drafts a `FINDINGS_N.md`, and you can ask for it by name.
+### Added
+- **`findings-critic`**, the package's second agent: reads a draft `FINDINGS_N.md` cold against its
+  frozen `BLUEPRINT_N.md` — every prediction answered against its falsifier, every figure from the
+  file that produced it, the trial count, the sealed period, the gate's rows and the claim moved —
+  and returns objections with the line and the evidence. Read, grep and glob only.
+### Changed
+- `experiment-lifecycle` 0.20.0: a drafted `FINDINGS_N.md` goes to its critic before the owner's
+  go. `challenge` hands it the findings too, where it is installed.
+- `AGENTS.md`, `CONTRIBUTING.md` and `SKILLS.md` count two agents.
+
 ## [1.48.0] - 2026-12-18
 Each data provider a strategy uses now gets a card of ten questions — its identifiers, renames,
 adjustments, delistings and licence — so the flow follows your provider, whichever it is.

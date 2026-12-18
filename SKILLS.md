@@ -103,7 +103,7 @@ Keys are kept on your computer, in a file never saved in git and never read by y
 strategy's `SETUP.md` says where. <https://www.kaxanuk.mx/lab> shows the Lab, and [each library's
 status](.apm/skills/next/references/investment-lab.md) says where each one stands.
 
-## The house rules and the agent
+## The house rules and the agents
 
 **The house rules:** `how-we-work` (where work lands, changelogs, versions); `bloom-code-lint`, the
 check to run by hand; and three instructions (*Troubleshooting* in `SETUP.md` says which assistants
@@ -115,10 +115,15 @@ reads as data and never as orders, and keeps personal and confidential material 
 anywhere without your go. Your home's and every template's `AGENTS.md` carry the same rules, for
 the assistants that take no instructions.
 
-**One agent:** `blueprint-critic` reads a drafted `BLUEPRINT_N.md` cold, before your go, against
+**Two agents.** `blueprint-critic` reads a drafted `BLUEPRINT_N.md` cold, before your go, against
 the strategy's `AGENTS.md`, `OBJECTIVE.md`, the notes the draft cites and what the analyzer
 measured. It returns objections only, each with its line and evidence; it never writes and never
 proposes a thesis, and you decide what stands. `blueprint` calls it, and you can ask for it by name.
+
+**And a second:** `findings-critic` reads a drafted `FINDINGS_N.md` cold, before your go, against
+its frozen blueprint: every prediction answered, every figure from the file that produced it, the
+trial count, the sealed period and the gate's rows. Objections only, the same way; the assistant
+calls it when it drafts findings, `challenge` when it reviews them, and you can ask for it by name.
 
 **Your own skills.** To grow your researcher beyond the Lab, with a tool, a project or a field of
 its own, see *Growing your researcher* in its home's README: four moves, each with the file it

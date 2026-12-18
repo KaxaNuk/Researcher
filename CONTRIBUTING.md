@@ -48,7 +48,7 @@ reading.
 .apm/skills/          every skill: the researcher's, the Investment Lab's and the house rules'
 .apm/prompts/         the commands
 .apm/instructions/    the house style: Bloom Code, PEP 8, filesystem boundaries
-.apm/agents/          the one agent, blueprint-critic
+.apm/agents/          the two agents, blueprint-critic and findings-critic
 templates/strategy/   the KaxaNuk Strategy Template — the eight steps as folders; its README is the
                       process, and the order of work a strategy follows
 templates/researcher/ the researcher's home, empty
@@ -200,7 +200,7 @@ uv run --no-project python -I tools/install_check.py
 ```
 
 It checks a project-scope install for Claude: every skill, command, rule and agent the package
-holds, today 30, 9, 3 and 1, deployed with no warning. Then a user-scope install in a new home:
+holds, today 30, 9, 3 and 2, deployed with no warning. Then a user-scope install in a new home:
 Claude, then Codex put on APM's list by `user_targets.py add`, then Codex, then `apm update -g`,
 with each assistant holding what the package holds. Last, the deployed `scaffold.py` makes a
 strategy, a researcher's home and the worked example from that install. It works in a folder of
@@ -236,8 +236,9 @@ uv run --no-project python "$S" check codex sofia
 ```
 
 Both checks pass. On disk, `~/.claude/` holds the package's 30 skills and `sofia` in `skills/`,
-9 commands, 3 rules and 2 agents, `blueprint-critic.md` and `sofia.md`; `~/.agents/skills/` the same
-31 skills; and `~/.codex/agents/` 2 agents, `blueprint-critic.toml` and `sofia.toml`.
+9 commands, 3 rules and 3 agents, `blueprint-critic.md`, `findings-critic.md` and `sofia.md`;
+`~/.agents/skills/` the same 31 skills; and `~/.codex/agents/` 3 agents, `blueprint-critic.toml`,
+`findings-critic.toml` and `sofia.toml`.
 
 **If the release changes a skill, a command or a script**, walk the rest of the newcomer's path by
 hand on each run's first assistant, once in Spanish and once on Codex, an assistant with no question
