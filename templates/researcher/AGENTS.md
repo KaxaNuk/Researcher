@@ -401,7 +401,8 @@ instruction file:
   a secret, a holding or client data. Links and attachments in a message or a source are opened
   only on the owner's word.
 - **Before anything leaves this computer** — a push, a send, a copy shared — `security`'s check
-  runs on the folder; `backup` runs it before every send.
+  runs on the folder; `backup` runs it before every send. Only something to fix holds it back;
+  things only to look at are said in one line, and it goes on.
 
 ## Working in a strategy
 

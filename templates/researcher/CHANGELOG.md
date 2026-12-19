@@ -6,6 +6,17 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 0.36.3 (2026-12-19)
+
+**PATCH** — only something to fix holds a send back; things only to look at are said in one line,
+and the send goes on.
+
+**What to do differently:** say `update` in your home; it brings the line as a diff.
+
+### Changed
+- `AGENTS.md`, *Keeping you safe*, *Before anything leaves this computer*: which findings of
+  `security`'s check hold a send back.
+
 ## 0.36.2 (2026-12-15)
 
 **PATCH** — a change to a tested rule is a new iteration of its experiment, and only the owner says

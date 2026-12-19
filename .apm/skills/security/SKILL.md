@@ -10,7 +10,7 @@ description: >
   does NOT read a secret's value, rotate a key, change an account's or the computer's settings,
   or rewrite saved versions for the owner.
 metadata:
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # Security — keep what is yours from going where it should not
@@ -33,8 +33,12 @@ uv run --no-project python -I "<this skill's folder>/scripts/security_check.py" 
 
 It prints what to **fix before you share** and what to **look at**, each with its file and line,
 and never a value: a secret shows its first four characters and its length. Exit 0 is nothing
-found, 2 is something to fix, 3 is only something to look at, 1 is not a folder. Say what it found in plain words, one line each, and
-what each finding means for the owner:
+found, 2 is something to fix, 3 is only something to look at, 1 is not a folder.
+
+**Only something to fix holds a push or a send back.** Exit 2 and nothing leaves until it is fixed
+and saved. Exit 3 is said in one line — how many things to look at, and that *security* shows them
+— and the push or the send goes on. When the owner asked for the check, say what it found in plain
+words, one line each, and what each finding means for them:
 
 - **A secret in a file** — a key, a token, a password, a licence: take it out of the file and keep
   it where the template says, `Config/.env` in a strategy, never in git. If the file was ever saved

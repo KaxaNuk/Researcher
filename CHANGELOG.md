@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.50.1] - 2026-12-19
+A security check finding only something to look at no longer holds a send back: it is said in one
+line, and the send goes on; only something to fix stops it.
+
+**What to do differently:** say `update` in your home; it brings the home template 0.36.3's line as
+a diff.
+### Changed
+- `security` 0.1.1 says, under *Check a folder*, that only something to fix (exit 2) holds a push
+  or a send back, and that things to look at (exit 3) are said in one line while it goes on.
+- `backup` 0.3.1 says that line before each send, *Sent; <n> thing(s) to look at*, and before the
+  first copy, where the findings to look at were shown in full.
+- The home template 0.36.3 says the same under *Before anything leaves this computer*, so an
+  assistant reading only the home's rules does not treat every finding as a stop (#43).
+
 ## [1.50.0] - 2026-12-19
 Each strategy now has a folder for what it writes for readers, `Research_Insights/`, where its
 pitch deck is built and kept with its history.
