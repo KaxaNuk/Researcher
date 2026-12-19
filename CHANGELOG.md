@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.50.6] - 2026-12-19
+A concept page's Open list can now lose a gap a read has answered, without editing the page by hand.
+
+**What to do differently:** say `update` in your home. When a read fills a gap under *Open*, its
+plan closes that item as the answer goes under *What the sources say*.
+### Added
+- `read`'s `update_concept_pages.py` takes a `@@CLOSE` part: each line names an item under *Open*
+  word for word, and the item is taken out; one that names no item stops the run with nothing
+  written. `--help` gives it (#48).
+### Fixed
+- The same script reads a spec on standard input as UTF-8, so a page whose name holds an accent is
+  found under `python -I` on Windows, where it was reported as not there.
+- A line added under an *Open* left empty now follows a blank line after the heading.
+
 ## [1.50.5] - 2026-12-19
 `audit` no longer reports a study as having no state when its italic first line is wrapped over two
 lines.

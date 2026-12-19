@@ -1,7 +1,7 @@
 """
 Concept pages brought up to date in one pass, from a spec of what each page gains: the notes in its
 `sources`, the claims under What the sources say, a blockquote for the owner's questions, and lines
-under Open. `updated` takes the date; nothing else on the page changes.
+under Open, or the Open items a read has answered taken out. `updated` takes the date; nothing else on the page changes.
 
     uv run --no-project python update_concept_pages.py SPEC                 the diff, nothing written
     uv run --no-project python update_concept_pages.py SPEC --write         the pages written
@@ -19,6 +19,8 @@ The spec, one block per page, its markers alone at the start of their lines:
     > **Question 1:** what the idea now says to the question.
     @@OPEN
     - What the library does not yet hold on this idea.
+    @@CLOSE
+    - A gap under Open this read has filled, word for word as the page has it.
     @@END
 
 @@FILE names a page by its path under Knowledge/. Each part is optional, and each adds:
@@ -30,6 +32,9 @@ The spec, one block per page, its markers alone at the start of their lines:
     @@QUOTE     a blockquote, appended to the section for the owner's questions — the heading that
                 opens `## For` and names questions — after a blank line; skipped when already there
     @@OPEN      lines appended under Open; a line already there is skipped
+    @@CLOSE     items taken out of Open, each named by its first line word for word: a gap a read
+                has filled, its answer added under @@BULLETS; a line that names no item under Open
+                stops the run. Saved versions keep what was there
 A block ends at @@END, at the next @@FILE, or at the end of the spec.
 
 Every page is checked before any is written: a page that is not there, is not a concept page — its
@@ -64,6 +69,7 @@ import library  # noqa: E402 - found beside this file once its folder is on the 
 
 PART_MARKERS = frozenset({
     'BULLETS',
+    'CLOSE',
     'OPEN',
     'QUOTE',
     'SOURCES',
@@ -94,6 +100,7 @@ class PageEdit:
     part's lines.
     """
     bullets: list[str]
+    close_lines: list[str]
     file: str
     line: int
     open_lines: list[str]
@@ -145,11 +152,16 @@ def apply_edit(
         edit.quote,
         edit.file,
     ) if edit.quote else with_bullets
-    with_open = _with_open_lines(
+    with_closed = _without_open_items(
         with_quote,
+        edit.close_lines,
+        edit.file,
+    ) if edit.close_lines else with_quote
+    with_open = _with_open_lines(
+        with_closed,
         edit.open_lines,
         edit.file,
-    ) if edit.open_lines else with_quote
+    ) if edit.open_lines else with_closed
     updated = '\n'.join(with_open) + '\n'
 
     return updated
@@ -579,12 +591,18 @@ def _parse_block(
     ]
 
     if loose:
-        loose_text = f'spec line {loose[0] + 1}: text before any @@SOURCES, @@BULLETS, @@QUOTE or @@OPEN'
+        loose_text = f'spec line {loose[0] + 1}: text before any @@SOURCES, @@BULLETS, @@QUOTE, @@OPEN or @@CLOSE'
 
         raise EditProblem(loose_text)
 
     edit = PageEdit(
         bullets=parts.get('BULLETS', []),
+        close_lines=[
+            line.strip()
+            for line
+            in parts.get('CLOSE', [])
+            if line.strip()
+        ],
         file=file,
         line=start + 1,
         open_lines=parts.get('OPEN', []),
@@ -626,10 +644,12 @@ def _read_spec(
     spec: str,
 ) -> str:
     """
-    The spec's text, from its file or from standard input.
+    The spec's text, from its file or from standard input, read as UTF-8 whatever the console's
+    code page, so a page named with an accent is found under `python -I` on Windows.
     """
     if spec == '-':
-        text = sys.stdin.read()
+        spec_bytes = sys.stdin.buffer.read()
+        text = spec_bytes.decode('utf-8-sig')
     else:
         text = pathlib.Path(spec).read_text(encoding='utf-8-sig')
 
@@ -789,7 +809,8 @@ def _with_open_lines(
     file: str,
 ) -> list[str]:
     """
-    New lines at the end of Open; a line already there is skipped.
+    New lines at the end of Open, after a blank line when Open holds none; a line already there is
+    skipped.
     """
     start = _section_start(
         lines,
@@ -811,12 +832,15 @@ def _with_open_lines(
         in open_lines
         if line.strip() and line.strip() not in present
     ]
+    holds_none = not present - {''}
+    blank_before_next = [''] if end < len(lines) else []
+    emptied = lines[:start + 1] + blank_before_next + lines[end:] if holds_none else lines
     appended = _append_to_section(
-        lines,
+        emptied,
         OPEN_HEADING,
         new_lines,
         file,
-        False,
+        holds_none,
     ) if new_lines else lines
 
     return appended
@@ -975,6 +999,72 @@ def _with_updated(
     inserted = lines[:type_index + 1] + [dated_line] + lines[type_index + 1:]
 
     return inserted
+
+
+def _without_open_items(
+    lines: list[str],
+    close_lines: list[str],
+    file: str,
+) -> list[str]:
+    """
+    The page without the Open items the spec closes, each named by its first line, word for word;
+    a line that names no item under Open refuses the edit.
+    """
+    start = _section_start(
+        lines,
+        OPEN_HEADING,
+        file,
+    )
+    end = _section_end(
+        lines,
+        start,
+    )
+    starts = [
+        index
+        for index
+        in range(start + 1, end)
+        if LIST_ITEM.match(lines[index])
+    ]
+    item_starts = {
+        lines[index].strip(): index
+        for index
+        in starts
+    }
+    next_starts = dict(zip(starts, starts[1:] + [end]))
+    unknown = [
+        line
+        for line
+        in close_lines
+        if line not in item_starts
+    ]
+
+    if unknown:
+        message = f'{file}: no item under Open reads {unknown[0]!r}'
+
+        raise EditProblem(message)
+
+    closed = {
+        index
+        for line
+        in close_lines
+        for index
+        in range(
+            item_starts[line],
+            _item_end(
+                lines,
+                item_starts[line],
+                next_starts[item_starts[line]],
+            ) + 1,
+        )
+    }
+    remaining = [
+        line
+        for index, line
+        in enumerate(lines)
+        if index not in closed
+    ]
+
+    return remaining
 
 
 if __name__ == '__main__':

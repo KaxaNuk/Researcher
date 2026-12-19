@@ -149,6 +149,37 @@ def test_apply_edit_adds_updated_after_type_when_the_page_has_none() -> None:
     )
 
 
+def test_apply_edit_closes_an_open_item_a_read_has_answered() -> None:
+    """
+    An item under Open named word for word under @@CLOSE is taken out, its whole item, while the
+    answer joins What the sources say, the item after it stays, and a new gap ends Open.
+    """
+    spec = '\n'.join([
+        f'@@FILE {PAGE_PATH}',
+        '@@BULLETS',
+        '- Momentum costs a third of its return to trade',
+        '  ([García 2019, ch. 3, p. 60](García_2019_Riesgo_(2a_ed.)/03_Volatilidad.md)).',
+        '@@CLOSE',
+        '  - What momentum costs to trade.',
+        '@@OPEN',
+        '- Whether the cost falls with size.',
+    ])
+    two_line_item = PAGE.replace(
+        '- What momentum costs to trade.\n',
+        '- What momentum costs to trade.\n  A lead: García (2019), chapter 4.\n- Whether it holds in small caps.\n',
+    )
+    closed = update_concept_pages.apply_edit(
+        two_line_item,
+        update_concept_pages.parse_spec(spec)[0],
+        DATE,
+    )
+
+    assert closed.endswith('## Open\n\n- Whether it holds in small caps.\n- Whether the cost falls with size.\n')
+    assert 'What momentum costs to trade' not in closed
+    assert 'chapter 4' not in closed
+    assert '- Momentum costs a third of its return to trade\n' in closed
+
+
 def test_apply_edit_refuses_a_page_without_the_frontmatter_or_the_section_a_part_needs() -> None:
     """
     A page with no frontmatter, no sources field or no Open section cannot take a block that adds to
@@ -172,6 +203,21 @@ def test_apply_edit_refuses_a_page_without_the_frontmatter_or_the_section_a_part
     assert _edit_problem(no_frontmatter, edit) == 'Finance/Señales_de_momentum.md has no frontmatter'
     assert _edit_problem(no_sources, edit) == 'Finance/Señales_de_momentum.md has no sources field in its frontmatter'
     assert _edit_problem(no_open, edit).startswith('Finance/Señales_de_momentum.md has no section headed as')
+
+
+def test_apply_edit_refuses_to_close_an_item_open_does_not_hold() -> None:
+    """
+    A @@CLOSE line that names no item under Open, word for word, refuses the whole edit.
+    """
+    edit = update_concept_pages.parse_spec('\n'.join([
+        f'@@FILE {PAGE_PATH}',
+        '@@CLOSE',
+        '- What momentum costs.',
+    ]))[0]
+
+    assert _edit_problem(PAGE, edit) == (
+        "Finance/Señales_de_momentum.md: no item under Open reads '- What momentum costs.'"
+    )
 
 
 def test_apply_edit_rewrites_an_inline_sources_list_as_a_block_list() -> None:
@@ -267,7 +313,8 @@ def test_main_reads_the_spec_from_standard_input(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """
-    `-` reads the spec from standard input, as the read skill pipes it, never a file in the library.
+    `-` reads the spec from standard input, as the read skill pipes it, never a file in the library:
+    as UTF-8, even where the console's code page is another, as Windows' is under `python -I`.
     """
     knowledge = _knowledge(
         tmp_path,
@@ -278,7 +325,10 @@ def test_main_reads_the_spec_from_standard_input(
     monkeypatch.setattr(
         sys,
         'stdin',
-        io.StringIO(SPEC),
+        io.TextIOWrapper(
+            io.BytesIO(SPEC.encode('utf-8')),
+            encoding='cp1252',
+        ),
     )
     exit_code = update_concept_pages.main([
         '-',
@@ -424,6 +474,7 @@ def test_parse_spec_reads_each_block_and_its_parts() -> None:
                 '- Calm follows calm, so size by volatility',
                 '  ([García 2019, ch. 3, p. 52](García_2019_Riesgo_(2a_ed.)/03_Volatilidad.md)).',
             ],
+            close_lines=[],
             file=PAGE_PATH,
             line=1,
             open_lines=['- Whether volatility sizing survives costs.'],
@@ -432,6 +483,7 @@ def test_parse_spec_reads_each_block_and_its_parts() -> None:
         ),
         update_concept_pages.PageEdit(
             bullets=[],
+            close_lines=[],
             file='Finance/Otra página, (2).md',
             line=13,
             open_lines=['- A gap.'],
@@ -461,7 +513,7 @@ def test_parse_spec_refuses_a_spec_it_cannot_read() -> None:
     assert problems == [
         'line 2: @@NOTE is not a marker',
         'line 1: the spec opens with no @@FILE',
-        'spec line 2: text before any @@SOURCES, @@BULLETS, @@QUOTE or @@OPEN',
+        'spec line 2: text before any @@SOURCES, @@BULLETS, @@QUOTE, @@OPEN or @@CLOSE',
         'spec line 1: @@FILE names no page',
         'the spec names no page: it needs @@FILE <path under Knowledge/>',
     ]
