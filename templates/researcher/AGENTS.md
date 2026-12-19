@@ -118,12 +118,12 @@ template's — is never the owner's view: a heading holding nothing but its prom
 
 `settings.yml` is the owner's as well: the choices a computer or an account would otherwise keep,
 kept here so they travel — the assistants they use, how versions are signed and sent, the daily
-brief and the connectors it reads. Three skills write it, each its own part and nothing else, on
-its own go, shown as a diff: `backup` the `versions:` and the `assistants:`, `brief setup` the
-`brief:`, and `update` the `assistants:`. Any of the three brings the whole file from the template
-first, by `scaffold.py`, when an older home lacks it. The owner
-edits it by hand whenever they like. It never holds a key, a token, a password or a holding, and
-anything it does not say is asked, never guessed.
+brief and the connectors it reads, and where the gold set is kept. Three skills write it, each its
+own part and nothing else, on its own go, shown as a diff: `backup` the `versions:` and the
+`assistants:`, `brief setup` the `brief:`, and `update` the `assistants:`. Any of the three brings
+the whole file from the template first, by `scaffold.py`, when an older home lacks it. The owner
+edits it by hand whenever they like, and fills `gold_set` there. It never holds a key, a token, a
+password or a holding, and anything it does not say is asked, never guessed.
 
 **Anything else the owner asks for at home is answered in chat**, or as a page they can share where
 the assistant offers one. It is never written as a file unless they keep it as a study. Strategy
@@ -243,7 +243,8 @@ row says.
 - **Nothing sealed here.** Test or evaluation material — an exam, its answer key, the scores of a
   blind comparison — and anything sealed, a period or a record meant to stay unseen, lives outside
   the home, in a folder no search of the library walks. A study about a test names that folder;
-  it never copies it in.
+  it never copies it in. The gold set, the questions `update` says are due after a new version,
+  is such a folder, named by `gold_set` in `settings.yml`.
 
 ## Plan first, then write
 

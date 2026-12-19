@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.52.0] - 2026-12-19
+After each new version, the researcher now reminds you to run your gold set: a few questions kept
+outside the home and scored blind against an assistant with no home, so you know whether the update
+made its answers better or worse.
+
+**What to do differently:** say `update` in your home; it brings the home template 0.38.0's lines as
+a diff. To keep a gold set, make its folder outside the home — a `README.md` with your protocol,
+the questions with what a good answer holds, and a `scores.csv` — and add
+`gold_set: <its absolute path>` to `settings.yml`.
+### Added
+- `update`'s report says the gold set is due when the package's version moved and `settings.yml`'s
+  `gold_set` names a folder outside the home, and says what the gold set is: the owner's blind
+  protocol in its `README.md`, one line per run in its `scores.csv`, run as a session of its own,
+  never by a session holding the library (#51). `known-answer` stays what it is: a method checked
+  on simulated data.
+- The home template 0.38.0's `settings.yml` carries `gold_set`, and its *Nothing sealed here* names
+  the gold set as such a folder.
+
 ## [1.51.0] - 2026-12-19
 A note on confidential material now says how sensitive it is, and `audit` finds a contradiction
 recorded without the source on its other side.

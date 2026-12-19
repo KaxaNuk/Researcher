@@ -37,3 +37,9 @@ brief:
   week_day:
   week_folders: []
   connectors: []
+
+# Your gold set, if you keep one: a few questions with what a good answer must hold, scored blind
+# after each new version, against an assistant with no home. The absolute path of its folder,
+# outside this home, its README.md the protocol and scores.csv the record; empty means none. You
+# fill it in; `update` only says when it is due.
+gold_set:

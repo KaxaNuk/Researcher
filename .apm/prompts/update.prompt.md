@@ -443,7 +443,19 @@ In chat and nowhere else:
   out, and whether it was renamed to `<name>-mine` or kept, leaving that part of the package out;
 - what was set up from `settings.yml` — each assistant installed for and its `check`, the git
   settings set — and what was not: each connector to connect again, by name, with its fix;
-- that the new skills and commands appear in a **new** session, not this one.
+- that the new skills and commands appear in a **new** session, not this one;
+- when the package's version moved and `settings.yml`'s `gold_set` names a folder outside this home,
+  that the gold set is due, in one line: *A new version: your gold set is due — <the folder>; its*
+  `README.md` *says how.* Never offered when nothing moved, never run unasked.
+
+**The gold set** is the owner's check that a new version keeps the researcher's answers good: a
+few questions, each with what a good answer must hold, kept outside the home, as its *Studies* says
+of test material, and named by `gold_set` in `settings.yml`, which the owner fills by hand. Its
+`README.md` is the owner's protocol: each question answered by the researcher and by an assistant
+with no home, neither seeing the key, the answers shuffled and scored blind against it. Each run
+adds one line to its `scores.csv`: the date, the package's version, the home template's, and each
+side's score. `update` only says it is due: no session that holds this home's library opens the
+folder's questions or key, and the run is a session of its own, started in that folder.
 
 When the plan said the brief is to be scheduled here, follow the `brief` skill's *brief setup* in
 this session, after the report: its saved choices skip its questions, and its go is the owner's.

@@ -6,6 +6,21 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 0.38.0 (2026-12-19)
+
+**MINOR** — a gold set: a few questions you keep outside your home, scored blind after each new
+version, so you know whether it answers better or worse.
+
+**What to do differently:** say `update` in your home; it brings the lines as a diff. To keep a gold
+set, make its folder outside the home, write its `README.md` and questions, and add
+`gold_set: <its absolute path>` to `settings.yml` by hand.
+
+### Added
+- `settings.yml`: `gold_set`, the folder of the gold set, empty for none.
+### Changed
+- `AGENTS.md`, *Studies*, *Nothing sealed here*, and the paragraph on `settings.yml`: the gold set
+  is such a folder, and the owner fills its path.
+
 ## 0.37.0 (2026-12-19)
 
 **MINOR** — a note on confidential material says how sensitive it is, and `audit` finds a
