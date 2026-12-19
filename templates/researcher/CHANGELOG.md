@@ -6,6 +6,17 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 0.36.6 (2026-12-19)
+
+**PATCH** — test or evaluation material, and anything sealed, is kept outside your home, where no
+search of the library reaches it.
+
+**What to do differently:** say `update` in your home; it brings the line as a diff. Move any
+answer key or sealed record out of the home.
+
+### Changed
+- `AGENTS.md`, *Studies*: *Nothing sealed here*.
+
 ## 0.36.5 (2026-12-19)
 
 **PATCH** — one session writes in your home at a time, and a send lists the versions it carries.

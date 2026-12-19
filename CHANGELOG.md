@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.50.4] - 2026-12-19
+Test or evaluation material, and anything sealed, now lives outside the home, so a search of the
+library can never read an answer key.
+
+**What to do differently:** say `update` in your home; it brings the home template 0.36.6's line as
+a diff. Move any answer key or sealed record out of the home.
+### Changed
+- The home template 0.36.6's *Studies* adds *Nothing sealed here*: an exam, its answer key, a blind
+  comparison's scores and anything sealed live in a folder outside the home (#46).
+- `query` 0.10.2 never opens such material; found inside the home, it is named in one line and left
+  unread.
+
 ## [1.50.3] - 2026-12-19
 Sessions now write in your home one at a time, and a send lists the versions it carries, so one
 session can no longer send another's work by surprise.

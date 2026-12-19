@@ -239,6 +239,10 @@ row says.
   invites the researcher into. It stays behind as the record, its state *moved to `<path>`*.
 - **Saved with the home**, like every file here: a study holding a private project's material
   keeps any copy private, as a clipping does.
+- **Nothing sealed here.** Test or evaluation material — an exam, its answer key, the scores of a
+  blind comparison — and anything sealed, a period or a record meant to stay unseen, lives outside
+  the home, in a folder no search of the library walks. A study about a test names that folder;
+  it never copies it in.
 
 ## Plan first, then write
 

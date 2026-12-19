@@ -10,7 +10,7 @@ description: >
   before reading, and cites every claim. It does NOT write code or answer questions about files
   outside the library from anything but the library.
 metadata:
-  version: 0.10.1
+  version: 0.10.2
 ---
 
 # Query — answer from what was read, and say where it came from
@@ -38,7 +38,9 @@ note in isolation misses the connections that are the library's value.
    from the sources' — in a strategy, by name in prose, never by link. Never a round file in
    `Philosophy/Evolution/`, a record, as the home's `AGENTS.md` says. A study in `Studies/` that
    bears on the question is the owner's work in the same way: name it as theirs, never as evidence
-   — its claims rest on the notes it links, and those are what the answer cites.
+   — its claims rest on the notes it links, and those are what the answer cites. Test or
+   evaluation material and anything sealed are never opened: found inside the home, they are left
+   unread, named in one line, and said to belong outside it, as the home's *Studies* says.
 4. **In a strategy, then the home library.** Walk `Knowledge/INDEX.md` at home for what the
    researcher has read that the strategy has not. Report it as the researcher's library, not the
    strategy's, and say that the strategy cannot cite it until the source has a note in its
@@ -157,6 +159,8 @@ strategy's.
   the honest answer is that the library does not know, and what to read to find out.
 - Modify the library, `Philosophy/`, `Studies/` or the sources while answering, beyond the three
   files step 7 writes on the owner's go, never a note — and in a strategy, write anything at home.
+- Read or cite test or evaluation material — an exam, an answer key, a blind comparison's scores —
+  or anything sealed, wherever it is kept.
 - Say buy, sell, trim, add or hold, or recommend a product: an answer lays out what the library
   says, for and against, and the decision is the owner's.
 - Quote a performance number that did not come from the engines the project names, or from
