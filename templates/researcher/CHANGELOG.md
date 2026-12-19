@@ -6,6 +6,21 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 0.37.0 (2026-12-19)
+
+**MINOR** — a note on confidential material says how sensitive it is, and `audit` finds a
+contradiction recorded without the source that disagrees.
+
+**What to do differently:** say `update` in your home; it brings the lines as a diff. Nothing to do
+to your notes: one without `sensitivity` is open.
+
+### Changed
+- `AGENTS.md`, *Knowledge conventions*: an optional sixth field, `sensitivity` — `internal`,
+  `confidential` or `restricted` — and a `> [!WARNING]` callout names the newer note by link.
+- `AGENTS.md`, *Keeping you safe*, *Confidential material*: its note carries the `sensitivity` the
+  owner gives, and a deck or a shared page names the claims it takes from a `confidential` or
+  `restricted` note and waits for the owner's go.
+
 ## 0.36.6 (2026-12-19)
 
 **PATCH** — test or evaluation material, and anything sealed, is kept outside your home, where no

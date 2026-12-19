@@ -172,13 +172,14 @@ in `Philosophy/`, and never a note, which is what the researcher writes from it.
   `--extracts`, and its claims read against the extract wherever the extract is thin or garbled, as
   a scan's text layer can be. A draft that fails is read again from the extract; only checked
   drafts are written, on the plan's go.
-- **Frontmatter, five fields:** `source` (a DOI, a URL, a publisher; never invented), `citation`
-  (with the date the link was last checked), `local_copy` (the file read, by path in this
-  repository, or `none`), `read` (the date, and what was read) and `tags` (from the owner's tag
-  policy; optional in a strategy). Nothing else. A note is named `Author_Year_Title.md`, a book
-  folder `Author_Year_Title/`, a chapter file `NN_Chapter_Title.md`. A concept or synthesis page
-  carries `type`, `updated`, `sources` and `tags` instead, and is named by its idea,
-  `Position_Sizing_Rules.md`.
+- **Frontmatter, five fields, and a sixth when it is not open:** `source` (a DOI, a URL, a
+  publisher; never invented), `citation` (with the date the link was last checked), `local_copy`
+  (the file read, by path in this repository, or `none`), `read` (the date, and what was read) and
+  `tags` (from the owner's tag policy; optional in a strategy), and `sensitivity` (`internal`,
+  `confidential` or `restricted`, only on a note on confidential material; without it a note is
+  `open`). Nothing else. A note is named `Author_Year_Title.md`, a book folder `Author_Year_Title/`,
+  a chapter file `NN_Chapter_Title.md`. A concept or synthesis page carries `type`, `updated`,
+  `sources` and `tags` instead, and is named by its idea, `Position_Sizing_Rules.md`.
 - **Links are standard markdown links** between notes —
   `[Ilmanen (2011), chapter 3](Ilmanen_2011_Expected_Returns/03_The_Equity_Premium.md)` —
   so GitHub renders them. Never wikilinks.
@@ -190,8 +191,8 @@ in `Philosophy/`, and never a note, which is what the researcher writes from it.
   `## What it changes` — three to seven bullets measured against that question, and one line on
   what it does not settle.
 - **Contradictions are recorded, never smoothed.** When a new source conflicts with or supersedes a
-  note's claim, keep that claim and put a `> [!WARNING]` callout above it naming the newer note.
-  Time-bound claims carry their date inline.
+  note's claim, keep that claim and put a `> [!WARNING]` callout above it naming the newer note by
+  link; `audit` reports a callout that links no note. Time-bound claims carry their date inline.
 - **Written in the owner's language, named in English.** Notes, pages and studies are in the
   language *How it speaks* names, a source's terms and quotes as written; folder and file names,
   frontmatter fields and the headings the skills read stay in English.
@@ -409,7 +410,9 @@ instruction file:
 - **Confidential material** from the owner's employer or clients — a contract, client data, an
   internal report — goes into `Sources/`, a note, a study or a strategy only on the owner's go,
   after saying it would be saved as a version and, with `backup`, copied to GitHub. Many employers
-  forbid it; the owner checks theirs.
+  forbid it; the owner checks theirs. Its note carries the `sensitivity` the owner gives, and what
+  is made to leave the computer — a deck, a shared page — names the claims it takes from a
+  `confidential` or `restricted` note and waits for the owner's go.
 - **Personal data**, the owner's and anyone's — an address, a phone, an account or ID number, a
   holding, health — stays out of what is saved or sent beyond what the task needs.
 - **Outside services** — web search, connectors, other tools — get only what the task needs, never

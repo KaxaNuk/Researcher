@@ -55,7 +55,7 @@ in a strategy — is a paper for these purposes; in a strategy its note goes in 
 strategy the PDF sits beside its note, kept on this computer only; at home it stays in `Sources/`.
 A clipping in markdown or plain text is saved with its note, and `read` says so in its plan.
 
-## Frontmatter — the template's four fields, and `tags`
+## Frontmatter — the template's four fields, `tags`, and `sensitivity` when it is not open
 
 ```yaml
 ---
@@ -75,6 +75,10 @@ tags: [expected-returns, risk-premia]
   the copy, `<its name> (OCR).pdf`.
 - `read` — the date, and what was read: the whole paper, the abstract, the chapters.
 - `tags` — by the owner's tag policy in `RESEARCHER.md`. Optional in a strategy.
+- `sensitivity` — only for a note on confidential material, which enters only on the owner's go:
+  `internal`, `confidential` or `restricted`, as the owner says. A note without it is `open`.
+  What is made to leave the computer — a deck, a shared page — names the claims it takes from a
+  `confidential` or `restricted` note, and waits for the owner's go.
 
 A chapter note carries the book's `source`, `citation` and `local_copy`; its `read` names the
 chapter. Nothing else goes in the frontmatter: `audit` checks these fields.
@@ -127,7 +131,8 @@ Four rules, the template's:
    where it can change when a result moves; a heading carrying a verdict rots silently.
 3. **Contradictions stay visible.** When this chapter says the opposite of what an existing note
    claims, the older claim stays and gets a `> [!WARNING]` callout above it naming this note by
-   link; when it says the opposite of what the owner believes, the blockquote says so.
+   link — `audit` reports a callout that links no note; when it says the opposite of what the owner
+   believes, the blockquote says so.
 4. **Never invent a URL or a page number.** A page is the extract's marker, a PDF page; where the
    book's printed numbers differ, its `INDEX.md` says by how much, once, checked against a printed
    page. A reference the chapter gives without a page is quoted without one.

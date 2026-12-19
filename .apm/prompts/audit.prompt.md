@@ -40,9 +40,10 @@ by kind: links that do not resolve or that leave the repository; a note, page or
 an extract, and a page or study that cites a PDF; notes and pages nothing links to; the index
 against the notes, `INDEX.md` at home and the rows of `BIBLIOGRAPHY.md` in a strategy, where a book
 has one row and a row marked *No note yet* is a lead; each book's `INDEX.md` against the chapter
-files beside it; the frontmatter's fields, and a `read` that gives only a date; two notes on one
-file; at home, a chapter note no concept page names, a page's claim that links no note, and a study
-whose first line gives no state; every source no note's `local_copy` names, whatever its name or
+files beside it; the frontmatter's fields, a `sensitivity` outside the four, and a `read` that
+gives only a date; a `> [!WARNING]` callout that links no note; two notes on one file; at home, a
+chapter note no concept page names, a page's claim that links no note, and a study whose first line
+gives no state; every source no note's `local_copy` names, whatever its name or
 its date; and the notes whose `local_copy` is not on this computer, as one line with their count,
 since PDFs are ignored by git and a fresh clone or a copy `init-example` made holds none —
 `--verbose` lists them. Deeper than a book's folder a file is judged by its frontmatter, and a

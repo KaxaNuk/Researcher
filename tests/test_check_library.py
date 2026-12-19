@@ -676,6 +676,45 @@ def test_a_study_whose_first_paragraph_is_not_in_italics_is_found(
     ]
 
 
+def test_a_warning_callout_that_links_no_note_is_found(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A WARNING callout records a contradiction with the source on its other side: one that links a
+    note, on any of its quoted lines, passes; one that links none is found at its first line. A note
+    marked confidential carries a field the convention allows.
+    """
+    found = _clean_home(tmp_path)
+    _replace(
+        found.root / PAPER,
+        'tags: [momentum]\n',
+        'tags: [momentum]\nsensitivity: confidential\n',
+    )
+    _replace(
+        found.root / CONCEPT,
+        '- Calm follows calm',
+        '\n'.join([
+            '> [!WARNING]',
+            '> Calm may not follow calm:',
+            '> [García 2019, ch. 3, p. 60](García_2019_Riesgo_(2a_ed.)/03_Volatilidad.md).',
+            '',
+            '> [!warning]',
+            '> Two sources disagree here.',
+            '',
+            '- Calm follows calm',
+        ]),
+    )
+
+    assert _findings(found) == [
+        check_library.Finding(
+            kind=check_library.CONTRADICTION,
+            line=22,
+            message='a WARNING callout that links no note: it names the source that disagrees',
+            path=CONCEPT,
+        ),
+    ]
+
+
 def test_an_orphan_is_found(
     tmp_path: pathlib.Path,
 ) -> None:
@@ -731,8 +770,9 @@ def test_bad_frontmatter_is_found(
     tmp_path: pathlib.Path,
 ) -> None:
     """
-    A note lacking a field, carrying one beyond the convention's or with a read that is only a date,
-    and a page lacking updated or naming a source that is not there, are each found.
+    A note lacking a field, carrying one beyond the convention's, a sensitivity outside the four or
+    a read that is only a date, and a page lacking updated or naming a source that is not there,
+    are each found.
     """
     found = _clean_home(tmp_path)
     _replace(
@@ -745,6 +785,7 @@ def test_bad_frontmatter_is_found(
         '\n'.join([
             'local_copy: "Sources/Papers/Pérez, Ana (2021) Señales.pdf"',
             'read: 2026-10-27',
+            'sensitivity: secreto',
             'status: leído',
         ]),
     )
@@ -764,7 +805,13 @@ def test_bad_frontmatter_is_found(
         check_library.Finding(
             kind=check_library.FRONTMATTER,
             line=None,
-            message='carries status, beyond source, citation, local_copy, read and tags',
+            message='carries status, beyond source, citation, local_copy, read, tags and sensitivity',
+            path=PAPER,
+        ),
+        check_library.Finding(
+            kind=check_library.FRONTMATTER,
+            line=None,
+            message="sensitivity is 'secreto': open, internal, confidential or restricted",
             path=PAPER,
         ),
         check_library.Finding(

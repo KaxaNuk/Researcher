@@ -1,6 +1,7 @@
 """
 The checks `audit` makes on every run, made the same way every time: links, frontmatter, the index,
-local copies on disk, each book's INDEX.md against its chapter files, concept pages, studies,
+local copies on disk, each book's INDEX.md against its chapter files, concept pages, contradiction
+callouts, studies,
 unread sources, and clippings older than their project's CHANGELOG.
 
     uv run --no-project python check_library.py                  the library in this folder
@@ -22,11 +23,14 @@ What it checks — each a kind of finding, printed under its name
                       row marked read with no note, or a note with another status; a status outside
                       read, skimmed, skipped and to come; two chapter files of one number
     frontmatter       a note or a book's INDEX.md without source, citation, local_copy or read, or
-                      with a field beyond those and tags; a read field that is only a date; a page
+                      with a field beyond those, tags and sensitivity; a sensitivity other than
+                      open, internal, confidential or restricted; a read field that is only a date; a page
                       without type, updated or sources, or whose sources name a note not there
     duplicate         two notes, not chapters of one book, whose local_copy is the same file
     concept page      at home, a chapter note that no concept page names, in its sources or by a
                       link; a claim under a page's What the sources say that links no note
+    contradiction     a `> [!WARNING]` callout in a note or a page that links no note: a
+                      contradiction recorded without the source on its other side
     study             at home, a study whose first line is not its state, in italics
     stray file        a markdown file where no note belongs: beside the index at the top of
                       Knowledge/, or deeper than a book's folder with neither a local_copy, which
@@ -85,6 +89,7 @@ BOOK = 'book'
 BROKEN_LINK = 'broken link'
 CITES_EXTRACT = 'cites an extract'
 CONCEPT_PAGE = 'concept page'
+CONTRADICTION = 'contradiction'
 DUPLICATE = 'duplicate'
 FRONTMATTER = 'frontmatter'
 INDEX = 'index'
@@ -105,6 +110,7 @@ FINDING_KINDS = [
     FRONTMATTER,
     DUPLICATE,
     CONCEPT_PAGE,
+    CONTRADICTION,
     STUDY,
     STRAY_FILE,
     UNREAD_SOURCE,
@@ -119,7 +125,14 @@ NOTE_FIELDS = [
     'read',
 ]
 NOTE_OPTIONAL_FIELDS = frozenset({
+    'sensitivity',
     'tags',
+})
+SENSITIVITIES = frozenset({
+    'confidential',
+    'internal',
+    'open',
+    'restricted',
 })
 PAGE_FIELDS = [
     'type',
@@ -188,6 +201,10 @@ TABLE_ROW = re.compile(r'^\s*\|')
 TABLE_SEPARATOR = re.compile(r'^\s*\|?\s*:?-{3,}')
 # A version, never part of a longer dotted number; the full stop after it may end a sentence.
 VERSION = re.compile(r'(?<![\w.])(\d+)\.(\d+)\.(\d+)(?!\.?\d)')
+WARNING_CALLOUT = re.compile(
+    r'^\s*>\s*\[!WARNING\]',
+    re.IGNORECASE,
+)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -316,6 +333,10 @@ def check_library(
             found,
             files,
         ),
+        *contradiction_findings(
+            found,
+            files,
+        ),
         *study_findings(
             found,
             files,
@@ -427,6 +448,31 @@ def concept_page_findings(
         in _unsourced_claim_lines(page)
     ]
     findings = unnamed_chapters + unsourced_claims
+
+    return findings
+
+
+def contradiction_findings(
+    found: library.Library,
+    files: list[library.LibraryFile],
+) -> list[Finding]:
+    """
+    Each `> [!WARNING]` callout in a note or a page that links no note: a contradiction recorded
+    without the source on its other side.
+    """
+    findings = [
+        Finding(
+            kind=CONTRADICTION,
+            line=callout_line,
+            message='a WARNING callout that links no note: it names the source that disagrees',
+            path=library.relative_name(found, checked.path),
+        )
+        for checked
+        in files
+        if checked.kind in library.NOTE_KINDS | library.PAGE_KINDS
+        for callout_line
+        in _unlinked_warning_lines(checked.text)
+    ]
 
     return findings
 
@@ -1064,6 +1110,27 @@ def _build_parser() -> library.CommandLineParser:
     return parser
 
 
+def _callout_end(
+    lines: list[str],
+    start: int,
+) -> int:
+    """
+    The index just past a callout: its first line, and the quoted lines that follow it.
+    """
+    following = range(start + 1, len(lines))
+    end = next(
+        (
+            index
+            for index
+            in following
+            if not lines[index].lstrip().startswith('>')
+        ),
+        len(lines),
+    )
+
+    return end
+
+
 def _cell_name(
     cell: str,
 ) -> str:
@@ -1259,6 +1326,19 @@ def _is_inside(
         return False
 
     return True
+
+
+def _is_note_target(
+    target: str,
+) -> bool:
+    """
+    Whether a link's target is a note or a page: a local markdown file.
+    """
+    is_local = library.is_local_target(target)
+    path = library.clean_target(target)
+    is_note = is_local and path.lower().endswith('.md')
+
+    return is_note
 
 
 def _is_study_file(
@@ -1537,9 +1617,19 @@ def _note_field_problems(
         front,
         'read',
     )
+    sensitivity = library.field_value(
+        front,
+        'sensitivity',
+    )
+    unknown_sensitivity = 'sensitivity' in front.fields and sensitivity not in SENSITIVITIES
     candidates = [
         f'missing {", ".join(missing)}' if missing else None,
-        f'carries {", ".join(extra)}, beyond source, citation, local_copy, read and tags' if extra else None,
+        f'carries {", ".join(extra)}, beyond source, citation, local_copy, read, tags and sensitivity' if extra else None,
+        (
+            f'sensitivity is {sensitivity!r}: open, internal, confidential or restricted'
+            if unknown_sensitivity
+            else None
+        ),
         f'read is only a date, {read_value}: it says what was read' if DATE_ONLY.match(read_value) else None,
     ]
     problems = [
@@ -2144,6 +2234,37 @@ def _title(
     )
 
     return title
+
+
+def _unlinked_warning_lines(
+    text: str,
+) -> list[int]:
+    """
+    The line of each `> [!WARNING]` callout, outside fenced code, whose quoted lines link no note: a
+    local link to a markdown file.
+    """
+    lines = text.splitlines()
+    fenced = library.fenced_lines(lines)
+    note_link_lines = {
+        link.line
+        for link
+        in library.markdown_links(text)
+        if _is_note_target(link.target)
+    }
+    unlinked = [
+        start + 1
+        for start, line
+        in enumerate(lines)
+        if start not in fenced and WARNING_CALLOUT.match(line)
+        for end
+        in [_callout_end(
+            lines,
+            start,
+        )]
+        if note_link_lines.isdisjoint(range(start + 1, end + 1))
+    ]
+
+    return unlinked
 
 
 def _unread_message(

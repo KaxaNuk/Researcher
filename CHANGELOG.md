@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.51.0] - 2026-12-19
+A note on confidential material now says how sensitive it is, and `audit` finds a contradiction
+recorded without the source on its other side.
+
+**What to do differently:** say `update` in your home; it brings the home template 0.37.0's lines as
+a diff. Your notes need nothing: one without `sensitivity` is open.
+### Added
+- An optional sixth field on a note, `sensitivity`: `internal`, `confidential` or `restricted`, set
+  only on a note on confidential material, as the owner says. What is made to leave the computer
+  names the claims it takes from a `confidential` or `restricted` note and waits for the owner's go
+  (#50).
+- `audit`, and its `check_library.py`, report a sensitivity outside open, internal, confidential and
+  restricted, and, as a new kind, `contradiction`, a `> [!WARNING]` callout in a note or a page that
+  links no note.
+### Changed
+- `read`'s `references/note.md`, frozen, on the owner's word of 2026-12-19: the field and the
+  callout's check; its fingerprint in `FROZEN.json` moves. `ONBOARDING.md` is unchanged: the first
+  read writes a note with no sensitivity.
+- The home template 0.37.0 names the field in *Knowledge conventions* and *Confidential material*.
+  Typed relations between pages, a schema per kind of file, competency questions and aliases stay
+  open in #50.
+
 ## [1.50.6] - 2026-12-19
 A concept page's Open list can now lose a gap a read has answered, without editing the page by hand.
 
