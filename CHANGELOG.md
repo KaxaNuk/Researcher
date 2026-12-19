@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.50.0] - 2026-12-19
+Each strategy now has a folder for what it writes for readers, `Research_Insights/`, where its
+pitch deck is built and kept with its history.
+
+**What to do differently:** say `update` in your home. In a strategy of your own, add
+`Research_Insights/` and the lines the strategy template 0.29.0 adds to its `.gitignore`; a deck you
+ask for there is then built inside it. A new strategy starts from the template 0.29.0; the worked
+example is 2.3.0.
+### Added
+- **`Research_Insights/`** in the strategy template 0.29.0: the pitch deck, a paper, any document
+  for readers, one folder each, its sources committed and the built HTML and PDF never.
+- The worked example 2.3.0, level with US-Golden-Flow 1.0.5: its pitch deck's source in
+  `Research_Insights/deck/`, built with the owner's brand folder, and its search counted by idea,
+  ten in 22 attempts.
+### Changed
+- `deck` 0.7.0 builds a strategy's deck in its `Research_Insights/`, the files handed over named
+  `<Strategy>_<What>` in their language; a deck from the home keeps a folder of its own.
+- `pitch-deck` 0.2.0 keeps the deck in the strategy and points to the example's as one built its
+  own way; `experiment-lifecycle` 0.20.1 lists the folder.
+
 ## [1.49.0] - 2026-12-18
 A second reviewer now reads an experiment's findings before you save them, the way the first
 reads a blueprint: it checks the results against what was promised, and never writes.

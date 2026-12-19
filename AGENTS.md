@@ -120,6 +120,8 @@ its book is frozen and runs in its owner's repository.
   only and public papers only, its paper book retired. On the owner's word of 2026-12-15 it was
   curated from US-Golden-Flow 0.47.3, Experiments 1 and 2, the journals shortened, its seed
   tickers and dates only and its frozen book left out, and brought level with 1.0.0 the same day.
+  On the owner's word of 2026-12-19 it was brought level with US-Golden-Flow 1.0.5, the pitch
+  deck's source in `Research_Insights/deck/` included and the research paper left out.
 
 ## When a Lab library or an Analytics Factory file changes
 

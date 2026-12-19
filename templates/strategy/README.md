@@ -50,6 +50,7 @@ notebook as its markdown cells — to be filled in with the strategy's own.
 | 7 | **Paper trading** | `Paper_Trading/` | `BITACORA.md`, the gate; `promote.py`, `daily_update.py`, `record.py`; `paper_trading_marimo.py`, the page where the book is seen; one frozen book per `Paper_Trading_N/` | plumbing problems on day one of funding |
 | 8 | Production | **elsewhere** | real capital, real monitoring, a real drawdown policy | research that stays research forever |
 | — | | `Config/` | `.env.template`, copied to `.env` with the keys and licences | |
+| — | | `Research_Insights/` | what is written for readers — the pitch deck, a paper — one folder each: their sources, the built HTML and PDF handed over | a deck whose figures no file holds |
 
 **Committed:** the code, the notebooks (which save no output), the documents and the notes.
 **Ignored:** every data file, every output and the PDFs, all regenerable — and `.env`, which is

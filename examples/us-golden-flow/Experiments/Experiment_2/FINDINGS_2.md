@@ -238,6 +238,9 @@ Soundness, S1 to S5, is read in `Paper_Trading/BITACORA.md`. The owner signed th
 **516 in this experiment and 524 in the repository.** 362 of the 516 are Experiment 1's earlier
 versions, which this count has always carried. `RESULTS.md` has the chain.
 
+**By idea, ten**: Experiment 1's golden cross and the nine of this experiment's 22 iterations, where
+an iteration that only moves a setting is not a new idea. `RESULTS.md` lists them.
+
 ## Caveats
 
 1. **Three settings were chosen after results were seen**: the cost row, the 25% cap and the fill at

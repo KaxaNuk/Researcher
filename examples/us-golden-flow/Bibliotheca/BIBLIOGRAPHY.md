@@ -141,9 +141,17 @@ written again on 2026-12-14, for the final version. No PDF is kept for any of th
 | 2 | [Ibbotson, Chen, Kim & Hu (2013) — *Liquidity as an Investment Style*](Papers/Ibbotson_Chen_Kim_Hu_2013_Liquidity_As_An_Investment_Style.md) | **against**: the strongest published case |
 | 3 | [Asness, Moskowitz & Pedersen (2013) — *Value and Momentum Everywhere*](Papers/Asness_Moskowitz_Pedersen_2013_Value_And_Momentum_Everywhere.md) | **for**: value and momentum move against each other, so a trend filter screens out value traps |
 
-**A lead, the closest published work to the rule's own ingredient**: George & Hwang (2004), *The
-52-Week High and Momentum Investing*. The rule asks that the yearly high be recent; no note here
-supports that, and nothing is claimed on it.
+**Two leads, the published work on the rule's own ingredient, the recent yearly high; neither has a
+note yet:**
+
+- Bhootra & Hur (2013), [*The timing of 52-week high price and
+  momentum*](https://doi.org/10.1016/j.jbankfin.2013.05.025), Journal of Banking & Finance 37(10),
+  3773-3782. It measures how long ago the yearly high was, as the rule does: the idea is not this
+  strategy's own. **Read: the abstract only**; the paper is behind a paywall.
+- George & Hwang (2004), [*The 52-Week High and Momentum
+  Investing*](https://www.bauer.uh.edu/tgeorge/papers/gh4-paper.pdf), Journal of Finance 59(5),
+  2145-2176. It measures how near the price is to that high, not its age. Read: the method, the main
+  results and the conclusion.
 
 <!-- example: end -->
 

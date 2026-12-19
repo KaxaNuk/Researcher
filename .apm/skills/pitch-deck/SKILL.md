@@ -11,7 +11,7 @@ description: >
   NOT make a deck of anything else (use `deck`), run the engine, compute a performance figure, give
   advice or publish.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Pitch deck — a strategy explained, step by step
@@ -123,6 +123,14 @@ things to it:
 - **The section names the experiment and the step**: *Experiment 1 · The backtest*.
 - **The growth chart and the fall chart each fill a slide**, growth on a log scale, said on the
   axis.
+
+**It is kept in the strategy**, in `Research_Insights/deck/`, as `deck` says for a strategy: its
+slides, notes and design committed, so the next version of the deck starts from this one; the
+files handed over named `<Strategy>_Presentation` and `<Strategy>_Presentación`, one per language,
+never committed. The worked example's `Research_Insights/deck/` is one built its own way: the
+slides of each language in `deck.en.html` and `deck.es.html`, the charts drawn by `charts.py`
+from the run's files, and `build.py` joining them with the owner's brand, `--assets`, into a folder
+`present` serves.
 
 ## Step 5: Check it, then hand it over
 

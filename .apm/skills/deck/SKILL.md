@@ -1,18 +1,18 @@
 ---
 name: deck
 description: >
-  Make an interactive presentation from the owner's own work — a study, a strategy's results,
-  their notes or files they name — as a deck with slides, reveals, branches and presenter notes,
-  in a folder of its own. Only when the owner asks for a deck, a presentation or slides, or the
-  same in their language. It writes the brief and every slide's content from the owner's files,
-  every claim cited and every figure quoted from the file that holds it, and builds the deck with
-  HyperFrames' `slideshow` skill, installed from its own source on the owner's go, and hands it over
-  as one HTML file that opens offline, beside a PDF. Plan first, the owner's go, then build. It
-  does NOT render a video (HyperFrames' own skills do), compute a
-  figure, give advice, upload a deck the owner did not ask to publish, or write in the home or a
-  strategy.
+  Make an interactive presentation from the owner's own work — a study, a strategy's results, their
+  notes or files they name — as a deck with slides, reveals, branches and presenter notes, in a
+  folder of its own, or in a strategy's `Research_Insights/`. Only when the owner asks for a deck, a
+  presentation or slides, or the same in their language. It writes the brief and every slide's
+  content from the owner's files, every claim cited and every figure quoted from the file that holds
+  it, and builds the deck with HyperFrames' `slideshow` skill, installed from its own source on the
+  owner's go, and hands it over as one HTML file that opens offline, beside a PDF. Plan first, the
+  owner's go, then build. It does NOT render a video (HyperFrames' own skills do), compute a figure,
+  give advice, upload a deck the owner did not ask to publish, or write in the home, or in a
+  strategy outside its `Research_Insights/`.
 metadata:
-  version: 0.6.0
+  version: 0.7.0
 ---
 
 # Deck — an interactive presentation from your own work
@@ -40,9 +40,13 @@ Ask only what the owner has not said:
 - **The sources**: the files it is built from — a study in `Studies/`, notes in `Knowledge/`, a
   strategy's `OBJECTIVE.md`, `RESULTS.md` or `FINDINGS_N.md`, files the owner names or attaches —
   and their own brand files, a logo, fonts and colours, when they have them.
-- **The folder**: a new folder of its own, its name and place the owner's — beside the home unless
-  they say otherwise, never inside the home or a strategy, whose versions would fill with images
-  and HyperFrames' files.
+- **The folder**: from the home or anywhere else, a new folder of its own, its name and place the
+  owner's — beside the home unless they say otherwise, never inside the home, whose versions would
+  fill with images and HyperFrames' files. **From a strategy, its `Research_Insights/`**, which
+  keeps what is written for readers: the deck is `Research_Insights/deck/`, or another folder there
+  the owner names. Its brief, slides and design are committed with the strategy; its `export/` and
+  the files handed over are not, as the strategy's `.gitignore` says — a strategy made before
+  template 0.29.0 adds the folder and those lines first, on the owner's go.
 
 Read the sources, then show the plan in chat: the `BRIEF.md` it will write, whole; the outline,
 slide by slide, in the order *The flow* gives, each with its title and the file it draws on; what
@@ -120,15 +124,15 @@ Where the owner has no brand of their own; with one, theirs wins on colour and t
    refreshes it with the core skills it needs. A skill installed now loads in a **new** session:
    say so, write `BRIEF.md` into the new folder first, and in the next session the owner says
    `deck` there, and the brief carries on.
-3. **The project.** In the folder's parent, `npx hyperframes init <name> --non-interactive --skill
-   slideshow`, then `BRIEF.md` into it. From there `slideshow` builds the deck as its own skill
-   says — its scenes, the slides' list, reveals, branches and notes — searching HyperFrames'
-   catalog before drawing a visual by hand. Its commands run in the project folder. The deck is
-   handed over as one file, so `slideshow` builds it with its standalone harness, as its
-   `references/standalone-harness.md` says: the deck drives its own slides, sets
-   `window.__hfSetTime`, and registers its timeline under its first scene's id, so `check` passes
-   — checked on HyperFrames 0.8.183 by building one. A deck without it shows stacked or blank
-   slides once saved as one file, and `pdf_pages.py` cannot print it.
+3. **The project.** In the folder's parent — `Research_Insights/` in a strategy — `npx hyperframes
+   init <name> --non-interactive --skill slideshow`, then `BRIEF.md` into it. From there `slideshow`
+   builds the deck as its own skill says — its scenes, the slides' list, reveals, branches and notes
+   — searching HyperFrames' catalog before drawing a visual by hand. Its commands run in the project
+   folder. The deck is handed over as one file, so `slideshow` builds it with its standalone
+   harness, as its `references/standalone-harness.md` says: the deck drives its own slides, sets
+   `window.__hfSetTime`, and registers its timeline under its first scene's id, so `check` passes —
+   checked on HyperFrames 0.8.183 by building one. A deck without it shows stacked or blank slides
+   once saved as one file, and `pdf_pages.py` cannot print it.
 
    **No motion that needs a clock.** The player barely runs the browser's animation frames inside
    its frame, so an entrance tween fired when a slide becomes active — `gsap.from()`,
@@ -163,7 +167,9 @@ owner, slide by slide; each change is theirs, every changed figure read again fr
   folder, not 3004 from memory. Both scripts stop, naming it, when the address serves another
   deck than the one in `<folder>/index.html`. Stop `present` when the files are written.
 - **One HTML file, the default to share.** While `present` serves the deck, this skill's script
-  writes it whole as `<deck-name>.html` — the folder's name unless the owner gives another:
+  writes it whole as `<deck-name>.html` — the folder's name unless the owner gives another; in a
+  strategy, `<Strategy>_<What>` in the deck's language, `US_Golden_Flow_Presentation` or
+  `US_Golden_Flow_Presentación`:
 
   ```bash
   uv run --no-project python -I <this skill's folder>/scripts/one_file.py <the address present printed> "<folder>/export/<deck-name>.html"
@@ -222,4 +228,5 @@ owner, slide by slide; each change is theirs, every changed figure read again fr
   here: they come from HyperFrames, updated there.
 - **Install anything without the owner's go**, or upload a deck they did not ask to publish.
 - **Compute a figure, or advise.**
-- **Write in the home or a strategy.** It reads their files and writes only in the deck's folder.
+- **Write in the home, or in a strategy outside its `Research_Insights/`.** It reads their files and
+  writes only in the deck's folder.

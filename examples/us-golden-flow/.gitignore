@@ -136,6 +136,15 @@ Paper_Trading/Record/
 *.parquet
 *.zip
 
+# --- What is written for readers ----------------------------------------------------------------
+# The deck, the paper and any other document for readers are built from RESULTS.md and the
+# findings and handed over as files, never committed. Their text, design and code, one folder each
+# in Research_Insights/, are.
+Research_Insights/*.html
+Research_Insights/*.pdf
+Research_Insights/*/Built/
+Research_Insights/*/export/
+
 # --- IDE --------------------------------------------------------------------------------------
 .idea/
 .vscode/

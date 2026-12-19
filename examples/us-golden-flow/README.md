@@ -14,9 +14,10 @@ more money in the ones that trade the most.**
 > strategy was designed on, one of 524 portfolios tested. Its limits: [`RESULTS.md`, *Known
 > limitations*](RESULTS.md#known-limitations).
 
-> **Status, as curated on 2026-12-15 from US-Golden-Flow 1.0.0.** The final version is Experiment
-> 2's iteration 22. Its owner signed it for paper trading that day, at their discretion, in their
-> own repository, where it runs; nothing is on paper in this copy. Experiment 1 is falsified.
+> **Status, as curated on 2026-12-19 from US-Golden-Flow 1.0.5.** The final version is Experiment
+> 2's iteration 22. Its owner signed it for paper trading on 2026-12-15, at their discretion, in
+> their own repository, where it runs; nothing is on paper in this copy. Experiment 1 is falsified.
+> The pitch deck's source is in [`Research_Insights/deck/`](Research_Insights/deck/).
 
 **What it is, and what it is not.** A research and learning tool: a companion for your work and your
 projects, and for learning to invest when you want. It is never investment advice: it never tells

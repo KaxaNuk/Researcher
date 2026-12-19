@@ -1,0 +1,20 @@
+{
+  "growth": "Valor de un millón de dólares desde enero de 2000, escala logarítmica",
+  "falls": "Caída desde el último máximo",
+  "holdings": "Parte del portafolio según el tamaño de la posición",
+  "lead": "Rendimiento de la estrategia menos el del índice, cada año, en puntos",
+  "lead_year": "{year}: estrategia {strategy}, índice {index}",
+  "one_KN US Equity Core": "El índice",
+  "one_golden_cross_50_200": "Experimento 1",
+  "one_no_cross": "Sin señal",
+  "two_golden_cross_recent_high": "La estrategia",
+  "two_KN US Equity Core": "El índice",
+  "two_golden_cross_50_200": "Solo tendencia",
+  "layers": [
+    "Todas las demás",
+    "De la 4 a la 10",
+    "La 2 y la 3",
+    "La más grande"
+  ],
+  "typically": "típico"
+}

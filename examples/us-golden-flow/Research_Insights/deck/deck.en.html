@@ -1,0 +1,844 @@
+<script type="application/hyperframes-slideshow+json">{
+ "slides": [
+  {
+   "sceneId": "title",
+   "notes": "Two experiments, told in order. Each one walks the same steps: idea, signal, portfolio, backtest, attribution, verdict. Every number is a hypothetical backtest."
+  },
+  {
+   "sceneId": "map",
+   "notes": "This is the whole talk on one page. The first card is Experiment 1’s own control. An attempt that only moves a setting is not a new idea: counted by idea, there were ten. Experiment 2 also changed the limits: no sector limit, and up to 25% a stock instead of 20%. With identical limits the trend alone scores 0.19 and the trend with a fresh high 0.32; a later slide shows it. Sources: FINDINGS_1.md, FINDINGS_2.md."
+  },
+  {
+   "sceneId": "idea",
+   "notes": "The reasons for trends are the usual explanation, not something we tested. The aim is in OBJECTIVE.md: a long-only US portfolio whose every decision can be explained in one sentence, and to find how much of its return is the idea rather than the market."
+  },
+  {
+   "sceneId": "research",
+   "notes": "Read the bottom three aloud: they predicted what we later saw. The missed rebound of 2009 is Daniel and Moskowitz’s warning. The fresh high is not our own idea: Bhootra and Hur (2013) had already measured how long ago the yearly high was. We have read only the abstract of their study; they compare groups of stocks, we ask a yes or no question on top of the golden cross. Sizing by dollars traded is the part with no support. Notes on each study are in Bibliotheca/Papers; summary in OBJECTIVE.md, claims 1 and 2."
+  },
+  {
+   "sceneId": "data",
+   "notes": "Universe and benchmark are the same list: the KN US Equity Core, KaxaNuk’s index of large US companies. Prices and volumes are daily, adjusted for dividends and splits. The index’s history before its live date is itself a simulation. Source: RESULTS.md, The universe, U1 to U10."
+  },
+  {
+   "sceneId": "hyp1",
+   "notes": "The twin is the control: same dates, same limits, only the trend rule removed. It tells us what the rule itself is worth. Beating the index was a secondary expectation. Source: FINDINGS_1.md, Predictions; BLUEPRINT_1.md."
+  },
+  {
+   "sceneId": "sig1",
+   "notes": "First test of the signal, with no portfolio and no trading costs, on the fifty most traded stocks each day. The drawing is an illustration. The link with future returns is faint: a correlation of about 0.01 at 21 days, positive on 52% of dates. Overlapping windows, so read as a hint. Source: RESULTS.md, The signal’s diagnosis, A1 to A7."
+  },
+  {
+   "sceneId": "port1",
+   "notes": "Dollars traded are averaged over 63 days. A position whose target moved half a point or less is left alone. Cost: $0.0075 a share, $0.005 of commission and $0.0025 for slippage. Turnover is one way. Source: FINDINGS_1.md, The book."
+  },
+  {
+   "sceneId": "res1",
+   "notes": "One million dollars from January 2000, log scale. The signal did its job against its twin: more return, less risk. But anyone can buy an index, and the index did better. Source: FINDINGS_1.md, The books."
+  },
+  {
+   "sceneId": "fall1",
+   "notes": "Distance below the last peak, each week’s worst. Everything that came later is an attempt to fix this picture. Worst fall −76.4% against the index’s −54.0%. Source: FINDINGS_1.md, The books; the engine’s daily values."
+  },
+  {
+   "sceneId": "att1",
+   "notes": "Attribution splits the return into its sources. Top: 319 points of return above cash, four fifths of it known influences. Bottom: a different method, against the index; a third, mixed term added 78 points. The factor model is provisional. Source: FINDINGS_1.md, What attribution says."
+  },
+  {
+   "sceneId": "ver1",
+   "notes": "The written test needed both of the first two rows, so the experiment stays rejected. The three-part check comes from the earlier version, at other costs, and was not priced again. Source: FINDINGS_1.md, Predictions."
+  },
+  {
+   "sceneId": "exits",
+   "notes": "Iterations 1 to 5 of Experiment 2, at a flat 5 basis points of slippage and 1 of commission. Those costs differ from the final ones, so compare inside this chart only. Each was judged against its own control, not against the others. Source: RESULTS.md, How it got here."
+  },
+  {
+   "sceneId": "insight",
+   "notes": "Red bar: the test says own it. Black line: the price. The second signal is the number of trading days since the highest price of the last year; at most 63. Measuring the age of the high is not new: Bhootra and Hur published it in 2013. Ours is using it as a yes or no question on top of the golden cross. Source: BLUEPRINT_2.md, Thesis; BIBLIOGRAPHY.md.",
+   "fragments": [
+    134
+   ]
+  },
+  {
+   "sceneId": "tried",
+   "notes": "Each row compares with its own twin or at the same costs, which changed along the way. Caps from 20% to 30% gave results within noise. We count everything: ten ideas, 22 attempts and 524 portfolios. Sources: RESULTS.md, How it got here and What is closed."
+  },
+  {
+   "sceneId": "change",
+   "notes": "Why 63 trading days: about three months, and the best of the ages we tried, so some of its result may be luck. The expectation was written before this run, but the same comparison had passed twice at other costs: it was a confirmation, not a blind test. The $0.0075 a share is $0.005 of commission and $0.0025 for slippage. Source: BLUEPRINT_1.md and BLUEPRINT_2.md, Rules and Predictions."
+  },
+  {
+   "sceneId": "sig2",
+   "notes": "The signal tested before any portfolio, no costs. Left: median over 1,843 stocks. Right: the fifty most traded each day. One in four of its exits was never confirmed by the averages, and those stocks then typically rose 10% in the next 63 days: that is the price of leaving early. Source: RESULTS.md, The signal’s diagnosis, A5 to A12."
+  },
+  {
+   "sceneId": "month",
+   "notes": "The last stock in was PFE at about 1%; the first out was FCX, which would have fallen under the 1% minimum. The companies named show how the rule works. Source: JOURNAL_2.md; Portfolio/golden_cross_recent_high.csv."
+  },
+  {
+   "sceneId": "hist",
+   "notes": "Each vertical slice is one date’s portfolio, split by the size of its positions, at the weights set that day. The thinnest was January 2009, with 8 stocks: few had a trend and a fresh high. The largest position reached 28.2% by drift on December 31, 2008. Source: FINDINGS_2.md, The book; Portfolio/golden_cross_recent_high.csv."
+  },
+  {
+   "sceneId": "res2",
+   "notes": "One million dollars from January 2000, log scale. More return than the index, barely more for each unit of risk, and a deeper worst fall. It ended every year from 2000 to 2019 behind the index. Annual figures use the engine’s count of 27.78 years, not the calendar’s 26.83, so all read slightly low. Source: FINDINGS_2.md, The books."
+  },
+  {
+   "sceneId": "fall2",
+   "notes": "From −76.4% to −59.6%, still deeper than the index’s −54.0%. The fall that began in March 2000 was not recovered until November 2014. Source: FINDINGS_1.md and FINDINGS_2.md; the engine’s daily values."
+  },
+  {
+   "sceneId": "ladder",
+   "notes": "Three portfolios from the same run, at most 25% a stock and no sector limit. Returns a year: 4.7%, 7.1% and 10.2%; the index 7.9%. The middle one is Experiment 1’s signal under these limits, so it differs a little from Experiment 1. Getting here took 524 portfolios; a later slide says what that means. Source: FINDINGS_2.md, The books.",
+   "fragments": [
+    218,
+    222
+   ]
+  },
+  {
+   "sceneId": "lead",
+   "notes": "Each bar is the strategy’s calendar-year return minus the index’s, in percentage points; hover for both. It ended every year from 2000 to 2019 behind the index in value, a third poorer at the end of 2019, and was behind again at the end of 2021, 2022 and 2023. The monthly leads add to 91 points, and to 6 without the best five. Whoever holds it has to hold it through long dry spells. Source: FINDINGS_2.md; Backtest/calendar_years.csv."
+  },
+  {
+   "sceneId": "cycle",
+   "notes": "A bear market is a fall of 20% or more in the index, from peak to low; there are seven since 2000. These stages were cut after the results were seen. Why it lags at first: after a crash few stocks have a trend or a recent high. It waits for leaders to prove themselves. After March 2009 it made 14% in six months against 53% for the index. March 2020 is the exception, 90% against 49%. Only four lows reached month 7 before another bear market. Source: FINDINGS_2.md, Where each signal earned."
+  },
+  {
+   "sceneId": "att2",
+   "notes": "Two methods: the first three rows split the return above cash with a factor model, which is provisional; the last two compare with the index by sector, and a third, mixed term is left out (+78 and +181). Held in equal amounts, the same stocks leave only 15 unexplained points: most of it comes with the sizing. Source: FINDINGS_1.md and FINDINGS_2.md, What attribution says."
+  },
+  {
+   "sceneId": "engines",
+   "notes": "Red adds, black subtracts. The market row is the market and the sensitivity to it. Recent winners is the model’s momentum: −30 points in 2009 alone. The unexplained part was about nothing until 2019 and is 85 of 220 points since 2020, in 2020, 2024 and 2026. Over the whole period, three quarters of the compounded return above cash is known influences. Source: FINDINGS_2.md, Where each signal earned and What attribution says."
+  },
+  {
+   "sceneId": "ver2",
+   "notes": "Only the first two rows were the written condition; the others were leads to report. Passing was likely: the same pair had passed before at other costs. Source: FINDINGS_2.md, Predictions and The falls."
+  },
+  {
+   "sceneId": "tested",
+   "notes": "Be direct. An attempt that only moves a setting is not a new idea: there were ten ideas in 22 attempts, with 524 portfolios priced and another 33 signals measured. One check against luck: in attempt 11, at the costs used then, the strategy had a Sharpe of 0.325 and 19 portfolios picked at random from 0.058 to 0.280; one more could not be read whole. That does not prove the best of ten ideas is good. This version was chosen on December 14, 2026, after a quick test of this same rule had shown its result. On December 15 it was rebuilt from an empty folder on newly downloaded data: Sharpe 0.3236 against 0.3233. Source: RESULTS.md, The trial count and Does it reproduce.",
+   "fragments": [
+    286
+   ]
+  },
+  {
+   "sceneId": "costs",
+   "notes": "The 0.299 is the probe of this same rule at 10 basis points of slippage and 1 of commission; the index is 0.306. The three ages are from iteration 14 at a flat 5 basis points, filled at the open, with a 20% cap a stock, 50% a sector and 99.5% invested. At the close and 15 basis points, 42 days gave 0.232 and 63 gave 0.280. The 25% cap was also the best of four tried, within noise. Sources: JOURNAL_2.md, 2026-12-14; RESULTS.md, What was tried.",
+   "fragments": [
+    300
+   ]
+  },
+  {
+   "sceneId": "fit",
+   "notes": "This is a hypothesis, not a result: no combination of this strategy with the index or with anything else has been priced. What the figures do say is when it led and when it lagged, and that its lead does not simply follow the market’s direction. Do not suggest weights. Source: FINDINGS_2.md, Where each signal earned. Hypothetical backtest.",
+   "fragments": [
+    314,
+    318
+   ]
+  },
+  {
+   "sceneId": "risks",
+   "notes": "Do not soften this slide. The fall is the first thing a client will feel. Source: FINDINGS_2.md, Caveats and Where each signal earned; RESULTS.md, Known limitations."
+  },
+  {
+   "sceneId": "paper",
+   "notes": "Paper trading shows whether the portfolio behaves like its backtest: holdings, turnover, cash, costs. It has been running since December 15, 2026, by its owner’s decision. A year cannot prove skill, and a good month is not evidence. Paper alone never sends it to production. Source: Paper_Trading/BITACORA.md.",
+   "fragments": [
+    342,
+    346
+   ]
+  },
+  {
+   "sceneId": "close",
+   "notes": "This wording is the research team’s, not legal counsel’s. Have compliance review it before any client sees the deck."
+  }
+ ]
+}</script>
+
+<section id="title" class="scene clip dark" data-composition-id="title" data-start="0" data-duration="10" data-label="Title" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="rings"><i></i><i></i><i></i><b></b></div>
+<div class="dots"></div>
+<div class="cover">
+<div class="eyebrow">KaxaNuk research · December 2026</div>
+<h1 class="mega">US GOLDEN<br>FLOW</h1><h2 class="mega2">One simple idea,<br>step by step.</h2>
+<p class="lede">Where it started, what failed, what we changed, and what each step gave.</p></div>
+<div class="foot"><span>Research, not investment advice. Every result is a hypothetical backtest.</span><span class="pg">US GOLDEN FLOW · 01</span></div>
+</section>
+
+<section id="map" class="scene clip cream" data-composition-id="map" data-start="10" data-duration="10" data-label="The story in one page" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">The story in one page</div>
+<h1 class="title">From a simple idea<br>to a <em>better one</em>.</h1>
+<div class="g4 push">
+<div class="card grey">
+<div class="lab">Start</div>
+<h3 style="font-size:34px;min-height:108px">No signal</h3>
+<div class="big" style="font-size:78px;margin-top:20px">0.13</div>
+<div style="font-size:26px;margin-top:6px;font-weight:600">Sharpe ratio</div>
+<p class="txt" style="font-size:27px">Just own the most traded large US stocks.</p></div>
+<div class="card grey">
+<div class="lab">Experiment 1</div>
+<h3 style="font-size:34px;min-height:108px">Stocks that are rising</h3>
+<div class="big" style="font-size:78px;margin-top:20px">0.21</div>
+<div style="font-size:26px;margin-top:6px;font-weight:600">Sharpe ratio</div>
+<p class="txt" style="font-size:27px">Better, but it lost to the index.</p></div>
+<div class="card black">
+<div class="lab">The search</div>
+<h3 style="font-size:34px;min-height:108px">10 ideas, in 22 attempts</h3>
+<div class="big" style="font-size:78px;margin-top:20px">5th</div>
+<div style="font-size:26px;margin-top:6px;font-weight:600">found the answer</div>
+<p class="txt" style="font-size:27px">Most of the other ideas failed.</p></div>
+<div class="card redc">
+<div class="lab">Experiment 2</div>
+<h3 style="font-size:34px;min-height:108px">Rising, with a fresh high</h3>
+<div class="big" style="font-size:78px;margin-top:20px">0.32</div>
+<div style="font-size:26px;margin-top:6px;font-weight:600">Sharpe ratio</div>
+<p class="txt" style="font-size:27px">Ahead of the index, by little.</p></div></div>
+<p class="lede push" style="font-size:30px;max-width:none">The index: 0.31. Sharpe ratio: return above cash for each unit of risk. Higher is better.</p></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 02</span></div>
+</section>
+
+<section id="idea" class="scene clip dark" data-composition-id="idea" data-start="20" data-duration="10" data-label="The idea" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">The idea</div>
+<h1 class="title">Own what is rising,<br>and what people <em>trade</em>.</h1>
+<p class="lede">Large US stocks only. No short positions, no borrowing.</p>
+<div class="g3 push" style="margin-bottom:60px">
+<div class="card dk">
+<div class="lab">Rising</div>
+<h3>Trends can last</h3>
+<p class="txt">News takes time to reach prices, and large investors take time to build a position.</p></div>
+<div class="card dk">
+<div class="lab">Traded</div>
+<h3>Follow the money</h3>
+<p class="txt">Put more in the stocks that trade the most dollars. They are also the easiest to buy and sell.</p></div>
+<div class="card redc">
+<div class="lab">Simple</div>
+<h3>One sentence each</h3>
+<p class="txt">If a rule cannot be explained in a sentence, it does not go in.</p></div></div></div>
+<div class="foot"><span>Research, not investment advice.</span><span class="pg">US GOLDEN FLOW · 03</span></div>
+</section>
+
+<section id="research" class="scene clip cream" data-composition-id="research" data-start="30" data-duration="10" data-label="What research says" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">The idea · What research says</div>
+<h1 class="title">Research backs <em>two</em> of three.</h1>
+<div class="mt">
+<table class="tb">
+<tr><th style="width:36%">The study</th><th style="width:48%">What it found</th><th style="width:16%">For our idea?</th></tr>
+<tr><td>Moskowitz, Ooi, Pedersen, 2012</td><td>Past trends tended to continue, in futures markets</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr>
+<tr><td>Hurst, Ooi, Pedersen, 2017</td><td>Trend following worked over a century, in futures</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr>
+<tr><td>Faber, 2007</td><td>A simple average cut the falls, in asset classes</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr>
+<tr><td>Bhootra, Hur, 2013</td><td>Stocks with a recent high beat those with an old one</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr>
+<tr><td>Daniel, Moskowitz, 2016</td><td>Past winners lag badly when a fallen market rebounds</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr>
+<tr><td>Amihud, 2002</td><td>The least traded stocks earned more, not the most</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr>
+<tr><td>Sullivan and others, 1999</td><td>The best average of many tried can be luck</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr></table></div>
+<p class="push" style="font-size:29px;margin-bottom:10px">The trend studies in favor are not about single stocks, and the size rule has no support. So we had to test it.</p></div>
+<div class="foot"><span>Research, not investment advice.</span><span class="pg">US GOLDEN FLOW · 04</span></div>
+</section>
+
+<section id="data" class="scene clip cream" data-composition-id="data" data-start="40" data-duration="10" data-label="The data" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">The data</div>
+<h1 class="title">Include the companies<br>that <em>disappeared</em>.</h1>
+<div class="g3 push">
+<div class="card grey">
+<div class="lab">Ever in the index</div>
+<div class="big">2,203</div>
+<p class="txt">stocks, each used only on the days it was in the index</p></div>
+<div class="card redc">
+<div class="lab">No longer listed</div>
+<div class="big">1,148</div>
+<p class="txt">more than half. Leaving them out would flatter the past</p></div>
+<div class="card grey">
+<div class="lab">On a typical day</div>
+<div class="big">815</div>
+<p class="txt">stocks to choose from, between 694 and 916</p></div></div>
+<div class="bridge black push" style="margin-bottom:24px"><span class="lab">Result</span><span>Prices cover at least 99.87% of the index’s weight every day. 11 stocks with faulty or too little data were removed, by name.</span></div></div>
+<div class="foot"><span>Research, not investment advice.</span><span class="pg">US GOLDEN FLOW · 05</span></div>
+</section>
+
+<section id="hyp1" class="scene clip dark" data-composition-id="hyp1" data-start="50" data-duration="10" data-label="Experiment 1: the hypothesis" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 1</b><span class="on">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 1 · The hypothesis</div>
+<h1 class="title">Written down<br><em>before</em> the code.</h1>
+<p class="lede">We build two portfolios: one with the trend rule and a twin without it. Any difference comes from the rule.</p>
+<div class="g2 push" style="margin-bottom:60px">
+<div class="card redc">
+<div class="lab">We expect</div>
+<h3>Trend beats no trend</h3>
+<p class="txt">Rising stocks do better than the same portfolio without the trend rule. And they beat the index.</p></div>
+<div class="card dk">
+<div class="lab">We are wrong if</div>
+<h3>No clear gain</h3>
+<p class="txt">It does not beat its twin in the whole period, and in at least two of its three parts.</p></div></div></div>
+<div class="foot"><span>Research, not investment advice.</span><span class="pg">US GOLDEN FLOW · 06</span></div>
+</section>
+
+<section id="sig1" class="scene clip cream" data-composition-id="sig1" data-start="60" data-duration="10" data-label="Experiment 1: the signal" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 1</b><span class="">Idea</span><span class="on">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 1 · The signal</div>
+<h1 class="title">A stock is rising when its<br>50-day average is <em>on top</em>.</h1>
+<div class="g2 mt">
+<div class="card grey">
+<div class="lab">The golden cross</div>
+<h3 style="font-size:34px">Two averages of the price</h3>
+<div style="margin:22px auto 0;width:82%"><svg viewBox="0 0 700 190" class="chart" role="img" aria-label="Illustration: the short average crosses above the long one"><path d="M0,140 C160,158 260,150 360,122 S560,70 700,56" fill="none" stroke="#8C877E" stroke-width="7"/><path d="M0,172 C120,186 230,180 340,126 S560,20 700,12" fill="none" stroke="#E84328" stroke-width="10"/><circle cx="345" cy="124" r="17" fill="#E3E0DA" stroke="#121110" stroke-width="7"/></svg></div>
+<p class="txt">Red: last 50 days. Grey: last 200.<br>Red on top: we may own it.</p></div>
+<div style="display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+<div class="card grey" style="padding:26px 34px">
+<div class="lab">Return, next 21 days, 50 most traded</div><svg viewBox="0 0 770 114" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="32.0" text-anchor="start" class="lb">Signal on</text><rect x="190.0" y="0" width="376.4" height="42" rx="8" fill="#E84328"><title>Signal on: 0.87%</title></rect><text x="580.4" y="32.0" text-anchor="start" class="val">0.87%</text><text x="0.0" y="94.0" text-anchor="start" class="lb">Signal off</text><rect x="190.0" y="62" width="90.9" height="42" rx="8" fill="#8C877E"><title>Signal off: 0.21%</title></rect><text x="294.9" y="94.0" text-anchor="start" class="val">0.21%</text></svg></div>
+<div class="card grey" style="padding:26px 34px">
+<div class="lab">Volatility, those days</div><svg viewBox="0 0 770 114" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="32.0" text-anchor="start" class="lb">Signal on</text><rect x="190.0" y="0" width="333.1" height="42" rx="8" fill="#E84328"><title>Signal on: 31.9%</title></rect><text x="537.1" y="32.0" text-anchor="start" class="val">31.9%</text><text x="0.0" y="94.0" text-anchor="start" class="lb">Signal off</text><rect x="190.0" y="62" width="450.0" height="42" rx="8" fill="#8C877E"><title>Signal off: 43.1%</title></rect><text x="654.0" y="94.0" text-anchor="start" class="val">43.1%</text></svg></div></div></div>
+<div class="bridge black push" style="margin-bottom:0px"><span class="lab">Result</span><span>With the signal on, stocks earned more and moved less.</span></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 07</span></div>
+</section>
+
+<section id="port1" class="scene clip cream" data-composition-id="port1" data-start="70" data-duration="10" data-label="Experiment 1: the portfolio" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 1</b><span class="">Idea</span><span class="">Signal</span><span class="on">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 1 · The portfolio</div>
+<h1 class="title">From a signal<br>to a <em>portfolio</em>.</h1>
+<div class="g3 mt">
+<div class="card grey">
+<div class="lab">Which stocks?</div>
+<h3>Rising ones</h3>
+<p class="txt">In the index that day, with the signal on. The most traded first.</p></div>
+<div class="card grey">
+<div class="lab">How much?</div>
+<h3>By dollars traded</h3>
+<p class="txt">1% to 20% a stock. No sector above half of the portfolio.</p></div>
+<div class="card grey">
+<div class="lab">When?</div>
+<h3>Once a month</h3>
+<p class="txt">First trading day, at the close, on what was known the day before.</p></div></div>
+<div class="push" style="margin-bottom:20px">
+<div class="g4">
+<div class="card black" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Stocks held</div>
+<div class="big" style="font-size:48px">43</div>
+<div style="font-size:26px;margin-top:8px">typical, from 18 to 58</div></div>
+<div class="card black" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Replaced a year</div>
+<div class="big" style="font-size:48px">2.3 times</div>
+<div style="font-size:26px;margin-top:8px">the portfolio’s value</div></div>
+<div class="card black" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Orders a year</div>
+<div class="big" style="font-size:48px">364</div>
+<div style="font-size:26px;margin-top:8px">half under $5,696</div></div>
+<div class="card black" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Commissions</div>
+<div class="big" style="font-size:48px">$18,330</div>
+<div style="font-size:26px;margin-top:8px">in all, on a first $1 million</div></div></div></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 08</span></div>
+</section>
+
+<section id="res1" class="scene clip cream" data-composition-id="res1" data-start="80" data-duration="10" data-label="Experiment 1: the backtest" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 1</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="on">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 1 · The backtest</div>
+<h1 class="title">Better than no signal.<br><em>Worse</em> than the index.</h1>
+<div class="push">{{growth_one}}</div>
+<div class="push">
+<div class="g3">
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Return a year</div>
+<div class="big" style="font-size:58px">7.2%</div>
+<div style="font-size:26px;margin-top:8px">index 7.9% · no signal 5.6%</div></div>
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Sharpe ratio</div>
+<div class="big" style="font-size:58px">0.207</div>
+<div style="font-size:26px;margin-top:8px">index 0.306 · no signal 0.126</div></div>
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Worst fall</div>
+<div class="big" style="font-size:58px">−76.4%</div>
+<div style="font-size:26px;margin-top:8px">index −54.0% · no signal −89.8%</div></div></div></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 09</span></div>
+</section>
+
+<section id="fall1" class="scene clip cream" data-composition-id="fall1" data-start="90" data-duration="10" data-label="Experiment 1: the falls" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 1</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="on">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 1 · The backtest</div>
+<h1 class="title">The problem:<br>it lost <em>three quarters</em>.</h1>
+<div class="key mt"><span><i style="background:#E84328"></i>Experiment 1</span><span><i style="background:#121110"></i>The index</span><span style="margin-left:auto;font-weight:400">Worst fall: −76.4%. The index: −54.0%</span></div>
+<div class="push">{{falls_one}}</div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 10</span></div>
+</section>
+
+<section id="att1" class="scene clip dark" data-composition-id="att1" data-start="100" data-duration="10" data-label="Experiment 1: attribution" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 1</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="on">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 1 · Attribution</div>
+<h1 class="title">Mostly the market.<br>Its stock picks <em>hurt</em>.</h1>
+<p class="lede">Where its 319 points of return above cash came from, 2000 to 2026.</p>
+<div class="push">
+<div class="split">
+<div style="width:80.6%;background:#F2F0EB;color:#121110"><b>+257</b><span>Known influences: the market, sectors, and styles such as recent winners</span></div>
+<div style="flex:1;background:#E84328;color:#F2F0EB"><b>+62</b><span>Not explained</span></div></div></div>
+<div class="g2 push" style="margin-bottom:40px">
+<div class="card dk">
+<div class="lab">Against the index</div>
+<h3>−56 points</h3>
+<p class="txt">from the sectors it leaned into</p></div>
+<div class="card dk">
+<div class="lab">Against the index</div>
+<h3>−105 points</h3>
+<p class="txt">from the stocks it picked inside them</p></div></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 11</span></div>
+</section>
+
+<section id="ver1" class="scene clip cream" data-composition-id="ver1" data-start="110" data-duration="10" data-label="Experiment 1: the verdict" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 1</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="on">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 1 · The verdict</div>
+<h1 class="title">Our hypothesis <em>failed</em>.<br>It taught us where to look.</h1>
+<div class="mt">
+<table class="tb">
+<tr><th style="width:42%">What we expected</th><th style="width:44%">What happened</th><th style="width:14%">Held?</th></tr>
+<tr><td>Beats its twin in the whole period</td><td>Sharpe 0.21 against 0.13</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr>
+<tr><td>…and in two of its three parts</td><td>In one of them, in an earlier version of the test</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr>
+<tr><td>Falls less than its twin</td><td>−76% against −90%</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr>
+<tr><td>Beats the index</td><td>Sharpe 0.21 against 0.31</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr></table></div>
+<div class="bridge redc push" style="margin-bottom:20px"><span class="lab">Lesson</span><span>The averages react late. A stock can fall for months before its 50-day average drops below the 200-day one.</span></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 12</span></div>
+</section>
+
+<section id="exits" class="scene clip cream" data-composition-id="exits" data-start="120" data-duration="10" data-label="The search: leaving sooner" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="on">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">From Experiment 1 to 2 · The search</div>
+<h1 class="title">Five ways to leave <em>sooner</em>.</h1>
+<p class="lede">Experiment 2 keeps the idea and asks one question: when do we let go of a stock?</p>
+<div class="push"><svg viewBox="0 0 1728 446" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="39.0" text-anchor="start" class="lb">Start: the golden cross</text><rect x="560.0" y="0" width="654.7" height="56" rx="8" fill="#121110"><title>Start: the golden cross: 0.205</title></rect><text x="1228.7" y="39.0" text-anchor="start" class="val">0.205</text><text x="0.0" y="115.0" text-anchor="start" class="lb">1. Price above its 200-day average</text><rect x="560.0" y="76" width="693.1" height="56" rx="8" fill="#8C877E"><title>1. Price above its 200-day average: 0.217</title></rect><text x="1267.1" y="115.0" text-anchor="start" class="val">0.217</text><text x="0.0" y="191.0" text-anchor="start" class="lb">2. The same, with a small margin</text><rect x="560.0" y="152" width="744.2" height="56" rx="8" fill="#8C877E"><title>2. The same, with a small margin: 0.233</title></rect><text x="1318.2" y="191.0" text-anchor="start" class="val">0.233</text><text x="0.0" y="267.0" text-anchor="start" class="lb">3. Margin, or the 12-month return</text><rect x="560.0" y="228" width="571.7" height="56" rx="8" fill="#8C877E"><title>3. Margin, or the 12-month return: 0.179</title></rect><text x="1145.7" y="267.0" text-anchor="start" class="val">0.179</text><text x="0.0" y="343.0" text-anchor="start" class="lb">4. Leave under the 100-day average</text><rect x="560.0" y="304" width="814.4" height="56" rx="8" fill="#8C877E"><title>4. Leave under the 100-day average: 0.255</title></rect><text x="1388.4" y="343.0" text-anchor="start" class="val">0.255</text><text x="0.0" y="419.0" text-anchor="start" class="lb">5. Leave when the last high is old</text><rect x="560.0" y="380" width="1038.0" height="56" rx="8" fill="#E84328"><title>5. Leave when the last high is old: 0.325</title></rect><text x="1612.0" y="419.0" text-anchor="start" class="val">0.325</text></svg></div>
+<p class="push" style="font-size:29px;line-height:1.35;margin-bottom:10px">Sharpe ratio, at the costs used at that time. The first three failed their written test. The fourth passed, but within noise. The fifth passed clearly.</p></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 13</span></div>
+</section>
+
+<section id="insight" class="scene clip cream" data-composition-id="insight" data-start="130" data-duration="14" data-label="The insight" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="on">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">From Experiment 1 to 2 · The idea that worked</div>
+<h1 class="title">A trend can be over<br>and still look <em>alive</em>.</h1>
+<div class="g2 push" style="margin-bottom:10px">
+<div class="card grey">
+<div class="lab">The problem</div>
+<h3>Averages are slow</h3>
+<p class="txt">The stock is already falling, and the trend test still says “own it”.</p>
+<div style="margin:30px auto 0;width:80%"><svg viewBox="0 0 780 270" class="chart" role="img" aria-label="Illustration: the trend test stays on while the price falls"><rect x="150" y="0" width="610" height="22" rx="11" fill="#E84328"/><path d="M0,235 C70,225 110,180 170,165 S250,120 300,92 S380,40 430,34 S520,70 580,120 S690,175 760,196" transform="translate(0,30)" fill="none" stroke="#121110" stroke-width="8" stroke-linecap="round"/></svg></div></div>
+<div class="card grey frag" data-show="134">
+<div class="lab">One more question</div>
+<h3>Is its high still fresh?</h3>
+<p class="txt">No new yearly high in about three months: out, whatever the averages say.</p>
+<div style="margin:30px auto 0;width:80%"><svg viewBox="0 0 780 270" class="chart" role="img" aria-label="Illustration: the recent high test turns off after three months without a new high"><rect x="150" y="0" width="400" height="22" rx="11" fill="#E84328"/><rect x="558" y="0" width="202" height="22" rx="11" fill="#8C877E" opacity=".45"/><line x1="554" x2="554" y1="34" y2="262" stroke="#121110" stroke-width="3" stroke-dasharray="9 9"/><path d="M0,235 C70,225 110,180 170,165 S250,120 300,92 S380,40 430,34 S520,70 580,120 S690,175 760,196" transform="translate(0,30)" fill="none" stroke="#121110" stroke-width="8" stroke-linecap="round"/><circle cx="430" cy="64" r="15" fill="#E84328" stroke="#121110" stroke-width="6"/></svg></div></div></div></div>
+<div class="foot"><span>Drawings are illustrations, not data. Research, not investment advice.</span><span class="pg">US GOLDEN FLOW · 14</span></div>
+</section>
+
+<section id="tried" class="scene clip dark" data-composition-id="tried" data-start="144" data-duration="10" data-label="What we tried and removed" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="on">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">From Experiment 1 to 2 · What we tried next</div>
+<h1 class="title">We added more.<br>Then we <em>took it away</em>.</h1>
+<div class="mt">
+<table class="tb">
+<tr><th style="width:43%">The idea</th><th style="width:44%">What happened</th><th style="width:13%">Kept?</th></tr>
+<tr><td>Switch the fresh high off in strong markets</td><td>Added 0.002 of Sharpe, or made it worse</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr>
+<tr><td>Require growing sales</td><td>A difference of 0.003</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr>
+<tr><td>A special portfolio for market panics</td><td>One episode carried the whole gain</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr>
+<tr><td>Trade every week, not every month</td><td>More trading, lower Sharpe: 0.25 against 0.28</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr>
+<tr><td>Price above a rising 50-day average</td><td>Sharpe of only 0.10</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr>
+<tr><td>No sector limit, and up to 25% a stock</td><td>The owner’s choice; a small difference</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr></table></div>
+<p class="push" style="font-size:29px;margin-bottom:-12px">What was left was the simple version: rising, with a fresh high.</p></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 15</span></div>
+</section>
+
+<section id="change" class="scene clip cream" data-composition-id="change" data-start="154" data-duration="10" data-label="Experiment 1 and 2, side by side" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="on">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · The rule</div>
+<h1 class="title">What changed,<br>and what <em>did not</em>.</h1>
+<div class="mt">
+<table class="tb">
+<tr><th style="width:20%"></th><th style="width:38%">Experiment 1</th><th style="width:42%">Experiment 2</th></tr>
+<tr><td><b>Signal</b></td><td>50-day average above the 200-day</td><td>The same, <b>and the year’s highest price is at most 63 trading days old</b></td></tr>
+<tr><td><b>Largest stock</b></td><td>20%</td><td><b>25%</b></td></tr>
+<tr><td><b>Largest sector</b></td><td>50%</td><td><b>No limit</b></td></tr>
+<tr><td><b>Order and size</b></td><td>By dollars traded, at least 1%</td><td>The same</td></tr>
+<tr><td><b>Trading and cost</b></td><td>Monthly, at the close, $0.0075 a share</td><td>The same</td></tr></table></div>
+<div class="bridge black push" style="margin-bottom:20px"><span class="lab">We expect</span><span>A better Sharpe than the trend alone, and a worst fall that is no deeper.</span></div></div>
+<div class="foot"><span>Research, not investment advice.</span><span class="pg">US GOLDEN FLOW · 16</span></div>
+</section>
+
+<section id="sig2" class="scene clip cream" data-composition-id="sig2" data-start="164" data-duration="10" data-label="Experiment 2: the signal" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="on">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · The signal</div>
+<h1 class="title">Stock by stock,<br>it falls <em>less</em>.</h1>
+<div class="g2 mt">
+<div class="card grey">
+<div class="lab">Worst fall, typical stock</div><svg viewBox="0 0 770 200" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="36.0" text-anchor="start" class="lb">Always own it</text><rect x="220.0" y="0" width="410.0" height="50" rx="8" fill="#121110"><title>Always own it: −69.5%</title></rect><text x="644.0" y="36.0" text-anchor="start" class="val">−69.5%</text><text x="0.0" y="106.0" text-anchor="start" class="lb">Trend alone</text><rect x="220.0" y="70" width="307.4" height="50" rx="8" fill="#8C877E"><title>Trend alone: −52.1%</title></rect><text x="541.4" y="106.0" text-anchor="start" class="val">−52.1%</text><text x="0.0" y="176.0" text-anchor="start" class="lb">+ fresh high</text><rect x="220.0" y="140" width="264.3" height="50" rx="8" fill="#E84328"><title>+ fresh high: −44.8%</title></rect><text x="498.3" y="176.0" text-anchor="start" class="val">−44.8%</text></svg></div>
+<div class="card grey">
+<div class="lab">Return, next 21 days</div><svg viewBox="0 0 770 200" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="36.0" text-anchor="start" class="lb">Trend on</text><rect x="220.0" y="0" width="343.0" height="50" rx="8" fill="#8C877E"><title>Trend on: 0.87%</title></rect><text x="577.0" y="36.0" text-anchor="start" class="val">0.87%</text><text x="0.0" y="106.0" text-anchor="start" class="lb">+ fresh high</text><rect x="220.0" y="70" width="410.0" height="50" rx="8" fill="#E84328"><title>+ fresh high: 1.04%</title></rect><text x="644.0" y="106.0" text-anchor="start" class="val">1.04%</text><text x="0.0" y="176.0" text-anchor="start" class="lb">Signal off</text><rect x="220.0" y="140" width="110.4" height="50" rx="8" fill="#121110"><title>Signal off: 0.28%</title></rect><text x="344.4" y="176.0" text-anchor="start" class="val">0.28%</text></svg></div></div>
+<div class="g2 push" style="margin-bottom:20px">
+<div class="card redc">
+<div class="lab">What it gives</div>
+<h3>Smaller falls</h3>
+<p class="txt">87% of stocks fell less than by always owning them.</p></div>
+<div class="card black">
+<div class="lab">What it costs</div>
+<h3>Missed gains</h3>
+<p class="txt">Only 39% earned more than by always owning them.</p></div></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 17</span></div>
+</section>
+
+<section id="month" class="scene clip cream" data-composition-id="month" data-start="174" data-duration="10" data-label="One simulated month" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="on">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · The portfolio · October 1, 2026, simulated</div>
+<h1 class="title">From 690 stocks to <em>35</em>.</h1>
+<div class="funnel" style="margin-top:34px">
+<div class="card grey">
+<div class="lab">Could be held</div>
+<div class="big">690</div>
+<p class="txt">Members of the index that day</p></div>
+<div class="arr">→</div>
+<div class="card grey">
+<div class="lab">Passed both signals</div>
+<div class="big">284</div>
+<p class="txt">Rising, with a fresh high</p></div>
+<div class="arr">→</div>
+<div class="card redc">
+<div class="lab">Held</div>
+<div class="big">35</div>
+<p class="txt">Traded enough to get 1%</p></div></div>
+<div class="g2 push" style="gap:80px">
+<div><svg viewBox="0 0 820 246" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="33.0" text-anchor="start" class="lb">AAPL</text><rect x="130.0" y="0" width="560.0" height="44" rx="8" fill="#E84328"><title>AAPL: 15.9%</title></rect><text x="704.0" y="33.0" text-anchor="start" class="val">15.9%</text><text x="0.0" y="97.0" text-anchor="start" class="lb">AMD</text><rect x="130.0" y="64" width="458.5" height="44" rx="8" fill="#E84328"><title>AMD: 13.0%</title></rect><text x="602.5" y="97.0" text-anchor="start" class="val">13.0%</text><text x="0.0" y="161.0" text-anchor="start" class="lb">AMZN</text><rect x="130.0" y="128" width="375.5" height="44" rx="8" fill="#E84328"><title>AMZN: 10.6%</title></rect><text x="519.5" y="161.0" text-anchor="start" class="val">10.6%</text><text x="0.0" y="225.0" text-anchor="start" class="lb">DELL</text><rect x="130.0" y="192" width="138.2" height="44" rx="8" fill="#121110"><title>DELL: 3.9%</title></rect><text x="282.2" y="225.0" text-anchor="start" class="val">3.9%</text></svg></div>
+<div><svg viewBox="0 0 820 246" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="33.0" text-anchor="start" class="lb">LLY</text><rect x="130.0" y="0" width="110.8" height="44" rx="8" fill="#121110"><title>LLY: 3.1%</title></rect><text x="254.8" y="33.0" text-anchor="start" class="val">3.1%</text><text x="0.0" y="97.0" text-anchor="start" class="lb">CRM</text><rect x="130.0" y="64" width="108.6" height="44" rx="8" fill="#121110"><title>CRM: 3.1%</title></rect><text x="252.6" y="97.0" text-anchor="start" class="val">3.1%</text><text x="0.0" y="161.0" text-anchor="start" class="lb">JPM</text><rect x="130.0" y="128" width="99.9" height="44" rx="8" fill="#121110"><title>JPM: 2.8%</title></rect><text x="243.9" y="161.0" text-anchor="start" class="val">2.8%</text><text x="0.0" y="225.0" text-anchor="start" class="lb">V</text><rect x="130.0" y="192" width="94.2" height="44" rx="8" fill="#121110"><title>V: 2.7%</title></rect><text x="238.2" y="225.0" text-anchor="start" class="val">2.7%</text></svg></div></div>
+<p style="font-size:27px;margin-top:24px">The eight largest positions, as a share of the portfolio. That month, 16 of the previous 29 stocks were sold.</p></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns. Not a recommendation.</span><span class="pg">US GOLDEN FLOW · 18</span></div>
+</section>
+
+<section id="hist" class="scene clip cream" data-composition-id="hist" data-start="184" data-duration="10" data-label="The portfolio through time" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="on">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · The portfolio</div>
+<h1 class="title">Ten stocks carry <em>half</em> of it.</h1>
+<div class="push">{{holdings}}</div>
+<div class="push">
+<div class="g4">
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Stocks held</div>
+<div class="big" style="font-size:48px">40</div>
+<div style="font-size:26px;margin-top:8px">typical, from 8 to 57</div></div>
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Replaced a year</div>
+<div class="big" style="font-size:48px">2.9 times</div>
+<div style="font-size:26px;margin-top:8px">Experiment 1: 2.3</div></div>
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Orders a year</div>
+<div class="big" style="font-size:48px">413</div>
+<div style="font-size:26px;margin-top:8px">Experiment 1: 364</div></div>
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Commissions</div>
+<div class="big" style="font-size:48px">$36,774</div>
+<div style="font-size:26px;margin-top:8px">Experiment 1: $18,330</div></div></div></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 19</span></div>
+</section>
+
+<section id="res2" class="scene clip cream" data-composition-id="res2" data-start="194" data-duration="10" data-label="Experiment 2: the backtest" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="on">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · The backtest</div>
+<h1 class="title">Now it ends <em>ahead</em>.</h1>
+<div class="push">{{growth}}</div>
+<div class="push">
+<div class="g3">
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Return a year</div>
+<div class="big" style="font-size:58px">10.2%</div>
+<div style="font-size:26px;margin-top:8px">index 7.9% · trend alone 7.1%</div></div>
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Sharpe ratio</div>
+<div class="big" style="font-size:58px">0.323</div>
+<div style="font-size:26px;margin-top:8px">index 0.306 · trend alone 0.194</div></div>
+<div class="card grey" style="padding:22px 30px">
+<div class="lab" style="margin-bottom:8px">Worst fall</div>
+<div class="big" style="font-size:58px">−59.6%</div>
+<div style="font-size:26px;margin-top:8px">index −54.0% · trend alone −79.2%</div></div></div></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 20</span></div>
+</section>
+
+<section id="fall2" class="scene clip cream" data-composition-id="fall2" data-start="204" data-duration="10" data-label="Experiment 2: the falls" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="on">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · The backtest</div>
+<h1 class="title">The falls are smaller.<br>Not <em>small</em>.</h1>
+<div class="key mt"><span><i style="background:#E84328"></i>Experiment 2</span><span><i style="background:#8C877E"></i>Experiment 1</span><span><i style="background:#121110"></i>The index</span><span style="margin-left:auto;font-weight:400">Worst fall: −59.6%, from −76.4%. The index: −54.0%</span></div>
+<div class="push">{{falls}}</div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 21</span></div>
+</section>
+
+<section id="ladder" class="scene clip dark" data-composition-id="ladder" data-start="214" data-duration="18" data-label="Each signal earned its place" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="on">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · What each signal added</div>
+<h1 class="title">Each simple step<br><em>earned its place</em>.</h1>
+<div class="g3 mt">
+<div class="card dk">
+<div class="lab">No signal</div>
+<h3>Most traded</h3>
+<div class="big" style="margin-top:22px">0.09</div>
+<div class="vs" style="margin-top:8px">Sharpe ratio</div>
+<div class="vs"><b>−92%</b> worst fall</div>
+<p class="txt">Being popular is not enough.</p></div>
+<div class="card dk frag" data-show="218">
+<div class="lab">+ Signal 1</div>
+<h3>Rising</h3>
+<div class="big" style="margin-top:22px">0.19</div>
+<div class="vs" style="margin-top:8px">Sharpe ratio</div>
+<div class="vs"><b>−79%</b> worst fall</div>
+<p class="txt">The trend alone. Better, still deep.</p></div>
+<div class="card redc frag" data-show="222">
+<div class="lab">+ Signal 2</div>
+<h3>Fresh high</h3>
+<div class="big" style="margin-top:22px">0.32</div>
+<div class="vs" style="margin-top:8px">Sharpe ratio</div>
+<div class="vs"><b>−60%</b> worst fall</div>
+<p class="txt">The strategy.</p></div></div>
+<p class="lede push" style="font-size:30px;max-width:none">All three use Experiment 2’s limits and dates: only the signal changes. The index: 0.31 and −54%.</p></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 22</span></div>
+</section>
+
+<section id="lead" class="scene clip cream" data-composition-id="lead" data-start="232" data-duration="10" data-label="The lead is rare" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="on">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · Against the index, year by year</div>
+<h1 class="title">The lead is rare, and <em>large</em>.</h1>
+<p class="lede">It trailed in 14 of 27 years. Without its best 5 months of 322, the lead all but disappears.</p>
+<div class="push">{{lead}}</div></div>
+<div class="foot"><span>Hypothetical backtest; percentage points against the index; 2026 to October 30. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 23</span></div>
+</section>
+
+<section id="cycle" class="scene clip cream" data-composition-id="cycle" data-start="242" data-duration="10" data-label="When it works" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="on">Backtest</span><span class="">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · When it works</div>
+<h1 class="title">It misses the bounce.<br>Then it <em>leads</em>.</h1>
+<div class="mt" style="display:flex;justify-content:space-between">
+<div class="key"><span><i style="background:#E84328"></i>The strategy</span><span><i style="background:#8C877E"></i>Trend alone</span><span><i style="background:#121110"></i>The index</span></div><span style="font-size:27px">Yearly rate in each stage, seven market cycles</span></div>
+<div class="push"><svg viewBox="0 0 1728 500" class="chart" role="img" aria-label="Grouped bar chart"><rect x="438" y="0" width="420" height="500" rx="24" fill="#E3E0DA"/><rect x="70.0" y="233.8" width="92" height="111.3" rx="8" fill="#E84328"><title>The strategy, Bear market: −50%</title></rect><text x="116.0" y="377.0" text-anchor="middle" class="val">−50%</text><rect x="170.0" y="233.8" width="92" height="130.2" rx="8" fill="#8C877E"><title>Trend alone, Bear market: −59%</title></rect><text x="216.0" y="396.0" text-anchor="middle" class="val">−59%</text><rect x="270.0" y="233.8" width="92" height="112.8" rx="8" fill="#121110"><title>The index, Bear market: −51%</title></rect><text x="316.0" y="378.6" text-anchor="middle" class="val">−51%</text><text x="216.0" y="448.0" text-anchor="middle" class="lb">Bear market</text><text x="216.0" y="482.0" text-anchor="middle" class="ax">beat the index in 6 of 7</text><rect x="502.0" y="93.8" width="92" height="139.9" rx="8" fill="#E84328"><title>The strategy, First 6 months up: 63%</title></rect><text x="548.0" y="81.8" text-anchor="middle" class="val">63%</text><rect x="602.0" y="86.6" width="92" height="147.2" rx="8" fill="#8C877E"><title>Trend alone, First 6 months up: 67%</title></rect><text x="648.0" y="74.6" text-anchor="middle" class="val">67%</text><rect x="702.0" y="44.0" width="92" height="189.8" rx="8" fill="#121110"><title>The index, First 6 months up: 86%</title></rect><text x="748.0" y="32.0" text-anchor="middle" class="val">86%</text><text x="648.0" y="448.0" text-anchor="middle" class="lb">First 6 months up</text><text x="648.0" y="482.0" text-anchor="middle" class="ax">in 2 of 7</text><rect x="934.0" y="137.1" width="92" height="96.6" rx="8" fill="#E84328"><title>The strategy, Months 7 to 12: 44%</title></rect><text x="980.0" y="125.1" text-anchor="middle" class="val">44%</text><rect x="1034.0" y="150.6" width="92" height="83.2" rx="8" fill="#8C877E"><title>Trend alone, Months 7 to 12: 38%</title></rect><text x="1080.0" y="138.6" text-anchor="middle" class="val">38%</text><rect x="1134.0" y="170.8" width="92" height="63.0" rx="8" fill="#121110"><title>The index, Months 7 to 12: 29%</title></rect><text x="1180.0" y="158.8" text-anchor="middle" class="val">29%</text><text x="1080.0" y="448.0" text-anchor="middle" class="lb">Months 7 to 12</text><text x="1080.0" y="482.0" text-anchor="middle" class="ax">in 3 of 4</text><rect x="1366.0" y="190.7" width="92" height="43.1" rx="8" fill="#E84328"><title>The strategy, After a year: 20%</title></rect><text x="1412.0" y="178.7" text-anchor="middle" class="val">20%</text><rect x="1466.0" y="191.2" width="92" height="42.5" rx="8" fill="#8C877E"><title>Trend alone, After a year: 19%</title></rect><text x="1512.0" y="179.2" text-anchor="middle" class="val">19%</text><rect x="1566.0" y="198.9" width="92" height="34.9" rx="8" fill="#121110"><title>The index, After a year: 16%</title></rect><text x="1612.0" y="186.9" text-anchor="middle" class="val">16%</text><text x="1512.0" y="448.0" text-anchor="middle" class="lb">After a year</text><text x="1512.0" y="482.0" text-anchor="middle" class="ax">the long stretch</text><line x1="0" x2="1728" y1="233.8" y2="233.8" stroke="#121110" stroke-width="2"/></svg></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns. Stages are known only afterwards.</span><span class="pg">US GOLDEN FLOW · 24</span></div>
+</section>
+
+<section id="att2" class="scene clip cream" data-composition-id="att2" data-start="252" data-duration="10" data-label="Attribution, before and after" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="on">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · Attribution</div>
+<h1 class="title">The stock picks went<br>from loss to <em>gain</em>.</h1>
+<div class="mt">
+<table class="tb">
+<tr><th style="width:52%">Points, 2000 to 2026</th><th style="width:24%">Experiment 1</th><th style="width:24%">Experiment 2</th></tr>
+<tr><td><b>Return above cash</b></td><td>+319</td><td><b>+813</b></td></tr>
+<tr><td>Known influences: market, styles, sectors</td><td>+257</td><td>+604</td></tr>
+<tr><td>Not explained</td><td>+62</td><td><b>+209</b></td></tr>
+<tr><td>Against the index: sectors chosen</td><td>−56</td><td>−14</td></tr>
+<tr><td>Against the index: stocks chosen</td><td>−105</td><td><b>+244</b></td></tr></table></div>
+<div class="bridge black push" style="margin-bottom:20px"><span class="lab">Result</span><span>Three quarters is still explained by known influences. The rest may be skill or luck: no test here can tell them apart.</span></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 25</span></div>
+</section>
+
+<section id="engines" class="scene clip cream" data-composition-id="engines" data-start="262" data-duration="10" data-label="What drove each period" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="on">Attribution</span><span class="">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · Attribution, period by period</div>
+<h1 class="title">The market carries it.<br><em>Leaders</em> set it apart.</h1>
+<div class="push">
+<table class="heat">
+<tr><th></th><th><b>Tech bust</b>2000–02</th><th><b>Recovery</b>2003–07</th><th><b>Crisis, rebound</b>2008–09</th><th><b>Long bull</b>2010–19</th><th><b>Shock, inflation</b>2020–22</th><th><b>New leaders</b>2023–26</th></tr>
+<tr><td>The market</td><td><i style="background:rgba(18,17,16,0.96);color:#F2F0EB">−61</i></td><td><i style="background:rgba(232,67,40,0.80);color:#121110">+49</i></td><td><i style="background:rgba(18,17,16,0.19);color:#121110">−8</i></td><td><i style="background:rgba(232,67,40,0.96);color:#121110">+123</i></td><td><i style="background:rgba(232,67,40,0.41);color:#121110">+23</i></td><td><i style="background:rgba(232,67,40,0.89);color:#121110">+56</i></td></tr>
+<tr><td>Recent winners</td><td><i style="background:rgba(232,67,40,0.20);color:#121110">+9</i></td><td><i style="background:rgba(232,67,40,0.25);color:#121110">+12</i></td><td><i style="background:rgba(18,17,16,0.49);color:#F2F0EB">−29</i></td><td><i style="background:rgba(232,67,40,0.25);color:#121110">+13</i></td><td><i style="background:rgba(232,67,40,0.07);color:#121110">+1</i></td><td><i style="background:rgba(232,67,40,0.42);color:#121110">+24</i></td></tr>
+<tr><td>Technology</td><td><i style="background:rgba(232,67,40,0.12);color:#121110">+4</i></td><td><i style="background:rgba(18,17,16,0.09);color:#121110">−2</i></td><td><i style="background:rgba(18,17,16,0.06);color:#121110">0</i></td><td><i style="background:rgba(232,67,40,0.23);color:#121110">+12</i></td><td><i style="background:rgba(232,67,40,0.18);color:#121110">+8</i></td><td><i style="background:rgba(232,67,40,0.34);color:#121110">+19</i></td></tr>
+<tr><td>Everything else known</td><td><i style="background:rgba(18,17,16,0.17);color:#121110">−7</i></td><td><i style="background:rgba(232,67,40,0.09);color:#121110">+2</i></td><td><i style="background:rgba(18,17,16,0.12);color:#121110">−4</i></td><td><i style="background:rgba(18,17,16,0.23);color:#121110">−12</i></td><td><i style="background:rgba(232,67,40,0.27);color:#121110">+14</i></td><td><i style="background:rgba(18,17,16,0.20);color:#121110">−9</i></td></tr>
+<tr><td>Not explained</td><td><i style="background:rgba(18,17,16,0.30);color:#121110">−16</i></td><td><i style="background:rgba(232,67,40,0.12);color:#121110">+4</i></td><td><i style="background:rgba(232,67,40,0.12);color:#121110">+4</i></td><td><i style="background:rgba(232,67,40,0.17);color:#121110">+7</i></td><td><i style="background:rgba(232,67,40,0.62);color:#121110">+38</i></td><td><i style="background:rgba(232,67,40,0.78);color:#121110">+48</i></td></tr></table></div>
+<p style="font-size:28px;line-height:1.35;margin-top:22px">Percentage points above cash, yearly figures added up. Holding recent winners cost it the 2009 rebound. What is not explained comes almost all since 2020: it may be skill, or luck.</p></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns. The factor model is provisional.</span><span class="pg">US GOLDEN FLOW · 26</span></div>
+</section>
+
+<section id="ver2" class="scene clip cream" data-composition-id="ver2" data-start="272" data-duration="10" data-label="Experiment 2: the verdict" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="nav"><b>Experiment 2</b><span class="">Idea</span><span class="">Signal</span><span class="">Portfolio</span><span class="">Backtest</span><span class="">Attribution</span><span class="on">Verdict</span></div>
+<div class="body">
+<div class="eyebrow">Experiment 2 · The verdict</div>
+<h1 class="title">It passed our test.<br>The case is still <em>thin</em>.</h1>
+<div class="mt">
+<table class="tb">
+<tr><th style="width:36%">What we asked</th><th style="width:50%">What happened</th><th style="width:14%">Held?</th></tr>
+<tr><td>Better than the trend alone?</td><td>Sharpe 0.32 against 0.19</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr>
+<tr><td>A worst fall no deeper?</td><td>−60% against −79%</td><td><span class="tag" style="background:#E84328;color:#F2F0EB">Yes</span></td></tr>
+<tr><td>Better than the index?</td><td>Sharpe 0.32 against 0.31, with a deeper fall</td><td><span class="tag" style="background:#8C877E;color:#F2F0EB">In part</span></td></tr>
+<tr><td>Better in four hard years?</td><td>Than the trend alone, in three. Than the index, in one</td><td><span class="tag" style="background:#8C877E;color:#F2F0EB">In part</span></td></tr>
+<tr><td>Still ahead with higher costs?</td><td>Not for the risk taken, if each trade loses 0.10%</td><td><span class="tag" style="background:#121110;color:#F2F0EB">No</span></td></tr></table></div>
+<p class="push" style="font-size:29px;margin-bottom:10px">The four years, named in advance: 2002, 2008, 2022 and the rebound of 2009, which it missed.</p></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 27</span></div>
+</section>
+
+<section id="tested" class="scene clip red" data-composition-id="tested" data-start="282" data-duration="14" data-label="How to read these numbers" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="ghost" style="top:-185px">10</div>
+<div style="margin-top:130px">
+<div class="eyebrow">Conclusions · How to read these numbers</div>
+<h1 class="title">10 ideas, in 22 attempts.<br><em>One stayed.</em></h1>
+<p class="lede">The best of many always looks good, and no test here corrects for it. With variants and controls, we priced 524 portfolios. The stock limit, the cost, the closing price and the 63 days were chosen after seeing results.</p></div>
+<div class="g3 push frag" data-show="286">
+<div class="card black">
+<div class="lab">No survivors’ bias</div>
+<h3>Failures kept</h3>
+<p class="txt">The index as it was each day.</p></div>
+<div class="card black">
+<div class="lab">After commissions</div>
+<h3>One simulator</h3>
+<p class="txt">Every result, the same engine.</p></div>
+<div class="card black">
+<div class="lab">Rebuilt from zero</div>
+<h3>It reproduces</h3>
+<p class="txt">New download, same conclusions.</p></div></div></div>
+<div class="foot"><span>Research, not investment advice.</span><span class="pg">US GOLDEN FLOW · 28</span></div>
+</section>
+
+<section id="costs" class="scene clip cream" data-composition-id="costs" data-start="296" data-duration="14" data-label="Costs and sensitivity" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">Conclusions · How fragile it is</div>
+<h1 class="title">A small cost <em>erases</em> the edge<br>for the risk taken.</h1>
+<div class="g2 mt">
+<div class="card grey">
+<div class="lab">Sharpe by trading cost</div><svg viewBox="0 0 770 266" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="47.0" text-anchor="start" class="lb">Our cost</text><rect x="250.0" y="0" width="410.0" height="72" rx="8" fill="#E84328"><title>Our cost: 0.323</title></rect><text x="674.0" y="47.0" text-anchor="start" class="val">0.323</text><text x="0.0" y="139.0" text-anchor="start" class="lb">The index</text><rect x="250.0" y="92" width="387.9" height="72" rx="8" fill="#121110"><title>The index: 0.306</title></rect><text x="651.9" y="139.0" text-anchor="start" class="val">0.306</text><text x="0.0" y="231.0" text-anchor="start" class="lb">0.10% slippage</text><rect x="250.0" y="184" width="379.2" height="72" rx="8" fill="#8C877E"><title>0.10% slippage: 0.299</title></rect><text x="643.2" y="231.0" text-anchor="start" class="val">0.299</text></svg>
+<p class="txt" style="margin-top:30px">We assume every order fills at the official close. If trades slip by 0.10%, with a 0.01% commission, the index does better for the risk taken, though not on return.</p></div>
+<div class="card grey frag" data-show="300">
+<div class="lab">Sharpe by age of the high</div><svg viewBox="0 0 770 266" class="chart" role="img" aria-label="Bar chart"><text x="0.0" y="47.0" text-anchor="start" class="lb">21 days</text><rect x="250.0" y="0" width="343.6" height="72" rx="8" fill="#8C877E"><title>21 days: 0.269</title></rect><text x="607.6" y="47.0" text-anchor="start" class="val">0.269</text><text x="0.0" y="139.0" text-anchor="start" class="lb">63 days</text><rect x="250.0" y="92" width="410.0" height="72" rx="8" fill="#E84328"><title>63 days: 0.321</title></rect><text x="674.0" y="139.0" text-anchor="start" class="val">0.321</text><text x="0.0" y="231.0" text-anchor="start" class="lb">126 days</text><rect x="250.0" y="184" width="346.1" height="72" rx="8" fill="#8C877E"><title>126 days: 0.271</title></rect><text x="610.1" y="231.0" text-anchor="start" class="val">0.271</text></svg>
+<p class="txt" style="margin-top:30px">On an earlier version, with other limits and costs. 63 days was the best age tried and the others did clearly worse: a sign of possible overfitting.</p></div></div></div>
+<div class="foot"><span>Hypothetical backtests. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 29</span></div>
+</section>
+
+<section id="fit" class="scene clip dark" data-composition-id="fit" data-start="310" data-duration="18" data-label="Where it fits" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">Conclusions · Where it could fit</div>
+<h1 class="title">A specialist,<br>not the <em>whole team</em>.</h1>
+<div class="g3 push">
+<div class="card dk">
+<div class="lab">At the core</div>
+<h3>A broad index</h3>
+<p class="txt">It owns the first bounce, which this strategy misses.</p></div>
+<div class="card redc frag" data-show="314">
+<div class="lab">The job it could do</div>
+<h3>Follow the leaders</h3>
+<p class="txt">Once a trend is established, own what the market is buying. Step out when the new highs stop.</p></div>
+<div class="card dk frag" data-show="318">
+<div class="lab">What it still needs</div>
+<h3>A rebound partner</h3>
+<p class="txt">Something that earns in the first six months after a low. We have not chosen or tested one.</p></div></div>
+<div class="g3 push" style="padding-bottom:16px">
+<div style="display:flex;align-items:center;gap:20px"><b class="mini">0.76</b><span style="font-size:27px;line-height:1.25">monthly correlation with the index</span></div>
+<div style="display:flex;align-items:center;gap:20px"><b class="mini">0.11</b><span style="font-size:27px;line-height:1.25">correlation between its lead and the index</span></div>
+<div style="display:flex;align-items:center;gap:20px"><b class="mini">0</b><span style="font-size:27px;line-height:1.25">combinations tested so far</span></div></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 30</span></div>
+</section>
+
+<section id="risks" class="scene clip dark" data-composition-id="risks" data-start="328" data-duration="10" data-label="Risks" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">Conclusions · Risks</div>
+<h1 class="title">What could go <em>wrong</em>.</h1>
+<div class="g3 mt" style="flex:1;grid-auto-rows:1fr">
+<div class="card redc">
+<div class="lab">It falls hard</div>
+<h3>−59.6%</h3>
+<p class="txt">Deeper than the index’s −54.0%. It took until November 2014 to regain its 2000 peak.</p></div>
+<div class="card dk">
+<div class="lab">It can concentrate</div>
+<h3>28% in one stock</h3>
+<p class="txt">Reached by drift. Technology averaged 64.5% in 2026.</p></div>
+<div class="card dk">
+<div class="lab">It misses rebounds</div>
+<h3>14% against 53%</h3>
+<p class="txt">The first six months after March 2009, against the index.</p></div>
+<div class="card dk">
+<div class="lab">It tests patience</div>
+<h3>20 years behind</h3>
+<p class="txt">It ended every year from 2000 to 2019 worth less than the index.</p></div>
+<div class="card dk">
+<div class="lab">Not tested on new data</div>
+<h3>Known prices</h3>
+<p class="txt">Every number here uses prices we already knew.</p></div>
+<div class="card dk">
+<div class="lab">It may not scale</div>
+<h3>$3.3 million</h3>
+<p class="txt">What the hardest trade supports, at 1% of a stock’s daily trading.</p></div></div></div>
+<div class="foot"><span>Hypothetical backtest, 2000 to October 2026. Past returns do not guarantee future returns.</span><span class="pg">US GOLDEN FLOW · 31</span></div>
+</section>
+
+<section id="paper" class="scene clip red" data-composition-id="paper" data-start="338" data-duration="18" data-label="What comes next" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">Conclusions · What comes next</div>
+<h1 class="title">Watch it on prices<br><em>nobody has seen</em>.</h1>
+<p class="lede">It did not pass our own gate in full: overfitting is only partly ruled out, and nearby settings were not tested on this version. Its owner decided to watch it anyway, with simulated money, since December 2026.</p>
+<div class="g3 push" style="margin-bottom:30px">
+<div class="card black">
+<div class="lab">Step 01</div>
+<h3>Freeze it</h3>
+<p class="txt">The code is locked. Nobody can tune it.</p></div>
+<div class="card black frag" data-show="342">
+<div class="lab">Step 02</div>
+<h3>Run it daily</h3>
+<p class="txt">At least 12 months with no money in it, beside the index. Readings out of range are flagged.</p></div>
+<div class="card black frag" data-show="346">
+<div class="lab">Step 03</div>
+<h3>Or retire it</h3>
+<p class="txt">If it falls more than 59.6%, or stops behaving like its backtest. This is not a stop-loss: that is a very large loss.</p></div></div></div>
+<div class="foot"><span>Research, not investment advice.</span><span class="pg">US GOLDEN FLOW · 32</span></div>
+</section>
+
+<section id="close" class="scene clip dark" data-composition-id="close" data-start="356" data-duration="10" data-label="Disclosures" data-width="1920" data-height="1080" data-track-index="0">
+<div class="brand" role="img" aria-label="KaxaNuk, sharing knowledge"></div>
+<div class="body">
+<div class="eyebrow">Disclosures</div>
+<h1 class="title">Please <em>read this</em>.</h1>
+<div class="legal mt">
+<p><b>01</b>All performance shown is hypothetical. It was produced by applying a rule, chosen with hindsight, to past prices. No money was invested.</p>
+<p><b>02</b>Hypothetical results do not reflect market impact, taxes, management fees or the pressure of real losses. Past returns do not guarantee future returns.</p>
+<p><b>03</b>Results are after $0.0075 a share: $0.005 of commission and $0.0025 for slippage. Market stages were defined after the results were known.</p>
+<p><b>04</b>This is research. It is not investment advice, an offer, or a recommendation to buy or sell any security. Companies named illustrate how the rule works.</p></div></div>
+<div class="foot"><span></span><span class="pg">US GOLDEN FLOW · 33</span></div>
+</section>

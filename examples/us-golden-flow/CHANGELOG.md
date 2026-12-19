@@ -41,6 +41,29 @@ for somebody who was not in the room:
 
 ---
 
+## 2.3.0 (2026-12-19)
+
+**MINOR** — brought level with US-Golden-Flow 1.0.5: the pitch deck's source, and the search
+counted by idea. No figure moves.
+
+**What to do differently:** quote the search as ten ideas in 22 attempts, with the 524 portfolios
+beside it, never the ten alone, and never call the recent high this strategy's own idea. To build
+the deck, `Research_Insights/deck/build.py` names your brand folder with `--assets`. It follows the
+strategy template 0.29.0.
+
+### Added
+
+- `Research_Insights/deck/`: the slides and presenter notes in English and Spanish, the design, and
+  the charts drawn from the runs' files; `build.py` says how to turn them into the HTML and the
+  PDF. Its fonts and logos are the owner's brand, named by `--assets`. The research paper stays in
+  the owner's repository.
+- `RESULTS.md`, *The trial count*: the ten ideas, each with its iterations, and the random books'
+  range of Sharpe; `FINDINGS_2.md` says it too.
+- `Bibliotheca/BIBLIOGRAPHY.md`: Bhootra & Hur (2013), who published the age of the yearly high
+  before this strategy, beside George & Hwang (2004).
+
+---
+
 ## 2.2.0 (2026-12-18)
 
 **MINOR** — Sharadar's provider card. No figure moves.

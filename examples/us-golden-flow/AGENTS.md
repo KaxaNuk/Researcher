@@ -11,9 +11,11 @@ survive before anyone believes it.
 > **Hypothetical:** every figure here comes from a backtest on the past prices the strategy was
 > designed on, one of 524 portfolios tested; past returns do not guarantee future returns.
 >
-> **Status, as curated on 2026-12-15 from US-Golden-Flow 1.0.0: Experiment 2's iteration 22 is the
-> final version, and its owner signed it for paper trading that day, in their own repository, at
-> their discretion.** Nothing is on paper in this copy. The rule and its figures:
+> **Status, as curated on 2026-12-19 from US-Golden-Flow 1.0.5: Experiment 2's iteration 22 is the
+> final version, and its owner signed it for paper trading on 2026-12-15, in their own repository,
+> at their discretion.** Nothing is on paper in this copy. Its pitch deck's source is in
+> [`Research_Insights/deck/`](Research_Insights/deck/); the research paper stays in the owner's
+> repository. The rule and its figures:
 > [`README.md`](README.md); the idea in plain words: [`OBJECTIVE.md`](OBJECTIVE.md); every
 > measurement: [`RESULTS.md`](RESULTS.md); the gate:
 > [`Paper_Trading/BITACORA.md`](Paper_Trading/BITACORA.md).
@@ -271,6 +273,13 @@ trials. The earlier versions live at their tags in the owner's repository.
   register lists.
 - **Do not commit binaries or a run's outputs.** No charts, no engine workbooks, no PDFs, no
   `__marimo__/`.
+- **`Research_Insights/` holds what is written for readers**: the pitch deck, a research paper, any
+  document that explains the strategy to someone who was not there, one folder each, such as
+  `deck/` and `paper/`. Each file handed over is named `<Strategy>_<What>` in its own language —
+  `<Strategy>_Presentation` and `<Strategy>_Presentación`. Every figure in them is quoted from
+  `RESULTS.md`, a findings file or a run's CSV, so a number that moves there is corrected in both,
+  and the file is built again. Nothing in the pipeline reads this folder, and only its sources are
+  committed: the built HTML and PDF are handed over, never committed.
 - **Do not put logic in a file that cannot be traced to a stage.** If a reader cannot tell which
   step owns a file, it does not belong here, however correct it is.
 - **Do not touch Production.** Step 8 is not in this repository and nothing here deploys.

@@ -41,6 +41,23 @@ for somebody who was not in the room:
 
 ---
 
+## 0.29.0 (2026-12-19)
+
+**MINOR** — a folder for what is written for readers, `Research_Insights/`: the pitch deck, a
+paper, any document that explains the strategy. No result changes.
+
+**What to do differently:** in a strategy of your own, add `Research_Insights/` and the four lines
+this version's `.gitignore` adds under *What is written for readers*; a deck you ask for there is
+built inside it, its sources kept with the strategy.
+
+### Added
+
+- `Research_Insights/`, kept by `.gitkeep`; `AGENTS.md` says what it holds and how its files are
+  named, and `README.md` lists it.
+- `.gitignore`, *What is written for readers*: the built HTML and PDF, `Built/` and `export/`.
+
+---
+
 ## 0.28.0 (2026-12-18)
 
 **MINOR** — a card for each data provider: its identifiers, renames, adjustments and licence, the

@@ -380,6 +380,33 @@ Prado](Bibliotheca/Papers/Bailey_LopezDePrado_2014_The_Deflated_Sharpe_Ratio.md)
 would say whether this one survives its own search. It needs every trial's Sharpe, and they were not
 all kept.
 
+**Counted by idea, ten.** A portfolio is not an idea: the 524 hold controls, random books and
+settings. Grouped by the question each asked, Experiment 1 and the 22 iterations held ten. The
+grouping is a judgment, made on 2026-12-17 after every result was known; it adds no trial and
+removes none.
+
+| Idea | Iterations |
+| --- | --- |
+| the golden cross alone | Experiment 1 |
+| the price above its 200-day average | 1, 2 |
+| the 12-month return | 3 |
+| leaving under the 100-day average | 4 |
+| **the recent yearly high** | 5, 8, 11, 14, 19, 20, **22** |
+| the cross alone in a strong market | 6, 7 |
+| growing sales | 9 |
+| another book in the market's extremes or a panic | 10, 15, 16, 17, 18 |
+| at least 50 names | 12, 13 |
+| the price above a rising 50-day average | 21 |
+
+Beside them, one probe, the recent high or no new low, and 33 signals beside the cross screened
+without a book of their own for most, 19 of them by the time the recent high was chosen (tags
+`experiment-2-e` and `experiment-2-market-extremes`).
+
+**Against chance**, iteration 11 at the flat 5 bp row: a Sharpe of 0.325 against 0.058 to 0.280 for
+the 19 random books read whole, the twentieth excluded (`FINDINGS_2.md` at
+`experiment-2-random-books`). Each random book replaces the signal and the ranking together, and the
+final version has none of its own.
+
 <!-- example: end -->
 
 ### The sealed period
