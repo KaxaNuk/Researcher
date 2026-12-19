@@ -6,6 +6,19 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 0.36.5 (2026-12-19)
+
+**PATCH** — one session writes in your home at a time, and a send lists the versions it carries.
+
+**What to do differently:** say `update` in your home; it brings the lines as a diff. Run writing
+work in one session at a time; read in as many as you like.
+
+### Changed
+- `AGENTS.md`, *Plan first*: *One writer at a time* — writers run one after another, or each in its
+  own worktree merged on the owner's go, and a save leaves out the files another session wrote.
+- `AGENTS.md`, *Versions*: a send lists its versions first, and waits for the owner's go when one
+  was saved by another session.
+
 ## 0.36.4 (2026-12-19)
 
 **PATCH** — every download names itself honestly from its first request, never as a browser.

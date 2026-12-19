@@ -280,6 +280,12 @@ prompt for free text: the next question offers the changes the plan admits — f
 names, a smaller scope, another domain — each drawn from the plan just shown, with the free-text
 escape the tool already provides. A question with no options is a stall.
 
+**One writer at a time.** Sessions that write in this home run one after another; any number may
+read. Two pieces of writing work that must run at once each get their own worktree,
+`git worktree add`, merged back into the home only on the owner's go. Before saving, a session looks
+at what changed in the home: files it did not write are another session's or the owner's, named in
+one line and left out of the save, untouched.
+
 **Working lean**, a default the owner may change: one short planning round, one pick, then one
 pass — edit, install, verify; small changes batched; one task per session, what matters kept in the
 files; search before reading, a wide sweep sent to a subagent; short replies, depth when asked.
@@ -288,7 +294,9 @@ files; search before reading, a wide sweep sent to a subagent; short replies, de
 it. Only `backup` makes a copy off this computer, when they ask: a private GitHub repository. When
 `git config --get kaxanuk.autosend` prints `true`, every saved version is sent there too, with
 `git -c credential.interactive=never push` and `GIT_TERMINAL_PROMPT=0` — never `--force`, and never
-a pull or a merge on its own. A failed send keeps the version here, says so in one line and sets
+a pull or a merge on its own. Before a send, the versions it carries are listed, one line each —
+`git log --oneline "@{u}..HEAD"`; one this session did not save is named, and the send waits for
+the owner's go. A failed send keeps the version here, says so in one line and sets
 `kaxanuk.autosend` to `paused` until they say *back up*. The choice itself, and the e-mail versions
 are signed with, are kept in `settings.yml` too, so a new computer gets them back.
 

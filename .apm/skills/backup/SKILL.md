@@ -8,7 +8,7 @@ description: >
   repository public, never forces a send, never pulls or merges on its own, and never creates an
   account or signs in for the owner.
 metadata:
-  version: 0.3.1
+  version: 0.3.2
 ---
 
 # Backup — a copy of your researcher off this computer
@@ -173,7 +173,11 @@ $env:GIT_TERMINAL_PROMPT = '0'; $env:GIT_SSH_COMMAND = 'ssh -o BatchMode=yes -o 
 
 The fetch of *Step 3* runs the same way, `fetch` in place of `push`.
 
-**Before each send**, the `security` skill's script runs on the folder, with no question, as
+**Before each send**, list the versions it carries, one line each, with
+`git log --oneline "@{u}..HEAD"`. Another session may have saved in the same folder: a version this
+session did not save is named in one line, and the send waits for the owner's go — *Send them too*
+or *Not now*; on *Not now*, everything stays saved here and nothing is sent. Then the `security`
+skill's script runs on the folder, with no question, as
 `uv run --no-project python -I "<the security skill's folder>/scripts/security_check.py" "<the
 folder>"`. Exit 2, something to fix, and nothing is sent: the version stays saved here, one plain
 line — *Saved on this computer, not sent: <the file> holds what looks like a key. Say* security

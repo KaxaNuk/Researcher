@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.50.3] - 2026-12-19
+Sessions now write in your home one at a time, and a send lists the versions it carries, so one
+session can no longer send another's work by surprise.
+
+**What to do differently:** say `update` in your home; it brings the home template 0.36.5's lines
+as a diff. Run writing work in one session at a time, or each in its own worktree.
+### Changed
+- The home template 0.36.5's *Plan first* adds *One writer at a time*: sessions that write run one
+  after another, or each in its own worktree merged on the owner's go, and before saving a session
+  names the files it did not write and leaves them alone (#45).
+- Its *Versions*, and `backup` 0.3.2 before each send: the versions a send carries are listed, and
+  one this session did not save waits for the owner's go.
+
 ## [1.50.2] - 2026-12-19
 Every download the researcher makes now names itself honestly from its first request, with its
 tool's own user agent, never a browser's.
