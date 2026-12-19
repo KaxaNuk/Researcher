@@ -66,6 +66,7 @@ It needs only the standard library, and writes nothing.
 import argparse
 import collections
 import dataclasses
+import itertools
 import operator
 import pathlib
 import re
@@ -1555,26 +1556,29 @@ def _opens_with_state(
     study: library.LibraryFile,
 ) -> bool:
     """
-    Whether a study's first line, after any frontmatter, is in italics, as its state line is.
+    Whether a study's first paragraph, after any frontmatter, is in italics, as its state line is:
+    a state line wrapped at the margin over several lines is one paragraph, read whole.
     """
     body = study.text.splitlines()[study.front.body_start:]
-    first_line = next(
-        (
-            line.strip()
-            for line
-            in body
-            if line.strip()
-        ),
-        '',
+    first_paragraph = ' '.join(
+        line.strip()
+        for line
+        in itertools.takewhile(
+            str.strip,
+            itertools.dropwhile(
+                lambda line: not line.strip(),
+                body,
+            ),
+        )
     )
     italic = any(
         _wrapped_in(
-            first_line,
+            first_paragraph,
             mark,
         )
         for mark
         in ('*', '_')
-    ) and not first_line.startswith('**')
+    ) and not first_paragraph.startswith('**')
 
     return italic
 

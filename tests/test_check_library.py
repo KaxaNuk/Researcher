@@ -628,6 +628,54 @@ def test_a_note_on_another_repository_sharing_the_projects_word_is_not_its_clipp
     assert _stale_findings(found) == []
 
 
+def test_a_study_state_wrapped_over_two_lines_has_no_finding(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A state line wrapped at the margin is one paragraph in italics: it is read whole, not flagged.
+    """
+    found = _clean_home(tmp_path)
+    _replace(
+        found.root / 'Studies/Cómputo_local.md',
+        '*idea, 2026-10-27*',
+        '*active, 2026-10-27 — whether to buy a local GPU or rent one,\nfor question 3*',
+    )
+
+    assert _findings(found) == []
+
+
+@pytest.mark.parametrize(
+    'state',
+    [
+        'idea, 2026-10-27',
+        '**idea, 2026-10-27**',
+        '*active, 2026-10-27 — whether to buy a local GPU or rent one,\nfor question 3',
+    ],
+)
+def test_a_study_whose_first_paragraph_is_not_in_italics_is_found(
+    tmp_path: pathlib.Path,
+    state: str,
+) -> None:
+    """
+    A first paragraph in plain text, in bold, or opening italics it never closes is no state line.
+    """
+    found = _clean_home(tmp_path)
+    _replace(
+        found.root / 'Studies/Cómputo_local.md',
+        '*idea, 2026-10-27*',
+        state,
+    )
+
+    assert _findings(found) == [
+        check_library.Finding(
+            kind=check_library.STUDY,
+            line=None,
+            message='its first line is not its state, in italics: idea, active, parked, closed or moved to',
+            path='Studies/Cómputo_local.md',
+        ),
+    ]
+
+
 def test_an_orphan_is_found(
     tmp_path: pathlib.Path,
 ) -> None:

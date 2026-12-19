@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.50.5] - 2026-12-19
+`audit` no longer reports a study as having no state when its italic first line is wrapped over two
+lines.
+
+**What to do differently:** say `update` in your home.
+### Fixed
+- `read`'s `check_library.py` reads a study's state from its whole first paragraph, so a state line
+  wrapped at 100 columns is in italics; one in plain text, in bold or never closed is still found
+  (#47).
+
 ## [1.50.4] - 2026-12-19
 Test or evaluation material, and anything sealed, now lives outside the home, so a search of the
 library can never read an answer key.
