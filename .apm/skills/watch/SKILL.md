@@ -11,7 +11,7 @@ description: >
   owner's view is theirs, through `working-philosophy`), read a PDF (use `read`), or answer from
   the library (use `query`).
 metadata:
-  version: 0.2.0
+  version: 0.2.1
 ---
 
 # Watch — a video into the library, a chapter at a time
@@ -52,7 +52,8 @@ writes `<video id>.md` in the system's temporary folder, `watch/`: the details, 
 and the transcript under the video's chapters, or ten-minute parts when it has none, a `[m:ss]`
 marker about every thirty seconds. It prints the details, a name hint and the outline, each
 chapter with its times and word count. `--lang es` asks for another language. It never writes
-inside `Sources/`: the copy is *step 6*, on the go.
+inside `Sources/`: the copy is *step 6*, on the go. It asks with yt-dlp's own default user agent,
+from the first request: never a browser's, and no option that changes it is ever added.
 
 - **Exit 3, YouTube refused** — a sign-in or bot check, a 403, a 429, a private or removed video.
   Nothing is retried: no cookies, no other client, no proxy, no mirror, no browser tool. Ask the
@@ -158,6 +159,7 @@ with its note, the commit named `Watch: <Speaker Year, short title>`, said in on
 
 ## What this skill will not let you do
 
+- Ask as anything but what it is: a browser's user agent, or a made-up one, on any request.
 - Download a video, or get past a refusal, a sign-in or a bot check. The owner fetches what
   YouTube will not give a script.
 - Write the transcript into `Sources/` before the go, over an existing file, or anywhere but

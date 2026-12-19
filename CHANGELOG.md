@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.50.2] - 2026-12-19
+Every download the researcher makes now names itself honestly from its first request, with its
+tool's own user agent, never a browser's.
+
+**What to do differently:** say `update` in your home; it brings the home template 0.36.4's line as
+a diff.
+### Changed
+- The home template 0.36.4's *Hard don'ts* forbids a browser's or a made-up user agent on any
+  request; before, only a retry past a refusal was named (#44).
+- `watch` 0.2.1 says its script asks with yt-dlp's own default user agent and never adds an option
+  that changes it. `read` downloads nothing, so its frozen files are unchanged.
+
 ## [1.50.1] - 2026-12-19
 A security check finding only something to look at no longer holds a send back: it is said in one
 line, and the send goes on; only something to fix stops it.

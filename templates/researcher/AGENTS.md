@@ -338,6 +338,9 @@ has the commands and says the home's own version is the owner's; *Troubleshootin
 - Don't write into `Sources/` except the two copies its row allows, never over an existing file, and
   never move, rename, edit or delete a source there. Don't write into `Philosophy/` except through
   its two writers, as its row says.
+- Don't hide what is downloading. Every download names itself honestly from its first request,
+  with its tool's own default user agent — yt-dlp's, Python's, curl's — never a browser's or one
+  made up.
 - Don't get past a download that refuses. A source behind a login (401), a refusal (403), a busy or
   blocked server (503) or a bot check, such as Cloudflare's, is the owner's to fetch: name the work
   and its address, and ask them to download it in their browser and attach it, or say where it is

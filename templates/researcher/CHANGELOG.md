@@ -6,6 +6,16 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 0.36.4 (2026-12-19)
+
+**PATCH** — every download names itself honestly from its first request, never as a browser.
+
+**What to do differently:** say `update` in your home; it brings the line as a diff.
+
+### Changed
+- `AGENTS.md`, *Hard don'ts*: a download uses its tool's own default user agent from the first
+  request, not only when it is retried.
+
 ## 0.36.3 (2026-12-19)
 
 **PATCH** — only something to fix holds a send back; things only to look at are said in one line,
