@@ -11,9 +11,9 @@ What it checks — each a kind of finding, printed under its name
     broken link       a link to a file that is not there
     link leaves       a link out of the library's own repository: into the home from a strategy, or
                       into another project
-    cites an extract  a note, page or study that links into Extracts/ or names a file there,
-                      Extracts/<slug>/<file>; a page or a study that links to a PDF. A mention of
-                      the folder itself is not a citation
+    cites an extract  a note, page or study that links into .extracts/ or names a file there,
+                      .extracts/<slug>/<file> — or Extracts/, the folder's former name; a page or a
+                      study that links to a PDF. A mention of the folder itself is not a citation
     orphan            a note or a page that no other file links to — a chapter is linked from its
                       book's INDEX.md, a paper or a book from the index
     index             at home, a note or a page that Knowledge/INDEX.md does not link, and a line of
@@ -172,7 +172,7 @@ COPY_MARK = re.compile(
     re.IGNORECASE,
 )
 DATE_ONLY = re.compile(r'^\d{4}-\d{2}-\d{2}\.?$')
-EXTRACTS_PATH = re.compile(r'(?<![\w/])(?:Bibliotheca/)?Extracts/[^/\s`\'"()<>\[\]]+/[^\s`\'"()<>\[\]]+')
+EXTRACTS_PATH = re.compile(r'(?<![\w/])(?:Bibliotheca/)?(?:\.extracts|Extracts)/[^/\s`\'"()<>\[\]]+/[^\s`\'"()<>\[\]]+')
 HEADING = re.compile(r'^#{1,2}\s')
 INLINE_LIST = re.compile(r'^\[(.*)\]$')
 LIST_ITEM = re.compile(r'^[-*+]\s+')
@@ -592,7 +592,7 @@ def link_findings(
 ) -> list[Finding]:
     """
     Every link that is broken, leaves the repository, or reaches an extract or a PDF it should not,
-    and every path into `Extracts/` a note, page or study names. A mirror's links are its source's.
+    and every path into `.extracts/` a note, page or study names. A mirror's links are its source's.
     """
     link_problems = [
         finding
@@ -620,7 +620,7 @@ def link_findings(
         Finding(
             kind=CITES_EXTRACT,
             line=line_number,
-            message='names a file in Extracts/: notes cite the source and its pages',
+            message='names a file in .extracts/: notes cite the source and its pages',
             path=name,
         )
         for naming
@@ -1235,7 +1235,7 @@ def _extract_path_lines(
     naming: library.LibraryFile,
 ) -> list[int]:
     """
-    The numbers of the lines that name a path into `Extracts/`.
+    The numbers of the lines that name a path into `.extracts/`, or `Extracts/`, its former name.
     """
     line_numbers = [
         index + 1
@@ -1384,7 +1384,7 @@ def _link_problems(
     link: library.Link,
 ) -> list[Finding]:
     """
-    What is wrong with one local link: into `Extracts/` or to a PDF where that is not allowed, not
+    What is wrong with one local link: into `.extracts/` or to a PDF where that is not allowed, not
     there, or out of the repository.
     """
     name = library.relative_name(
@@ -1402,7 +1402,11 @@ def _link_problems(
         library.INDEX,
         library.LOG,
     }
-    into_extracts = 'Extracts' in target_parts and linking.kind not in record_kinds
+    extracts_names = {
+        '.extracts',
+        'Extracts',
+    }
+    into_extracts = not extracts_names.isdisjoint(target_parts) and linking.kind not in record_kinds
     pdf_kinds = library.PAGE_KINDS | {library.STUDY}
     to_pdf = forward.casefold().endswith('.pdf') and linking.kind in pdf_kinds
     exists = target_path.exists()

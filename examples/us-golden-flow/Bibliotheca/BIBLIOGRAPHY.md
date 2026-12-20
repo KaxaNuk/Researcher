@@ -20,7 +20,7 @@ Bibliotheca/
 │       ├── INDEX.md                 # the book's index: every chapter, and what became of it
 │       └── NN_Chapter_Title.md      # one note per chapter read; none for a chapter nobody chose
 ├── Notes/                           # clippings and transcripts, raw; their notes go in Papers/
-└── Extracts/                        # the PDFs' chapters as text, pulled by the researcher's script; gitignored
+└── .extracts/                       # the PDFs' chapters as text, pulled by the researcher's script; gitignored
 ```
 
 **A folder appears when its first note does.** Nothing empty is committed: create `Papers/`,

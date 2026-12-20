@@ -6,6 +6,18 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 0.39.0 (2026-12-20)
+
+**MINOR** — the text pulled out of your PDFs lives in a hidden folder, `.extracts/`, so your home
+shows only what you use.
+
+**What to do differently:** say `update` in your home; it offers to rename `Extracts/` to
+`.extracts/`, nothing in it changed. Until then everything keeps working from `Extracts/`.
+
+### Changed
+- `AGENTS.md` and `README.md`: `Extracts/` is `.extracts/`, hidden, searched only by naming it.
+- `.gitignore`: `.extracts/`, beside `Extracts/`, kept for a home that has not renamed it.
+
 ## 0.38.0 (2026-12-19)
 
 **MINOR** — a gold set: a few questions you keep outside your home, scored blind after each new

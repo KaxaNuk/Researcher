@@ -16,7 +16,10 @@ from the day `init-strategy` made it: `update` writes nothing in it. Run there, 
 package — *Step 1* item 3, *Step 2*'s first item and *Step 4* item 1, with *Step 3*'s plan and go
 between and *Step 5*'s package lines after. It also reports the Lab libraries the strategy runs on
 as `next`'s *Step 4* item 5 does, whatever its weekly date says; each upgrade is the owner's,
-between experiments. The home's own files are updated from the home: say so in one line.
+between experiments. The home's own files are updated from the home: say so in one line. A strategy
+that still holds `Bibliotheca/Extracts/`, the former name of `Bibliotheca/.extracts/`, is told so
+in one line: `read` keeps using it as it is, and renaming it to `.extracts` hides it — the owner's
+to do, with a line for `Bibliotheca/.extracts/` in the strategy's `.gitignore`.
 
 The researcher arrives in two parts, and each updates its own way:
 
@@ -43,9 +46,11 @@ The owner's files are never touched: `RESEARCHER.md`, `Philosophy/` — its roun
 `.apm/agents/`, and any skill or command of the home's own in `.apm/skills/` or `.apm/prompts/`.
 `settings.yml` is the owner's as well: `update` writes only its `assistants:`, and a home's first
 copy of it, filled from this computer, each on the owner's go and shown as a diff.
-The exceptions are three, each on the owner's go: the `Projects/` a home made before template
+The exceptions are four, each on the owner's go: the `Projects/` a home made before template
 0.10.0 still has, which *Step 2* reads and *Step 4* moves or removes; the empty `Studies/` a home
-made before template 0.12.0 lacks, whose `.gitkeep` *Step 4* brings from the template; and the
+made before template 0.12.0 lacks, whose `.gitkeep` *Step 4* brings from the template; the
+`Extracts/` a home made before template 0.39.0 still has, the cache `read`'s script fills, which
+*Step 4* renames to `.extracts/`; and the
 researcher's skill, `.apm/skills/<slug>/SKILL.md`, which *Step 4* writes as `interview` gives it
 when the home lacks it or *Step 2* finds it behind the template. In the agent, *Step 4* changes
 its file name and `name:` when the slug changes and its *on this machine* path when that is not
@@ -211,6 +216,11 @@ this folder, nothing else.
   one the template's lists — the second command, run with `templates/researcher/apm.yml` — and the
   home's does not is to be added as a line, and the home then installed for the user; the home's
   other lines there are the owner's, and stay.
+- **`Extracts/`, whatever template version the home is at.** The text `read`'s script pulls out of
+  the PDFs lives in `.extracts/` since template 0.39.0, hidden so a vault and a search pass it by.
+  A home that holds `Extracts/` and no `.extracts/` is to have the folder renamed, nothing in it
+  changed and nothing deleted; until then the scripts keep using it. A home that holds both is told
+  so in one line and neither is touched: which to keep is the owner's.
 - **`settings.yml`, and this place against it, whatever template version the home is at.** The
   file keeps what a computer or an account would otherwise keep, so this place is set up from it.
   - **A home without it** — one made before template 0.30.0 — is to get it from the template, as
@@ -245,7 +255,8 @@ this folder, nothing else.
   instruction that applies to this home, in full. Those instructions are the point of the update;
   never summarise them away.
 - **All current?** Say so, with those two versions, and stop — unless the home still has a
-  `Projects/`, lacks `Studies/` or a `targets:` line the template lists, or its researcher's skill
+  `Projects/` or an `Extracts/`, lacks `Studies/` or a `targets:` line the template lists, or its
+  researcher's skill
   or the install for the user is missing or behind, or the agent names another folder, or it lacks
   `settings.yml`, or this place differs from it, which go on to the plan as the items above list
   them. **`check` mode?** Stop here.
@@ -258,7 +269,8 @@ after;
 for each home file, the sections to bring across, quoted, in the home's own names, the `targets:`
 lines to add to `apm.yml`, and each file the home lacks, to bring across whole — `Studies/.gitkeep`
 among them, when the folder is missing; what a migration removes; each move out of `Projects/` and
-its removal, path by path, and what stays there; the researcher's skill, shown whole when new and as
+its removal, path by path, and what stays there; `Extracts/` renamed to `.extracts/`, when the home
+holds the former; the researcher's skill, shown whole when new and as
 a diff when written again, the agent's move when the slug changes and its path when it names another
 folder, the install for the user and each copy to delete; `settings.yml`'s change as a diff, each
 assistant to install for, the git settings to set, each connector to connect again, and, when the
@@ -368,6 +380,15 @@ through the question tool — *Go*, described as *update it and save a version*;
    destination that exists, which would nest one inside the other. `rmdir` once `Projects/Teach/`
    is empty, and `git rm` only when nothing but `Projects/.gitkeep` is left, which removes the
    folder with it. What the owner chose to keep in `Projects/` stays where it is.
+
+   Then `Extracts/`, when the owner approved it, once `.gitignore` carries its `.extracts/` line
+   from the item above — a rename of a folder git ignores, so no git command and nothing to save:
+
+   ```bash
+   mv "<home>/Extracts" "<home>/.extracts"
+   ```
+
+   Never onto a `.extracts/` that exists, and never a delete.
 5. **The researcher's skill and the install for the user**, as the owner approved — the install
    alone, below, when only `targets:` gained a line. When the slug changed, `git mv` the old skill
    folder to `.apm/skills/<slug>/` and the agent to `.apm/agents/<slug>.agent.md`, so both keep
@@ -382,9 +403,9 @@ through the question tool — *Go*, described as *update it and save a version*;
 
    — and delete each copy *Step 2* listed: the agent's inside the home, and the skill and the agent
    the old slug left in the user's folder. The install copies the whole home — `.git/`, `Sources/`,
-   `Extracts/`, `Briefs/` and `Portfolio/` included — into
+   `.extracts/`, `Briefs/` and `Portfolio/` included — into
    `~/.apm/apm_modules/_local/<folder name>/` on this machine, refreshed by each install, and
-   deploys only its `.apm/`; nothing leaves the machine. On Windows a long `Extracts/` path in that
+   deploys only its `.apm/`; nothing leaves the machine. On Windows a long `.extracts/` path in that
    copy can pass the 260-character limit and fail the install: the fix, the owner's to choose, is a
    shorter home path or fewer deep extracts, a regenerable cache.
 6. **This place, from `settings.yml`**, as the owner approved. The file first — brought from the
@@ -434,6 +455,7 @@ In chat and nowhere else:
 - for a migration, what was removed, and that the skills now live at user scope;
 - what left `Projects/` — each move and the removal — and each path left there for the owner, and
   that a file moved into `Studies/` may want a state on its first line;
+- that `Extracts/` is now `.extracts/`, hidden and otherwise as it was, when it was renamed;
 - the sections of the home's files brought across, and those the owner declined;
 - the researcher's skill, when it was written, with the owner's lines it kept, and the agent's new
   name or path when either changed; and, once `check` passes, that the home is now installed for

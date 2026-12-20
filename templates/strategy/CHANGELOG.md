@@ -41,6 +41,20 @@ for somebody who was not in the room:
 
 ---
 
+## 0.29.1 (2026-12-20)
+
+**PATCH** — the text a researcher's script pulls out of the PDFs lives in a hidden folder,
+`Bibliotheca/.extracts/`. No result changes.
+
+**What to do differently:** in a strategy of your own, rename `Bibliotheca/Extracts` to
+`Bibliotheca/.extracts` and add that line to `.gitignore`; until then `read` keeps using the
+folder as it is.
+
+### Changed
+
+- `.gitignore` and `Bibliotheca/BIBLIOGRAPHY.md`: `Bibliotheca/.extracts/`, with
+  `Bibliotheca/Extracts/` still ignored.
+
 ## 0.29.0 (2026-12-19)
 
 **MINOR** — a folder for what is written for readers, `Research_Insights/`: the pitch deck, a

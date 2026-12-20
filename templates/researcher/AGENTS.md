@@ -87,7 +87,7 @@ edited.
 | Folder | What it holds | The researcher may |
 | --- | --- | --- |
 | `Sources/` | what the owner reads — PDFs, papers, decks, clippings, transcripts | **read, and copy a source in on the go, or make a scan's searchable copy beside it on the go — the only writes there.** When the owner attaches a file in chat or names one on their computer, the researcher may copy it in after saying where it goes and getting the go: `Sources/Papers/` for a paper, `Sources/Books/` for a book, `Sources/Clippings/` for an article, notes or a page saved as PDF, and `Sources/Videos/` for a video's transcript, which the `watch` skill copies in on the go from the captions its `scripts/transcript.py` fetched or from the owner's own paste. It keeps its own file name — a project's file takes the name *Joining other projects* gives it — and never goes over an existing file. When an attachment has no path the assistant can read, ask where it is saved — Downloads, usually — and copy it from there. A scan's searchable copy, `<its name> (OCR).pdf`, is written beside it by the `read` skill's `scripts/ocr_pdf.py`, never over a file, as `read` offers it. A source there is never moved, renamed, edited or deleted |
-| `Extracts/` | the text the `read` skill's script pulls out of the PDFs in `Sources/` — one file per chapter, a marker before every page | **write, through the `read` skill's `scripts/extract.py` only.** A regenerable cache, gitignored: never cited, never edited by hand |
+| `.extracts/` | the text the `read` skill's script pulls out of the PDFs in `Sources/` — one file per chapter, a marker before every page | **write, through the `read` skill's `scripts/extract.py` only.** A regenerable cache, gitignored and hidden: never cited, never edited by hand, and searched only by naming `.extracts/` as the path. A home from before template 0.39.0 holds it as `Extracts/`, which the script keeps using until `update` renames it |
 | `Knowledge/` | what the researcher read — one note per paper, one folder per book with a note per chapter read — and its wiki: one concept page per idea, grouped by domain folder | **read and write** — this is the researcher's own work |
 | `Knowledge/INDEX.md` | the single index of every note and page | rewrite, only through `read` and `refresh-index`; one line from `query` when the owner keeps a synthesis page |
 | `Knowledge/LOG.md` | append-only record of every read, audit and refresh, and of every synthesis page kept | **append one entry** at the end of those runs, and from `query` when a page is kept; never edit past entries |
@@ -130,7 +130,7 @@ the assistant offers one. It is never written as a file unless they keep it as a
 work lives in the strategy, and work on any other project in that project, where the owner invites
 the researcher: *Working in a strategy* and *Joining other projects* say how.
 
-**Directionality:** `Sources/ → Extracts/ → Knowledge/ → Studies/, Lessons/`. Notes are born from
+**Directionality:** `Sources/ → .extracts/ → Knowledge/ → Studies/, Lessons/`. Notes are born from
 sources, never from `Philosophy/` alone and never from a study. Studies and lessons are built from
 the notes. `Philosophy/` is cited from all three, never compiled into them, and its round files
 are a record beside it; that wall keeps the owner's judgement recognisably theirs. Between
@@ -369,7 +369,7 @@ has the commands and says the home's own version is the owner's; *Troubleshootin
   agent reads the real one at the start of every run.
 - Don't invent a citation. Don't cite a source that has no note.
 - Don't write a note from a study, or cite a study as a source.
-- Don't cite an extract, or link into `Extracts/`: notes cite the source and its pages. A concept
+- Don't cite an extract, or link into `.extracts/`: notes cite the source and its pages. A concept
   page cites notes, never a PDF, and is never built from memory.
 - Don't cite a brief at all, nor a round file as the owner's view or as evidence: their rows say
   why.
@@ -440,7 +440,7 @@ from another template keeps or maps them in its own `AGENTS.md`.
 | --- | --- |
 | `Sources/Books/`, `Sources/Papers/`, `Sources/Clippings/` | `Bibliotheca/Books/`, `Bibliotheca/Papers/`, `Bibliotheca/Notes/` — the template's name for the clippings — the PDFs beside the notes, and the clippings; `BIBLIOGRAPHY.md` indexes them and the leads |
 | `Knowledge/`, with `INDEX.md` and `LOG.md` | the notes in `Bibliotheca/Papers/` and `Books/`, beside their PDFs; `BIBLIOGRAPHY.md` is the index and `Bibliotheca/LOG.md` the log. No concept pages: `OBJECTIVE.md` is the strategy's synthesis. The template ships `BIBLIOGRAPHY.md` with no notes, only the seeded leads, and `LOG.md` empty. |
-| `Extracts/` | `Bibliotheca/Extracts/` — the same cache, beside the strategy's PDFs; the template's `.gitignore` ignores it, and `read` says so in its plan when a strategy's does not |
+| `.extracts/` | `Bibliotheca/.extracts/` — the same cache, beside the strategy's PDFs; the template's `.gitignore` ignores it, and `read` says so in its plan when a strategy's does not |
 | `Philosophy/` | nothing — the owner's voice is read at home, named in prose, never linked |
 | what the owner asks for at home — `Studies/` from `study`, `Lessons/` from `teach`, `Philosophy/` from `working-philosophy` and `investing-philosophy`, `Briefs/` from `brief`, the rest answered in chat | the strategy's own files: `OBJECTIVE.md`, `Experiments/Experiment_N/BLUEPRINT_N.md` and `JOURNAL_N.md` (`challenge`'s entry, the benchmark's in `JOURNAL_1.md`, and `blueprint`'s *the rule read back*), the notes, `BIBLIOGRAPHY.md`; `study`, `teach`, both interviews and `brief` write at home only |
 | *What you are reading for* in `RESEARCHER.md` — the numbered questions | the numbered claims in `OBJECTIVE.md`; while it has none, nothing may be read into the strategy — `objective` comes first, and the file is theirs to fill |

@@ -162,6 +162,64 @@ def test_clean_makes_line_endings_lf_drops_trailing_spaces_and_collapses_blank_r
     assert cleaned == 'Señales\nde momentum\n\nfin'
 
 
+def test_extracts_root_is_the_folder_asked_for_or_the_hidden_one_here(
+    tmp_path: pathlib.Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """
+    With no folder asked for the root is .extracts here; a folder asked for is that folder, and one
+    of another name never turns into the Extracts beside it. Nothing is said.
+    """
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / 'Bibliotheca' / 'Extracts').mkdir(parents=True)
+    roots = [
+        extract.extracts_root(None),
+        extract.extracts_root('Bibliotheca/Caché, (vieja)'),
+    ]
+
+    assert roots == [
+        pathlib.Path('.extracts'),
+        pathlib.Path('Bibliotheca/Caché, (vieja)'),
+    ]
+    assert capsys.readouterr().err == ''
+
+
+def test_extracts_root_is_the_former_folder_where_only_it_is_there(
+    tmp_path: pathlib.Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """
+    A home or a strategy that still holds Extracts, and no .extracts, keeps using it, and the run
+    says that `update` moves it; once .extracts is there, it is the root and nothing is said.
+    """
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / 'Extracts').mkdir()
+    (tmp_path / 'Bibliotheca' / 'Extracts').mkdir(parents=True)
+    former_roots = [
+        extract.extracts_root(None),
+        extract.extracts_root('Bibliotheca/.extracts'),
+    ]
+    former_lines = capsys.readouterr().err.splitlines()
+    (tmp_path / '.extracts').mkdir()
+    moved_root = extract.extracts_root(None)
+
+    assert former_roots == [
+        pathlib.Path('Extracts'),
+        pathlib.Path('Bibliotheca/Extracts'),
+    ]
+    assert former_lines == [
+        'extracts in Extracts/, the former name of .extracts/: say `update` and it offers to move the folder',
+        ' '.join([
+            'extracts in Bibliotheca/Extracts/, the former name of Bibliotheca/.extracts/:',
+            'say `update` and it offers to move the folder',
+        ]),
+    ]
+    assert moved_root == pathlib.Path('.extracts')
+    assert capsys.readouterr().err == ''
+
+
 def test_flatten_outline_gives_each_bookmark_its_depth(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -265,7 +323,7 @@ def test_main_exits_three_for_chapters_of_a_pdf_with_no_outline(
     --chapters on a PDF with no outline, and no --split, exits 3 with what to do, and writes nothing.
     """
     pdf_path = _pdf_without_outline(tmp_path / PDF_NAME)
-    extracts = tmp_path / 'Extracts'
+    extracts = tmp_path / '.extracts'
     exit_code = extract.main([
         str(pdf_path),
         '--chapters',
@@ -315,11 +373,11 @@ def test_main_writes_the_outline_and_no_chapter_for_a_pdf_with_no_text_layer(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """
-    A PDF with no text layer — a scan — gets its OUTLINE.md in Extracts/<slug>/ and no chapter, and
+    A PDF with no text layer — a scan — gets its OUTLINE.md in .extracts/<slug>/ and no chapter, and
     the run exits 2, naming each chapter not written.
     """
     pdf_path = _pdf_with_bookmarks(tmp_path / PDF_NAME)
-    extracts = tmp_path / 'Extracts'
+    extracts = tmp_path / '.extracts'
     exit_code = extract.main([
         str(pdf_path),
         '--all',

@@ -116,16 +116,20 @@ what it prints:
 uv run "<this skill's directory>/scripts/extract.py" "<pdf>" --outline
 ```
 
-In a strategy, every run of the script carries `--out Bibliotheca/Extracts`.
+In a strategy, every run of the script carries `--out Bibliotheca/.extracts`.
 
 Without `uv`: `pip install "pypdf[crypto]"`, then `python` in place of `uv run`; the extra reads
-the AES-encrypted PDFs publishers ship. Extracts land in `Extracts/<slug>/` at home and
-`Bibliotheca/Extracts/<slug>/` in a strategy — `--out` names the root, the slug is the PDF's name
+the AES-encrypted PDFs publishers ship. Extracts land in `.extracts/<slug>/` at home and
+`Bibliotheca/.extracts/<slug>/` in a strategy — `--out` names the root, the slug is the PDF's name
 without `.pdf`, its ASCII words joined by underscores, and the script's *extracts in* line names
 the folder — one markdown file per chapter, a marker before every page, with `OUTLINE.md` beside
 them listing every chapter the run knows of, written or not. They are a cache: regenerable, kept on
 this computer only, never cited. If the strategy's `.gitignore` does not keep out
-`Bibliotheca/Extracts/`, say so in the plan, which adds that one line to it on the same go.
+`Bibliotheca/.extracts/`, say so in the plan, which adds that one line to it on the same go.
+The folder is hidden so a vault and a search pass it by: a search across the extracts names
+`.extracts/` as its path, since many tools skip a hidden folder otherwise. A home or a strategy
+that still holds `Extracts/`, the folder's former name, keeps its extracts there: the script uses
+it, says so in a line, and `update` offers to rename a home's.
 
 - **A PDF with no outline.** The script says so and gives the page count. Read the pages that carry
   the table of contents — the first ten to fifteen, through the assistant's PDF reader, or, where
@@ -203,7 +207,7 @@ asked for the outline only.
 
 With the owner's choice in hand, extract what they chose — `--chapters 3,4,5,7`, skims included,
 at the `--depth` the outline was shown at, after the whole `--split` for a PDF with no outline, and
-`--out Bibliotheca/Extracts` in a strategy — and nothing more.
+`--out Bibliotheca/.extracts` in a strategy — and nothing more.
 
 ## 4. Read what was chosen, and decide
 

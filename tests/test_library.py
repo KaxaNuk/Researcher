@@ -243,7 +243,7 @@ def test_find_library_reads_a_home_by_its_researcher_file(
     root = tmp_path.resolve()
 
     assert found == library.Library(
-        extracts=root / 'Extracts',
+        extracts=root / '.extracts',
         index=root / 'Knowledge' / 'INDEX.md',
         kind='home',
         log=root / 'Knowledge' / 'LOG.md',
@@ -263,13 +263,30 @@ def test_find_library_reads_a_strategy_by_its_bibliotheca(
     root = (tmp_path / 'Estrategia, (momentum) señales').resolve()
 
     assert found == library.Library(
-        extracts=root / 'Bibliotheca' / 'Extracts',
+        extracts=root / 'Bibliotheca' / '.extracts',
         index=root / 'Bibliotheca' / 'BIBLIOGRAPHY.md',
         kind='strategy',
         log=root / 'Bibliotheca' / 'LOG.md',
         notes_root=root / 'Bibliotheca',
         root=root,
     )
+
+
+def test_find_library_reads_the_former_extracts_folder_where_only_it_is_there(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A home that still holds Extracts/ and no .extracts/ has its extracts there; once .extracts/ is
+    there too, that one is its extracts folder.
+    """
+    (tmp_path / 'Extracts').mkdir()
+    former = _home(tmp_path).extracts
+    (tmp_path / '.extracts').mkdir()
+    hidden = _home(tmp_path).extracts
+    root = tmp_path.resolve()
+
+    assert former == root / 'Extracts'
+    assert hidden == root / '.extracts'
 
 
 def test_is_local_target_reads_a_web_address_in_angle_brackets_as_an_address() -> None:

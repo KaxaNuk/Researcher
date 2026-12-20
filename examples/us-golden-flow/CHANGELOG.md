@@ -41,6 +41,19 @@ for somebody who was not in the room:
 
 ---
 
+## 2.3.1 (2026-12-20)
+
+**PATCH** — the text a researcher's script pulls out of the PDFs lives in a hidden folder,
+`Bibliotheca/.extracts/`. No figure moves.
+
+**What to do differently:** nothing here; in a strategy of your own, rename `Bibliotheca/Extracts`
+to `Bibliotheca/.extracts`. It follows the strategy template 0.29.1.
+
+### Changed
+
+- `.gitignore` and `Bibliotheca/BIBLIOGRAPHY.md`: `Bibliotheca/.extracts/`, with
+  `Bibliotheca/Extracts/` still ignored.
+
 ## 2.3.0 (2026-12-19)
 
 **MINOR** — brought level with US-Golden-Flow 1.0.5: the pitch deck's source, and the search

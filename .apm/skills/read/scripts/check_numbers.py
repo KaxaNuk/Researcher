@@ -11,8 +11,8 @@ on every other page of the extract. It reads; it never edits a note or an extrac
 opinion about whether a figure is right: one on its cited page may still be quoted out of context,
 and one found nowhere may be the note's own arithmetic. It says where to look.
 
-    uv run check_numbers.py Knowledge                       every note under Knowledge/, extracts in ./Extracts
-    uv run check_numbers.py NOTE.md BOOK_FOLDER --extracts Bibliotheca/Extracts
+    uv run check_numbers.py Knowledge                       every note under Knowledge/, extracts in ./.extracts
+    uv run check_numbers.py NOTE.md BOOK_FOLDER --extracts Bibliotheca/.extracts
     uv run check_numbers.py Knowledge/Finance --verbose     every figure, not only those not found
 
 What it reads
@@ -42,7 +42,8 @@ whose extract is not on disk, is unchecked, with the reason and the extract.py c
 regenerate it.
 
 Options
-    --extracts DIR  the extracts root (default ./Extracts)
+    --extracts DIR  the extracts root (default ./.extracts); where DIR, named .extracts, is not
+                    there and Extracts, its former name, is beside it, that folder is read
     --verbose       every figure with its outcome, not only those not found
 
 Exit codes: 0 no figure not found · 1 usage: a path that does not exist, no note to read, or a
@@ -582,7 +583,7 @@ def main(
 
         return 1
 
-    extracts_root = pathlib.Path(arguments.extracts)
+    extracts_root = extract.extracts_root(arguments.extracts)
     reports = [
         check_note(
             note_path,
@@ -841,8 +842,7 @@ def _build_parser() -> CommandLineParser:
     )
     parser.add_argument(
         '--extracts',
-        default='Extracts',
-        help='extracts root (default ./Extracts)',
+        help='extracts root (default ./.extracts)',
     )
     parser.add_argument(
         '--verbose',

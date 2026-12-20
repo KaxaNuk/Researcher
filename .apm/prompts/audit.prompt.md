@@ -138,8 +138,8 @@ strategy, into the researcher's home included. Beyond it:
 - Gaps: things the library assumes that no source supports.
 - Figures a note states that its source does not: run `scripts/check_numbers.py`, in the `read`
   skill's folder wherever the harness installed it, over the library's notes — at home
-  `uv run "<the read skill's directory>/scripts/check_numbers.py" Knowledge --extracts Extracts`,
-  in a strategy `Bibliotheca/Papers Bibliotheca/Books --extracts Bibliotheca/Extracts` — from the
+  `uv run "<the read skill's directory>/scripts/check_numbers.py" Knowledge --extracts .extracts`,
+  in a strategy `Bibliotheca/Papers Bibliotheca/Books --extracts Bibliotheca/.extracts` — from the
   library's root. It looks each figure written beside a page citation up in the extract, leaving
   out years and the numbers of equations, sections, tables, figures, chapters and pages. Report
   every figure *not found* as a finding, with its note, line and cited pages. A note it reports at

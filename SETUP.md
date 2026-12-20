@@ -275,12 +275,12 @@ git config --global core.longpaths true
 ```
 
 **What installing the home copies.** `uvx --from apm-cli==0.33.0 apm install -g "<the home>"`,
-which the interview runs, copies the whole home — `.git/`, `Sources/`, `Extracts/`, `Briefs/` and
+which the interview runs, copies the whole home — `.git/`, `Sources/`, `.extracts/`, `Briefs/` and
 `Portfolio/` included — into `~/.apm/apm_modules/_local/<the home's folder name>/`, on the same
 machine, and deploys only its `.apm/`: the researcher's agent and skill. Nothing leaves the
 machine, and each install refreshes the copy. On Windows a deep path in that copy, such as a long
-slug under `Extracts/`, can pass the 260-character limit and fail the install. The fix is a
-shorter path for the home, or fewer deep extracts: `Extracts/` is a cache, which `read`'s script
+slug under `.extracts/`, can pass the 260-character limit and fail the install. The fix is a
+shorter path for the home, or fewer deep extracts: `.extracts/` is a cache, which `read`'s script
 makes again from the source.
 
 **On Windows, `git diff` prints a CRLF warning** for the files the researcher wrote; it is expected

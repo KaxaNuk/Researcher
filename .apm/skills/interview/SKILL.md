@@ -530,7 +530,7 @@ What each pick leads to:
 - **I have a document.** Ask them to attach it, or to say where it is saved — several are welcome,
   read one at a time, the others copied into `Sources/` for the next `read` — and follow the `read`
   skill with the same home: its plan copies the file into `Sources/` and reads it, on one go, with
-  `extract.py` run from the home's root, so its extracts land in the home's `Extracts/`.
+  `extract.py` run from the home's root, so its extracts land in the home's `.extracts/`.
 - **Suggest a reading**: as the paragraph below says.
 - **Later**: nothing more but the end, at once.
 

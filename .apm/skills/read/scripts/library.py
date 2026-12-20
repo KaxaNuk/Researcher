@@ -288,13 +288,14 @@ def find_library(
 ) -> Library | None:
     """
     The library whose root is this folder — a home when it holds `RESEARCHER.md`, a strategy when it
-    holds `Bibliotheca/` — or None.
+    holds `Bibliotheca/` — or None. Its extracts are in `.extracts/`, or in `Extracts/`, that
+    folder's former name, where only that one is there.
     """
     root = folder.resolve()
 
     if (root / 'RESEARCHER.md').is_file():
         home = Library(
-            extracts=root / 'Extracts',
+            extracts=_extracts_folder(root),
             index=root / 'Knowledge' / 'INDEX.md',
             kind='home',
             log=root / 'Knowledge' / 'LOG.md',
@@ -306,7 +307,7 @@ def find_library(
 
     if (root / 'Bibliotheca').is_dir():
         strategy = Library(
-            extracts=root / 'Bibliotheca' / 'Extracts',
+            extracts=_extracts_folder(root / 'Bibliotheca'),
             index=root / 'Bibliotheca' / 'BIBLIOGRAPHY.md',
             kind='strategy',
             log=root / 'Bibliotheca' / 'LOG.md',
@@ -660,6 +661,21 @@ def words(
     ]
 
     return found
+
+
+def _extracts_folder(
+    parent: pathlib.Path,
+) -> pathlib.Path:
+    """
+    The extracts folder in a home's root or a strategy's `Bibliotheca/`: `.extracts`, or `Extracts`,
+    its former name, where only that one is there.
+    """
+    hidden = parent / '.extracts'
+    former = parent / 'Extracts'
+    only_former = former.is_dir() and not hidden.is_dir()
+    folder = former if only_former else hidden
+
+    return folder
 
 
 def _home_kind(

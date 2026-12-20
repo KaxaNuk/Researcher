@@ -41,7 +41,8 @@ CLAUDE.local.md
 Briefs/
 Portfolio/
 
-# Regenerable: extracts and Python caches
+# Regenerable: extracts and Python caches. Extracts/ is the name .extracts/ had before 0.39.0
+.extracts/
 Extracts/
 __pycache__/
 .venv/

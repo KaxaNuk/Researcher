@@ -574,11 +574,34 @@ def test_a_missing_copy_is_one_finding_with_its_counts(
     ]
 
 
+def test_a_note_naming_a_file_of_the_hidden_extracts_folder_cites_an_extract(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A file of .extracts/, the folder's name today, is an extract as one of Extracts/ is.
+    """
+    found = _clean_home(tmp_path)
+    _replace(
+        found.root / CHAPTER,
+        '*Chapter 3, pages 45–71, from the extract.*',
+        '*Chapter 3, pages 45–71, from `.extracts/Garcia_Luis_2019_Riesgo_2a_ed/03_Volatilidad.md`.*',
+    )
+
+    assert _findings(found) == [
+        check_library.Finding(
+            kind=check_library.CITES_EXTRACT,
+            line=10,
+            message='names a file in .extracts/: notes cite the source and its pages',
+            path=CHAPTER,
+        ),
+    ]
+
+
 def test_a_note_naming_an_extract_and_a_page_linking_a_pdf_cite_an_extract(
     tmp_path: pathlib.Path,
 ) -> None:
     """
-    Notes cite the source and its pages, never a file of Extracts/; a page cites notes, never a PDF.
+    Notes cite the source and its pages, never a file of the extracts; a page cites notes, never a PDF.
     """
     found = _clean_home(tmp_path)
     _replace(
@@ -602,7 +625,7 @@ def test_a_note_naming_an_extract_and_a_page_linking_a_pdf_cite_an_extract(
         check_library.Finding(
             kind=check_library.CITES_EXTRACT,
             line=10,
-            message='names a file in Extracts/: notes cite the source and its pages',
+            message='names a file in .extracts/: notes cite the source and its pages',
             path=CHAPTER,
         ),
     ]

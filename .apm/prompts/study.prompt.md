@@ -93,7 +93,7 @@ the owner's to make from it.
 Rules:
 
 - **Every claim from the library links its note.** A source without a note is a lead, never a
-  claim; never a link into `Extracts/`, never a PDF.
+  claim; never a link into `.extracts/`, never a PDF.
 - **No number is computed here.** A return, a Sharpe ratio, a drawdown or an attribution is quoted
   only from the file that owns it, named beside it, as *Numbers* in the `query` skill says. A figure
   in a source comes through its note, with its page; one from outside the library is marked *not

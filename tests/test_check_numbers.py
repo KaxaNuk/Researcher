@@ -22,7 +22,7 @@ def test_check_note_finds_each_figure_on_its_page_elsewhere_or_nowhere(
     A cited figure is on its page, elsewhere in the extract with the pages that hold it, or not
     found; a figure in a block with no citation is counted, not checked.
     """
-    extracts = tmp_path / 'Extracts'
+    extracts = tmp_path / '.extracts'
     _write_extract(
         extracts,
         12,
@@ -66,7 +66,7 @@ def test_check_note_finds_the_offset_of_a_note_that_cites_printed_pages(
     Three lines whose figures sit two pages after the one cited make an offset: those figures are at
     offset, and one whose pages, shifted or not, are not in the extract is not extracted.
     """
-    extracts = tmp_path / 'Extracts'
+    extracts = tmp_path / '.extracts'
     _write_extract(
         extracts,
         12,
@@ -107,7 +107,7 @@ def test_check_note_is_unchecked_without_a_pdf_or_its_extract(
     A note with no local_copy, one whose copy is not a PDF, one whose extract is not on disk — with
     the command that regenerates it — and one whose extract has no page marker are unchecked.
     """
-    extracts = tmp_path / 'Extracts'
+    extracts = tmp_path / '.extracts'
     unmarked = extracts / 'Garcia_Luis_2019_Riesgo_2a_ed'
     unmarked.mkdir(parents=True)
     (unmarked / '01_Introducción.md').write_text(
@@ -156,7 +156,7 @@ def test_check_note_reads_a_note_saved_with_a_byte_order_mark(
     """
     A note saved with a byte order mark, as some Windows editors save one, is read like any other.
     """
-    extracts = tmp_path / 'Extracts'
+    extracts = tmp_path / '.extracts'
     _write_extract(
         extracts,
         12,
@@ -394,7 +394,7 @@ def test_main_exits_two_on_a_figure_not_found_and_zero_once_every_figure_is_foun
     A figure not found exits 2, the report naming its line and cited page; once the note states
     what its page holds, the run exits 0.
     """
-    extracts = tmp_path / 'Extracts'
+    extracts = tmp_path / '.extracts'
     _write_extract(
         extracts,
         12,
@@ -444,6 +444,34 @@ def test_main_exits_two_on_a_figure_not_found_and_zero_once_every_figure_is_foun
         '1 notes: 1 checked, 0 unchecked; figures 2 on page, 0 at offset, 0 elsewhere, 0 not found,',
         ' 0 not extracted',
     ])
+
+
+def test_main_reads_the_former_extracts_folder_where_only_it_is_there(
+    tmp_path: pathlib.Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """
+    With no --extracts, a home that still holds Extracts and no .extracts is checked against it,
+    and the run says that `update` moves the folder.
+    """
+    monkeypatch.chdir(tmp_path)
+    _write_extract(
+        tmp_path / 'Extracts',
+        12,
+        ['The premium was 4.5% a year.'],
+    )
+    _write_note(
+        tmp_path / 'Knowledge' / 'Finance' / 'Pérez_2021_Señales.md',
+        LOCAL_COPY,
+        ['- The premium was 4.5% a year (p. 12).'],
+    )
+    exit_code = check_numbers.main(['Knowledge'])
+    captured = capsys.readouterr()
+
+    assert exit_code == 0
+    assert 'the former name of .extracts/' in captured.err
+    assert '0 unchecked; figures 1 on page' in captured.out
 
 
 def test_normalise_drops_the_sign_the_separators_and_the_percent() -> None:

@@ -18,9 +18,11 @@ and the note is the researcher's. Extracts are a cache — regenerable, gitignor
                                                         yours, with --chapters or --all among them
 
 Options
-    --out DIR       where extracts go (default ./Extracts); this PDF's land in DIR/<slug>/, the
+    --out DIR       where extracts go (default ./.extracts); this PDF's land in DIR/<slug>/, the
                     slug its name without .pdf, ASCII words joined by underscores as the notes
-                    are named, with OUTLINE.md, every chapter the run knows of, beside them
+                    are named, with OUTLINE.md, every chapter the run knows of, beside them.
+                    Where DIR, named .extracts, is not there and Extracts, its former name, is
+                    beside it, that folder is used, and the run says once that `update` moves it
     --depth N       the outline depth that counts as a chapter (default 1; use 2 when depth 1 is parts)
     --engine E      auto | pdftotext | pypdf (default auto: pdftotext when on PATH, else pypdf).
                     pdftotext reflows a page's lines into paragraphs; pypdf keeps the line breaks,
@@ -61,6 +63,13 @@ for console_stream in (sys.stdout, sys.stderr):
 # Fewer characters per page than this, on average, and a written chapter is flagged as thin: a preface,
 # a plates section, a page of figures.
 THIN_PAGE_CHARACTERS = 200
+# The extracts root, hidden so a vault and a search pass it by, and the name it had before.
+EXTRACTS_FOLDER = '.extracts'
+FORMER_EXTRACTS_FOLDER = 'Extracts'
+FORMER_EXTRACTS_MESSAGE = ' '.join([
+    'extracts in {former}/, the former name of {current}/:',
+    'say `update` and it offers to move the folder',
+])
 FRONT_MATTER_TITLE = 'Front matter'
 NO_OUTLINE_MESSAGE = ' '.join([
     'no outline in this PDF: run --outline, read the table-of-contents pages,',
@@ -295,6 +304,30 @@ def extract_chapters(
     )
 
     return extraction
+
+
+def extracts_root(
+    chosen: str | None,
+) -> pathlib.Path:
+    """
+    The extracts root: the folder asked for, or `.extracts` here. Where that folder is named
+    `.extracts` and is not there, and `Extracts`, its former name, stands beside it, the former one,
+    said once on the error stream.
+    """
+    asked = pathlib.Path(chosen) if chosen else pathlib.Path(EXTRACTS_FOLDER)
+    former = asked.parent / FORMER_EXTRACTS_FOLDER
+    uses_former = asked.name == EXTRACTS_FOLDER and not asked.is_dir() and former.is_dir()
+
+    if uses_former:
+        message = FORMER_EXTRACTS_MESSAGE.format(
+            current=asked.as_posix(),
+            former=former.as_posix(),
+        )
+        print(message, file=sys.stderr)
+
+    root = former if uses_former else asked
+
+    return root
 
 
 def flatten_outline(
@@ -769,8 +802,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         '--out',
-        default='Extracts',
-        help='extracts root (default ./Extracts)',
+        help='extracts root (default ./.extracts)',
     )
     parser.add_argument(
         '--depth',
@@ -925,7 +957,7 @@ def _extract_plan(
         return 1
 
     source = pdf_path.as_posix()
-    output_directory = pathlib.Path(arguments.out) / slugify(pdf_path.stem, 80)
+    output_directory = extracts_root(arguments.out) / slugify(pdf_path.stem, 80)
     output_directory.mkdir(
         parents=True,
         exist_ok=True,

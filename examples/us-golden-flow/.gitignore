@@ -28,7 +28,9 @@ CLAUDE.local.md
 # The extracts a researcher's script pulls out of the PDFs - one file per chapter, so a book can be
 # read a chapter at a time. They are the publisher's words under the publisher's copyright, and
 # they come back with one command. The PDFs themselves are already ignored by the binary rule
-# below; the notes ARE committed, because they are the reasoning.
+# below; the notes ARE committed, because they are the reasoning. Extracts/ is the name the
+# folder had before it was hidden.
+Bibliotheca/.extracts/
 Bibliotheca/Extracts/
 
 # --- Step 2: Universe ------------------------------------------------------------------------

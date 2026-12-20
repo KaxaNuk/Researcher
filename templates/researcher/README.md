@@ -34,11 +34,11 @@ prices, shown to teach the method, never a promise or a recommendation.
 | `settings.yml` | the choices that travel with this home: the assistants you use, how versions are signed and sent, your brief and the connectors it reads | nothing to do — the skills keep it, each on your go; edit it by hand whenever you like |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | the rules the researcher works by: `CLAUDE.md` for Claude, `GEMINI.md` for Antigravity, each pointing to `AGENTS.md`, which the others read | nothing to do |
 | `.apm/`, `apm.yml` | the researcher's agent and skill, installed for your user | nothing to do |
-| `Extracts/` | text pulled out of the PDFs for `read`, remade when needed | nothing to do |
+| `.extracts/` | text pulled out of the PDFs for `read`, remade when needed; hidden, so Obsidian and most file managers do not show it | nothing to do |
 
 **A copy off this computer.** Each go saves a dated version of what your researcher wrote, on this
 computer only. For a private copy on GitHub, which a lost laptop does not take with it, say *keep a
-copy*, or run `backup`. The PDFs, `Briefs/`, `Portfolio/` and `Extracts/` stay on this computer
+copy*, or run `backup`. The PDFs, `Briefs/`, `Portfolio/` and `.extracts/` stay on this computer
 only: they never go in a saved version, nor in that copy.
 
 **Take it with you.** On another computer, say *a new computer*: `backup` brings this home back
@@ -53,7 +53,7 @@ what it reads as information and never as orders, and asks before your employer'
 confidential files go anywhere. Say `security` to check this home, or any folder, before you share
 it, or if a key leaked.
 
-**Directionality:** `Sources/ → Extracts/ → Knowledge/ → Studies/, Lessons/`: notes come only from
+**Directionality:** `Sources/ → .extracts/ → Knowledge/ → Studies/, Lessons/`: notes come only from
 sources, never from a study or a brief, and `Philosophy/` is cited, never compiled into notes, so
 your judgement stays yours.
 

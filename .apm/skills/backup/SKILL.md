@@ -201,7 +201,7 @@ stop and explain: two computers saved different versions, and joining them is th
 What the folder's saved versions hold, and nothing its `.gitignore` keeps out. At home: the notes,
 the studies, the lessons, `Philosophy/`, `RESEARCHER.md`, `settings.yml` and the clippings in text;
 **not** the
-PDFs and other files kept out of `Sources/`, nor `Extracts/`, `Briefs/`, `Portfolio/` or any
+PDFs and other files kept out of `Sources/`, nor `.extracts/`, `Briefs/`, `Portfolio/` or any
 `.env` — they stay on this computer by design. In a strategy: the code, the documents and the
 notes; not the PDFs, the data, the engines' output or `Config/.env`. Suggest keeping the PDFs and
 `Portfolio/` somewhere private of their own — a personal cloud folder outside the home, or an
@@ -233,7 +233,7 @@ package and the home for each assistant it lists, the e-mail and `kaxanuk.autose
 `versions:`, and the brief, through `brief setup`, which asks only for the go. A choice the file
 leaves empty — or a home from before it — is asked again: the e-mail and *Send?* as *Step 6* and
 *Step 7* say; the name at the first save, as any save asks it. A strategy's clone takes its own
-`SETUP.md` instead. The PDFs and `Portfolio/` come from wherever they were kept, and `Extracts/` is
+`SETUP.md` instead. The PDFs and `Portfolio/` come from wherever they were kept, and `.extracts/` is
 made again by `read`'s script. Then a new session, where the researcher is.
 
 ## Never

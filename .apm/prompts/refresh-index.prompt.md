@@ -47,4 +47,4 @@ the files.
    yet. This replaces an older home's *Commit?* question.
 
 Never modify a note during a refresh. Never index anything under `Philosophy/`, `Sources/` or
-`Extracts/`.
+`.extracts/`.

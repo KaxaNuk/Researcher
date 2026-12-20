@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.53.0] - 2026-12-20
+The text your researcher pulls out of each PDF now lives in a hidden folder, `.extracts/`, so your
+home shows only what you use and Obsidian no longer lists a thousand files you never open.
+
+**What to do differently:** say `update` in your home; it offers to rename `Extracts/` to
+`.extracts/`, nothing in it changed, and brings the home template 0.39.0's lines as a diff. Until
+then everything keeps working from `Extracts/`. In a strategy, rename `Bibliotheca/Extracts` to
+`Bibliotheca/.extracts` yourself, and add that line to its `.gitignore`.
+### Changed
+- `extract.py` writes to `.extracts/` and `check_numbers.py` reads it, by default; `library.py`
+  finds it there. Where only `Extracts/`, the former name, is there — at home or in a strategy's
+  `Bibliotheca/` — each uses it, and the first two say once that `update` moves it.
+- `check_library.py` reports a note that links into `.extracts/` or names a file there, as it
+  does for `Extracts/`.
+- `update` offers to rename a home's `Extracts/` to `.extracts/`, on the owner's go, never onto a
+  folder that exists and never a delete; from a strategy it says so in one line and writes nothing.
+- `read`, `audit`, `study`, `refresh-index`, `backup`, `experiment-lifecycle`'s structure and
+  `SKILLS.md` name `.extracts/`; `read` says a search across the extracts names the folder as its
+  path, since many tools skip a hidden one.
+- The home template 0.39.0, the strategy template 0.29.1 and the worked example 2.3.1 ignore
+  `.extracts/` and keep ignoring `Extracts/`.
+- **Frozen files, on the owner's word of 2026-12-20:** `read`'s `SKILL.md` and `extract.py`,
+  `interview`'s `SKILL.md` and `SETUP.md` name `.extracts/` in place of `Extracts/`, and
+  `FROZEN.json` carries their new fingerprints. The onboarding run is unchanged, but for the
+  name of the folder its first read fills; `ONBOARDING.md` does not name it.
+
 ## [1.52.0] - 2026-12-19
 After each new version, the researcher now reminds you to run your gold set: a few questions kept
 outside the home and scored blind against an assistant with no home, so you know whether the update
