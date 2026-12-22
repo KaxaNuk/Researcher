@@ -87,7 +87,8 @@ a new experiment or closes one; the assistant never proposes either because an a
   output folders.
 - **`FINDINGS_N.md` rewritten** for the current iteration; the earlier ones are at their tags.
 - **Every book priced is a trial**, the quick looks and the rejected ones included. Keep each
-  one's Sharpe: the deflated figure cannot be computed later without them.
+  one, with the Sharpe its run wrote, in `Experiments/trials.csv`, which `new-experiment` fills:
+  the deflated figure cannot be computed later without them.
 - **The sealed period stays sealed.** An iteration runs on the development period. Opening the
   sealed period is a blueprint's decision of its own, once per frozen rule, and each opening is a
   line of `RESULTS.md`, under *The sealed period*.

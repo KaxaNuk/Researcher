@@ -82,6 +82,7 @@ In a strategy's order of steps. The assistant loads each one when the work calls
 
 | Skill | What it covers |
 | --- | --- |
+| `new-experiment` | opens an experiment, or its next attempt, with nothing lost of the one before; keeps every book priced as a trial, with the Sharpe its run wrote |
 | `experiment-lifecycle` | the process: the document architecture, the order of work, the notebook contract, the graduation gate |
 | `universe-point-in-time` | step 2, the investable universe: the seed, the security master, the usable date |
 | `data-curator-custom-calculations` | the Data Curator's `c_*` columns: naming, inputs, the `DataColumn` API |
@@ -90,6 +91,7 @@ In a strategy's order of steps. The assistant loads each one when the work calls
 | `backtest-engine-runs` | pricing a book with the Backtest Engine, and reading its report |
 | `attribution-analysis-runs` | running Attribution Analysis on a book, and getting its tables out |
 | `alpha-decomposition` | reading attribution: is the signal doing anything, or is it a factor exposure |
+| `lab-view` | which file the KaxaNuk Lab imports for a backtest or an attribution, who writes it, and the check before you import it |
 | `pitch-deck` | a strategy explained in slides: the flow, what each slide answers, the file behind each figure; built by `deck` |
 | `paper-trading-gate` | step 7, graduation: soundness S1 to S5, performance P1 to P3, the four outcomes, the freeze, and the daily run and its record |
 

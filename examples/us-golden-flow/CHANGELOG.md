@@ -41,6 +41,18 @@ for somebody who was not in the room:
 
 ---
 
+## 2.5.0 (2026-12-22)
+
+**MINOR** — the strategy template 0.30.0 keeps every book priced in `Experiments/trials.csv`; this
+repository has none, and says so. No figure moves.
+
+**What to do differently:** in a strategy of your own, keep the file from the first book priced:
+here the deflated Sharpe cannot be computed, because the early trials' Sharpes were not all kept.
+
+### Changed
+
+- `AGENTS.md` and `RESULTS.md` name the file, and why it is missing here.
+
 ## 2.4.0 (2026-12-22)
 
 **MINOR** — brought level with US-Golden-Flow 1.0.6: the pitch deck says how its hypothetical

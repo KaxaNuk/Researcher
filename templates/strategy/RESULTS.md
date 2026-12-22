@@ -73,7 +73,8 @@ third decimal is the re-pull's rebasing, limitation 5 below, not a strategy chan
 
 **How many variants were ranked in each experiment, plus any excluded run**, published as item 3 of
 the bar in `AGENTS.md` asks: every book priced, in every iteration, how the total was reached, and
-which settings were chosen after a result was seen. Keep each trial's Sharpe beside it.
+which settings were chosen after a result was seen. Each trial's Sharpe is in
+`Experiments/trials.csv`.
 
 ### The sealed period
 

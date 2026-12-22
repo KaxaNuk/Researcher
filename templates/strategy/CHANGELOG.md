@@ -41,6 +41,20 @@ for somebody who was not in the room:
 
 ---
 
+## 0.30.0 (2026-12-22)
+
+**MINOR** — every book priced is kept in one file, `Experiments/trials.csv`, with the Sharpe its run
+wrote, so the deflated Sharpe can be computed when it is needed. No result changes.
+
+**What to do differently:** after each run, say `new-experiment` to add its books to the trials. In
+a strategy that has priced books already, start the file now and say in `RESULTS.md` how many
+earlier trials it does not hold.
+
+### Changed
+
+- `AGENTS.md`, `README.md` and `RESULTS.md` name `Experiments/trials.csv`. It is committed, and made
+  with the first book priced: the template ships none.
+
 ## 0.29.1 (2026-12-20)
 
 **PATCH** — the text a researcher's script pulls out of the PDFs lives in a hidden folder,

@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.58.0] - 2026-12-22
+Opening an experiment, or trying its rule again, is now one word, and every book you price is kept
+with its result, so you know how many tries stand behind the best one.
+
+**What to do differently:** say `update` in your home; then, in a strategy, `new-experiment`. If you
+use the KaxaNuk Lab, `lab-view` says which file to import.
+### Added
+- `new-experiment`: a new experiment's folder from the blanks, or the next attempt of one, the
+  earlier one tagged and its outputs set aside, nothing deleted; the list of trials, each with the
+  Sharpe its run wrote; and whether two runs give the same files.
+- `lab-view`: which file the KaxaNuk Lab imports for a backtest or an attribution, who writes it,
+  and the check before it is handed over. You upload it.
+### Changed
+- The strategy template is 0.30.0 and the worked example 2.5.0: both name `Experiments/trials.csv`.
+  `experiment-lifecycle` and `blueprint` point to `new-experiment`.
+
 ## [1.57.0] - 2026-12-22
 Your researcher can now find something new in what you have read, tell you what to read next, and
 learn a task you repeat.

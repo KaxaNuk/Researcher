@@ -11,7 +11,7 @@ strategy's own lines between example markers. **The template is the source of tr
 this file is a copy of what it looked like at the version named below**, kept by hand. When they
 disagree, the template wins.
 
-Template version: **0.20.0**. The template ships `Experiments/Experiment_1/` and
+Template version: **0.30.0**. The template ships `Experiments/Experiment_1/` and
 `Paper_Trading/Paper_Trading_1/`; the blanks for every experiment after the first are this skill's
 `references/`. `Bibliotheca/Papers/`, `Books/` and `Notes/` appear with their first note.
 
@@ -61,6 +61,7 @@ Template version: **0.20.0**. The template ships `Experiments/Experiment_1/` and
 │   ├── portfolio_construction.py    # eligible set -> weights, one signature; the library called inside it
 │   ├── backtest_engine.py       #   the one path from a weight file to a number
 │   ├── attribution_analysis.py  #   the hand-supplied inputs and the book's daily weights; what is missing, first
+│   ├── trials.csv               #   every book priced, with the Sharpe its run wrote; made with the first
 │   └── Experiment_N/            #   Experiment_1 ships, the first rule; N > 1 from this skill's references/
 │       ├── BLUEPRINT_N.md  JOURNAL_N.md  FINDINGS_N.md
 │       ├── experiment_N_marimo.py

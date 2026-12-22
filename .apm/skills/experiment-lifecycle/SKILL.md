@@ -13,7 +13,7 @@ description: >
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`,
   `paper-trading-gate`, or branches and changelogs (`how-we-work`).
 metadata:
-  version: 0.20.1
+  version: 0.21.0
   layer: investing
 ---
 
@@ -166,9 +166,10 @@ Experiment 2 took twenty-two. Each iteration, in this order:
    and a tag.
 
 **Every book priced is a trial, and the count only rises**: an iteration's, a quick look's, a
-rejected one's. `RESULTS.md` publishes the total beside the winner and how it was reached. Keep
-each trial's Sharpe from the first one on: without them the deflated Sharpe cannot be computed
-later, which is where the worked example stands.
+rejected one's. `RESULTS.md` publishes the total beside the winner and how it was reached.
+`new-experiment` keeps each trial, with the Sharpe its run wrote, in `Experiments/trials.csv`, from
+the first one on: without them the deflated Sharpe cannot be computed later, which is where the
+worked example stands.
 
 **The sealed period stays sealed while the experiment iterates.** Chosen at step 2 and written to
 `Universe/Window.csv` as `sealed_from`, it is the part of the history kept back to confirm a rule
@@ -316,7 +317,8 @@ example, whose copy is filled in: `init-strategy`'s script, run from the strateg
 `scaffold.py strategy . --only <path>`. It never overwrites, so bring `Universe/universe_marimo.py`
 by its path: `--only Universe` stops over the seed, which is already the strategy's own.
 
-**A new experiment `N` inside an existing strategy:**
+**A new experiment `N` inside an existing strategy**, by hand; `new-experiment` does steps 1 to 3
+with a script, and opens the next attempt of one:
 
 1. Create `Experiments/Experiment_N/` with `Portfolio/`, `Backtest/`, `Attribution/`, each holding a
    `.gitkeep`. The template's `.gitignore` already covers them.

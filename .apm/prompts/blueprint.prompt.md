@@ -37,9 +37,10 @@ first, when:
   experiment's heading, `**Written YYYY-MM-DD, before any rule was coded.**` It does not change once
   written. The one exception is **a new iteration the owner asks for**: the same aim, a new attempt.
   Then check that the earlier one's findings have reported and that it is tagged
-  `experiment-N-<short-name>`, and draft over it as `experiment-lifecycle`'s *An experiment
-  iterates* says, naming the iteration it replaces, its tag and what of its results had been seen.
-  Whether an idea is an iteration or a new experiment is the owner's to say: ask, never propose one.
+  `experiment-N-<short-name>`, which `new-experiment` does, and draft over it as
+  `experiment-lifecycle`'s *An experiment iterates* says, naming the iteration it replaces, its tag
+  and what of its results had been seen. Whether an idea is an iteration or a new experiment is the
+  owner's to say: ask, never propose one.
 
 **For Experiment 1 the blueprint is already there to fill.** The template ships
 `Experiments/Experiment_1/BLUEPRINT_1.md` as the headings and what belongs under each. Never write
@@ -53,7 +54,8 @@ uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffo
 
 The owner runs it, and the draft continues from there.
 
-**For N > 1 there is no file yet.** The blank is the `experiment-lifecycle` skill's
+**For N > 1 there is no file yet.** `new-experiment` opens the folder with every blank in it; offer
+that first. By hand, the blank is the `experiment-lifecycle` skill's
 `references/blueprint-template.md` — the example's file with its own lines stripped — copied to
 `Experiments/Experiment_N/BLUEPRINT_N.md` with `N` replaced, as that skill's section 6 says, and
 `references/journal-template.md` the same way when `JOURNAL_N.md` is missing, for the read-back's

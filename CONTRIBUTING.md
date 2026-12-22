@@ -202,7 +202,7 @@ uv run --no-project python -I tools/install_check.py
 ```
 
 It checks a project-scope install for Claude: every skill, command, rule and agent the package
-holds, today 34, 9, 3 and 6, deployed with no warning. Then a user-scope install in a new home:
+holds, today 36, 9, 3 and 6, deployed with no warning. Then a user-scope install in a new home:
 Claude, then Codex put on APM's list by `user_targets.py add`, then Codex, then `apm update -g`,
 with each assistant holding what the package holds. Last, the deployed `scaffold.py` makes a
 strategy, a researcher's home and the worked example from that install. It works in a folder of
@@ -237,8 +237,8 @@ uv run --no-project python "$S" check claude sofia
 uv run --no-project python "$S" check codex sofia
 ```
 
-Both checks pass. On disk, `~/.claude/` holds the package's 34 skills and `sofia` in `skills/`, 9
-commands, 3 rules and 7 agents, the package's 6 and `sofia.md`; `~/.agents/skills/` the same 35
+Both checks pass. On disk, `~/.claude/` holds the package's 36 skills and `sofia` in `skills/`, 9
+commands, 3 rules and 7 agents, the package's 6 and `sofia.md`; `~/.agents/skills/` the same 37
 skills; and `~/.codex/agents/` 7 agents, the package's 6 and `sofia.toml`.
 
 **If the release changes a skill, a command or a script**, walk the rest of the newcomer's path by

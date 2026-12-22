@@ -20,7 +20,8 @@
 falls harder.** It is not proven. Its owner put it on paper on 2026-12-15, at their discretion, to
 watch it.
 
-![What one million dollars became: the strategy, the index, and the strategy without the recent high](Images/growth.svg)
+![What one million dollars became: the strategy, the index, and the strategy without the recent
+high](Images/growth.svg)
 
 | To know | Go to |
 | --- | --- |
@@ -98,7 +99,8 @@ said beside them.
 
 <!-- example: begin -->
 
-![Twenty-two attempts: the fifth found the recent high; the last is the simple version](Images/the_22_attempts.svg)
+![Twenty-two attempts: the fifth found the recent high; the last is the simple
+version](Images/the_22_attempts.svg)
 
 **In short:** the golden cross alone was too slow to leave. The fifth attempt fixed that, and most
 of what was added afterwards did not help. The tables below are the full record.
@@ -247,7 +249,8 @@ exclusions, and its Verify raises if a blocked name is ever held.
 
 ### The signal's diagnosis
 
-![Return over the next 21 days, worst fall of the typical stock, and how many stocks did better](Images/what_the_signal_does.svg)
+![Return over the next 21 days, worst fall of the typical stock, and how many stocks did
+better](Images/what_the_signal_does.svg)
 
 **In short:** it protects more than it earns. Most stocks fall less with the signal, and most also
 earn less than by always owning them.
@@ -349,7 +352,8 @@ figures stay those of the download of 2026-12-10; both findings files list what 
 
 **How many variants were ranked in each experiment, plus any excluded run**, published as item 3 of
 the bar in `AGENTS.md` asks: every book priced, in every iteration, how the total was reached, and
-which settings were chosen after a result was seen. Keep each trial's Sharpe beside it.
+which settings were chosen after a result was seen. Each trial's Sharpe is in
+`Experiments/trials.csv`.
 
 <!-- example: begin -->
 
@@ -378,7 +382,7 @@ Zhu](Bibliotheca/Papers/Harvey_Liu_Zhu_2016_And_The_Cross_Section_Of_Expected_Re
 deflated Sharpe of [Bailey & López de
 Prado](Bibliotheca/Papers/Bailey_LopezDePrado_2014_The_Deflated_Sharpe_Ratio.md) is the measure that
 would say whether this one survives its own search. It needs every trial's Sharpe, and they were not
-all kept.
+all kept: this repository has no `Experiments/trials.csv`, and none is rebuilt after the fact.
 
 **Counted by idea, ten.** A portfolio is not an idea: the 524 hold controls, random books and
 settings. Grouped by the question each asked, Experiment 1 and the 22 iterations held ten. The
