@@ -2,6 +2,7 @@
 description: A review of the library at hand — Knowledge/ at home, a strategy's Bibliotheca/ when invited there — broken links, duplicates, stale index, orphans, frontmatter, unread sources and clippings behind their project, checked by a script; `deep` adds contradictions and gaps. Reports, and appends one line to the log; never fixes on its own. Only when the owner runs it by name, on the library at hand.
 input:
   - mode: "Optional: deep, the expensive pass that adds contradictions and gaps"
+# layer: base
 ---
 
 # Audit the library

@@ -3,6 +3,7 @@ description: Python PEP 8 coding standard
 applyTo: "**/*.py"
 metadata:
   version: 2.1.0
+# layer: base
 ---
 # Python PEP 8 coding standard
 Apply this in a KaxaNuk repository — a Lab library, a strategy, the KaxaNuk Researcher package, or

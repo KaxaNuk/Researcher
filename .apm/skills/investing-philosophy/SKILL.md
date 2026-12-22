@@ -13,6 +13,7 @@ description: >
   strategies, and never says buy, sell, trim, add or hold.
 metadata:
   version: 2.0.1
+  layer: investing
 ---
 
 # Investing philosophy — how the owner invests, in their own words, round by round

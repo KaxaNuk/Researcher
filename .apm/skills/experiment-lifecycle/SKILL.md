@@ -14,6 +14,7 @@ description: >
   `paper-trading-gate`, or branches and changelogs (`how-we-work`).
 metadata:
   version: 0.20.1
+  layer: investing
 ---
 
 # The research process — how a strategy repository is worked in
@@ -121,6 +122,11 @@ append-only so the path is recoverable, and each entry's open threads look forwa
 never mistaken for history. `FINDINGS` is rewritten so there is one current answer. **Every
 prediction in a blueprint cites where it comes from** — a note in `Bibliotheca/` or a section of
 the analyzer — and a prediction with no source is a lead to read first, not a prediction.
+
+**The code goes to its critic before its results are read.** When the rule is coded or changed,
+hand the strategy's path and the experiment number to the `notebook-critic` agent, where the
+assistant has agents: it looks for look-ahead, checks that cannot fail and code that is not the
+blueprint's rule, and never opens a result. Where there is none, look for the same yourself first.
 
 **A drafted `FINDINGS_N.md` goes to its critic before the owner's go**, as a blueprint does.
 Where the assistant can call a subagent and the `findings-critic` agent is installed, hand it the

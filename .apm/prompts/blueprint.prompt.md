@@ -3,6 +3,7 @@ description: Draft BLUEPRINT_N.md in place for a strategy, once its objective ha
 input:
   - experiment: "The experiment number N"
   - strategy: "Optional: path to the strategy repository, if not the one the session is in"
+# layer: investing
 ---
 
 # Draft a blueprint

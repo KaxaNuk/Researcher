@@ -3,6 +3,7 @@ description: Python Bloom Code Style Guide
 applyTo: "**/*.py"
 metadata:
   version: 2.2.0
+# layer: base
 ---
 # Python "Bloom Code" Style Guide
 Apply this in a KaxaNuk repository — a Lab library, a strategy, the KaxaNuk Researcher package, or

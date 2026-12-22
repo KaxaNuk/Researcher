@@ -11,6 +11,7 @@ description: >
   strategy (use `init-strategy`), and does NOT add a source to the library of reading (`read` does).
 metadata:
   version: 0.2.2
+  layer: base
 ---
 
 # Init Python library — a new Python library, one folder, one repository

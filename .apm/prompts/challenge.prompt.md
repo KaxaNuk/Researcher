@@ -3,6 +3,7 @@ description: Challenge a finished experiment against its own blueprint — which
 input:
   - experiment: "The experiment number N"
   - strategy: "Optional: path to the strategy repository, if not the one the session is in"
+# layer: investing
 ---
 
 # Challenge a finished cycle

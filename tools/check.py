@@ -17,6 +17,8 @@ stops the next one:
     layout          every repository path AGENTS.md and CONTRIBUTING.md name is there, CONTRIBUTING.md's
                     layout lists every root entry git tracks, and its counts of the package's skills,
                     commands, rules and agents are what .apm/ holds
+    layers          every skill, command, rule and agent says who it is for, `base` or `investing`;
+                    a piece of its owner's own never ships
     tested scripts  every script a skill ships has its test file, tests/test_<its name>.py
     markdown        each line of Markdown added since origin/dev: LF, no tab, no section sign, and
                     100 columns but where AGENTS.md allows a longer line
@@ -117,6 +119,15 @@ LAYOUT_DOCUMENTS = (
 )
 # A layout line's entry: its first word, and any more after a comma, `AGENTS.md, CLAUDE.md`.
 LAYOUT_ENTRY = re.compile(r'^[^\s,]+(?:, [^\s,]+)*')
+# Who a piece is for, in its frontmatter: `layer: base` under a skill's metadata, and `# layer: base`
+# as a comment anywhere else, since some assistants warn of a key they do not know.
+LAYER_LINE = re.compile(r'^(?:  |# )layer: (?P<layer>\S+)[ \t]*$', re.M)
+# The frozen skills, whose layer waits for the owner's word on a frozen file.
+LAYER_PENDING = frozenset({
+    '.apm/skills/init-researcher/SKILL.md',
+    '.apm/skills/interview/SKILL.md',
+    '.apm/skills/read/SKILL.md',
+})
 # The line length of the Bloom Code check in a template of each kind, and in its examples.
 LINE_LENGTHS = {
     'python-library': 120,
@@ -148,6 +159,10 @@ RECORDED_PARITY_FILES = frozenset({
 RECORD_FILE = re.compile(r'^(?:BLUEPRINT_\d+|JOURNAL_\d+|BITACORA)\.md$')
 SECTION_HEADING = re.compile(r'^## ')
 SECTION_SIGN = '\N{SECTION SIGN}'
+SHARED_LAYERS = frozenset({
+    'base',
+    'investing',
+})
 STARTED_FROM_VERSION = re.compile(r'Started from the KaxaNuk Python Library Template (?P<version>\d+\.\d+\.\d+)')
 
 
@@ -257,6 +272,23 @@ def check_frozen_files() -> CheckResult:
     ]
     result = CheckResult(
         name='frozen files',
+        problems=problems,
+    )
+
+    return result
+
+
+def check_layers() -> CheckResult:
+    """
+    Every piece of the package says who it is for, and none is its owner's own.
+    """
+    problems = [
+        problem
+        for problem in layer_problems(REPOSITORY)
+        if problem.split(':')[0] not in LAYER_PENDING
+    ]
+    result = CheckResult(
+        name='layers',
         problems=problems,
     )
 
@@ -585,6 +617,27 @@ def git(
     return completed
 
 
+def layer_problems(
+    root: pathlib.Path,
+) -> list[str]:
+    """
+    Each skill, command, rule and agent under a root whose frontmatter gives no layer, or one that is
+    not shared, by its path.
+    """
+    layers = {
+        path.relative_to(root): _layer(path)
+        for pattern in HELD_PATTERNS.values()
+        for path in root.glob(pattern)
+    }
+    problems = [
+        f'{path.as_posix()}: layer {layers[path] or "missing"}; a piece of the package is base or investing'
+        for path in sorted(layers)
+        if layers[path] not in SHARED_LAYERS
+    ]
+
+    return problems
+
+
 def layout_problems(
     root: pathlib.Path,
     top_level_names: list[str],
@@ -629,6 +682,7 @@ def main(
         check_frozen_files,
         check_parity,
         check_layout,
+        check_layers,
         check_tested_scripts,
         check_markdown,
         check_versions,
@@ -1136,6 +1190,20 @@ def _indented(
     ]
 
     return lines
+
+
+def _layer(
+    path: pathlib.Path,
+) -> str:
+    """
+    The layer a piece's frontmatter gives, empty when it gives none.
+    """
+    text = path.read_text(encoding='utf-8')
+    frontmatter = text.partition('\n---')[0]
+    found = LAYER_LINE.search(frontmatter)
+    layer = found['layer'] if found else ''
+
+    return layer
 
 
 def _layout_block_problems(

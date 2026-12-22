@@ -11,6 +11,7 @@ description: >
   or rewrite saved versions for the owner.
 metadata:
   version: 0.1.1
+  layer: base
 ---
 
 # Security — keep what is yours from going where it should not

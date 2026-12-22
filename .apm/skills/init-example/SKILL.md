@@ -9,6 +9,7 @@ description: >
   lacks (`init-strategy`'s script with `--only` does), and never builds on the example.
 metadata:
   version: 0.6.1
+  layer: investing
 ---
 
 # Init example — a worked example, whole or one piece at a time

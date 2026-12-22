@@ -16,6 +16,7 @@ description: >
   explain the model or its theory (`teach`, at home), or say what the library holds (`query`).
 metadata:
   version: 0.2.0
+  layer: investing
 ---
 
 # Known answer — a method proved on data whose truth you set

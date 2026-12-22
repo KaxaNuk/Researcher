@@ -1,7 +1,7 @@
 # Agents — how this repository is changed
 
 This repository is the KaxaNuk Researcher: one APM package that carries every KaxaNuk skill,
-instruction and command in `.apm/`, with its two agents, `blueprint-critic` and `findings-critic`,
+instruction and command in `.apm/`, with the agents that read cold for them,
 and the starting points its `init-*` skills copy: `templates/strategy/`, `templates/researcher/`,
 `templates/python-library/` and the worked examples, one folder each under `examples/<name>/` —
 today one, `examples/us-golden-flow/`. Read this before changing anything. The rules a researcher

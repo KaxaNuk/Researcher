@@ -12,6 +12,7 @@ description: >
   the library (use `query`).
 metadata:
   version: 0.2.1
+  layer: base
 ---
 
 # Watch — a video into the library, a chapter at a time

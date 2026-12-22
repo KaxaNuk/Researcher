@@ -13,6 +13,7 @@ description: >
   strategy outside its `Research_Insights/`.
 metadata:
   version: 0.7.0
+  layer: base
 ---
 
 # Deck — an interactive presentation from your own work

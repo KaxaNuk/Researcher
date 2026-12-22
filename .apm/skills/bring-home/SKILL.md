@@ -10,6 +10,7 @@ description: >
   credential or a settings file, and never brings a key, a token, a password or a holding.
 metadata:
   version: 0.1.0
+  layer: base
 ---
 
 # Bring home — what an assistant remembered, into the home

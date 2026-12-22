@@ -12,6 +12,7 @@ description: >
   advice or publish.
 metadata:
   version: 0.3.0
+  layer: investing
 ---
 
 # Pitch deck — a strategy explained, step by step
@@ -146,8 +147,8 @@ from the run's files, and `build.py` joining them with the owner's brand, `--ass
 
 ## Step 5: Check it, then hand it over
 
-1. **The figures**: each one on the slides is read again from its file. A subagent, where there is
-   one, does it cold, with the slides and the files only.
+1. **The figures**: each one on the slides is read again from its file. The `researcher-checker`
+   agent, where the assistant has agents, does it cold, with the slides and the files only.
 2. **The titles**, read alone, in order: do they tell the story?
 3. **A newcomer's eye**: every slide looked at as an image, for a word nobody explained, text that
    is cut, or a chart that cannot be read.

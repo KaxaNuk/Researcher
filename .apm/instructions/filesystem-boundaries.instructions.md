@@ -3,6 +3,7 @@ description: Filesystem Boundaries
 applyTo: "**"
 metadata:
   version: 1.4.0
+# layer: base
 ---
 # Filesystem Boundaries
 When searching or reading local files outside the project directory, only access well-defined,

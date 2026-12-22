@@ -15,6 +15,7 @@ description: >
 metadata:
   version: 0.9.2
   library_version: 2.1.0
+  layer: investing
 ---
 
 # Portfolio construction — the library inside one signature, and one cut

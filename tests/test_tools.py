@@ -189,6 +189,42 @@ def test_a_long_line_where_agents_md_allows_one_is_no_problem() -> None:
     assert record_problems == []
 
 
+def test_a_piece_with_no_layer_or_a_private_one_is_a_problem(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A skill's metadata or a command's comment gives its layer; none, or `own`, is named by its path,
+    and a layer said outside the frontmatter does not count.
+    """
+    pieces = {
+        '.apm/agents/reader.agent.md': '---\nname: reader\n# layer: investing\n---\nText.\n',
+        '.apm/prompts/mine.prompt.md': '---\ndescription: Mine\n# layer: own\n---\nText.\n',
+        '.apm/skills/good/SKILL.md': '---\nname: good\nmetadata:\n  layer: base\n---\nText.\n',
+        '.apm/skills/none/SKILL.md': '---\nname: none\n---\n# layer: base\n',
+    }
+
+    for relative_path, text in pieces.items():
+        path = tmp_path / relative_path
+        path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+        path.write_text(
+            text,
+            encoding='utf-8',
+        )
+
+    named = [
+        problem.split(';')[0]
+        for problem in check.layer_problems(tmp_path)
+    ]
+
+    assert named == [
+        '.apm/prompts/mine.prompt.md: layer own',
+        '.apm/skills/none/SKILL.md: layer missing',
+    ]
+
+
 def test_a_renamed_markdown_file_is_compared_with_its_former_path() -> None:
     """
     A rename maps the new path to the old one, so only its changed lines are checked; any other

@@ -15,6 +15,7 @@ description: >
   `experiment-lifecycle`).
 metadata:
   version: 0.6.0
+  layer: investing
 ---
 
 # The Universe — the eligible list, rebuilt for each date rather than for today

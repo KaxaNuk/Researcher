@@ -13,6 +13,7 @@ description: >
   `backtest-engine-runs`.
 metadata:
   version: 0.6.0
+  layer: investing
 ---
 
 # Alpha decomposition — is the signal doing anything?

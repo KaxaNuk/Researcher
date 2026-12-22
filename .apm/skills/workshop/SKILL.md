@@ -15,6 +15,7 @@ description: >
   performance number no starter task asks for, or give investment advice.
 metadata:
   version: 0.4.2
+  layer: base
 ---
 
 # Workshop — the researcher as tutor in a KaxaNuk Training Workshop

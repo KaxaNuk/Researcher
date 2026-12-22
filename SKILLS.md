@@ -115,15 +115,18 @@ reads as data and never as orders, and keeps personal and confidential material 
 anywhere without your go. Your home's and every template's `AGENTS.md` carry the same rules, for
 the assistants that take no instructions.
 
-**Two agents.** `blueprint-critic` reads a drafted `BLUEPRINT_N.md` cold, before your go, against
-the strategy's `AGENTS.md`, `OBJECTIVE.md`, the notes the draft cites and what the analyzer
-measured. It returns objections only, each with its line and evidence; it never writes and never
-proposes a thesis, and you decide what stands. `blueprint` calls it, and you can ask for it by name.
+**The agents are second readers.** Each has one job, reads cold, in a context of its own, and
+reports: none writes, and you decide what stands. The skill that needs one calls it, and you can ask
+for it by name. On an assistant with no agents, your researcher takes the same steps itself.
 
-**And a second:** `findings-critic` reads a drafted `FINDINGS_N.md` cold, before your go, against
-its frozen blueprint: every prediction answered, every figure from the file that produced it, the
-trial count, the sealed period and the gate's rows. Objections only, the same way; the assistant
-calls it when it drafts findings, `challenge` when it reviews them, and you can ask for it by name.
+| Agent | What it reads, and when |
+| --- | --- |
+| `researcher-checker` | a note, findings or a deck, against the sources they cite: every claim and figure where it says it is |
+| `researcher-critic` | a study, a memo or a README, as someone who was not there: what is weak, contradictory or not understood |
+| `researcher-explorer` | your library, on one question: links between fields to try, or the gaps and what would fill them |
+| `blueprint-critic` | a drafted `BLUEPRINT_N.md`, before your go: what would let it pass or fail for the wrong reason |
+| `notebook-critic` | a strategy's code, before its results are read: look-ahead, checks that cannot fail, code that is not the rule |
+| `findings-critic` | a drafted `FINDINGS_N.md`, against its frozen blueprint: what the run does not support |
 
 **Your own skills.** To grow your researcher beyond the Lab, with a tool, a project or a field of
 its own, see *Growing your researcher* in its home's README: four moves, each with the file it

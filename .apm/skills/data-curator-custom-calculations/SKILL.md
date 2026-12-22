@@ -15,6 +15,7 @@ description: >
 metadata:
   version: 0.9.3
   library_version: 0.51.0
+  layer: investing
 ---
 
 # Data Curator Custom Calculations

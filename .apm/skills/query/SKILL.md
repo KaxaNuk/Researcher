@@ -11,6 +11,7 @@ description: >
   outside the library from anything but the library.
 metadata:
   version: 0.10.2
+  layer: base
 ---
 
 # Query — answer from what was read, and say where it came from

@@ -2,6 +2,7 @@
 description: Work out an idea, a plan or a decision from the library — an idea that is not a strategy yet, or work with no repository of its own — as one study in Studies/, from the owner's words, every claim from the library linked to its note and anything from outside it marked as not checked; with no subject, list the studies. Plan first, the owner's go, then write. Home only. Only when the owner runs it by name.
 input:
   - subject: "Optional: the idea, plan or decision to work out, in a phrase, or the name of a study in Studies/"
+# layer: base
 ---
 
 # Work out a study
@@ -111,6 +112,11 @@ Rules:
   change, never made silently; the date moves, and the state moves only when the owner says so.
 
 ## Step 5: Show, wait, then write
+
+**A second reader, before the owner decides.** For a study they are about to decide on, or a
+document someone else will read, hand the draft and who it is for to the `researcher-critic` agent,
+where the assistant has agents; where it has none, read it again yourself as that person would. Show
+its objections beside the draft: the owner chooses what changes.
 
 Show the draft in chat — for a revision, the change — with its path and the leads it depends on.
 Ask for the go through the question tool — *Go*, described as *write it and save a version*;

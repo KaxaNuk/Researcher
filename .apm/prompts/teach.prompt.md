@@ -2,6 +2,7 @@
 description: A multi-session tutor grounded in Knowledge/ — the library checked for the topic first, and a first work read when it holds none, then an interview, then one lesson per session with a retrieval quiz; state in Lessons/<topic>/; with no topic, list the topics. Only when the owner runs it by name.
 input:
   - topic: "Optional: the topic to teach; with none, the topics in Lessons/"
+# layer: base
 ---
 
 # Teach a topic

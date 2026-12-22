@@ -10,6 +10,7 @@ description: >
   flake8, black), which cover PEP 8.
 metadata:
   version: 0.3.0
+  layer: base
 ---
 
 # Bloom Code Lint

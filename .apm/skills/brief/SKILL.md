@@ -14,6 +14,7 @@ description: >
   hold, and never sends, posts or trades.
 metadata:
   version: 1.3.0
+  layer: base
 ---
 
 # Brief — one dated file a day: work, markets, portfolio, the week and its health

@@ -11,6 +11,7 @@ description: >
   (the `python-bloom-code` and `python-pep8` instructions).
 metadata:
   version: 0.6.1
+  layer: base
 ---
 
 # How we work — issues, branches, changelogs, versions

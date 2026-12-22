@@ -15,6 +15,7 @@ description: >
   (`backtest-engine-runs`), or the documents around the stage (`experiment-lifecycle`).
 metadata:
   version: 0.5.0
+  layer: investing
 ---
 
 # The Data Analyzer — where a feature earns a backtest or is dropped

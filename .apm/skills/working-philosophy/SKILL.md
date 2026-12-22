@@ -13,6 +13,7 @@ description: >
   RESEARCHER.md beyond Find first and those rules, and never says buy, sell, trim, add or hold.
 metadata:
   version: 2.0.1
+  layer: base
 ---
 
 # Working philosophy — how the owner works, in their own words, round by round

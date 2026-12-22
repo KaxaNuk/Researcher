@@ -15,6 +15,7 @@ description: >
   experiment (use `experiment-lifecycle`), or step 8, Production, which is outside the repository.
 metadata:
   version: 0.7.0
+  layer: investing
 ---
 
 # The paper-trading gate — what graduation means, and what has to be true first

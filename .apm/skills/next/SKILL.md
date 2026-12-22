@@ -11,6 +11,7 @@ description: >
   me, remind me about updates; never on its own otherwise.
 metadata:
   version: 1.11.0
+  layer: base
 ---
 
 # Next — where you stand, and what to do next

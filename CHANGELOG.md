@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.56.0] - 2026-12-22
+Your researcher gets four more second readers: one checks each claim and figure against its source,
+one reads your work cold, one looks for gaps in your library, and one reads a strategy's code before
+its results.
+
+**What to do differently:** say `update` in your home; the new agents arrive with it, and the skills
+that need them call them.
+### Added
+- The agents `researcher-checker`, `researcher-critic`, `researcher-explorer` and
+  `notebook-critic`. They only read. `study`, `pitch-deck` and `experiment-lifecycle` call them, and
+  take the same steps themselves where the assistant has no agents.
+- A layer on each piece, `base` for anyone in any field or `investing` for whoever follows the
+  KaxaNuk process, and a check in `tools/check.py` that fails on a piece with none or one of its
+  owner's own. The three frozen skills get theirs when the frozen files are next opened.
+
 ## [1.55.0] - 2026-12-22
 A new Python library now starts with a place for its dependencies' documentation, so an assistant
 writes against the current one instead of from memory.

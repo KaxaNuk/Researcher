@@ -2,6 +2,7 @@
 description: A voice-preserving editor pass over a file in Philosophy/ — the owner's own writing — typos and slips fixed, and on the owner's word grammar cleaned or lines put in the home's language, ambiguities flagged, diff shown before anything is written; never a round file in Philosophy/Evolution/. Only when the owner runs it by name, on a path they give.
 input:
   - path: "The file under Philosophy/ to edit"
+# layer: base
 ---
 
 # Refine a Philosophy file

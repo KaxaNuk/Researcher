@@ -10,6 +10,7 @@ description: >
   Python library (use `init-python-library`).
 metadata:
   version: 0.5.1
+  layer: investing
 ---
 
 # Init strategy — a new strategy, one folder, one repository
