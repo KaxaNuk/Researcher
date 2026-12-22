@@ -12,7 +12,7 @@ the version and its date.
 
 ## [Unreleased]
 
-Started from the KaxaNuk Python Library Template 0.1.3: a Python library laid out like the KaxaNuk
+Started from the KaxaNuk Python Library Template 0.2.0: a Python library laid out like the KaxaNuk
 Data Curator, with one example module, its test, its documentation and a workflow that publishes a
 tag to PyPI.
 
@@ -25,5 +25,5 @@ tag to PyPI.
 - `.github/workflows/main.yml`: ruff, mypy and pytest on Python 3.12 to 3.14, the documentation
   and the build; a `vX.Y.Z` tag published to PyPI by trusted publishing, and a try on TestPyPI
   started by hand.
-- `AGENTS.md`: Bloom Code named, the tests, the release, and the `## Next` table the KaxaNuk
-  Researcher's `next` reads.
+- `AGENTS.md`: Bloom Code named, the dependencies' documentation, the tests, the release, and the
+  `## Next` table the KaxaNuk Researcher's `next` reads.

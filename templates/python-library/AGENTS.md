@@ -42,6 +42,14 @@ pyproject.toml              the build, the dependencies, and the settings of ruf
 CHANGELOG.md                one entry per version, newest first, what is not released on top
 ```
 
+## Dependencies reference
+
+An assistant writes against a dependency's current documentation, never from memory. Each dependency
+added to `pyproject.toml` adds its line here, in the same commit: its API's page, and that of any
+web service the library calls.
+
+- [Python's standard library](https://docs.python.org/3/library/)
+
 ## How work reaches `main`
 
 Work is committed on `main`, in small commits whose messages say what moved and why. A branch named
@@ -101,11 +109,22 @@ To release, set `__version__` (the first release keeps the 0.1.0 already there) 
 workflow tests, builds, checks that the tag names the version it built, and publishes to PyPI by
 trusted publishing, so no token is stored anywhere.
 
+**Before the first release, the README is read cold**, by someone who does not know the library or
+by an assistant given nothing else: what it does, how to install it and a first call that works are
+clear without asking.
+
 **Once, before the first release, the owner's step:** on pypi.org, add a pending publisher for this
 repository, workflow `main.yml`, environment `pypi`. The same on test.pypi.org, with environment
 `testpypi`, lets a run started by hand from the Actions tab publish a try there first. TestPyPI
 takes each version once, and the workflow skips one it already holds. On GitHub, the repository's
 *Settings*, *Environments*, can limit `pypi` to tags `v*`.
+
+## A skill for whoever uses it
+
+Optional, once callers have questions the documentation answers slowly. The Data Curator ships its
+own skill for assistants this way: `.apm/skills/<library>/SKILL.md`, and an `apm.yml` at the root,
+which `apm install <owner>/<repository>` reads. Write it from the documentation and from running the
+library, and change it in the commit that changes what it describes.
 
 ## Next
 

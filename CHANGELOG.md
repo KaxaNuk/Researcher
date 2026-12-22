@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.55.0] - 2026-12-22
+A new Python library now starts with a place for its dependencies' documentation, so an assistant
+writes against the current one instead of from memory.
+
+**What to do differently:** nothing in a library you already have; a new one, by
+`init-python-library`, starts with these.
+### Added
+- The Python library template 0.2.0: in its `AGENTS.md`, *Dependencies reference*, one line per
+  dependency, as the KaxaNuk Data Curator has; a README read cold before the first release; and how
+  a library ships a skill of its own.
+### Changed
+- Its workflow uses `setup-uv` 10.4.2.
+
 ## [1.54.0] - 2026-12-22
 A strategy's pitch deck now says how its results were made, how many versions were tried and what
 the figures leave out, before anyone is asked to believe them.
