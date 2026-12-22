@@ -3,7 +3,8 @@ What the library scripts beside this file read alike: which library a folder is,
 and its sources, their frontmatter and their links.
 
 A library is a researcher's home — the folder that holds `RESEARCHER.md`, with its notes in
-`Knowledge/`, its sources in `Sources/` and its studies in `Studies/` — or a strategy, the folder
+`Knowledge/`, its sources in `Sources/` and what the owner makes from it in `Work/`,
+`Studies/` in a home of before 2.0 — or a strategy, the folder
 that holds `Bibliotheca/`, whose notes sit beside their PDFs in `Bibliotheca/Papers/` and
 `Bibliotheca/Books/`, with its clippings in `Bibliotheca/Notes/`. `unread_sources.py`,
 `check_library.py` and `update_concept_pages.py` import it; it has no command line of its own, needs
@@ -342,14 +343,14 @@ def library_files(
     library: Library,
 ) -> list[LibraryFile]:
     """
-    Every markdown file of the library, read: at home every file under `Knowledge/` and `Studies/`;
-    in a strategy `BIBLIOGRAPHY.md`, `LOG.md` and every file under `Bibliotheca/Papers/` and
+    Every markdown file of the library, read: at home every file under `Knowledge/`, `Work/`
+    and `Studies/`, a home's folder of before 2.0, the briefs left aside; in a strategy `BIBLIOGRAPHY.md`, `LOG.md` and every file under `Bibliotheca/Papers/` and
     `Bibliotheca/Books/`.
     """
     if library.kind == 'home':
         folders = [
             library.notes_root,
-            library.root / 'Studies',
+            *study_folders(library),
         ]
         loose_files = []
     else:
@@ -370,6 +371,7 @@ def library_files(
         for path
         in folder.rglob('*.md')
         if path.is_file()
+        and not path.is_relative_to(library.root / 'Work' / 'Briefs')
     }
     loose = {
         path
@@ -610,6 +612,20 @@ def source_files(
     return sources
 
 
+def study_folders(
+    library: Library,
+) -> list[pathlib.Path]:
+    """
+    Where a home keeps what its owner makes: `Work/`, and `Studies/` in one of before 2.0.
+    """
+    folders = [
+        library.root / 'Studies',
+        library.root / 'Work',
+    ]
+
+    return folders
+
+
 def unquoted(
     text: str,
 ) -> str:
@@ -685,7 +701,8 @@ def _home_kind(
 ) -> str:
     """
     What a markdown file at home is: the index or the log at the top of `Knowledge/`, a paper or a
-    page in a domain folder, a book's index or a chapter one folder down, a study under `Studies/`.
+    page in a domain folder, a book's index or a chapter one folder down, a study under `Work/`
+    or `Studies/`.
     Deeper than that the layout is the owner's, so the frontmatter says: a page by its `type`, a
     note by its `local_copy`, and a stray file with neither. A source converted to markdown, `type:
     mirror`, is a mirror wherever it sits in a domain: neither a note nor a page.

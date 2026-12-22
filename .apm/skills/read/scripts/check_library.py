@@ -912,10 +912,9 @@ def study_findings(
     files: list[library.LibraryFile],
 ) -> list[Finding]:
     """
-    At home, each study — `Studies/<name>.md`, or a study folder's `README.md` — whose first line
-    is not its state in italics.
+    At home, each study — `Work/<name>.md`, or a study folder's `README.md`, and the same under the
+    `Studies/` of a home of before 2.0 — whose first line is not its state in italics.
     """
-    studies_root = found.root / 'Studies'
     findings = [
         Finding(
             kind=STUDY,
@@ -928,7 +927,7 @@ def study_findings(
         if study.kind == library.STUDY
         and _is_study_file(
             study.path,
-            studies_root,
+            found,
         )
         and not _opens_with_state(study)
     ]
@@ -1343,14 +1342,16 @@ def _is_note_target(
 
 def _is_study_file(
     path: pathlib.Path,
-    studies_root: pathlib.Path,
+    found: library.Library,
 ) -> bool:
     """
-    Whether a file under `Studies/` is a study itself: a file at its top, or a study folder's
-    `README.md`.
+    Whether a file under `Work/` or `Studies/` is a study itself: a file at its top, or a study
+    folder's `README.md`; never a lesson, nor the record of how the owner's view changed.
     """
-    parts = path.relative_to(studies_root).parts
-    is_study = len(parts) == 1 or (len(parts) == 2 and parts[1] == 'README.md')
+    parts = path.relative_to(found.root).parts[1:]
+    is_record = parts[0].endswith('_Lessons') or parts[0] == 'How_My_View_Changed'
+    is_top = len(parts) == 1 or (len(parts) == 2 and parts[1] == 'README.md')
+    is_study = is_top and not is_record
 
     return is_study
 

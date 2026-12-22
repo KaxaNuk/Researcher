@@ -667,6 +667,41 @@ def test_a_study_state_wrapped_over_two_lines_has_no_finding(
     assert _findings(found) == []
 
 
+def test_a_study_under_work_is_checked_and_a_lesson_is_not(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    Under Work/, a study says its state; a lesson, the record of the owner's view and a brief do not.
+    """
+    found = _clean_home(tmp_path)
+    names = [
+        'Work/Briefs/2026-12-22.md',
+        'Work/Contrato/README.md',
+        'Work/Contrato/notas.md',
+        'Work/How_My_View_Changed/HOW-I-WORK.md',
+        'Work/contratos_Lessons/README.md',
+    ]
+
+    for name in names:
+        path = found.root / name
+        path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+        path.write_text(
+            '# Sin estado\n',
+            encoding='utf-8',
+        )
+
+    paths = [
+        finding.path
+        for finding
+        in _findings(found)
+    ]
+
+    assert paths == ['Work/Contrato/README.md']
+
+
 @pytest.mark.parametrize(
     'state',
     [

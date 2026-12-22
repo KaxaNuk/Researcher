@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.59.0] - 2026-12-22
+A groundwork release: nothing changes in your home yet, and the package can already read one laid
+out as version 2.0 will lay it out.
+
+**What to do differently:** nothing.
+### Added
+- `migrate_home.py`, in `init-researcher`, moves a home to the folders of 2.0 with nothing lost and
+  a way back: it tags the version before, compares every file afterwards, files kept out of git
+  included, and puts the home back when anything is not right. No skill offers it yet.
+### Changed
+- `read`'s scripts read `Work/` as well as `Studies/`, the briefs in `Work/Briefs/` left aside.
+
 ## [1.58.0] - 2026-12-22
 Opening an experiment, or trying its rule again, is now one word, and every book you price is kept
 with its result, so you know how many tries stand behind the best one.
