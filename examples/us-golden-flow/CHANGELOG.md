@@ -41,6 +41,27 @@ for somebody who was not in the room:
 
 ---
 
+## 2.4.0 (2026-12-22)
+
+**MINOR** — brought level with US-Golden-Flow 1.0.6: the pitch deck says how its hypothetical
+results were made. No figure moves.
+
+**What to do differently:** nothing here; in a pitch deck of your own, say how the results were made
+before the disclosures, as the `pitch-deck` skill now asks.
+
+### Added
+
+- `Research_Insights/deck/`: a slide 33, *How these results were made*, in both languages: the
+  universe, how orders fill and what is not modelled, the 524 portfolios and the settings chosen
+  after results, and that every figure is before management fees. The disclosures are slide 34.
+
+### Changed
+
+- **Every footer of a hypothetical result** says it is one of 524 portfolios, before management
+  fees.
+- **The disclosures** add that no regulator has reviewed the results, and that this copy is an
+  educational example, offered to nobody. The owner's own deck names its audience instead.
+
 ## 2.3.1 (2026-12-20)
 
 **PATCH** — the text a researcher's script pulls out of the PDFs lives in a hidden folder,

@@ -11,7 +11,7 @@ description: >
   NOT make a deck of anything else (use `deck`), run the engine, compute a performance figure, give
   advice or publish.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
 ---
 
 # Pitch deck — a strategy explained, step by step
@@ -24,7 +24,7 @@ every step**, in plain words, one idea a slide.
 **This skill says which slides, in which order and what each one holds. `deck` gives the look and
 builds them**, and its rules hold here: its *Step 2*, on what a slide may say; its question tool,
 its brief, its folder, its checks and its two files. Load it at *Step 4*, never rebuild what it
-does. The flow below comes from the 33-slide deck of the worked example, US-Golden-Flow.
+does. The flow below comes from the 34-slide deck of the worked example, US-Golden-Flow.
 
 ## Step 1: Is the strategy ready to be told?
 
@@ -84,9 +84,10 @@ should tell the whole story.
 | | **Where it could fit** | the job it could do beside other holdings, **as a question for the reader**, never an allocation | the findings' caveats |
 | **S** | **Risks** | the worst fall and how long it took to recover, the largest holding, capacity | `FINDINGS_N.md` |
 | **S** | **What comes next** | the gate's outcome and the rows that do not hold; on paper or not, its length and its kill switch | `BITACORA.md` |
+| **S** | **How these results were made** | below | `RESULTS.md`, *The trial count*, *The universe* and *Known limitations* |
 | **S** | **Disclosures** | below | — |
 
-A strategy with one experiment stops after its verdict and goes to the last six rows. Never add a
+A strategy with one experiment stops after its verdict and goes to the last seven rows. Never add a
 second experiment, a step or a failure the files do not hold, to fill the shape.
 
 **The uncomfortable part is in the body, not in the notes.** A book that loses to its index says so
@@ -99,13 +100,24 @@ risk*, *the worst fall from a peak*.
 
 ### Disclosures
 
-The last slide, and one line at the foot of every slide with a figure:
+**Before them, a slide on how these results were made**, each line quoted from its file: the
+securities and dates, the departed ones kept in and any left out; how orders fill, what they pay
+and what is not modelled; how many portfolios were tried and which settings were chosen after a
+result; and that the figures are in sample, before management fees, with no money added or
+withdrawn.
+
+**At the foot of every slide with a hypothetical figure**, one line: hypothetical, its dates, one of
+how many portfolios, before management fees, and that past returns do not guarantee future ones.
+
+**The last slide:**
 
 - the results are hypothetical: a rule chosen with hindsight, applied to past prices, no money
   invested; past results do not guarantee future ones;
 - what they leave out: market impact, taxes, management fees, and what the cost does hold;
 - the window, the index, the data's provider where its licence allows naming it, and the date;
-- this is research, not advice nor an offer.
+- this is research, not advice nor an offer, and no regulator has reviewed or approved it;
+- who the deck is for. **Ask the owner; never choose it.** Showing hypothetical results to the
+  general public is restricted in some countries, so the line is theirs or their compliance's.
 
 They are a start, not a legal text. **Before a client or an investor sees the deck, the owner's
 compliance reviews it**: say so when handing it over, every time.

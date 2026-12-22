@@ -11,7 +11,7 @@ survive before anyone believes it.
 > **Hypothetical:** every figure here comes from a backtest on the past prices the strategy was
 > designed on, one of 524 portfolios tested; past returns do not guarantee future returns.
 >
-> **Status, as curated on 2026-12-19 from US-Golden-Flow 1.0.5: Experiment 2's iteration 22 is the
+> **Status, as curated on 2026-12-22 from US-Golden-Flow 1.0.6: Experiment 2's iteration 22 is the
 > final version, and its owner signed it for paper trading on 2026-12-15, in their own repository,
 > at their discretion.** Nothing is on paper in this copy. Its pitch deck's source is in
 > [`Research_Insights/deck/`](Research_Insights/deck/); the research paper stays in the owner's

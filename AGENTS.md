@@ -121,7 +121,8 @@ its book is frozen and runs in its owner's repository.
   curated from US-Golden-Flow 0.47.3, Experiments 1 and 2, the journals shortened, its seed
   tickers and dates only and its frozen book left out, and brought level with 1.0.0 the same day.
   On the owner's word of 2026-12-19 it was brought level with US-Golden-Flow 1.0.5, the pitch
-  deck's source in `Research_Insights/deck/` included and the research paper left out.
+  deck's source in `Research_Insights/deck/` included and the research paper left out. On the
+  owner's word of 2026-12-22 the deck was brought level with 1.0.6, its audience line replaced.
 
 ## When a Lab library or an Analytics Factory file changes
 

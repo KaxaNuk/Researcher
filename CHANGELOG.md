@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.54.0] - 2026-12-22
+A strategy's pitch deck now says how its results were made, how many versions were tried and what
+the figures leave out, before anyone is asked to believe them.
+
+**What to do differently:** nothing to install; the next pitch deck you ask for has one more slide,
+and asks who may see it.
+### Added
+- `pitch-deck` 0.3.0: a slide, *How these results were made*, before the disclosures; at the foot of
+  every slide with a figure, how many portfolios were tried and *before management fees*; and who
+  the deck is for, chosen by the owner or their compliance, never by the researcher.
+### Changed
+- The worked example 2.4.0: its deck, in both languages, carries that slide and those lines, level
+  with US-Golden-Flow 1.0.6. No figure moves.
+
 ## [1.53.0] - 2026-12-20
 The text your researcher pulls out of each PDF now lives in a hidden folder, `.extracts/`, so your
 home shows only what you use and Obsidian no longer lists a thousand files you never open.
