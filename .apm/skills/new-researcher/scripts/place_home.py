@@ -5,6 +5,7 @@ that git runs the home's security check before it sends.
     uv run --no-project python -I place_home.py HOME                   what it would change
     uv run --no-project python -I place_home.py HOME --write           change it
     uv run --no-project python -I place_home.py HOME --package FOLDER  the package to point to
+    uv run --no-project python -I place_home.py HOME --connect         the block for another app
 
 In HOME's `apm.yml`, `dependencies: mcp:` gets exactly one entry named `researcher-library`, which
 runs the package's `researcher_library.py` on this home by absolute paths; every other line and
@@ -14,11 +15,15 @@ already says something else or HOME has hooks of its own in `.git/hooks`.
 Without `--package` it takes the first package installed for the user under `~/.apm/apm_modules/`,
 else the one this script sits in, and always says which.
 
+With `--connect` it writes nothing: it prints the same server as the JSON most apps take, under
+`mcpServers`, for the owner to paste in another app's settings. Standard output holds only the block.
+
 Exit codes: 0 done, or nothing to change · 1 it refuses, the reason printed · 2 usage.
 It needs only the standard library, and git for the second part.
 """
 import argparse
 import dataclasses
+import json
 import os
 import pathlib
 import re
@@ -27,6 +32,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import typing
 
 __all__ = [
     'Package',
@@ -86,6 +92,15 @@ def main(
     home = pathlib.Path(absolute)
 
     try:
+        if options.connect:
+            block = _connection(
+                home,
+                options.package,
+            )
+            print(block)
+
+            return 0
+
         changes = _place(
             home,
             options.package,
@@ -121,7 +136,13 @@ def _build_parser() -> argparse.ArgumentParser:
         '--package',
         help='the KaxaNuk Researcher package to point to',
     )
-    parser.add_argument(
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument(
+        '--connect',
+        action='store_true',
+        help="print the block that connects another app to this home's library, and write nothing",
+    )
+    action.add_argument(
         '--write',
         action='store_true',
         help='make the changes',
@@ -142,6 +163,39 @@ def _configure_console() -> None:
             )
         except (AttributeError, ValueError):
             pass
+
+
+def _connection(
+    home: pathlib.Path,
+    package_given: str | None,
+) -> str:
+    """
+    The server as the JSON another app's settings take, what is worth knowing said on standard error.
+    """
+    server = _find_server(
+        home,
+        package_given,
+        sys.stderr,
+    )
+    command = _uv_command(sys.stderr)
+    arguments = _server_arguments(
+        home,
+        server,
+    )
+    settings = {
+        'mcpServers': {
+            SERVER_NAME: {
+                'command': command,
+                'args': arguments,
+            },
+        },
+    }
+
+    return json.dumps(
+        settings,
+        ensure_ascii=False,
+        indent=2,
+    )
 
 
 def _content_indent(
@@ -222,6 +276,46 @@ def _find_package(
         folder=own,
         reason='the folder this script sits in: none is installed for the user',
     )
+
+
+def _find_server(
+    home: pathlib.Path,
+    package_given: str | None,
+    stream: typing.TextIO,
+) -> pathlib.Path:
+    """
+    The library's server in the package to point to, once the folder is a home and the server is there.
+    """
+    for name in ('RESEARCHER.md', 'apm.yml'):
+        if not (home / name).is_file():
+            message = f'not a home, no {name} in: {home}'
+
+            raise Refusal(message)
+
+    package = _find_package(package_given)
+    server = package.folder / SERVER_SCRIPT
+    shown = package.folder.as_posix()
+    print(
+        f'package: {shown} ({package.reason})',
+        file=stream,
+    )
+
+    if not server.is_file():
+        missing = server.as_posix()
+        absent = f"the library's server is not there: {missing}. Install or update the package first."
+
+        raise Refusal(absent)
+
+    temporary = pathlib.Path(tempfile.gettempdir())
+    cleared = temporary.resolve()
+
+    if package.folder.resolve().is_relative_to(cleared):
+        print(
+            'note: that package is in a temporary folder, which the computer may clear',
+            file=stream,
+        )
+
+    return server
 
 
 def _git(
@@ -441,29 +535,11 @@ def _place(
     """
     Both parts, each said as it goes; what changed, or would.
     """
-    for name in ('RESEARCHER.md', 'apm.yml'):
-        if not (home / name).is_file():
-            message = f'not a home, no {name} in: {home}'
-
-            raise Refusal(message)
-
-    package = _find_package(package_given)
-    server = package.folder / SERVER_SCRIPT
-    shown = package.folder.as_posix()
-    print(f'package: {shown} ({package.reason})')
-
-    if not server.is_file():
-        missing = server.as_posix()
-        absent = f"the library's server is not there: {missing}. Install or update the package first."
-
-        raise Refusal(absent)
-
-    temporary = pathlib.Path(tempfile.gettempdir())
-    cleared = temporary.resolve()
-
-    if package.folder.resolve().is_relative_to(cleared):
-        print('note: that package is in a temporary folder, which the computer may clear')
-
+    server = _find_server(
+        home,
+        package_given,
+        sys.stdout,
+    )
     server_changes = _place_server(
         home,
         server,
@@ -563,23 +639,18 @@ def _place_server(
     """
     manifest = home / 'apm.yml'
     text = manifest.read_bytes().decode('utf-8')
-    located = shutil.which('uv')
-
-    if located is None:
-        print('uv was not found, so the command is written as `uv`: a desktop app may not find it')
-
-    found = pathlib.Path(located or 'uv')
-    plain = found.as_posix()
-    command = _quoted(plain) if located else plain
+    found = _uv_command(sys.stdout)
+    command = found if found == 'uv' else _quoted(found)
     script = server.as_posix()
     served = home.as_posix()
+    arguments = _server_arguments(
+        home,
+        server,
+    )
     values = [
-        'run',
-        '--no-project',
-        'python',
-        '-I',
-        _quoted(script),
-        _quoted(served),
+        _quoted(value) if value in (script, served) else value
+        for value
+        in arguments
     ]
     new_text = _with_server(
         text,
@@ -610,6 +681,23 @@ def _quoted(
     closed = escaped.replace('"', '\\"')
 
     return f'"{closed}"'
+
+
+def _server_arguments(
+    home: pathlib.Path,
+    server: pathlib.Path,
+) -> list[str]:
+    """
+    What uv is given to run the server on the home.
+    """
+    return [
+        'run',
+        '--no-project',
+        'python',
+        '-I',
+        server.as_posix(),
+        home.as_posix(),
+    ]
 
 
 def _server_edit(
@@ -713,6 +801,25 @@ def _server_edit(
         start=key,
         stop=key + 1,
     )
+
+
+def _uv_command(
+    stream: typing.TextIO,
+) -> str:
+    """
+    Where uv is on this computer, or its bare name when it is not found.
+    """
+    located = shutil.which('uv')
+
+    if located is None:
+        print(
+            'uv was not found, so the command is written as `uv`: a desktop app may not find it',
+            file=stream,
+        )
+
+        return 'uv'
+
+    return pathlib.Path(located).as_posix()
 
 
 def _with_server(

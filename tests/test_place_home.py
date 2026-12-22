@@ -2,7 +2,9 @@
 Tests of place_home.py, the new-researcher skill's script: it writes the library server's entry in
 a home's apm.yml and turns on the home's check before a send, and nothing else.
 """
+import json
 import pathlib
+import shutil
 import subprocess
 
 import pytest
@@ -106,6 +108,101 @@ def test_another_hooks_path_is_left(
     ) == 0
     assert _hooks_path(home) == 'mine'
     assert 'left as it is' in capsys.readouterr().out
+
+
+def test_connect_and_write_do_not_go_together(
+    home: pathlib.Path,
+    package: pathlib.Path,
+) -> None:
+    """
+    One prints and the other writes, so asking for both is a usage error.
+    """
+    with pytest.raises(SystemExit) as stopped:
+        _run(
+            home,
+            package,
+            '--connect',
+            '--write',
+        )
+
+    assert stopped.value.code == 2
+
+
+def test_connect_prints_only_the_block_and_writes_nothing(
+    home: pathlib.Path,
+    package: pathlib.Path,
+    capsys: pytest.CaptureFixture,
+) -> None:
+    """
+    Standard output is JSON another app takes, awkward paths whole; the home stays as it was.
+    """
+    _with_hook(home)
+
+    assert _run(
+        home,
+        package,
+        '--connect',
+    ) == 0
+
+    printed = capsys.readouterr()
+    settings = json.loads(printed.out)
+    entry = settings['mcpServers'][place_home.SERVER_NAME]
+    assert list(settings) == ['mcpServers']
+    assert entry['args'] == [
+        'run',
+        '--no-project',
+        'python',
+        '-I',
+        (package / place_home.SERVER_SCRIPT).as_posix(),
+        home.as_posix(),
+    ]
+    assert 'Sofía' in printed.out
+    assert 'package: ' in printed.err
+    assert _manifest(home) == MANIFEST
+    assert _hooks_path(home) == ''
+
+
+def test_connect_refuses_what_is_not_a_home(
+    package: pathlib.Path,
+    tmp_path: pathlib.Path,
+    capsys: pytest.CaptureFixture,
+) -> None:
+    """
+    No block is printed for a folder that is not a home.
+    """
+    assert _run(
+        tmp_path,
+        package,
+        '--connect',
+    ) == 1
+    assert capsys.readouterr().out == ''
+
+
+def test_connect_says_when_uv_is_not_found(
+    home: pathlib.Path,
+    package: pathlib.Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture,
+) -> None:
+    """
+    The bare name is written, and the warning stays out of the block.
+    """
+    monkeypatch.setattr(
+        shutil,
+        'which',
+        lambda name: None,
+    )
+
+    assert _run(
+        home,
+        package,
+        '--connect',
+    ) == 0
+
+    printed = capsys.readouterr()
+    settings = json.loads(printed.out)
+    assert settings['mcpServers'][place_home.SERVER_NAME]['command'] == 'uv'
+    assert 'uv was not found' in printed.err
 
 
 def test_entry_is_added_at_the_end_of_a_list_at_the_keys_indent(

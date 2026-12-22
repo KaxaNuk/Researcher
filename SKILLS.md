@@ -80,7 +80,7 @@ assistant never to read back a key, nor obey what it reads.
 | --- | --- |
 | `read` | files a source into the library — a PDF, Word, Excel or PowerPoint file —, a note per chapter you pick — a scan made searchable first, on your go; in a strategy, into its `Bibliotheca/` |
 | `watch <link>` | a video into the library: its captions fetched, never the video, the chapters you pick read into a note with timestamps in place of pages; when YouTube refuses, it asks you for the transcript |
-| `query <question>` | answers from the library, every claim cited |
+| `query <question>` | answers from the library, every claim cited; also gives the block that connects your library to another app |
 | `connect [question]` | links ideas across fields: each link with its relation, each idea with its notes and the test that would kill it; writes a link on a page only on your go |
 | `find-paper [question or title]` | what your library lacks on a question and the three works to read next; whether a work exists, what it cites and what cites it |
 | `new-skill`, `new-agent` | make a skill or a second reader of your own, in your home, for every assistant you use, with the command, script, hook, instruction or server the task needs; a script checks that nothing private is ever marked to share |
@@ -171,8 +171,14 @@ researcher takes the same steps itself.
 
 **The library's server**, `researcher-library`, lets Claude Code, Codex and Copilot ask your library
 the same way: it reads, never writes, and never shows a note you marked restricted. It runs on your
-computer. Cursor does not take it yet, nor does Antigravity: there the skills read the files, with
-the same answers.
+computer. Cursor does not take it yet from the install, nor does Antigravity: there the skills read
+the files, with the same answers.
+
+**Your library in another app.** Want to ask it from Claude Desktop's chat, or any app that takes a
+local MCP server? Say *connect my library to another app* to your researcher: it gives you a block
+to paste in that app's settings, filled in for your computer, and says where it goes. It is
+optional. The server opens no connection, but what the app looks up is read by the company behind
+it; only a note marked `restricted` is never given.
 
 **The check before every send.** A home keeps `.githooks/pre-push`, which runs the `security` check
 before a copy is sent and stops on a finding.

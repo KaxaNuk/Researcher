@@ -6,6 +6,15 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `new-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 1.1.0 (2026-12-22)
+
+**MINOR** — your library can be asked from another app too, such as Claude Desktop's chat.
+
+**What to do differently:** nothing, unless you want it: say *connect my library to another app*.
+
+### Added
+- `AGENTS.md` and `README.md` name it: the `query` skill gives the block to paste.
+
 ## 1.0.2 (2026-12-22)
 
 **PATCH** — opening the map no longer risks leaving a `__marimo__` folder among yours.

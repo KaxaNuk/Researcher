@@ -22,6 +22,7 @@ file and the package need no editing: they read what `RESEARCHER.md` says and fo
 | The owner wants to | Read below | The skill |
 | --- | --- | --- |
 | know what they have read, or whether a claim holds | — | `query` |
+| ask their library from another app, its MCP | — | `query`, *Connect the library to another app* |
 | add a source, or clean the library | *The library* | `read`, `watch`; `clean-library`, `audit` |
 | connect ideas, or find something new to try | *The library* | `connect`, `find-paper` |
 | work out an idea, a decision, a lesson, a deck | *What each folder is* | `study`, `teach`, `deck` |

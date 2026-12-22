@@ -100,6 +100,9 @@ domain](.assets/map-knowledge.svg)
 | Code | `release-rules` `bloom-code-lint` `new-python-library` |
 | Second readers | `researcher-checker` `researcher-critic` `researcher-curator` `researcher-explorer` |
 
+Want your library in another app too, such as Claude Desktop's chat? Say *connect my library to
+another app*: you get a block to paste there. It is optional.
+
 **Investing — for who follows the KaxaNuk process, or their own version of it**
 
 | For | Pieces |

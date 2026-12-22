@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.2.0] - 2026-12-22
+Your library can be asked from another app too, such as Claude Desktop's chat: your researcher gives
+you a block to paste there.
+
+**What to do differently:** say `update` in your home; then, only if you want it, say *connect my
+library to another app*.
+### Added
+- *Connect the library to another app*, in the `query` skill, 1.1.0: what the app will be able to
+  read, the block, and where it goes. It is the same read-only `researcher-library` server, which
+  the install already gives Claude Code, Codex and Copilot.
+- `place_home.py --connect` prints that block, filled in with this computer's paths, and writes
+  nothing.
+- The home template, 1.1.0, and `SKILLS.md` say how to ask for it.
+
 ## [2.1.1] - 2026-12-22
 Your home stays tidy: the assistant opens the map in the way that leaves no `__marimo__` folder
 among yours.

@@ -7,10 +7,12 @@ description: >
   Bibliotheca/ when invited there — or how their own view has changed, from what they wrote in
   RESEARCHER.md — or how a document the owner attaches or names, a contract, a policy, a
   specification, stands against the library and their rules. It walks the index and the links
-  before reading, and cites every claim. It does NOT write code or answer questions about files
-  outside the library from anything but the library.
+  before reading, and cites every claim. Also when the owner asks to connect their library to
+  another app, such as Claude Desktop's chat, or for its MCP server: it gives the block to
+  paste. It does NOT write code or answer questions about files outside the library from anything
+  but the library.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   layer: base
 ---
 
@@ -85,6 +87,33 @@ files.
    outside the map names no work — no title, author or year, not even labelled as memory: the kind
    of source is the whole suggestion. Do not answer from memory without saying you did, and never
    write it into the library during a query.
+
+## Connect the library to another app
+
+When the owner asks to use their library from an app the researcher is not installed in —
+*connect my library to Claude Desktop*, *give me the MCP* — the same read-only server answers there.
+Claude Code, Codex and Copilot already have it from the home's install: say so, and stop.
+
+1. **Say first what it means**, in two lines: the server runs on this computer and opens no
+   connection, but what the app asks for reaches the company behind that app, a note marked
+   `confidential` or `internal` included; only a `restricted` note is never given.
+2. **Print the block**, which writes nothing, and show it whole:
+
+   ```bash
+   uv run --no-project python -I "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/place_home.py" "<absolute path to the home>" --connect
+   ```
+
+3. **The owner pastes it**; never edit another app's settings for them. In Claude Desktop: the
+   Claude menu, *Settings*, *Developer*, *Edit Config*, which shows `claude_desktop_config.json`;
+   save it, quit the app completely and open it again. In any other app that takes a local MCP
+   server, where its own documentation says. A file that already has something in it keeps it: only
+   the `researcher-library` entry goes in, inside the `mcpServers` it has.
+4. **To try it**, they ask there *what do we know about question 1?* The app gets the seven tools
+   and none of the skills: it finds and reads, and does not file, save or follow the home's rules.
+   A web page or a phone cannot use it, since it runs on this computer.
+
+The block holds this computer's paths: another computer, or a home that moved, asks for it again.
+To disconnect, they delete that entry.
 
 ## How has my view changed
 
