@@ -31,7 +31,7 @@ release; `next` holds a strategy's builds against it once a week. Each library's
 newer build installed in a strategy means.
 
 Without the licensed libraries a strategy still runs up to its portfolios; the backtest and the
-attribution say what is missing and skip. The worked example, `create-example`, is read without any
+attribution say what is missing and skip. The worked example, `copy-example`, is read without any
 of them.
 
 **The access line**, said wherever access comes up — a skill about one library names that library:

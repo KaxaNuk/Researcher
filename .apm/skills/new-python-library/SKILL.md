@@ -1,20 +1,21 @@
 ---
-name: init-python-library
+name: new-python-library
 description: >
   Create a new Python library — code to install and import, never the researcher's library of
   reading — in a new folder, from the KaxaNuk Python Library Template inside the researcher
   package, laid out like the KaxaNuk Data Curator: copied by a script byte for byte, its first
   version saved, then named by a second script and saved again. Only when the owner runs it by
-  name, or in a copy not yet named; its name is always theirs — with none given, it asks what the
-  library will do and suggests names to pick. It does NOT build the
-  environment or publish anything (`next`, in the new folder, leads there), does NOT create a
-  strategy (use `init-strategy`), and does NOT add a source to the library of reading (`read` does).
+  name, or by its older name, `init-python-library`, or in a copy not yet named; its name is always
+  theirs — with none given, it asks what the library will do and suggests names to pick. It does NOT
+  build the environment or publish anything (`next`, in the new folder, leads there), does NOT
+  create a strategy (use `new-strategy`), and does NOT add a source to the library of reading
+  (`read` does).
 metadata:
-  version: 0.2.2
+  version: 0.3.0
   layer: base
 ---
 
-# Init Python library — a new Python library, one folder, one repository
+# New Python library — a new Python library, one folder, one repository
 
 The owner starts a Python library of their own: code others install with `pip` and import. What they
 said carries the arguments: its name, such as `fcf-screen`, always theirs; where to put it; and
@@ -32,7 +33,7 @@ memory, and the naming adds no text of its own: the status line, the `## [Unrele
 
 ## When to Use
 
-- The owner runs `init-python-library` by name — *init-python-library fcf-screen*, *start a Python
+- The owner runs `new-python-library` by name — *new-python-library fcf-screen*, *start a Python
   library called …*.
 - The session is open in a copy not yet named — its `AGENTS.md` holds
   `<!-- kaxanuk-starting-point: python-library -->` alone at column 0, and `src/` still holds
@@ -47,7 +48,7 @@ memory, and the naming adds no text of its own: the status line, the `## [Unrele
   `.gitattributes`, `.readthedocs.yml`, `.github/workflows/main.yml`, `CLAUDE.md`, `AGENTS.md`:
 
   ```bash
-  uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" python-library . --only <path>
+  uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" python-library . --only <path>
   ```
 
   Never a file the naming changes — under `src/`, `tests/` or `docs/`, the README,
@@ -59,7 +60,7 @@ memory, and the naming adds no text of its own: the status line, the `## [Unrele
 1. **What it does, then its name — always the owner's — and the names it gives.** The name becomes
    the folder, the repository and the name on PyPI: lowercase ASCII letters, digits and single
    hyphens, starting with a letter, at most 40 characters. Any name of theirs — with the command,
-   `init-python-library fcf-screen`, in their words or under *Other* — is put in that form,
+   `new-python-library fcf-screen`, in their words or under *Other* — is put in that form,
    *Contabilidad Project* giving `contabilidad-project`, checked with the command below and shown
    in the plan. Without one, when what they said does not yet tell what it will do, first ask in
    one short chat message: *Tell me in a sentence or two what it will do, and I'll suggest a few
@@ -122,10 +123,10 @@ memory, and the naming adds no text of its own: the status line, the `## [Unrele
    question of its own, and the copy never waits on it. Ask for the go — *Go*, *Change something*,
    *Stop* — and run on *Go* only.
 
-3. **Copy.** The script is in the `init-strategy` skill's folder, beside this one:
+3. **Copy.** The script is in the `new-strategy` skill's folder, beside this one:
 
    ```bash
-   uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" python-library "<full path>"
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" python-library "<full path>"
    ```
 
    It takes a leading `~` as the home folder, and refuses a folder that exists and is not empty,
@@ -178,7 +179,7 @@ memory, and the naming adds no text of its own: the status line, the `## [Unrele
 
 - `scripts/name_library.py`, in this skill's folder — checks a name and prints the four names it
   gives, and names a fresh copy; `--help` has every option.
-- `scripts/scaffold.py`, in the `init-strategy` skill's folder — copies `templates/python-library/`
+- `scripts/scaffold.py`, in the `new-strategy` skill's folder — copies `templates/python-library/`
   from the KaxaNuk Researcher package.
 - The KaxaNuk Data Curator, <https://github.com/KaxaNuk/Data-Curator> — the Python library the
   template is laid out like.

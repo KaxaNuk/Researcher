@@ -24,7 +24,7 @@ Fixes are a plan the owner approves separately.
 **In the worked example, nothing is appended.** When the folder is the worked example — its
 `README.md` or `AGENTS.md` holds a line reading `<!-- example: begin -->`, the test `next` uses —
 report in chat and write nothing. The example is for reading and running, never built on; a
-strategy of the owner's own is `init-strategy <name>`.
+strategy of the owner's own is `new-strategy <name>`.
 
 ## Step 1: Always
 
@@ -46,7 +46,7 @@ gives only a date; a `> [!WARNING]` callout that links no note; two notes on one
 chapter note no concept page names, a page's claim that links no note, and a study whose first line
 gives no state; every source no note's `local_copy` names, whatever its name or
 its date; and the notes whose `local_copy` is not on this computer, as one line with their count,
-since PDFs are ignored by git and a fresh clone or a copy `create-example` made holds none —
+since PDFs are ignored by git and a fresh clone or a copy `copy-example` made holds none —
 `--verbose` lists them. Deeper than a book's folder a file is judged by its frontmatter, and a
 source the owner converted to markdown is left alone once it says `type: mirror`; a hidden folder in
 `Sources/`, such as a clone's `.git/`, holds no source. At home it also finds **a clipping behind
@@ -109,7 +109,8 @@ Then what the script leaves to judgement:
   older `metadata.version` or a folder named with anything but a to z, digits and hyphens; or
   carrying a copy of `RESEARCHER.md` beyond the name, the owner and the path. The fix for the
   first is `interview`, for the second `update`, which writes it again.
-- What deserves to leave, rather than what is broken: a line naming `curate`, never a finding.
+- What deserves to leave, rather than what is broken: a line naming `clean-library`, never a
+  finding.
 
 ## Step 2: In a strategy, also
 

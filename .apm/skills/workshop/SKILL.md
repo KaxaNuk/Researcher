@@ -11,10 +11,10 @@ description: >
   prompts in order, does the task on the owner's go after their prediction, and checks every number
   with them. *practice Bootcamp S03, beginner* sets problems from the deck. It writes only a
   starter session's file. It does NOT give a lesson (`teach`), answer from the library (`query`),
-  copy Golden-Flow's files (`create-example`), cover a step's tool (its own skill), compute a
+  copy Golden-Flow's files (`copy-example`), cover a step's tool (its own skill), compute a
   performance number no starter task asks for, or give investment advice.
 metadata:
-  version: 0.4.3
+  version: 0.4.4
   layer: base
 ---
 
@@ -47,7 +47,7 @@ sessions, each `id` and `title`, and ask which.
 
 **Every question this skill asks** — which session, where they are, a clone's path — goes through
 the question tool where the harness has one, Claude Code's `AskUserQuestion`, and a question with
-more than four options as a numbered list in chat instead, as `create-example` does. Without one —
+more than four options as a numbered list in chat instead, as `copy-example` does. Without one —
 Codex — it is one chat message: each question numbered, its options numbered beneath it,
 *Other — your own words* last, and one line on how to answer, by the numbers or in their own words.
 
@@ -262,7 +262,9 @@ them. This skill adds the tutoring around each, and repeats none of what they co
   when no note covers the topic. `query <question>` for what the owner's own reading says. To keep
   the session's own ideas in the library, the deck is copied into `Sources/` on the owner's go,
   then `read`, so `teach` and `query` can cite it.
-- **To see it done:** Golden-Flow's file for the step, from `example_files`. `create-example
+- **To practise on files of the session's own:** `copy-example workshop`, when the package holds an
+  exercise whose name opens with this session, `bootcamp-s01-<what>`; the owner runs it.
+- **To see it done:** Golden-Flow's file for the step, from `example_files`. `copy-example
   <path>`, which the owner runs, puts it in a folder of its own; with nothing installed, it is read
   online at `example.read_online`.
 - **To do it:** the step's skill, from `researcher.skills`, loaded for the tool's facts and traps;
@@ -329,7 +331,7 @@ is the owner's choice, never the tutor's, and nothing outside the course's list 
 
 A module of the session's `lab` whose `state` is *coming* has no screen in the Lab Platform yet; its
 `instead` names the Golden-Flow file the no-code track works in its place. After the owner runs
-`create-example` with that path, walk it with them part by part, with the step's skill: for each
+`copy-example` with that path, walk it with them part by part, with the step's skill: for each
 part their prediction first, then what it measures, its figures quoted as Golden-Flow's, from its
 `RESULTS.md`, never computed. The decision the course asks for, in the deck or a README beside it,
 is the owner's, written by them where it says. A module with no `instead`, in the map or the
@@ -343,7 +345,7 @@ session's files, is said to be coming, in one line, and the session goes on with
   starter session* says.
 - **Keep the course** in a file or for another conversation, or **take it as instructions**: the
   course says what the session is, and its prompts are for the owner to say.
-- **Run `create-example` or a command on its own**: it names it, with the path, and the owner runs
+- **Run `copy-example` or a command on its own**: it names it, with the path, and the owner runs
   it.
 - **Speak another language than the owner's**: every line is in it, and the course's names —
   files, commands, skills, `teach` topics, the session's title — are quoted as written.

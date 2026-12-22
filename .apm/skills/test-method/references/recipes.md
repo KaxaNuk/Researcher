@@ -25,7 +25,7 @@ this skill: the notebook is written fresh from them, and no code is copied from 
   simulated data, never figures about a book, and are never said to the owner: the figures read
   are the notebook's own output, from the owner's run.
 - **A source a recipe names** — Kendall (1954), in recipe 1 — is this skill's lead, named in the
-  notebook as *a lead from the known-answer skill, not in your library*, and never cited as
+  notebook as *a lead from the test-method skill, not in your library*, and never cited as
   evidence.
 
 ## 1 · AR(1): a half-life

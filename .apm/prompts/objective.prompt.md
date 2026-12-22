@@ -23,7 +23,7 @@ session is open in it.
 **Never in the worked example.** When the folder is the worked example — its `README.md` or
 `AGENTS.md` holds a line reading `<!-- example: begin -->`, the test `next` uses — say so and stop:
 the example is for reading and running, never built on; a strategy of the owner's own is
-`init-strategy <name>`.
+`new-strategy <name>`.
 
 ## Step 1: Read the strategy's own material, and name the pass
 

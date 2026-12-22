@@ -6,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.1.0] - 2026-12-22
+Eight skills have names that say what they do, the examples are listed by kind, and `SKILLS.md`
+explains in plain words what a skill, a command, an agent and the other pieces are for.
+
+**What to do differently:** say `update` in your home. An old name still leads to the new one, so
+nothing you are used to saying stops working: *The names that changed*, in `SKILLS.md`, lists them.
+### Added
+- *The pieces, in plain words*, in `SKILLS.md`: what a skill, a command or prompt, an agent, an
+  instruction, a script, the MCP server and a hook are for, how you use each, and all of them at
+  work in one task.
+- Examples have a kind, and `copy-example` lists them by it: `strategy`, a finished strategy to
+  study, as `us-golden-flow`; and `workshop`, the exercise of a workshop's session, to work on. The
+  package holds no exercise yet.
+### Changed
+- `init-strategy`, `init-python-library` and `init-researcher` are `new-strategy`,
+  `new-python-library` and `new-researcher`: *new* starts something of your own from an empty
+  template, as `new-experiment` and `new-skill` do, and *copy* brings an example already filled in.
+- `create-example` is `copy-example`, `known-answer` is `test-method`, `bring-home` is
+  `import-memory`, `curate` is `clean-library` and `how-we-work` is `release-rules`.
+- **The frozen files moved, on the owner's word**, for these names only: `new-researcher` and its
+  `user_targets.py`, `interview`, `read` and `SETUP.md` cite the new ones. The first run asks and
+  does the same as before, so `ONBOARDING.md` is unchanged.
+- The home template is 1.0.1, the strategy template 0.30.2, the worked example 2.5.2 and the Python
+  library template 0.2.1: the new names in their documents, nothing else.
+
 ## [2.0.0] - 2026-12-22
 Your researcher is simpler: you edit one file, `RESEARCHER.md`, everything it makes goes in one
 folder, `Work/`, and a new one gives you a first result in its first minutes.

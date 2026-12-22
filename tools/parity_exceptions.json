@@ -2,12 +2,12 @@
   "examples/us-golden-flow/SETUP.md": [
     {
       "example": [
-        "Everything needed to go from nothing to a repository you can work in, from `create-example` to an",
+        "Everything needed to go from nothing to a repository you can work in, from `copy-example` to an",
         "environment the worked strategy runs in. An agent — Claude, Codex, Copilot, Cursor, Antigravity —",
         "can follow it end to end, and a person can read it in a few minutes."
       ],
       "template": [
-        "Everything needed to go from nothing to a repository you can work in, from `init-strategy` to the",
+        "Everything needed to go from nothing to a repository you can work in, from `new-strategy` to the",
         "strategy's own README. An agent — Claude, Codex, Copilot, Cursor, Antigravity — can follow it end to",
         "end, and a person can read it in a few minutes."
       ]
@@ -18,7 +18,7 @@
         ">   defaults to `us-golden-flow` beside the folder you are in; ask if the user has not said."
       ],
       "template": [
-        "> - otherwise the repository does not exist yet → step 1, `init-strategy`. It asks for **the",
+        "> - otherwise the repository does not exist yet → step 1, `new-strategy`. It asks for **the",
         ">   strategy's name**, always the user's: it becomes the folder and repository name, so",
         ">   `fcf-yield-quality`, not `Experiment`. With none, it asks what the idea is and suggests a few.",
         ">   It puts the folder beside the one you are in unless the user names another place. Pass on what",
@@ -28,10 +28,10 @@
     },
     {
       "example": [
-        "**`create-example` makes it.** It is a skill of the"
+        "**`copy-example` makes it.** It is a skill of the"
       ],
       "template": [
-        "**`init-strategy <strategy-name>` makes it.** It is a skill of the"
+        "**`new-strategy <strategy-name>` makes it.** It is a skill of the"
       ]
     },
     {
@@ -53,20 +53,20 @@
     },
     {
       "example": [
-        "A strategy of your own is not made from here: `init-strategy <strategy-name>` makes it from the",
+        "A strategy of your own is not made from here: `new-strategy <strategy-name>` makes it from the",
         "template, which holds every file this example works through, describing what belongs in it. Never",
         "build on the example."
       ],
       "template": [
         "**To see the strategy in the KaxaNuk app**, make the project and its first experiment in the app",
-        "first, with the strategy's name, then run `init-strategy` into the folder the app made: a folder",
+        "first, with the strategy's name, then run `new-strategy` into the folder the app made: a folder",
         "holding only the app's `.kaxanuk/` registration counts as empty, the copy goes in beside it, and",
         "the template's `.gitignore` keeps the registration out of git. From then on the app lists every",
         "weight file the experiment's notebook writes in `Experiments/Experiment_N/Portfolio/`, and imports",
         "the Backtest Engine's results workbook from `Backtest/` as a backtest of its own. A strategy made",
         "without the app runs the same; the app can be added to a new one later.",
         "The worked example, `us-golden-flow`, is not copied: every file it works through is already here,",
-        "describing what belongs in it. To read or run it, `create-example` copies it into a folder of its",
+        "describing what belongs in it. To read or run it, `copy-example` copies it into a folder of its",
         "own. Never build on it."
       ]
     },

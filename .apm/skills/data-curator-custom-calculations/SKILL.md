@@ -138,7 +138,7 @@ example's driver they are the `OUTPUT_COLUMNS` tuple. The identifiers are the se
 experiment's choice. Never create `Config/custom_calculations.py` there. The template ships both
 as descriptions — a docstring each — to be filled in. In a strategy made from a template before
 0.10.0 they are missing: they come back from the template, never from the example, through
-`init-strategy`'s script run from the strategy's root —
+`new-strategy`'s script run from the strategy's root —
 `scaffold.py strategy . --only Data/curator.py` and `--only Data/Curator/custom_calculations.py`,
 which never overwrite. Every per-security file is written and read through `Data/time_series.py`:
 since template 0.26.0 every one is a CSV, the format the KaxaNuk app and the engine read (a refined

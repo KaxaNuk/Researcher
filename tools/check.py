@@ -30,7 +30,7 @@ stops the next one:
 
 Of the parity exceptions, the example's README.md is its own, its CHANGELOG.md shares only what
 comes before its entries, its OBJECTIVE.md only what comes before its body, and the template's
-AGENTS.md has a status banner the example replaces. SETUP.md's create-example lines are recorded in
+AGENTS.md has a status banner the example replaces. SETUP.md's copy-example lines are recorded in
 tools/parity_exceptions.json: --record-parity writes them anew, to be run only once each recorded
 difference has been read and is one AGENTS.md allows.
 

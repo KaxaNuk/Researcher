@@ -1,5 +1,5 @@
 """
-Tests of user_targets.py, the init-researcher skill's script: it keeps the assistant in use on APM's
+Tests of user_targets.py, the new-researcher skill's script: it keeps the assistant in use on APM's
 list in `~/.apm/apm.yml`, so that the next install or update keeps that assistant's files, checks
 that the package and the researcher are on disk for it, and finds and renames the user's own skills,
 commands and agents that keep the package's of the same name out.

@@ -2,14 +2,14 @@
   "frozen": "The onboarding and the first read, as the package's owner approved them: first on 2026-10-10 at 1.10.2, and anew for 2.0.0 on 2026-12-22, when the voice question left, three short questions came in, the home is written on one go after it is shown, and the run ends with a first result. A file here changes only on the owner's word, as AGENTS.md says under Rules.",
   "record": "ONBOARDING.md",
   "files": {
-    ".apm/skills/init-researcher/SKILL.md": "a606e05bf82541af94622a7c5db3ce00023471adbc89a8b62dc683361120ca21",
-    ".apm/skills/init-researcher/scripts/user_targets.py": "bc1589679dedf67e4a4a49a6da42cc66276fcce8d76b540c0618b19a29acc006",
-    ".apm/skills/interview/SKILL.md": "6b6c04855c78f6e2b393795bd6bda3c28a64aa8eb6900082413d4421c33640ba",
-    ".apm/skills/read/SKILL.md": "711eb8456da7b7f5d67eeb15c115a87404ad4666bf49c7b88dd6de52a29e9871",
+    ".apm/skills/new-researcher/SKILL.md": "a7b8207ee729298c50532239b1c3f42550c0c48aacd1945e6122e769d018c009",
+    ".apm/skills/new-researcher/scripts/user_targets.py": "863d9c1e4714699543e07960476b799958393bfb4632a84a0d19c9a95bda6a13",
+    ".apm/skills/interview/SKILL.md": "813067ca2d8f8e5f53fcbdb6a45adab461b5fb982e7bdc39ac40174b28e7bb8a",
+    ".apm/skills/read/SKILL.md": "36964296ebb6262173236a269bbccb8f7186d71ea02e7959e111b1d284f934b3",
     ".apm/skills/read/references/note.md": "2ce05c035a2d4927e673dfc6089b19404c8d53bccd15c00ba1f9cd612c3fe89b",
     ".apm/skills/read/references/reading-map.md": "529cf1eed59b206f8d08f5558630030d760e89da06d254cd349f8011375c37e3",
     ".apm/skills/read/scripts/extract.py": "da0a7ab2d6eace2b96a0e85544cfc92feedbceca3735bee18daff29f6e4e3b02",
     "ONBOARDING.md": "7d0ece0ceb7866e0ed560ee526cd6923cfe48aa28f22e77c1e51d277eb44ca3f",
-    "SETUP.md": "5fb06ca0d0d3cefe39ddb11525070ff4de451dc4961c99fe0cb5c166888ecb12"
+    "SETUP.md": "dffcef57f2b2788237f4ec627d39bcc5a6c7e9bcc71b3982d71bc053b50aba4d"
   }
 }

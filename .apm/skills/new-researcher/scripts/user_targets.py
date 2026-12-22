@@ -19,10 +19,10 @@ Usage:
 
 The assistant is claude, codex, copilot, cursor or antigravity, the five the researcher is tried
 on; the slug is the researcher's name as its files take it, `sofia` for Sofía.  In a conversation where the
-init-researcher skill is not loaded yet, run it from the installed package, `<package>` standing
+new-researcher skill is not loaded yet, run it from the installed package, `<package>` standing
 for `$HOME/.apm/apm_modules/KaxaNuk/Researcher` — `$HOME`, never `~`, which a program
 handed it does not expand:
-    uv run --no-project python "<package>/.apm/skills/init-researcher/scripts/user_targets.py" add codex
+    uv run --no-project python "<package>/.apm/skills/new-researcher/scripts/user_targets.py" add codex
 
 `add` reads `apm.yml` in the `.apm` folder of the user's home folder.  When it names its
 assistants, under `targets:` or the older `target:` — a list of lines starting `- `, a list in
@@ -153,7 +153,7 @@ SKILL_FOLDERS = {
     'copilot': '.agents/skills',
     'cursor': '.agents/skills',
 }
-# The package's own folder seen from this file, scripts/ -> init-researcher/ -> skills/ -> .apm/,
+# The package's own folder seen from this file, scripts/ -> new-researcher/ -> skills/ -> .apm/,
 # used when no installed package is found: this repository, in its tests.
 SCRIPT_PACKAGE = pathlib.Path(__file__).resolve().parents[3]
 # The two forms a list of assistants takes: lines starting `- ` below the key, or on the key's line.

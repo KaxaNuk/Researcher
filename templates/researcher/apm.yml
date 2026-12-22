@@ -1,5 +1,5 @@
 name: kaxanuk-researcher
-version: 1.0.0
+version: 1.0.1
 description: A KaxaNuk researcher — your own research companion, which you name and teach; it keeps a library of what you read, answers from it with sources, works out your ideas and plans and comes with you to every project, in any field
 author: KaxaNuk
 license: MIT
@@ -17,7 +17,7 @@ dependencies:
 # any skill or command of the home's own — so the researcher is in every folder. It reaches only
 # the targets listed both here and in `~/.apm/apm.yml`. An install with `--target` lists its
 # assistant there only when it creates that file; otherwise the package's
-# `.apm/skills/init-researcher/scripts/user_targets.py add <your assistant>` lists it, or the next
+# `.apm/skills/new-researcher/scripts/user_targets.py add <your assistant>` lists it, or the next
 # update removes what was installed for it. Claude Code, Codex, Copilot and Cursor take the agent
 # and the skill; Antigravity has no agent primitive and takes the skill alone. These five are the
 # ones the researcher is tried on. Never install inside this folder.

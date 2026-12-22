@@ -48,7 +48,7 @@ a description of what its code must do. The notebook is a marimo notebook, run a
 `uv run marimo edit Universe/universe_marimo.py` — which saves no output in its file; its session
 cache, `__marimo__/`, is ignored. In a strategy made from a template before 0.10.0 the notebook is
 missing, and before 0.20.0 it is a Jupyter notebook, `Universe/universe.ipynb`. The marimo one
-comes back from the template through `init-strategy`'s script, run from the strategy's root,
+comes back from the template through `new-strategy`'s script, run from the strategy's root,
 `scaffold.py strategy . --only Universe/universe_marimo.py` — by its own path, because
 `--only Universe` stops over the seed, which is already the strategy's own — and an old notebook's
 cells are moved into it by hand, then the old file deleted. Never write the notebook from memory.

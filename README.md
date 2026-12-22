@@ -35,7 +35,8 @@ person, in any language.
    five minutes, ten with the install. At the end you get a first result on what you want to work
    out, and three things to try next.
 
-![Three steps to create your researcher: open an assistant, paste one line, about you](.assets/three-steps.svg)
+![Three steps to create your researcher: open an assistant, paste one line, about
+you](.assets/three-steps.svg)
 
 > **If you are an assistant asked to install this,** follow [`SETUP.md`](SETUP.md) from Step 0
 > through Step 6, in this conversation; nothing is cloned.
@@ -72,7 +73,8 @@ Everything lives in one folder of plain files on your computer. You edit one, `R
 
 ![Its home: one file you edit, and a place for everything else](.assets/where-it-lives.svg)
 
-[`SKILLS.md`](SKILLS.md) lists every skill and command, how to take your researcher to another
+[`SKILLS.md`](SKILLS.md) says in plain words what a skill, a command, an agent and the other pieces
+are for, lists every one, and shows how to take your researcher to another
 computer or assistant, and how to remove it. [`USE-CASES.md`](USE-CASES.md) shows twelve uses, step
 by step.
 
@@ -83,14 +85,15 @@ from one conversation to the next. Each piece says who it is for: *base*, anyone
 *investing*, who follows the KaxaNuk process or their own version of it; and *own*, the skills and
 second readers you make, private to you until you say otherwise.
 
-![Why not just Claude or Codex? Your researcher runs on them and adds what they don't keep](.assets/why-not-just-an-assistant.svg)
+![Why not just Claude or Codex? Your researcher runs on them and adds what they don't
+keep](.assets/why-not-just-an-assistant.svg)
 
 ## Investing and the Lab
 
 Skip this if you don't invest. Investing is there when you want it, never pushed. When an idea is
 ready, the KaxaNuk Investment Lab takes it through seven steps, with your researcher at each one;
 the eighth, real money, is yours.
-`create-example` copies a finished strategy, `us-golden-flow`, to read; `init-strategy <name>`
+`copy-example` copies a finished strategy, `us-golden-flow`, to read; `new-strategy <name>`
 starts your own.
 
 ![Your researcher unites the Lab pipeline: one skill per step](.assets/the-lab-process.svg)

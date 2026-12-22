@@ -160,12 +160,12 @@ def check_scaffold(
     example, each a git repository with its first commit: it finds the installed package.
     """
     home = scratch / 'home'
-    script = home / '.claude' / 'skills' / 'init-strategy' / 'scripts' / 'scaffold.py'
+    script = home / '.claude' / 'skills' / 'new-strategy' / 'scripts' / 'scaffold.py'
 
     if not script.is_file():
         missing = check.CheckResult(
             name='scaffold',
-            problems=['no scaffold.py deployed: the user install did not deploy init-strategy'],
+            problems=['no scaffold.py deployed: the user install did not deploy new-strategy'],
         )
 
         return missing
@@ -372,7 +372,7 @@ def _add_target(
             sys.executable,
             '-I',
             '-B',
-            str(package / '.apm' / 'skills' / 'init-researcher' / 'scripts' / 'user_targets.py'),
+            str(package / '.apm' / 'skills' / 'new-researcher' / 'scripts' / 'user_targets.py'),
             'add',
             target,
         ],

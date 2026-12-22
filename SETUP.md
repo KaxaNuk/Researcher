@@ -46,12 +46,12 @@ a folder at `$HOME/.apm/apm_modules/_local/KaxaNuk-Researcher/`:
 
 | For | Follow or run |
 | --- | --- |
-| step 2 and the done check, the assistants APM keeps | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py` |
-| steps 3 and 4, the researcher's home | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/SKILL.md` |
-| the copy it makes | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-strategy/scripts/scaffold.py` |
+| step 2 and the done check, the assistants APM keeps | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py` |
+| steps 3 and 4, the researcher's home | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/SKILL.md` |
+| the copy it makes | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-strategy/scripts/scaffold.py` |
 | step 5, the interview | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/interview/SKILL.md` |
 | step 6, `read`, only if the user brings a document now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/read/SKILL.md` |
-| step 6, `create-example`, only if the user asks for the worked example now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/create-example/SKILL.md` |
+| step 6, `copy-example`, only if the user asks for the worked example now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/copy-example/SKILL.md` |
 | step 6, `study`, only if the user starts the study now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/study.prompt.md` |
 | step 3, a researcher brought back from GitHub | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/backup/SKILL.md`, its *Step 10*, then `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/update.prompt.md` |
 
@@ -96,8 +96,8 @@ git config --global user.email "<>"
 ```bash
 uv tool install apm-cli==0.33.0
 uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target <the assistant you are>
-uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" add <the assistant you are>
-uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" clashes <the assistant you are>
+uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py" add <the assistant you are>
+uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py" clashes <the assistant you are>
 ```
 
 The target is the assistant you are: `claude`, `codex`, `copilot`, `cursor` or `antigravity`, the
@@ -149,16 +149,16 @@ First look in `$HOME/.apm/apm_modules/_local/` for a home already made — a fol
 under `_local/` is never the home: it is never named as the home, opened to work in, or written to;
 the home is the path its researcher's skill names. With one, follow *One researcher per person*,
 below: it asks whether to use it, unless the user already asked for another. Otherwise read
-`init-researcher` now, in the same turn, and follow it from its step 2, with the language already
+`new-researcher` now, in the same turn, and follow it from its step 2, with the language already
 chosen; its file is
-`$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/SKILL.md`, and its own
+`$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/SKILL.md`, and its own
 questions take the name, then the place and the go in one. If the file is not there, list
 `$HOME/.apm/apm_modules` to find it; if it still cannot be found, say so in one line and offer to
 install again.
 
 ## Step 4 — Make the home
 
-`init-researcher` goes on, on that go, in the same turn: it skips its update, copies the
+`new-researcher` goes on, on that go, in the same turn: it skips its update, copies the
 researcher's home with `scaffold.py`, its first version saved, and goes straight into step 5. Never
 end the turn after the copy: what the user reads next is the interview's question 1, one open chat
 message with no options. A folder the script refuses is `Where?` again, with the reason, never a
@@ -187,10 +187,10 @@ they want to solve, three readings looked up in an open catalogue, and what woul
 line for each file missing:
 
 ```bash
-uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" check <the assistant you are> <slug>
+uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py" check <the assistant you are> <slug>
 ```
 
-On Claude Code, `$HOME/.claude/skills/` also holds `init-strategy`, `read`, `query`, `interview`,
+On Claude Code, `$HOME/.claude/skills/` also holds `new-strategy`, `read`, `query`, `interview`,
 `briefing` and `backup`, and `$HOME/.claude/agents/` holds `researcher-checker.md`.
 
 ---
@@ -201,9 +201,9 @@ On Claude Code, `$HOME/.claude/skills/` also holds `init-strategy`, `read`, `que
 work*, *ask me how I invest*, one question at a time, in their words; and *brief me*, which asks
 once what they want to be told. All three are written in `RESEARCHER.md`.
 
-**A strategy.** In a new session in the home: `init-strategy fcf-yield-quality`. It makes the
+**A strategy.** In a new session in the home: `new-strategy fcf-yield-quality`. It makes the
 strategy's folder beside the home, from the KaxaNuk Strategy Template; open that folder in a new
-session, and its own `SETUP.md` builds the environment and the keys. `create-example` copies a
+session, and its own `SETUP.md` builds the environment and the keys. `copy-example` copies a
 finished strategy to read first.
 
 **Updating.** `update`, in the home, brings every new version: the package, with
@@ -239,7 +239,7 @@ the researcher is tried on; APM installs for others, untried. **Codex gets the s
 agents, and no commands.** The skills land in `~/.agents/skills/` and each agent in
 `~/.codex/agents/<name>.toml`, without its tool list: APM warns that it drops it, so on Codex an
 agent has no tool boundary. No instruction lands either. So the steps a newcomer needs —
-`init-researcher`, `interview`, `next`, `read`, `query`, `briefing` — are all skills. A
+`new-researcher`, `interview`, `next`, `read`, `query`, `briefing` — are all skills. A
 command, such as `objective` or `blueprint`, is run there by naming its file — *follow
 `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/objective.prompt.md`* — and once the
 interview has run, the researcher's own skill does this for the user: they name the command, and it
@@ -290,11 +290,11 @@ one*, *another one*, in any words — ask once, through the question tool, `Anot
   install the home and run `check` as *Another assistant* says, and hand over:
   who and where, as the interview's hand-over says it, and *say `next`*;
 - *Make a second one* — a test, or another person on this computer: a second library, and a second
-  researcher in every session until it is removed — then `init-researcher` from its step 2, as step
+  researcher in every session until it is removed — then `new-researcher` from its step 2, as step
   3 says, the interview included, under a name other than <Name>;
 - *Stop*.
 
-When the user already asked for another, ask nothing: `init-researcher` runs from its step 2, under
+When the user already asked for another, ask nothing: `new-researcher` runs from its step 2, under
 a name other than <Name>, and its `Where?` says once, in *Go*'s description, that the new home will
 sit beside <Name>, a second researcher in every session until it is removed. *Use <Name>* is how a
 researcher an assistant lost comes back: paste the README's line in that assistant again.

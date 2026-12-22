@@ -21,7 +21,7 @@ second assistant installed this way keeps its files through the next update only
 list in `~/.apm/apm.yml`:
 
 ```bash
-uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" add codex
+uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py" add codex
 ```
 
 `uvx --from apm-cli==0.33.0 apm update -g` brings every new version. Then open a new session,
@@ -32,10 +32,10 @@ instead, all in one conversation. *Removing it*, in [`SKILLS.md`](SKILLS.md), un
 
 | | In | Run | It makes |
 | --- | --- | --- | --- |
-| 1 | anywhere | `init-researcher Arya` | the researcher's home, named after it, then the interview, which writes `RESEARCHER.md`, the agent and the researcher's skill, installs them for your user and saves a first version. The install in [`SETUP.md`](SETUP.md) runs this for you |
+| 1 | anywhere | `new-researcher Arya` | the researcher's home, named after it, then the interview, which writes `RESEARCHER.md`, the agent and the researcher's skill, installs them for your user and saves a first version. The install in [`SETUP.md`](SETUP.md) runs this for you |
 | 2 | the home | `read` | your first note: attach or name a document, copied into `Sources/` on your go; the first `read` asks which question it serves and keeps it as question 1 |
 | 3 | the home | *ask me how I work*, *ask me how I invest*, `briefing` | when you like: how you work or invest, in your words, and a page on the day |
-| 4 | the home | `init-strategy fcf-yield-quality` | your first strategy, a repository of its own beside the home; its `SETUP.md` finishes the setup |
+| 4 | the home | `new-strategy fcf-yield-quality` | your first strategy, a repository of its own beside the home; its `SETUP.md` finishes the setup |
 | 5 | the strategy | `objective` | the strategy's claims, before any paper; then the order of work, A to H, in the template's README, which the strategy's links to |
 
 The reading map covers investment research; a researcher for another field grows by reading, with
@@ -53,7 +53,7 @@ templates/strategy/   the KaxaNuk Strategy Template — the eight steps as folde
 templates/researcher/ the researcher's home, empty
 templates/python-library/
                       the KaxaNuk Python Library Template — a Python library laid out like the
-                      KaxaNuk Data Curator, named for its owner by init-python-library
+                      KaxaNuk Data Curator, named for its owner by new-python-library
 examples/<name>/      the worked examples, one folder each: today one, us-golden-flow, a strategy
                       worked through every folder of the template
 .assets/              the README's pictures: slides of the KaxaNuk presentation, saved as SVG text
@@ -131,7 +131,7 @@ lines, marked as `AGENTS.md` says (in a notebook, also every marked block inside
 example-only cell), and compares the rest with the template's copy, blank lines aside, notebooks
 cell by cell, by cell id. The exceptions `AGENTS.md` lists are applied: the example's `README.md` is
 its own, its `CHANGELOG.md` shares only what comes before its entries, the template's `OBJECTIVE.md`
-body and its `AGENTS.md` status banner are what the example replaces. `SETUP.md`'s `create-example`
+body and its `AGENTS.md` status banner are what the example replaces. `SETUP.md`'s `copy-example`
 lines are recorded in `tools/parity_exceptions.json`; when a change to either copy moves them, the
 check names each difference, and once each has been read and is one `AGENTS.md` allows,
 
@@ -171,12 +171,12 @@ it holds the files the commit would, with LF endings and none of the working tre
 folders. Open a new session in the `check` folder, from that shell.
 
 **To try the Python library template**, before a release that changes it, `scaffold.py` or
-`init-python-library`, build a copy of it under `$K`, in that throwaway shell: nothing else
+`new-python-library`, build a copy of it under `$K`, in that throwaway shell: nothing else
 catches a broken build. From the repository's root:
 
 ```bash
 R=$(pwd)
-uv run --no-project python .apm/skills/init-strategy/scripts/scaffold.py python-library "$K/lib"
+uv run --no-project python .apm/skills/new-strategy/scripts/scaffold.py python-library "$K/lib"
 cd "$K/lib"
 uv sync
 uv run ruff check . && uv run mypy && uv run pytest
@@ -186,7 +186,7 @@ uv build
 ```
 
 Then the same in a second copy, `$K/lib2`, first named with the longest name it accepts by its
-`scripts/name_library.py`, run as the `init-python-library` skill runs it. Every check passes there
+`scripts/name_library.py`, run as the `new-python-library` skill runs it. Every check passes there
 too, and this prints nothing:
 
 ```bash
@@ -218,7 +218,7 @@ and `USERPROFILE` are a new empty folder under `$K`: once Claude, then Codex; on
 Claude.
 
 - On the first assistant, install the package as `SETUP.md`'s step 2 does, with the archive in
-  place of `KaxaNuk/Researcher`. Run `init-researcher` there, which runs `interview`, for a
+  place of `KaxaNuk/Researcher`. Run `new-researcher` there, which runs `interview`, for a
   researcher whose name has an accent, *Sofía*: its home under `$K`, its files deployed as `sofia`.
   The archive installs as `_local/KaxaNuk-Researcher`, so wherever the files name
   `$HOME/.apm/apm_modules/KaxaNuk/Researcher/`, tell the assistant to read
@@ -227,7 +227,7 @@ Claude.
   then update:
 
 ```bash
-S="$K/KaxaNuk-Researcher/.apm/skills/init-researcher/scripts/user_targets.py"
+S="$K/KaxaNuk-Researcher/.apm/skills/new-researcher/scripts/user_targets.py"
 uvx --from apm-cli==0.33.0 apm install -g "$K/KaxaNuk-Researcher" --target <the second assistant>
 uv run --no-project python "$S" add <the second assistant>
 uvx --from apm-cli==0.33.0 apm install -g "<Sofía's home>"
@@ -243,12 +243,12 @@ skills; and `~/.codex/agents/` 8 agents, the package's 7 and `sofia.toml`.
 **If the release changes a skill, a command or a script**, walk the rest of the newcomer's path by
 hand on each run's first assistant, once in Spanish and once on Codex, an assistant with no question
 tool: `next`, `read` on one clipping, *ask me how I work*, `briefing`, *open the map*,
-and `init-strategy`; and
-`init-python-library`, with `next` in the folder it makes, `workshop` on one session, *Bootcamp
-S03*, and `known-answer` on one recipe, beside the strategy `init-strategy` made, when the release
+and `new-strategy`; and
+`new-python-library`, with `next` in the folder it makes, `workshop` on one session, *Bootcamp
+S03*, and `test-method` on one recipe, beside the strategy `new-strategy` made, when the release
 changes them.
 
-**When it changes `init-researcher` or `interview`**, last, say `init-researcher` there again: it
+**When it changes `new-researcher` or `interview`**, last, say `new-researcher` there again: it
 asks `Another?`, and *Make a second one*, named *Sofia*, makes a second home under `$K` whose files
 take a name other than `sofia`, with Sofía's untouched. Try a second researcher there and only
 there, never beside your own.

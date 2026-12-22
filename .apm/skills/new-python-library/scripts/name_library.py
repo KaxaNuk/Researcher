@@ -251,7 +251,7 @@ def copy_problem(
         not_own = ' '.join([
             f'{folder} is not the top of a git repository of its own ({git_says}).',
             'The template itself, or a folder inside another repository, is never named:',
-            '`init-python-library <name>` copies the template into a folder of its own;',
+            '`new-python-library <name>` copies the template into a folder of its own;',
             'or a copy whose repository is not finished: run the commands scaffold.py printed, then name it.',
         ])
 

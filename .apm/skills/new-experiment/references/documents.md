@@ -18,7 +18,7 @@ them.
 | --- | --- | --- |
 | `OBJECTIVE.md` | the main idea, the objective, the claims inside it with their status | the idea and the claims' wording almost never — a change there is a different strategy; each claim's evidence and status move as notes arrive (B) and as findings report (H), each `FINDINGS_N.md` naming the claim it moved |
 | `RESULTS.md` | the executive summary of every experiment, **compiled from the `FINDINGS_N.md` files and citing each**, each experiment's row naming the claim it moved | a `FINDINGS_N.md` changes |
-| `CHANGELOG.md` | every version, newest first, in the form `how-we-work` section 3 gives: `## X.Y.Z (YYYY-MM-DD)` and its five headings | any change-set lands |
+| `CHANGELOG.md` | every version, newest first, in the form `release-rules` section 3 gives: `## X.Y.Z (YYYY-MM-DD)` and its five headings | any change-set lands |
 | `AGENTS.md` | how work is done: workflow, who writes each document, restrictions, the bar, the five ways a backtest lies | the process changes |
 
 `CLAUDE.md` is one line, `@AGENTS.md`. `README.md` says what the repository is and where each kind

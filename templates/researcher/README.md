@@ -76,7 +76,8 @@ version* afterwards. This is part of what it shows for *Arya*, a made-up researc
 teacher: each row is a question, each number the notes that serve it, and an empty cell is a place
 nobody has read about yet.
 
-![The map's Knowledge tab for a made-up researcher: notes that serve each question, by domain](.assets/map-knowledge.svg)
+![The map's Knowledge tab for a made-up researcher: notes that serve each question, by
+domain](.assets/map-knowledge.svg)
 
 ## The pieces
 
@@ -92,18 +93,18 @@ nobody has read about yet.
 
 | For | Pieces |
 | --- | --- |
-| The home | `init-researcher` `interview` `next` ▸`update` `backup` `bring-home` `security` `new-skill` `new-agent` |
-| The library | `read` `watch` `query` ▸`audit` `curate` `connect` `find-paper` `researcher-library` |
+| The home | `new-researcher` `interview` `next` ▸`update` `backup` `import-memory` `security` `new-skill` `new-agent` |
+| The library | `read` `watch` `query` ▸`audit` `clean-library` `connect` `find-paper` `researcher-library` |
 | Work | ▸`study` ▸`teach` `workshop` `deck` `briefing` `project-notes` |
-| Code | `how-we-work` `bloom-code-lint` `init-python-library` |
+| Code | `release-rules` `bloom-code-lint` `new-python-library` |
 | Second readers | `researcher-checker` `researcher-critic` `researcher-curator` `researcher-explorer` |
 
 **Investing — for who follows the KaxaNuk process, or their own version of it**
 
 | For | Pieces |
 | --- | --- |
-| Starting | `init-strategy` `create-example` |
-| The experiment | ▸`objective` ▸`blueprint` `new-experiment` ▸`challenge` `known-answer` |
+| Starting | `new-strategy` `copy-example` |
+| The experiment | ▸`objective` ▸`blueprint` `new-experiment` ▸`challenge` `test-method` |
 | Each step | the skills in the table below |
 | Showing it | `lab-view` `pitch-deck` |
 | Second readers | `blueprint-critic` `notebook-critic` `findings-critic` |
@@ -175,7 +176,7 @@ without it, the next update removes what was installed:
 
 ```bash
 uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target claude
-uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" add claude
+uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py" add claude
 uvx --from apm-cli==0.33.0 apm install -g "<this folder>"
 git config core.hooksPath .githooks
 ```

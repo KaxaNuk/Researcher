@@ -41,6 +41,16 @@ for somebody who was not in the room:
 
 ---
 
+## 2.5.2 (2026-12-22)
+
+**PATCH** — the documents name the researcher's new words: `new-strategy` was `init-strategy`,
+`copy-example` was `create-example` and `new-researcher` was `init-researcher`. No result changes.
+
+**What to do differently:** nothing.
+
+### Changed
+- `AGENTS.md`, `README.md`, `SETUP.md` and `Bibliotheca/BIBLIOGRAPHY.md` say the new names.
+
 ## 2.5.1 (2026-12-22)
 
 **PATCH** — the documents name the researcher's new words: `create-example` was `init-example`, and

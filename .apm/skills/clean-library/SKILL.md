@@ -1,12 +1,12 @@
 ---
-name: curate
+name: clean-library
 description: Keep the library small enough to think with — propose what stays, moves, is renamed or leaves, a folder or a domain at a time, against what the owner says they are building, and on their go carry it out so that a source, its note, its extract, its links and the index move together. Use when the owner asks to "curate", "clean the library", "limpia", "what can we remove?", "rename the sources", after a batch of reads, or when `audit` reports duplicates or stale notes. A script scores each note; the skill shows a table naming each file and writes nothing without the go. It decides what deserves to stay; what is broken is `audit`'s. It does NOT delete a source for good (it moves out of the home, and emptying that folder is the owner's), remove a note in a real contradiction, or curate a strategy's `Bibliotheca/`.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   layer: base
 ---
 
-# Curate — what stays adds value, and every name says what it is
+# Clean the library — what stays adds value, and every name says what it is
 
 Read the home's `RESEARCHER.md` and `AGENTS.md` first: *What I am building* says what belongs in
 each folder of `Sources/`, and *The library* in `AGENTS.md` is the contract this skill carries out.
@@ -72,8 +72,8 @@ pointing at nothing:
 
 - `check_library.py`, in the `read` skill's `scripts/`: no broken link, no index mismatch, no
   missing copy that was there before. Every link in `Work/` resolves.
-- One entry in `Knowledge/LOG.md`: `## [YYYY-MM-DD] curate | <what>`, with `renamed:` and `removed:`
-  lines.
+- One entry in `Knowledge/LOG.md`: `## [YYYY-MM-DD] clean-library | <what>`, with `renamed:` and
+  `removed:` lines.
 - A saved version, the batch's files added by name; then, when versions are sent on their own, the
   `security` check and the send, as the home's rules say.
 

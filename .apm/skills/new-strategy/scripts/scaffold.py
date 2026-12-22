@@ -24,9 +24,11 @@ Usage:
 An example is a folder `examples/<name>/` that holds a `README.md`, its name its own.  Its kind is
 the template it is worked through, read from the example: `strategy` when it holds a `Bibliotheca/`
 folder, a word a strategy's alone, as `examples/us-golden-flow/` does; otherwise the kind its
-`AGENTS.md` names, alone at column 0, as `<!-- kaxanuk-starting-point: <kind> -->`.  A folder whose
-kind cannot be read, or names no template of the package, is not an example.  `examples` lists them,
-one line each, `<name> — <its line>`: the line its README marks, alone at column 0 as
+`AGENTS.md` names, alone at column 0, as `<!-- kaxanuk-starting-point: <kind> -->`.  One kind has no
+template: `workshop`, the exercise of one session of a KaxaNuk Training Workshop.  A folder whose
+kind cannot be read, or names neither that nor a template of the package, is not an example.
+`examples` lists them, one line each, `<name> — <its line>`, under a line `<kind>:` for each kind
+when it lists several: the line its README marks, alone at column 0 as
 `<!-- kaxanuk-example: <its line> -->`, or else its first paragraph's first sentence, links and
 emphasis made plain.  `--kind` lists one kind only.  `example` copies the one example that `--kind`
 and `--name` leave — the package's only one when neither is given; a name, or `<kind>/<name>` as an
@@ -128,7 +130,7 @@ NEVER_COPIED_FILES = frozenset({
 # Each starting point: where it sits inside the package, and the first commit of a copy of it.  The
 # example's is the folder holding every example, one per `examples/<name>/`, and its message
 # takes the kind and the name of the one copied.  The python-library message must equal
-# `FIRST_COMMIT` in the init-python-library skill's `name_library.py`, which names only a copy whose
+# `FIRST_COMMIT` in the new-python-library skill's `name_library.py`, which names only a copy whose
 # history is that commit alone, so the two change together.
 STARTING_POINTS = {
     'researcher': (
@@ -161,6 +163,8 @@ KIND_MARKER = re.compile(
 )
 STRATEGY_KIND = 'strategy'
 STRATEGY_LIBRARY = 'Bibliotheca'
+# The kind of an example that comes from a session of a workshop: worked through no template.
+WORKSHOP_KIND = 'workshop'
 TEMPLATES_FOLDER = 'templates'
 # How an example's README gives its line: a line it marks, or else its first paragraph's first
 # sentence.  Headings and lines that are a comment, such as the example's own markers, are taken out
@@ -187,7 +191,7 @@ INSTALLED_PACKAGE_PATHS = [
     pathlib.Path('KaxaNuk') / 'KaxaNuk-Researcher',
     pathlib.Path('_local') / 'KaxaNuk-Researcher',
 ]
-# The package root seen from this file: scripts/ -> init-strategy/ -> skills/ -> .apm/ -> the root.
+# The package root seen from this file: scripts/ -> new-strategy/ -> skills/ -> .apm/ -> the root.
 SCRIPT_PATH = pathlib.Path(__file__).resolve()
 SOURCE_PACKAGE = SCRIPT_PATH.parents[4]
 USER_SCOPE_MODULES = pathlib.Path.home() / '.apm' / 'apm_modules'
@@ -269,7 +273,7 @@ def find_examples(
 ) -> list[Example]:
     """
     Every example in the package, by name: each folder `examples/<name>/` that holds a `README.md` and
-    gives a kind the package has a template for, leaving aside a hidden folder and one no copy carries,
+    gives a kind, a workshop's or one the package has a template for, leaving aside a hidden folder and one no copy carries,
     such as `__pycache__/`.
     """
     examples_root = package / STARTING_POINTS[EXAMPLE][0]
@@ -289,7 +293,10 @@ def find_examples(
         for example_folder, kind
         in example_kinds.items()
         if kind is not None
-        and (package / TEMPLATES_FOLDER / kind).is_dir()
+        and (
+            kind == WORKSHOP_KIND
+            or (package / TEMPLATES_FOLDER / kind).is_dir()
+        )
     ]
 
     return examples
@@ -1079,6 +1086,8 @@ def _list_examples(
 ) -> int:
     """
     Print one line per example, of one kind when `--kind` names it: 0 when one is listed at least, else 1.
+
+    When several kinds are listed, each comes under a line of its own, `<kind>:`.
     """
     examples = find_examples(package)
     listed = [
@@ -1103,8 +1112,21 @@ def _list_examples(
 
         return 1
 
-    for example in listed:
-        print(_example_line(example))
+    kinds = sorted({
+        example.kind
+        for example
+        in listed
+    })
+
+    for kind_listed in kinds:
+
+        if len(kinds) > 1:
+            print(f'{kind_listed}:')
+
+        for example in listed:
+
+            if example.kind == kind_listed:
+                print(_example_line(example))
 
     return 0
 

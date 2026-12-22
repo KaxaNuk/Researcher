@@ -46,7 +46,7 @@ headings of the new entries, so the owner sees what the update brings. Ask: *Go*
    the version is inside the file. `<Project>` is the project's folder name, with `_` for `-`, then
    the subfolder's for a subfolder's README: the script matches on it. A project not followed yet
    starts the same way, when the owner asks. Older copies of the same document move out of the home,
-   to `<the home's folder>-Removed/<date>/`, as `curate` does, with a line in its list.
+   to `<the home's folder>-Removed/<date>/`, as `clean-library` does, with a line in its list.
 2. **The note.** One note per document, named as the copy, updated **in place**: its `read` field
    says the version and the date; new entries are added under the headings they belong to; a
    statement the new version made false is corrected, and where a concept page leaned on it, that

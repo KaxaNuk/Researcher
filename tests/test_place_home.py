@@ -1,5 +1,5 @@
 """
-Tests of place_home.py, the init-researcher skill's script: it writes the library server's entry in
+Tests of place_home.py, the new-researcher skill's script: it writes the library server's entry in
 a home's apm.yml and turns on the home's check before a send, and nothing else.
 """
 import pathlib

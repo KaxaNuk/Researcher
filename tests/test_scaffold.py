@@ -1,5 +1,5 @@
 """
-Tests of scaffold.py, the init-strategy skill's script that every init-* skill runs: it finds the
+Tests of scaffold.py, the new-strategy skill's script that every new-* skill runs: it finds the
 KaxaNuk Researcher package, copies one of its starting points byte for byte into a new folder and
 saves the copy's first version with git, or lists the worked examples.
 """
@@ -251,7 +251,7 @@ def test_main_examples_lists_each_example_by_its_line(
 ) -> None:
     """
     `examples` lists each folder `examples/<name>/` holding a README.md and giving a kind with a
-    template, by name, with the line its README marks, or else its first paragraph's first sentence,
+    template, or marked as a workshop's, by name, under its kind when several are listed, with the line its README marks, or else its first paragraph's first sentence,
     links and emphasis made plain; `--kind` narrows the list, and a kind with no example lists what
     the package holds. A strategy is known by its `Bibliotheca/`, any other kind by its `AGENTS.md`'s
     marker. The first line names the package and its version, so that a copy from a stale install
@@ -260,6 +260,7 @@ def test_main_examples_lists_each_example_by_its_line(
     package = _fake_package(tmp_path / 'Sofía (paquete)')
     examples = package / 'examples'
     package_line = f'The package at {package}, version 9.8.7'
+    workshop_line = 'curso-s01-ahorro — How long your savings last, from session 1.'
     listed_lines = [
         'pérez-value — Pérez Value buys cheap stocks of the index, as Pérez, Ana (2021) did.',
         'sofía-library — A library of Sofía\'s signals (2024).',
@@ -267,7 +268,7 @@ def test_main_examples_lists_each_example_by_its_line(
     ]
     held_lines = [
         f'  {line}'
-        for line in listed_lines
+        for line in [workshop_line, *listed_lines]
     ]
     listing = [
         'examples',
@@ -320,6 +321,11 @@ def test_main_examples_lists_each_example_by_its_line(
     _write(examples / 'pérez-value' / 'Bibliotheca' / 'INDEX.md', '# Index\n')
     _write(examples / 'sin-readme' / 'notes.md', 'No README, so no example.\n')
     _write(examples / 'sin-tipo' / 'README.md', 'No Bibliotheca and no marker, so no kind.\n')
+    _write(
+        examples / 'curso-s01-ahorro' / 'README.md',
+        '# Ahorro\n\n<!-- kaxanuk-example: How long your savings last, from session 1. -->\n',
+    )
+    _write(examples / 'curso-s01-ahorro' / 'AGENTS.md', '<!-- kaxanuk-starting-point: workshop -->\n')
     _write(examples / 'etf-rotation' / 'README.md', 'A kind with no template.\n')
     _write(examples / 'etf-rotation' / 'AGENTS.md', '<!-- kaxanuk-starting-point: etf -->\n')
     _write(examples / '.oculto' / 'README.md', 'A hidden folder.\n')
@@ -332,6 +338,22 @@ def test_main_examples_lists_each_example_by_its_line(
         'strategy',
     ])
     printed_strategies = capsys.readouterr().out
+    listed_workshops = scaffold.main([
+        *listing,
+        '--kind',
+        'workshop',
+    ])
+    printed_workshops = capsys.readouterr().out
+    copied = scaffold.main([
+        'example',
+        str(tmp_path / 'mi copia'),
+        '--name',
+        'curso-s01-ahorro',
+        '--no-git',
+        '--package',
+        str(package),
+    ])
+    capsys.readouterr()
     listed_none = scaffold.main([
         *listing,
         '--kind',
@@ -342,8 +364,21 @@ def test_main_examples_lists_each_example_by_its_line(
     assert listed_all == 0
     assert printed_all.splitlines() == [
         package_line,
-        *listed_lines,
+        'python-library:',
+        listed_lines[1],
+        'strategy:',
+        listed_lines[0],
+        listed_lines[2],
+        'workshop:',
+        workshop_line,
     ]
+    assert listed_workshops == 0
+    assert printed_workshops.splitlines() == [
+        package_line,
+        workshop_line,
+    ]
+    assert copied == 0
+    assert (tmp_path / 'mi copia' / 'README.md').is_file()
     assert listed_strategies == 0
     assert printed_strategies.splitlines() == [
         package_line,

@@ -2,12 +2,12 @@
 name: read
 description: >
   Load this skill whenever the owner asks to read, file, compile or add a source to the library — a
-  PDF, a paper, a clipping, a Word, Excel or PowerPoint file — at home from Sources/ into Knowledge/, a file they attach copied in
-  first; in a strategy, once OBJECTIVE.md has claims, into a note beside the PDF in Bibliotheca/.
-  It extracts a PDF by chapter with a script — a scan made searchable first, on the owner's go —
-  asks which chapters serve which question or claim, and writes a note for each chapter read,
-  after a plan and the owner's go. It does NOT answer questions from the library (use `query`) or
-  rebuild the index (`audit` offers it).
+  PDF, a paper, a clipping, a Word, Excel or PowerPoint file — at home from Sources/ into
+  Knowledge/, a file they attach copied in first; in a strategy, once OBJECTIVE.md has claims, into
+  a note beside the PDF in Bibliotheca/. It extracts a PDF by chapter with a script — a scan made
+  searchable first, on the owner's go — asks which chapters serve which question or claim, and
+  writes a note for each chapter read, after a plan and the owner's go. It does NOT answer questions
+  from the library (use `query`) or rebuild the index (`audit` offers it).
 metadata:
   version: 1.0.0
   layer: base
@@ -62,11 +62,11 @@ per claim, to fine-tune the objective before the blueprint; broad, after the blu
 **A strategy with no `Bibliotheca/BIBLIOGRAPHY.md`** cannot take a note either: there is no row
 to add and no convention to follow. Say so, and give the commands that copy it and
 `Bibliotheca/LOG.md` from the template inside the KaxaNuk Researcher package, run in the
-strategy's root — the script is in the `init-strategy` skill's folder:
+strategy's root — the script is in the `new-strategy` skill's folder:
 
 ```bash
-uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" strategy . --only Bibliotheca/BIBLIOGRAPHY.md
-uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" strategy . --only Bibliotheca/LOG.md
+uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" strategy . --only Bibliotheca/BIBLIOGRAPHY.md
+uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" strategy . --only Bibliotheca/LOG.md
 ```
 
 Then stop; the owner runs it, and the read continues from there. Never scaffold `BIBLIOGRAPHY.md` by

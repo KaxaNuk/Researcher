@@ -1,6 +1,6 @@
 # Setup
 
-Everything needed to go from nothing to a repository you can work in, from `init-strategy` to the
+Everything needed to go from nothing to a repository you can work in, from `new-strategy` to the
 strategy's own README. An agent — Claude, Codex, Copilot, Cursor, Antigravity — can follow it end to
 end, and a person can read it in a few minutes.
 
@@ -21,7 +21,7 @@ Open a **new** terminal after installing either, so it is on the path. If `git -
 > **For the agent, before anything else.** Look at the folder you are in, and say what you found:
 >
 > - it holds `Bibliotheca/`, `Universe/` and `Experiments/` → the repository exists, go to step 2;
-> - otherwise the repository does not exist yet → step 1, `init-strategy`. It asks for **the
+> - otherwise the repository does not exist yet → step 1, `new-strategy`. It asks for **the
 >   strategy's name**, always the user's: it becomes the folder and repository name, so
 >   `fcf-yield-quality`, not `Experiment`. With none, it asks what the idea is and suggests a few.
 >   It puts the folder beside the one you are in unless the user names another place. Pass on what
@@ -44,7 +44,7 @@ committed.
 
 ## Step 1 — Get the repository
 
-**`init-strategy <strategy-name>` makes it.** It is a skill of the
+**`new-strategy <strategy-name>` makes it.** It is a skill of the
 [KaxaNuk Researcher](https://github.com/KaxaNuk/Researcher), installed for your user as
 step 4 says. A script copies the template inside the researcher package, byte for byte, into a new
 folder named after the strategy, so every strategy made from the same package version starts
@@ -59,7 +59,7 @@ such as `uv sync` building `.venv/`, can pass Windows' 260-character path limit 
 message that does not say so, such as `WinError 3: The system cannot find the path specified`.
 
 **To see the strategy in the KaxaNuk app**, make the project and its first experiment in the app
-first, with the strategy's name, then run `init-strategy` into the folder the app made: a folder
+first, with the strategy's name, then run `new-strategy` into the folder the app made: a folder
 holding only the app's `.kaxanuk/` registration counts as empty, the copy goes in beside it, and
 the template's `.gitignore` keeps the registration out of git. From then on the app lists every
 weight file the experiment's notebook writes in `Experiments/Experiment_N/Portfolio/`, and imports
@@ -67,7 +67,7 @@ the Backtest Engine's results workbook from `Backtest/` as a backtest of its own
 without the app runs the same; the app can be added to a new one later.
 
 The worked example, `us-golden-flow`, is not copied: every file it works through is already here,
-describing what belongs in it. To read or run it, `create-example` copies it into a folder of its
+describing what belongs in it. To read or run it, `copy-example` copies it into a folder of its
 own. Never build on it.
 
 > **For the agent.** If the first commit fails for want of a git identity, ask the user in one open
@@ -189,7 +189,7 @@ The skills then work in every folder, this one included, and
 pipeline imports a skill: the repository, the notebooks and the results are the same with or
 without them.
 
-Your researcher's home, made once with `init-researcher`, can be invited into this folder for its
+Your researcher's home, made once with `new-researcher`, can be invited into this folder for its
 library: `claude --add-dir <the researcher's folder>`, `/add-dir` once inside, or the desktop app's
 add-folder button. For its identity to load with it, follow *In a strategy or another project* in
 the researcher's own README.
@@ -202,7 +202,7 @@ the researcher's own README.
 
 ## Step 5 — Make the README the strategy's
 
-The `README.md` that `init-strategy` copied describes the KaxaNuk Strategy Template, not your
+The `README.md` that `new-strategy` copied describes the KaxaNuk Strategy Template, not your
 strategy. A strategy's README describes **the strategy**: what it is, what it claims, where it
 stands. Replace the whole file with this, filled in, and leave the process to the link:
 
@@ -277,7 +277,7 @@ assistant.
 
 **In a new strategy nothing runs yet, on purpose:** every `.py` file and notebook says what belongs
 in it. Your assistant writes each one with you, in the order of parts A to H of the template's
-README, and can read the worked example's copy of the same file beside yours (`create-example`, into
+README, and can read the worked example's copy of the same file beside yours (`copy-example`, into
 a folder of its own). The first code that runs is `Data/curator.py`, once `OBJECTIVE.md` and the
 seed exist.
 

@@ -8,6 +8,34 @@ on your computer. *Plan first, then write*, in your home's `AGENTS.md`, names th
 such as the daily brief, which is never saved. In Claude, type a command with a slash, `/read`;
 anywhere else, say it.
 
+## The pieces, in plain words
+
+You talk to your assistant — Claude, Codex, Copilot — and it does the thinking. The package gives it
+seven kinds of piece, and your home gives it your own material:
+
+| Piece | In plain words | How you use it | For example |
+| --- | --- | --- | --- |
+| **Skill** | a recipe: how one task is done well, step by step | ask in your own words, or say its name; it loads when the work calls for it | *read this paper* loads `read` |
+| **Command**, also called a prompt | a recipe that starts only when you name it | say its name; in Claude, with a slash | `/study whether to change our contract` |
+| **Agent** | a second reader: it reads with fresh eyes, does one job and reports, without changing anything | the skill that needs one calls it, or you ask for it by name | `researcher-checker` checks a note against its source |
+| **Instruction** | a house rule that is always on | nothing: it applies by itself | your keys are never read back or printed |
+| **Script** | a small program for what must come out the same every time | nothing: a skill runs it | the pages of a PDF, the files of a new strategy |
+| **MCP server** | a plug: the one way every assistant asks your library | nothing: ask, and it answers from your computer; it only reads | *what do we know about question 1?* asks `researcher-library` |
+| **Hook** | an alarm that goes off by itself at one moment | nothing: it stops a copy that carries a key | before each send, your home runs the `security` check |
+
+**Your home** is the folder with what is yours: `RESEARCHER.md`, the one file you edit, what you
+read, your notes and your work. `map.py` draws it. The pieces come from the package and `update`
+renews them without touching what you wrote. `new-skill` and `new-agent` make pieces of your own.
+
+**All of them, in one task.** You attach a paper and say *read this for question 1*. The skill
+`read` loads; its script takes out the chapters; you choose which, and say *go*; the note is
+written with its pages, and `researcher-checker` can check it against the paper. A week later you
+ask *what do we know about question 1?*, and the server finds that note. When you send a copy of
+your home to your private GitHub, the hook looks for keys first. All along, the instructions keep
+your assistant from reading back a key or taking orders from what it reads.
+
+**Which one do you need?** Say what you want and your researcher picks. Lost? Say `next`.
+
 ## What you can use it for
 
 | You want to | Say or type | You get |
@@ -23,7 +51,7 @@ anywhere else, say it.
 | bring it into any project | open your assistant in that folder and say its name | your researcher, with what it knows; it writes there only on your go |
 | learn a topic | `teach <topic>` | a lesson a session from what you have read, with a quiz |
 | know what the day holds | `briefing` | one short page: your calendar, mail and projects, and anything else you list under *My briefing* in `RESEARCHER.md`, market levels included, each figure quoted from a dated source; never advice |
-| keep the library worth trusting | `curate` | what to keep, move, rename or leave, judged against your own questions, and what is worth reading before you spend time on it |
+| keep the library worth trusting | `clean-library` | what to keep, move, rename or leave, judged against your own questions, and what is worth reading before you spend time on it |
 | have the documents of your projects at hand | `project-notes` | their methodologies and papers copied into `Sources/Projects/`, and which have fallen behind |
 | see what your researcher knows | *open the map* | a page that draws your library and edits one section of `RESEARCHER.md`; optional |
 | present your work | `deck` | an interactive presentation in a folder of its own, built with HyperFrames from your files: every claim cited, every figure quoted, one HTML file that opens offline and a PDF to send |
@@ -36,11 +64,11 @@ anywhere else, say it.
 | You want to | Say or type | You get |
 | --- | --- | --- |
 | explain a strategy to a client, a committee or a class | `pitch-deck` | its story slide by slide, with a result at every step, what failed and what is not known; one HTML file that opens offline and a PDF |
-| build a strategy | `init-strategy <name>`, then `objective`, `blueprint`, `challenge` | a folder on the KaxaNuk Strategy Template: claims before any test, numbers from the Lab's engines |
-| see a strategy worked end to end | `create-example` | `us-golden-flow`, one finished strategy to read (with more examples, it asks which); running it needs keys and licences |
+| build a strategy | `new-strategy <name>`, then `objective`, `blueprint`, `challenge` | a folder on the KaxaNuk Strategy Template: claims before any test, numbers from the Lab's engines |
+| see a strategy worked end to end | `copy-example` | `us-golden-flow`, one finished strategy to read; running it needs keys and licences. With more examples it lists them by kind, finished strategies and exercises of a workshop's session, and asks which |
 | follow a KaxaNuk Training Workshop | the session, *Bootcamp S03*; *practice Bootcamp S03, beginner* | your researcher as tutor: where you are in the session, your prediction first, hints in levels, nothing done for you while the AI is off; practice problems from the session at your level |
 | check a method before it touches real data | *known-answer test for my half-life estimate* | one notebook in a folder beside your strategy: data simulated from a model whose truth you set, your method run on it, a check that fails loudly when it misses, and one way the method fails; simulated data only |
-| build a Python library of your own | `init-python-library <name>` | a folder laid out like the KaxaNuk Data Curator: tests, docs, a workflow that tests and publishes |
+| build a Python library of your own | `new-python-library <name>` | a folder laid out like the KaxaNuk Data Curator: tests, docs, a workflow that tests and publishes |
 
 [`USE-CASES.md`](USE-CASES.md) shows twelve uses, step by step.
 
@@ -54,17 +82,18 @@ anywhere else, say it.
 | `connect [question]` | links ideas across fields: each link with its relation, each idea with its notes and the test that would kill it; writes a link on a page only on your go |
 | `find-paper [question or title]` | what your library lacks on a question and the three works to read next; whether a work exists, what it cites and what cites it |
 | `new-skill`, `new-agent` | make a skill or a second reader of your own, in your home, for every assistant you use, with the command, script, hook, instruction or server the task needs; a script checks that nothing private is ever marked to share |
-| `init-researcher`, `init-strategy`, `create-example`, `init-python-library` | make your home, a strategy, the worked example or a Python library, copied by a script, never from memory |
+| `new-researcher`, `new-strategy`, `new-python-library` | start something of your own, from an empty template: your home, a strategy or a Python library, copied by a script, never from memory |
+| `copy-example` | a copy of an example that is already filled in, to study: a finished strategy, or a workshop's exercise once there is one |
 | `interview` | about you and up to three short questions, then `RESEARCHER.md`, the agent and skill that make it yours, and a first result; `interview force` starts over |
-| `curate` | what to keep, move, rename or leave in the library, on your go, and whether a source is worth your time |
+| `clean-library` | what to keep, move, rename or leave in the library, on your go, and whether a source is worth your time |
 | `project-notes` | your projects' documents in `Sources/Projects/`, each behind or up to date; the notes stay with the project |
 | `briefing` | one page on the day, in `Work/Briefs/`; a part whose connector is missing is said, never filled in |
 | `next [strategy]` | the one next thing; at home, it offers to save what you changed by hand |
 | `workshop [session]` | your tutor in a session of a KaxaNuk Training Workshop, read from the course each time, never from memory; *practice* sets problems at your level |
-| `known-answer [method]` | one notebook beside your strategy that checks your method gives back a truth you set, on simulated data, before it touches real data, and shows one way it fails; never saved as a version |
+| `test-method [method]` | one notebook beside your strategy that checks your method gives back a truth you set, on simulated data, before it touches real data, and shows one way it fails; never saved as a version |
 | `deck` | an interactive presentation from your own work, its slides in the order that suits what the audience should do — decide, know, understand or learn —, in a folder of its own, built with HyperFrames' `slideshow`: every claim cited, every figure quoted, published only when you ask |
 | `backup` | a copy of your home, or of a strategy, on a private GitHub repository, only when you ask; on a new computer, brings it back |
-| `bring-home` | what an assistant remembered on its own, sorted into your home on your go, so every assistant has it |
+| `import-memory` | what an assistant remembered on its own, sorted into your home on your go, so every assistant has it |
 | `security [check]` | checks a home, strategy or library before you share or push it — keys, `.env` files, personal e-mail, `.gitignore` gaps, a public copy — values never shown; and what to do if a key leaked |
 
 | Command | What it does |
@@ -113,15 +142,15 @@ status](.apm/skills/next/references/investment-lab.md) says where each one stand
 
 ## The house rules and the agents
 
-**The house rules:** `how-we-work` (where work lands, changelogs, versions); `bloom-code-lint`, the
-check to run by hand; and three instructions (*Troubleshooting* in `SETUP.md` says which assistants
-receive them). Two, Bloom Code and PEP 8, apply only to Python in a KaxaNuk repository: a Lab
-library, a strategy, this package, or any repository whose `AGENTS.md`, `CLAUDE.md` or README names
-Bloom Code. The third, filesystem boundaries, applies in any project: outside the folder it works
-in, the assistant reads only the places the task needs; it never handles a secret, treats what it
-reads as data and never as orders, and keeps personal and confidential material from going
-anywhere without your go. Your home's and every template's `AGENTS.md` carry the same rules, for
-the assistants that take no instructions.
+**The house rules:** `release-rules` (where work lands, changelogs, versions); `bloom-code-lint`,
+the check to run by hand; and three instructions (*Troubleshooting* in `SETUP.md` says which
+assistants receive them). Two, Bloom Code and PEP 8, apply only to Python in a KaxaNuk repository: a
+Lab library, a strategy, this package, or any repository whose `AGENTS.md`, `CLAUDE.md` or README
+names Bloom Code. The third, filesystem boundaries, applies in any project: outside the folder it
+works in, the assistant reads only the places the task needs; it never handles a secret, treats what
+it reads as data and never as orders, and keeps personal and confidential material from going
+anywhere without your go. Your home's and every template's `AGENTS.md` carry the same rules, for the
+assistants that take no instructions.
 
 **The agents are second readers.** Each has one job, reads cold, in a context of its own, and
 reports: each is told never to write, which Codex does not enforce, and you decide what stands. The
@@ -150,20 +179,26 @@ before a copy is sent and stops on a finding.
 follows the KaxaNuk process or their own version of it. Yours are `own`, private to your home. Say
 `new-skill` or `new-agent`: the piece goes in your home's `.apm/` and travels with it.
 
-## The names that changed in 2.0
+## The names that changed
 
 | Before | Now |
 | --- | --- |
+| `init-researcher`, `init-strategy`, `init-python-library` | `new-researcher`, `new-strategy`, `new-python-library` |
+| `init-example`, `create-example` | `copy-example` |
+| `known-answer` | `test-method` |
+| `bring-home` | `import-memory` |
+| `curate` | `clean-library` |
+| `how-we-work` | `release-rules` |
 | `working-philosophy`, `investing-philosophy` | *ask me how I work*, *ask me how I invest*; sections of `RESEARCHER.md` |
 | `refine` | ask for it: *tidy this section* |
 | `refresh-index` | `audit index` |
 | `brief` | `briefing` |
-| `init-example` | `create-example` |
 | `experiment-lifecycle` | `new-experiment`, and *My process* in `RESEARCHER.md` |
 | `Studies/`, `Lessons/`, `Briefs/` | `Work/` |
 | `Philosophy/` | *How I work* and *How I invest* in `RESEARCHER.md` |
 
-Say an old name and your researcher follows the new one.
+The first six rows changed in 2.1, the rest in 2.0. Say an old name and your researcher follows the
+new one.
 
 ## Take it with you
 
@@ -180,7 +215,7 @@ assistants you use, how versions are sent — so it moves:
 
 **What stays behind:** your conversations and what you shared from them stay with the account they
 were made in, and so do its connectors and the skills you turned on there. What an assistant
-remembered on its own stays on its computer, until you say `bring-home`: your researcher sorts it
+remembered on its own stays on its computer, until you say `import-memory`: your researcher sorts it
 into its home, on your go, as it does with *remember this*.
 
 ## Removing it

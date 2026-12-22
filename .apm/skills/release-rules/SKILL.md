@@ -1,20 +1,20 @@
 ---
-name: how-we-work
+name: release-rules
 description: >
   Load this skill whenever work in a KaxaNuk repository is about to be committed, branched, merged,
-  versioned or released. Use it when the user asks where work lands, how to name a branch, what to
-  check before a commit, how to write a changelog entry, which version number a change takes, or
-  how to publish a release. It covers where work lands — on `main`, a branch only when a review
-  is wanted — the `issues/<number>` branch name, the checklist before a commit and which saves
-  made on the owner's go skip it, the changelog format and Semantic Versioning as KaxaNuk applies
-  it. It does NOT cover the research process itself (use `new-experiment`) or Python style
-  (the `python-bloom-code` and `python-pep8` instructions).
+  versioned or released. Its older name is `how-we-work`. Use it when the user asks where work
+  lands, how to name a branch, what to check before a commit, how to write a changelog entry, which
+  version number a change takes, or how to publish a release. It covers where work lands — on
+  `main`, a branch only when a review is wanted — the `issues/<number>` branch name, the checklist
+  before a commit and which saves made on the owner's go skip it, the changelog format and Semantic
+  Versioning as KaxaNuk applies it. It does NOT cover the research process itself (use
+  `new-experiment`) or Python style (the `python-bloom-code` and `python-pep8` instructions).
 metadata:
-  version: 0.6.2
+  version: 0.7.0
   layer: base
 ---
 
-# How we work — issues, branches, changelogs, versions
+# Release rules — issues, branches, changelogs, versions
 
 The same procedure in every KaxaNuk repository, so nobody has to explain it before sharing a tool.
 Fewer meetings, more commits with their reasoning attached: a change that carries its changelog
@@ -86,7 +86,7 @@ One entry per change-set, newest first:
 
 A repository whose `CHANGELOG.md` names another format in its header keeps it: the KaxaNuk
 Researcher's own root `CHANGELOG.md`, the KaxaNuk Data Curator's and that of a Python library
-made with `init-python-library` use Keep a Changelog, `## [X.Y.Z] - YYYY-MM-DD`. Every strategy
+made with `new-python-library` use Keep a Changelog, `## [X.Y.Z] - YYYY-MM-DD`. Every strategy
 made from the template, and every researcher's home, uses the one above.
 
 Each item is written for somebody who was not in the room: **say what moved and why, not what file

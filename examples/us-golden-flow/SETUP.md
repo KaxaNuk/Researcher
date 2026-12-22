@@ -1,12 +1,12 @@
 # Setup
 
-Everything needed to go from nothing to a repository you can work in, from `create-example` to an
+Everything needed to go from nothing to a repository you can work in, from `copy-example` to an
 environment the worked strategy runs in. An agent — Claude, Codex, Copilot, Cursor, Antigravity —
 can follow it end to end, and a person can read it in a few minutes.
 
 <!-- example: begin -->
 
-**On the example.** This folder is for reading. To run it, `create-example` copies it into a folder
+**On the example.** This folder is for reading. To run it, `copy-example` copies it into a folder
 of its own — step 1 — and step 5 is skipped: this README is already the strategy's.
 
 **What a run needs.**
@@ -80,7 +80,7 @@ committed.
 
 ## Step 1 — Get the repository
 
-**`create-example` makes it.** It is a skill of the
+**`copy-example` makes it.** It is a skill of the
 [KaxaNuk Researcher](https://github.com/KaxaNuk/Researcher), installed for your user as
 step 4 says. A script copies the worked example inside the researcher package, byte for byte, into
 a new folder, `us-golden-flow` unless you choose another place. It then makes that folder a git
@@ -93,7 +93,7 @@ without making anything.
 such as `uv sync` building `.venv/`, can pass Windows' 260-character path limit and fail with a
 message that does not say so, such as `WinError 3: The system cannot find the path specified`.
 
-A strategy of your own is not made from here: `init-strategy <strategy-name>` makes it from the
+A strategy of your own is not made from here: `new-strategy <strategy-name>` makes it from the
 template, which holds every file this example works through, describing what belongs in it. Never
 build on the example.
 
@@ -225,7 +225,7 @@ The skills then work in every folder, this one included, and
 pipeline imports a skill: the repository, the notebooks and the results are the same with or
 without them.
 
-Your researcher's home, made once with `init-researcher`, can be invited into this folder for its
+Your researcher's home, made once with `new-researcher`, can be invited into this folder for its
 library: `claude --add-dir <the researcher's folder>`, `/add-dir` once inside, or the desktop app's
 add-folder button. For its identity to load with it, follow *In a strategy or another project* in
 the researcher's own README.
@@ -238,7 +238,7 @@ the researcher's own README.
 
 ## Step 5 — Make the README the strategy's
 
-The `README.md` that `init-strategy` copied describes the KaxaNuk Strategy Template, not your
+The `README.md` that `new-strategy` copied describes the KaxaNuk Strategy Template, not your
 strategy. A strategy's README describes **the strategy**: what it is, what it claims, where it
 stands. Replace the whole file with this, filled in, and leave the process to the link:
 
@@ -322,7 +322,7 @@ assistant.
 
 **In a new strategy nothing runs yet, on purpose:** every `.py` file and notebook says what belongs
 in it. Your assistant writes each one with you, in the order of parts A to H of the template's
-README, and can read the worked example's copy of the same file beside yours (`create-example`, into
+README, and can read the worked example's copy of the same file beside yours (`copy-example`, into
 a folder of its own). The first code that runs is `Data/curator.py`, once `OBJECTIVE.md` and the
 seed exist.
 
@@ -336,7 +336,7 @@ seed exist.
 
 **In this example, the hand-over says the folder is the worked example, for reading;** the next
 thing is its README's *How to read it*, or *Run it* once the keys and files are in place; a
-strategy of your own is `init-strategy <name>`.
+strategy of your own is `new-strategy <name>`.
 
 <!-- example: end -->
 

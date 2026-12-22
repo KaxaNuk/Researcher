@@ -3,8 +3,19 @@
 Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` with
 `### Added / Changed / Deprecated / Fixed / Removed`, and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-This is the home template's changelog, which `init-researcher` copies into every home and `update`
+This is the home template's changelog, which `new-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
+
+## 1.0.1 (2026-12-22)
+
+**PATCH** — the home's documents say the new names of eight skills, such as `new-strategy`,
+`copy-example` and `clean-library`.
+
+**What to do differently:** nothing; the old names still work. *Older names*, in `AGENTS.md`, lists
+them.
+
+### Changed
+- `AGENTS.md`, `README.md`, `apm.yml` and `Knowledge/LOG.md` say the new names.
 
 ## 1.0.0 (2026-12-22)
 

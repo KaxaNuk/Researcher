@@ -1,22 +1,31 @@
 ---
-name: create-example
+name: copy-example
 description: >
-  Copy a KaxaNuk worked example — today one, the strategy us-golden-flow — into a new folder to study
-  or run it, or one of its worked files, such as Data/analyzer_marimo.py, into a folder of its own to
-  read beside a strategy's own, from the copy inside the researcher package, by a script; with
-  several examples, it asks which. Only when the owner runs it by name, or by its older name,
+  Copy a KaxaNuk example into a new folder to study or run it — a finished strategy, today
+  us-golden-flow, or the exercise of a workshop's session, once the package holds one — or one of
+  its files, such as Data/analyzer_marimo.py, into a folder of its own to read beside a strategy's
+  own, from the copy inside the researcher package, by a script; with several examples, it asks
+  which. Only when the owner runs it by name, or by an older name, `create-example` or
   `init-example`. It does NOT start a
-  strategy of the owner's own (use `init-strategy`), does NOT bring back a template file a strategy
-  lacks (`init-strategy`'s script with `--only` does), and never builds on the example.
+  strategy of the owner's own (use `new-strategy`), does NOT bring back a template file a strategy
+  lacks (`new-strategy`'s script with `--only` does), and never builds on the example.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   layer: investing
 ---
 
-# Create example — a worked example, whole or one piece at a time
+# Copy an example — whole, or one piece at a time
 
-The examples sit in the package one folder each, `examples/<name>/`, each of a kind: the template
-it is worked through — `strategy`, the KaxaNuk Strategy Template, for one that holds `Bibliotheca/`.
+The examples sit in the package one folder each, `examples/<name>/`, each of a kind:
+
+| Kind | What it is | What the owner does with it |
+| --- | --- | --- |
+| `strategy` | one strategy worked through every folder of the KaxaNuk Strategy Template | reads it, runs its notebooks; never builds on it |
+| `workshop` | the exercise of one session of a KaxaNuk Training Workshop, small and with data made up to teach | works on it: it is theirs once copied, and `workshop` is the tutor |
+
+A folder that starts something of the owner's own, empty, is not an example: `new-strategy`,
+`new-python-library` and `new-researcher` make those.
+
 Today there is one, `examples/us-golden-flow/`: one strategy worked through every folder of the
 template — the objective and its claims, the notes, the universe, the data, the experiment and
 its documents, the findings, the results and the paper-trading gate. An example's own lines sit
@@ -31,28 +40,32 @@ or describe an example from memory.
 
 ## When to Use
 
-- **A whole example, in a new folder** — *create-example*, *create-example us-golden-flow*, *give me
+- **A whole example, in a new folder** — *copy-example*, *copy-example us-golden-flow*, *give me
   the example to look at*. To read it, run its notebooks, or see what a finished experiment looks
   like.
-- **The examples of one kind** — *create-example strategy*: the same, chosen among that kind only.
-- **One worked file, to read beside your own** — *create-example Data/analyzer_marimo.py*, *show me
+- **The examples of one kind** — *copy-example strategy*, *copy-example workshop*: the same, chosen
+  among that kind only.
+- **The exercise of a session** — *copy-example* with the workshop's session, *Bootcamp S01*: the
+  example of kind `workshop` whose name opens with it, `bootcamp-s01-<what>`. When the list has
+  none, say that the session's material is in the workshop, and call `workshop`.
+- **One worked file, to read beside your own** — *copy-example Data/analyzer_marimo.py*, *show me
   the example's blueprint*. A strategy's copy of a file says what belongs in it; the example's shows
   it filled. The piece goes into a folder of its own, never into the strategy, and nothing is built
   on it.
 - Not to bring back a file a strategy lacks — lost, or never there because the strategy was made
   before template 0.10.0 shipped the drivers, notebooks and documents. That file comes back from
-  the template, never from the example, whose copy is filled in: `init-strategy`'s script, run from
+  the template, never from the example, whose copy is filled in: `new-strategy`'s script, run from
   the strategy's root, `scaffold.py strategy . --only <path>`, which never overwrites.
 - Not on its own initiative. A skill that points to the example names this skill and the path, and
   the owner runs it.
 
 ## Steps
 
-1. **Which example.** The script lists them, one line each, `<name> — <what it shows>`,
-   after a first line naming the package:
+1. **Which example.** The script lists them, one line each, `<name> — <what it shows>`, under a
+   line with the kind when there are several, after a first line naming the package:
 
    ```bash
-   uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" examples
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" examples
    ```
 
    A word the owner gave that the list holds as a name is that example, taken without asking; a
@@ -85,12 +98,12 @@ or describe an example from memory.
    newest example*. Never a question of its own, and the copy never waits on it. Ask for the go —
    *Go*, *Change something*, *Stop* — and run on *Go* only.
 
-4. **Copy.** The script is in the `init-strategy` skill's folder, beside this one; `--name` takes
+4. **Copy.** The script is in the `new-strategy` skill's folder, beside this one; `--name` takes
    the example's name as the list gives it:
 
    ```bash
-   uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" example "<new folder>" --name <name>
-   uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" example "<its folder>" --name <name> --only <path>
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" example "<new folder>" --name <name>
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" example "<its folder>" --name <name> --only <path>
    ```
 
    With several examples and none named, the script copies nothing and lists them; go back to
@@ -124,15 +137,16 @@ or describe an example from memory.
      Investment Lab, sold by KaxaNuk. For the files, write to `analytics@kaxanuk.mx`; for the
      licences, to `lab@kaxanuk.mx`, saying which library and what it is for, with *via KaxaNuk
      Researcher* in the subject — <https://www.kaxanuk.mx/lab> shows the Lab.
-   - *Own*: a strategy of your own is `init-strategy <name>`; nothing is built on the example. Its
+   - *Own*: a strategy of your own is `new-strategy <name>`; nothing is built on the example. Its
      Experiment 1 is falsified, reported as loudly as Experiment 2, whose book its owner runs on
      paper in their own repository, not here; every figure is hypothetical.
 
-   For another example, the same three lines from its own README: what to read first, how it runs,
-   and the `init-<kind>` that starts one of the owner's own.
+   For another strategy, the same three lines from its own README: what to read first, how it runs,
+   and `new-strategy` for one of the owner's own. For a workshop's exercise, two: the first thing
+   its README asks for, and *Bootcamp S01*, said in a session opened in that folder, for the tutor.
 
 ## References
 
-- `scripts/scaffold.py`, in the `init-strategy` skill's folder — lists the examples, every folder
+- `scripts/scaffold.py`, in the `new-strategy` skill's folder — lists the examples, every folder
   `examples/<name>/` of the KaxaNuk Researcher package, with `examples`, and copies one with
   `example`, whole or `--only` one path.

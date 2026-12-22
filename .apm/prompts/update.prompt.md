@@ -83,7 +83,7 @@ package's.
   `Philosophy/`, `Briefs/` or `Projects/`. The script plans it and changes nothing:
 
   ```bash
-  uv run --no-project python -I "<package>/.apm/skills/init-researcher/scripts/migrate_home.py" "<the home>"
+  uv run --no-project python -I "<package>/.apm/skills/new-researcher/scripts/migrate_home.py" "<the home>"
   ```
 
   An installed package older than 2.0.0 has no such script: this run brings the package only, and
@@ -110,7 +110,9 @@ package's.
   piece of the home's own that the package does now under another name — `convert-document`, which
   is part of `read` — is named, and stays unless the owner says otherwise.
 - **Retired pieces.** The package no longer has `working-philosophy`, `investing-philosophy`,
-  `refine`, `refresh-index`, `experiment-lifecycle`, `init-example` and `brief`. *Older names* in
+  `refine`, `refresh-index`, `experiment-lifecycle`, `init-example` and `brief`, and eight skills
+  took a new name in 2.1: `init-strategy`, `init-python-library`, `init-researcher`,
+  `create-example`, `known-answer`, `bring-home`, `curate` and `how-we-work`. *Older names* in
   the template's `AGENTS.md` says what each is now: quote the ones the home's own files or pieces
   name.
 - **The researcher's skill**, `.apm/skills/<slug>/SKILL.md`, `<slug>` made from the researcher's
@@ -152,7 +154,7 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
    every update deletes its files:
 
    ```bash
-   uv run --no-project python "<package>/.apm/skills/init-researcher/scripts/user_targets.py" add <the assistant in use>
+   uv run --no-project python "<package>/.apm/skills/new-researcher/scripts/user_targets.py" add <the assistant in use>
    uvx --from apm-cli==0.33.0 apm update -g --yes
    ```
 
@@ -168,7 +170,7 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
    script:
 
    ```bash
-   uv run --no-project python -I "<package>/.apm/skills/init-researcher/scripts/migrate_home.py" "<the home>" --write
+   uv run --no-project python -I "<package>/.apm/skills/new-researcher/scripts/migrate_home.py" "<the home>" --write
    ```
 
    It tags the version before as `before-2.0`, compares every file after, and puts the home back
@@ -179,7 +181,7 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
    by the script, which never overwrites, and never written from memory:
 
    ```bash
-   uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" researcher . --only <path>
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" researcher . --only <path>
    ```
 
    A home of before 2.0 that chose *Not now* gets none of the new `AGENTS.md`, `README.md` or
@@ -188,7 +190,7 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
 4. **What depends on this computer.** The library's server and the check before a push:
 
    ```bash
-   uv run --no-project python -I "<package>/.apm/skills/init-researcher/scripts/place_home.py" "<the home>" --write
+   uv run --no-project python -I "<package>/.apm/skills/new-researcher/scripts/place_home.py" "<the home>" --write
    ```
 
    It writes in `apm.yml` where this computer keeps the server and the home, and turns on the home's
@@ -198,7 +200,7 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
 
    ```bash
    uvx --from apm-cli==0.33.0 apm install -g "<absolute path to the home>"
-   uv run --no-project python "<package>/.apm/skills/init-researcher/scripts/user_targets.py" check <the assistant in use> <slug>
+   uv run --no-project python "<package>/.apm/skills/new-researcher/scripts/user_targets.py" check <the assistant in use> <slug>
    ```
 
    The install copies the whole home into `~/.apm/apm_modules/_local/` on this computer and deploys

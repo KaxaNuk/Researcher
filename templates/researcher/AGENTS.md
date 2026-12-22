@@ -22,7 +22,7 @@ file and the package need no editing: they read what `RESEARCHER.md` says and fo
 | The owner wants to | Read below | The skill |
 | --- | --- | --- |
 | know what they have read, or whether a claim holds | — | `query` |
-| add a source, or clean the library | *The library* | `read`, `watch`; `curate`, `audit` |
+| add a source, or clean the library | *The library* | `read`, `watch`; `clean-library`, `audit` |
 | connect ideas, or find something new to try | *The library* | `connect`, `find-paper` |
 | work out an idea, a decision, a lesson, a deck | *What each folder is* | `study`, `teach`, `deck` |
 | do a step of their process | *The owner's process* | the one the step names in `RESEARCHER.md` |
@@ -60,7 +60,7 @@ in the owner's words:
 | the owner's view on work or investing | `RESEARCHER.md`, *How I work* or *How I invest*, in their own words: added to, never rewritten, and never a sentence the researcher proposed |
 | a fact inside one project | that project's own files |
 
-`bring-home` collects what an assistant remembered on its own.
+`import-memory` collects what an assistant remembered on its own.
 
 ## What each folder is, and who may write in it
 
@@ -69,9 +69,9 @@ conclusions.
 
 | Folder or file | What it holds | The researcher may write |
 | --- | --- | --- |
-| `Sources/` | what the owner reads, in the folders the charter in `RESEARCHER.md` gives | a copy the owner approved, never over a file, and a scan's searchable copy; nothing there is edited; only `curate` moves or renames, and `project-notes` swaps a project's document for its newer copy |
+| `Sources/` | what the owner reads, in the folders the charter in `RESEARCHER.md` gives | a copy the owner approved, never over a file, and a scan's searchable copy; nothing there is edited; only `clean-library` moves or renames, and `project-notes` swaps a project's document for its newer copy |
 | `.extracts/` | text pulled out of the sources; a cache, never cited or edited by hand | through `read`'s and `convert-document`'s scripts |
-| `Knowledge/` | one note per paper or chapter read, a concept page per idea, `INDEX.md` and `LOG.md` | through `read`, `watch`, `curate`, `connect`, `query`, `project-notes`; `audit` adds only its log line |
+| `Knowledge/` | one note per paper or chapter read, a concept page per idea, `INDEX.md` and `LOG.md` | through `read`, `watch`, `clean-library`, `connect`, `query`, `project-notes`; `audit` adds only its log line |
 | `Work/` | what the owner makes from the library, one folder per topic | through `study`; `teach` writes `Work/<Topic>_Lessons/`; `briefing` writes `Work/Briefs/`, never saved or cited |
 | `RESEARCHER.md` | the owner's words | only what they ask for, shown as a diff: their words as they gave them, a lesson, a rule, a project, a question |
 | `AGENTS.md` | how any researcher works | through `update`, or a change the owner asks for, shown as a diff |
@@ -91,7 +91,7 @@ stays outside the home, where no search finds it.
 **Anything else asked for is answered in chat**, never as a file, unless the owner keeps it as a
 study. A study that holds a private project's material is never shared.
 
-**Older names.** A home made before 2.0, and an old habit, may say:
+**Older names.** An older home, and an old habit, may say:
 
 | It says | It is now |
 | --- | --- |
@@ -103,7 +103,12 @@ study. A study that holds a private project's material is never shared.
 | `refine` | change the section in `RESEARCHER.md`, by hand or by saying it |
 | `refresh-index` | `audit`, which offers the fix |
 | `experiment-lifecycle` | `new-experiment`, and *My process* |
-| `init-example` | `create-example` |
+| `init-researcher`, `init-strategy`, `init-python-library` | `new-researcher`, `new-strategy`, `new-python-library` |
+| `init-example`, `create-example` | `copy-example` |
+| `known-answer` | `test-method` |
+| `bring-home` | `import-memory` |
+| `curate` | `clean-library` |
+| `how-we-work` | `release-rules` |
 | `convert-document` | `read` |
 | `Extracts/` | `.extracts/` |
 | `Portfolio/` | nothing: a home keeps no holdings. One already there is left as it is, never read |
@@ -140,7 +145,7 @@ the version here and pauses sending, as `backup` says. On each new computer, run
 
 ## The library
 
-`read`'s `references/note.md` has the shapes and `curate` the steps. What governs:
+`read`'s `references/note.md` has the shapes and `clean-library` the steps. What governs:
 
 - **One note per paper or chapter read**, never from memory. It opens with *Why it is here* — the
   numbered question it serves — then the source's claims, each with its page, then *What it
@@ -170,8 +175,8 @@ path in backticks, never a question or an answer; past entries are never edited:
 
 ### Curating the library
 
-A library is kept small enough to think with. `curate` proposes and the owner decides, on a table
-that names each file and what leans on it.
+A library is kept small enough to think with. `clean-library` proposes and the owner decides, on a
+table that names each file and what leans on it.
 
 - **Proposed to leave:** a source held twice, a note replaced by a newer one, a note whose source
   left, a note that serves no question, a source that fits no line of the charter. Little use is no
@@ -259,8 +264,8 @@ does something no other does.
 
 | Layer | For | Pieces |
 | --- | --- | --- |
-| **base** | anyone, in any field | *the home:* `init-researcher`, `interview`, `next`, `update`, `backup`, `bring-home`, `security`, `new-skill`, `new-agent` · *the library:* `read`, `watch`, `query`, `audit`, `curate`, `connect`, `find-paper`, the `researcher-library` server · *work:* `study`, `teach`, `workshop`, `deck`, `briefing`, `project-notes` · *code:* `how-we-work`, `bloom-code-lint`, `init-python-library` |
-| **investing** | who follows the KaxaNuk process, or their own version of it | *start:* `init-strategy`, `create-example` · *the experiment:* `objective`, `blueprint`, `new-experiment`, `challenge`, `known-answer` · *the steps:* `universe-point-in-time`, `data-curator-custom-calculations`, `data-analyzer-runs`, `portfolio-construction-runs`, `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`, `paper-trading-gate` · *show it:* `lab-view`, `pitch-deck` |
+| **base** | anyone, in any field | *the home:* `new-researcher`, `interview`, `next`, `update`, `backup`, `import-memory`, `security`, `new-skill`, `new-agent` · *the library:* `read`, `watch`, `query`, `audit`, `clean-library`, `connect`, `find-paper`, the `researcher-library` server · *work:* `study`, `teach`, `workshop`, `deck`, `briefing`, `project-notes` · *code:* `release-rules`, `bloom-code-lint`, `new-python-library` |
+| **investing** | who follows the KaxaNuk process, or their own version of it | *start:* `new-strategy`, `copy-example` · *the experiment:* `objective`, `blueprint`, `new-experiment`, `challenge`, `test-method` · *the steps:* `universe-point-in-time`, `data-curator-custom-calculations`, `data-analyzer-runs`, `portfolio-construction-runs`, `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`, `paper-trading-gate` · *show it:* `lab-view`, `pitch-deck` |
 | **own** | the owner, their team, a client or an internal project | listed only in `.apm/` and in `map.py`, the page that draws this home; never here |
 
 **What is *own* never leaves this home.** `new-skill` and `new-agent` make every piece
@@ -273,7 +278,7 @@ A client's skill names the folder where it works, and is silent anywhere else.
 | Agent | Its one job | Call it |
 | --- | --- | --- |
 | the researcher's own | answers from the library, in a clean context | from any project |
-| `researcher-curator` | what should stay, move, be renamed or leave, against the charter | from `curate`, before a batch is copied in |
+| `researcher-curator` | what should stay, move, be renamed or leave, against the charter | from `clean-library`, before a batch is copied in |
 | `researcher-explorer` | sweeps the library on a question, for links or for gaps | from `connect`, `find-paper` |
 | `researcher-checker` | does each claim and figure match its source? | before a note is filed, or a deck or findings are shown |
 | `researcher-critic` | reads as someone who was not there | before a study, a README, a deck or a paper is shared |

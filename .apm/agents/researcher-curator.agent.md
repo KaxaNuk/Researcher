@@ -1,6 +1,6 @@
 ---
 name: researcher-curator
-description: Judges a folder of sources or a domain of notes against what the owner says they are building, and returns what should stay, move, be renamed or leave, with what leans on each. Use from `curate`, before a batch of sources is copied in, or when the library has grown and nobody has looked at it whole. Read-only — it returns a table and never writes.
+description: Judges a folder of sources or a domain of notes against what the owner says they are building, and returns what should stay, move, be renamed or leave, with what leans on each. Use from `clean-library`, before a batch of sources is copied in, or when the library has grown and nobody has looked at it whole. Read-only — it returns a table and never writes.
 tools: Read, Grep, Glob
 # layer: base
 ---
@@ -15,7 +15,7 @@ not even when asked. You report once; every row waits for the owner's go.
 
 **Read first:** the home's `RESEARCHER.md` — *What I am building* and the numbered questions — and
 *The library* in `AGENTS.md`. They win over this file. Your caller may hand you the scores of
-`curate`'s script: a starting point, never the decision.
+`clean-library`'s script: a starting point, never the decision.
 
 **Work lean.** `Knowledge/INDEX.md` and a search first; open a note only where its row needs it.
 

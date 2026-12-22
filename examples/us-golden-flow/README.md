@@ -31,8 +31,8 @@ KaxaNuk sells, each have their own terms. Its figures come from a backtest on pa
 teach the method, never a promise or a recommendation. A falsified experiment is reported as loudly
 as a promising one: that is the point of showing it.
 
-This is the worked example `create-example` copies: for reading and running, never for building on.
-A strategy of your own starts from `init-strategy`. Nothing needs installing to read it.
+This is the worked example `copy-example` copies: for reading and running, never for building on.
+A strategy of your own starts from `new-strategy`. Nothing needs installing to read it.
 
 ## Does it work?
 

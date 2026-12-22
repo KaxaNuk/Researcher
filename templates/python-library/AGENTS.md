@@ -15,11 +15,11 @@ The marker under the title tells the KaxaNuk Researcher's `next` what this folde
 **If this folder is not the top of a git repository of its own** (`git rev-parse --show-toplevel`
 fails, or names another folder), it is one of two things. Either it is the KaxaNuk Python Library
 Template itself, inside the KaxaNuk Researcher package: set up and name nothing here, and
-`init-python-library <name>` copies it into a folder of its own. Or it is a copy whose repository
+`new-python-library <name>` copies it into a folder of its own. Or it is a copy whose repository
 is not finished: run the commands `scaffold.py` printed, then name it.
 
 **If `src/` still holds `kn_python_library_template/`, the library is not named yet.**
-`init-python-library`, run by name in this folder, names it first. Set nothing up before it:
+`new-python-library`, run by name in this folder, names it first. Set nothing up before it:
 `uv sync` would write the template's name into `uv.lock`.
 
 **If `.venv/` is missing, nothing is set up yet.** Run `uv sync` in this folder, never a level
@@ -54,7 +54,7 @@ web service the library calls.
 
 Work is committed on `main`, in small commits whose messages say what moved and why. A branch named
 `issues/<number>` and a pull request are for a change you want reviewed; the branch is deleted once
-merged. The `how-we-work` skill has the rest.
+merged. The `release-rules` skill has the rest.
 
 **Before any commit:**
 
@@ -134,7 +134,7 @@ and rows 7 and 8 then pass.
 
 | # | Done when | The next thing |
 | --- | --- | --- |
-| 1 | the library is named: `src/` holds no `kn_python_library_template/`, and the `name` in `pyproject.toml` is not `kn-python-library-template` | `init-python-library`, run by name in this folder: on the owner's go it names a copy it made, with nothing saved or changed since. In the template itself, which *First run* tells apart, nothing: `init-python-library <name>` copies it elsewhere |
+| 1 | the library is named: `src/` holds no `kn_python_library_template/`, and the `name` in `pyproject.toml` is not `kn-python-library-template` | `new-python-library`, run by name in this folder: on the owner's go it names a copy it made, with nothing saved or changed since. In the template itself, which *First run* tells apart, nothing: `new-python-library <name>` copies it elsewhere |
 | 2 | the environment is built: on this machine `.venv/` exists, and `git ls-files uv.lock` prints `uv.lock` | `uv sync`, then the lock saved alone: `git add uv.lock`, then `git commit -m "Lock the development environment" -- uv.lock` |
 | 3 | the library says what it is: `README.md`, `docs/source/index.md` and the `description` in `pyproject.toml` no longer hold `[One sentence on what the library does.]` | that sentence, in the owner's words, in all three; never invented |
 | 4 | the library has a module of its own: `src/<package>/example.py` and `tests/unit/example_test.py` are gone, and a module in `src/<package>/` has its `tests/unit/<module>_test.py` | the first module and its test, in Bloom Code from the first line; then the example's two files deleted, its lines in `__init__.py` and the README's *Usage* replaced, and the new module named in the *Unreleased* entry of `CHANGELOG.md` |

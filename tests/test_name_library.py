@@ -1,5 +1,5 @@
 """
-Tests of name_library.py, the init-python-library skill's script: it checks a Python library's name,
+Tests of name_library.py, the new-python-library skill's script: it checks a Python library's name,
 and puts the names the owner chose into a fresh copy of the KaxaNuk Python Library Template, which
 scaffold.py makes.
 

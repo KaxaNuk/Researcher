@@ -1,5 +1,5 @@
 """
-Tests of migrate_home.py, the init-researcher skill's script: a home of before 2.0 moves to `Work/`
+Tests of migrate_home.py, the new-researcher skill's script: a home of before 2.0 moves to `Work/`
 with every file found and compared, only links changed, and comes back as it was.
 """
 import hashlib

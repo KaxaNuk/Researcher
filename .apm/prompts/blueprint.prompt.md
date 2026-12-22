@@ -26,7 +26,7 @@ first, when:
 
 - **The folder is the worked example** — its `README.md` or `AGENTS.md` holds a line reading
   `<!-- example: begin -->`, the test `next` uses. The example is for reading and running, never
-  built on; a strategy of the owner's own is `init-strategy <name>`.
+  built on; a strategy of the owner's own is `new-strategy <name>`.
 - **`OBJECTIVE.md` has no claims** — the objective comes first, and its claims fine-tuned by reading
   for them: `objective`, then `read`.
 - **`Universe/Investable_Universe.csv` has no identifier under its header** — the investable
@@ -49,7 +49,7 @@ lacks the file: say so, give the command that brings the template's blank back, 
 strategy's root, and stop. It never overwrites:
 
 ```bash
-uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" strategy . --only Experiments/Experiment_1/BLUEPRINT_1.md
+uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" strategy . --only Experiments/Experiment_1/BLUEPRINT_1.md
 ```
 
 The owner runs it, and the draft continues from there.

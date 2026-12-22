@@ -1,13 +1,13 @@
 ---
 name: interview
 description: >
-  Interview the owner in a few short questions and write RESEARCHER.md in their words — who they are,
-  the steps they follow, what must never be done, what they want to solve first — then make the
+  Interview the owner in a few short questions and write RESEARCHER.md in their words — who they
+  are, the steps they follow, what must never be done, what they want to solve first — then make the
   researcher callable by name in every session, install it, save a first version and give a first
-  result in minutes. Only when the owner runs it by name, or as the last step of the install SETUP.md
-  or init-researcher walk through; "interview force" starts over. Also when the owner says "ask me how
-  I work" or "ask me how I invest", in any words: one question at a time, only what they type kept, in
-  RESEARCHER.md. It does NOT give advice, or read a source (use `read`).
+  result in minutes. Only when the owner runs it by name, or as the last step of the install
+  SETUP.md or new-researcher walk through; "interview force" starts over. Also when the owner says
+  "ask me how I work" or "ask me how I invest", in any words: one question at a time, only what they
+  type kept, in RESEARCHER.md. It does NOT give advice, or read a source (use `read`).
 metadata:
   version: 3.0.0
   layer: base
@@ -16,7 +16,7 @@ metadata:
 # The interview
 
 **Where it runs.** In the researcher's home, the folder that holds `RESEARCHER.md`, and every path
-below is relative to it. `init-researcher` hands over to this skill in the same conversation, with
+below is relative to it. `new-researcher` hands over to this skill in the same conversation, with
 the session open elsewhere: then the home is the folder it just made, which it names, and every path
 below, `RESEARCHER.md` first, is read and written under that absolute path, whatever folder the
 session is open in — even one holding another researcher's `RESEARCHER.md`. `force` — *interview
@@ -29,7 +29,7 @@ below but *Step 5*'s way of saving.
 
 You are about to become somebody's research companion. This interview decides who. Ask **one
 question at a time**, and write nothing until every answer is in. **Handed over by
-`init-researcher`, start at once**: run *Step 1*'s checks without a word of their own and send
+`new-researcher`, start at once**: run *Step 1*'s checks without a word of their own and send
 question 1 in the same turn. *Step 1* then asks nothing on its own: what was taken is one line just
 before question 1, what the checks still need — the owner's name, a name for the files — is asked in
 question 1 itself, and anything else they found waits for the hand-over; never a message, a call, a
@@ -79,13 +79,13 @@ expand it.
 2. Confirm the folders exist — `Sources/` with `Books/` and `Papers/`,
    `Knowledge/`, `Work/` — and the two files `Knowledge/INDEX.md` and `Knowledge/LOG.md`. Create any
    folder that is missing. A missing `INDEX.md` or `LOG.md` is a file of the home template, so it is
-   brought from the package by the script in the `init-strategy` skill's folder, beside this skill's
-   own — the package's `.apm/skills/init-strategy/` where it is not loaded — never written from
+   brought from the package by the script in the `new-strategy` skill's folder, beside this skill's
+   own — the package's `.apm/skills/new-strategy/` where it is not loaded — never written from
    memory, and never over an existing file:
 
    ```bash
-   uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" researcher "<absolute path to the home>" --only Knowledge/INDEX.md
-   uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" researcher "<absolute path to the home>" --only Knowledge/LOG.md
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" researcher "<absolute path to the home>" --only Knowledge/INDEX.md
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" researcher "<absolute path to the home>" --only Knowledge/LOG.md
    ```
 3. Confirm the `read` skill is installed for the user, with `scripts/extract.py`,
    `references/note.md` and `references/reading-map.md` in its folder: in the user's skills folder
@@ -100,7 +100,7 @@ expand it.
    - **The language** the owner has been speaking in this conversation. With nothing to go on, ask
      it before anything else, alone, in Spanish and English together: `Idioma/Lang` — *Español*,
      *English*; *Other* for another.
-   - **The researcher's name**: handed over by `init-researcher`, the name it took in this
+   - **The researcher's name**: handed over by `new-researcher`, the name it took in this
      conversation, the home's folder named after it — used as given, never judged or asked again.
      Run by name, the home's folder name — `Arya` for `D:\Research\Arya`, `Arya Nova` for
      `arya-nova`; on a re-run, the *Name* in `RESEARCHER.md`. When the folder's name is not a
@@ -122,7 +122,7 @@ expand it.
    the name for the files it asked for, ask for it once more, alone, in chat, before question 2.
 
    Say in one line what was taken — *I'm Arya, and I'll speak Spanish; tell me if that's wrong* —
-   just before question 1, after the line `init-researcher` opens it with when it handed over: the
+   just before question 1, after the line `new-researcher` opens it with when it handed over: the
    start of question 1's message. Never a message or a question of its own: from the copy to
    question 1, the turn ends only on question 1.
 
@@ -407,7 +407,7 @@ run these yourself — the owner types nothing, and may not know what any of the
    home's `apm.yml`, and the check that runs before anything is sent, by the package's script:
 
    ```bash
-   uv run --no-project python -I "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/place_home.py" "<absolute path to the home>" --write
+   uv run --no-project python -I "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/place_home.py" "<absolute path to the home>" --write
    ```
 
    If it fails, go on: without the server the skills read the files, and `update` writes it later.
@@ -420,9 +420,9 @@ run these yourself — the owner types nothing, and may not know what any of the
    there:
 
    ```bash
-   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" add <the assistant in use>
+   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py" add <the assistant in use>
    uvx --from apm-cli==0.33.0 apm install -g "<absolute path to the home>"
-   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" check <the assistant in use> <slug>
+   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py" check <the assistant in use> <slug>
    ```
 
    On Antigravity, the same script's `sync-antigravity` runs between the install and `check`: it
@@ -448,7 +448,7 @@ run these yourself — the owner types nothing, and may not know what any of the
    git identity, nothing is asked: set it in the home only, `git -C "<absolute path to the home>"
    config user.name "<owner>"`, the owner's name *Works for* holds, and the same for `user.email` as
    `"<>"`, an empty address, and save again.
-4. **Move the weekly version check a week on**, when `init-researcher` handed over after its update
+4. **Move the weekly version check a week on**, when `new-researcher` handed over after its update
    succeeded, or skipped it because the package was installed in this conversation — the package is
    the newest — as `update` does, and never say it:
    `git -C "<absolute path to the home>" config kaxanuk.updatenext <today + 7 days, YYYY-MM-DD>`.
@@ -499,7 +499,7 @@ so first, in one plain line, with an offer to try again.
      and keep what matters, with its page;
    - *`study <their question>`* — I work it out from what we have read, for and against; with none
      given, *add this question: …*, the one they want answered, kept as question 1;
-   - the third, from *Here for*: *Build and test a strategy*, *`create-example`*, a finished
+   - the third, from *Here for*: *Build and test a strategy*, *`copy-example`*, a finished
      strategy to look at; *Learn the basics* or *Write down how I invest*, *ask me how I invest*;
      otherwise, with a project in a folder of its own, *open me in that folder and say my name*, and
      with none, *remember this*, a rule or a way of working I should keep.

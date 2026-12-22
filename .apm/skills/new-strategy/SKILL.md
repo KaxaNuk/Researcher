@@ -1,19 +1,20 @@
 ---
-name: init-strategy
+name: new-strategy
 description: >
   Create a new KaxaNuk strategy repository in a new folder, from the KaxaNuk Strategy Template that
   ships inside the researcher package — copied by a script, byte for byte, its first version
-  saved. Only when the owner runs it by name; the strategy's name is always theirs — with none
+  saved. Only when the owner runs it by
+  name, or by its older name, `init-strategy`; the strategy's name is always theirs — with none
   given, it asks what the idea is and suggests names to pick. It does NOT set up the
   environment or the keys (the new folder's SETUP.md does), does NOT copy the worked example (use
-  `create-example`), does NOT create a researcher (use `init-researcher`), and does NOT create a
-  Python library (use `init-python-library`).
+  `copy-example`), does NOT create a researcher (use `new-researcher`), and does NOT create a
+  Python library (use `new-python-library`).
 metadata:
-  version: 0.5.2
+  version: 0.6.0
   layer: investing
 ---
 
-# Init strategy — a new strategy, one folder, one repository
+# New strategy — a new strategy, one folder, one repository
 
 The owner starts a new strategy. What they said carries the arguments: the strategy's name, always
 theirs, which becomes the folder and the repository — `fcf-yield-quality`, not `Experiment` — where
@@ -25,7 +26,7 @@ every strategy made from the same package version starts identical.
 
 ## When to Use
 
-- The owner runs `init-strategy` by name — *init-strategy fcf-yield-quality*, *start a new strategy
+- The owner runs `new-strategy` by name — *new-strategy fcf-yield-quality*, *start a new strategy
   called …*.
 - Not on its own initiative, and not to repair an existing strategy. A file of the template that
   the strategy lacks — lost, or never there because the strategy was made before template 0.10.0
@@ -42,7 +43,7 @@ every strategy made from the same package version starts identical.
 1. **What it is about, then its name — always the owner's — and the place.** The name becomes the
    folder and the repository, and at the new folder's `SETUP.md` step 5 the name in
    `pyproject.toml`: lowercase ASCII letters with no accents, digits and single hyphens. Any name of
-   theirs — with the command, `init-strategy fcf-yield-quality`, in their words or under *Other* —
+   theirs — with the command, `new-strategy fcf-yield-quality`, in their words or under *Other* —
    is put in that form, *Momentum México* giving `momentum-mexico`, and shown in the plan. One with
    nothing left in that form is said in one line, and another of theirs asked for; with one, go on
    to the place. Without one, when what they said does not yet tell what the strategy is about,
@@ -107,6 +108,6 @@ every strategy made from the same package version starts identical.
 ## References
 
 - `scripts/scaffold.py`, in this skill's folder — copies `templates/strategy/` from the
-  KaxaNuk Researcher package; `--help` has every option. `init-researcher`, `create-example` and
-  `init-python-library` run the same script, and `create-example` lists the examples with it,
+  KaxaNuk Researcher package; `--help` has every option. `new-researcher`, `copy-example` and
+  `new-python-library` run the same script, and `copy-example` lists the examples with it,
   `scaffold.py examples`, every folder `examples/<name>/` of the package.

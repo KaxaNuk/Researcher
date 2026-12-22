@@ -1,19 +1,20 @@
 ---
-name: init-researcher
+name: new-researcher
 description: >
   Create a KaxaNuk researcher's home, once per person — ask the language, the researcher's name and
   where to put it, bring the package to its newest version with apm update -g, copy the home
   template inside it by a script, its first version saved — then run the interview in the same
   conversation. With a home already made, it offers that one first, and makes a second — a test,
-  or another person — only on the owner's word. Only when the owner runs it by name, or as the step
+  or another person — only on the owner's word. Only when the owner runs it by name, or by its
+  older name, `init-researcher`, or as the step
   of the install SETUP.md walks through; never per strategy. It does NOT create a strategy (use
-  `init-strategy`), nor ask who the owner is (`interview` does).
+  `new-strategy`), nor ask who the owner is (`interview` does).
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   layer: base
 ---
 
-# Init researcher — a home for the library, once
+# New researcher — a home for the library, once
 
 A researcher is one per person, not per strategy: its library — `Sources/`, `Knowledge/`,
 `Work/` — grows across every strategy and project, and a second home would split it. So this
@@ -43,7 +44,7 @@ file-reading tool does not expand it: give that tool the full path, the home fol
 
 ## When to Use
 
-- The owner runs `init-researcher` by name — *init-researcher Arya*, *set up my researcher*, *make a
+- The owner runs `new-researcher` by name — *new-researcher Arya*, *set up my researcher*, *make a
   test researcher* — or `SETUP.md` reaches its step 3, in the conversation that installed the
   package.
 - A home made before the researcher was a package is brought forward by `update`, not replaced.
@@ -129,7 +130,7 @@ past four options, *Stop* is left out and the other homes are named in the line 
 
    ```bash
    uv run --no-project python "<this skill's directory>/scripts/user_targets.py" add <assistant>
-   uv run --no-project python "<the package>/.apm/skills/init-researcher/scripts/user_targets.py" add <assistant>
+   uv run --no-project python "<the package>/.apm/skills/new-researcher/scripts/user_targets.py" add <assistant>
    ```
 
    Then update, in the foreground, and wait for it, up to ten minutes — a timeout of 600000 ms where
@@ -154,7 +155,7 @@ past four options, *Stop* is left out and the other homes are named in the line 
    script, without asking:
 
    ```bash
-   uv run --no-project python "<the package>/.apm/skills/init-researcher/scripts/user_targets.py" clashes <assistant>
+   uv run --no-project python "<the package>/.apm/skills/new-researcher/scripts/user_targets.py" clashes <assistant>
    ```
 
    When it exits 1, ask the `Same name` question of `SETUP.md`'s step 2, in its words, before step
@@ -162,13 +163,13 @@ past four options, *Stop* is left out and the other homes are named in the line 
    `uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher` and `clashes` once more. When it
    exits 0, nothing is said about it.
 
-6. **Copy.** The script is in the `init-strategy` skill's folder, beside this one; in the
+6. **Copy.** The script is in the `new-strategy` skill's folder, beside this one; in the
    conversation that installed the package, where the skill is not loaded yet, run it from the
    package itself. Run one of these, never both:
 
    ```bash
-   uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" researcher "<full path>"
-   uv run --no-project python "<the package>/.apm/skills/init-strategy/scripts/scaffold.py" researcher "<full path>"
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" researcher "<full path>"
+   uv run --no-project python "<the package>/.apm/skills/new-strategy/scripts/scaffold.py" researcher "<full path>"
    ```
 
    In the conversation that installed git or uv, put `C:\Program Files\Git\cmd` first on the path in
@@ -221,6 +222,6 @@ past four options, *Stop* is left out and the other homes are named in the line 
 - `scripts/user_targets.py`, in this skill's folder — puts an assistant on APM's list in
   `~/.apm/apm.yml`, which an install or update without `--target` keeps, and checks the
   researcher's files for it; `SETUP.md`, `interview`, `next` and `update` run it too.
-- `scripts/scaffold.py`, in the `init-strategy` skill's folder — copies `templates/researcher/`
+- `scripts/scaffold.py`, in the `new-strategy` skill's folder — copies `templates/researcher/`
   from the KaxaNuk Researcher package.
 - The `interview` skill, beside this one.

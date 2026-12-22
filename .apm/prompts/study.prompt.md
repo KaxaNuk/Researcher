@@ -76,7 +76,7 @@ shape, which the owner may rename or extend:
   `Sources/` and through `read`.
 - **Where it stands**: what the owner decided, or would need to see — for an idea, the test that
   would make it a strategy and the result that would end it — and what comes next, each by the
-  command that does it: `read` for a lead, `study` again once the reading is in, `init-strategy
+  command that does it: `read` for a lead, `study` again once the reading is in, `new-strategy
   <name>` when the idea is ready.
 
 **A document to hand over.** When the owner asks for one from a study that exists — *a one-page
@@ -101,7 +101,7 @@ Rules:
   checked*, with where it came from.
 - **Words only.** Code, data and notebooks belong in a repository of their own. When the study needs
   them, or the idea is ready to be a strategy, say so: its state becomes *moved to `<path>`* and it
-  stays behind as the record. The next thing is `init-strategy <name>`, where the study is the
+  stays behind as the record. The next thing is `new-strategy <name>`, where the study is the
   owner's words for `objective`'s first pass, named in prose, never linked. For other work, it is
   what to do today: make a folder for it, open the assistant there and say the researcher's name,
   and the researcher joins it as *Joining other projects* in `AGENTS.md` says.

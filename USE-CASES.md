@@ -111,19 +111,19 @@ and a script checks that it names nobody.
 
 ## Build and test an investment strategy
 
-Say `init-strategy <name>` for a new folder from the KaxaNuk Strategy Template; its `SETUP.md`
+Say `new-strategy <name>` for a new folder from the KaxaNuk Strategy Template; its `SETUP.md`
 finishes the setup. `objective` writes your idea's claims before you read any paper; `read` adds a
 note for each claim; `blueprint` drafts the thesis, rules and predictions, each citing a note or a
 measurement, and a critic who was not in the conversation reviews it; `challenge` checks the
 finished experiment against it. `new-experiment` opens each
-try after the first and keeps every one as a trial. `create-example` shows a finished strategy.
+try after the first and keeps every one as a trial. `copy-example` shows a finished strategy.
 
 *Never:* a return or drawdown of its own: those come from the KaxaNuk Investment Lab's engines. A
 strategy needs a key from a data provider, and the engines a licence from `lab@kaxanuk.mx`.
 
 ## Build a Python library of my own
 
-Say `init-python-library fcf-screen` for a new folder laid out like the KaxaNuk Data Curator: code,
+Say `new-python-library fcf-screen` for a new folder laid out like the KaxaNuk Data Curator: code,
 tests, docs and a workflow publishing to PyPI, with your library's name filled in. In a new
 conversation there, `next` leads from your first module to the first release.
 

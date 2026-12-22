@@ -9,7 +9,7 @@ research, never investment advice: *What it is, and what it is not*, in the
 [KaxaNuk Researcher's README](https://github.com/KaxaNuk/Researcher#readme).
 
 **To start a strategy**, install the KaxaNuk skills once for your user, as step 4 of
-[`SETUP.md`](SETUP.md) shows, then ask Claude or Codex to run `init-strategy <strategy-name>`. It
+[`SETUP.md`](SETUP.md) shows, then ask Claude or Codex to run `new-strategy <strategy-name>`. It
 copies this template into a new folder, a git repository of its own, and its `SETUP.md` takes over.
 A strategy ships with no licence: every right in it is its owner's.
 
@@ -101,7 +101,7 @@ as their skills describe, and stay out of `pyproject.toml`, so no key enters ver
 notebook **guards their imports**: without them it builds the books and says what waits. KaxaNuk's
 skills teach your assistant every library and this process; they are one package,
 [`KaxaNuk/Researcher`](https://github.com/KaxaNuk/Researcher), installed once for your user, so a
-strategy installs nothing; a researcher made once with its `init-researcher` writes the objective,
+strategy installs nothing; a researcher made once with its `new-researcher` writes the objective,
 the notes and the blueprint with you. Beside it: git for versions, an editor (PyCharm or VS Code).
 KaxaNuk's platform, <https://www.kaxanuk.mx/lab>, drives the same pipeline from a workspace.
 
@@ -135,7 +135,7 @@ KaxaNuk's platform, <https://www.kaxanuk.mx/lab>, drives the same pipeline from 
 
 [`us-golden-flow`](https://github.com/KaxaNuk/Researcher/tree/main/examples/us-golden-flow)
 is these files worked through for one strategy, its own lines between the example markers. Copy it
-whole to read or run it with `create-example`; never build on it.
+whole to read or run it with `copy-example`; never build on it.
 
 **Next:** [`SETUP.md`](SETUP.md) to set up, then [`AGENTS.md`](AGENTS.md): the workflow, the bar
 any new signal has to clear, and the five ways a backtest lies.

@@ -118,7 +118,7 @@ blockquote.
 | Document | Who writes it | Changes when |
 | --- | --- | --- |
 | `OBJECTIVE.md` | a person, first; its plain-words opening the AI, from `RESULTS.md` | the idea and the claims' wording almost never — a change is a *different* strategy; each claim's evidence and status move as notes arrive (B) and as findings report (H), and the plain words with them |
-| the notes in `Bibliotheca/` | a person, or a researcher made with `init-researcher` from the [KaxaNuk Researcher](https://github.com/KaxaNuk/Researcher), with its `read` skill — one per paper, one per chapter of a book somebody chose, after a plan and a go | a source is read. A later note corrects an earlier one with a callout above the claim, never by smoothing it away |
+| the notes in `Bibliotheca/` | a person, or a researcher made with `new-researcher` from the [KaxaNuk Researcher](https://github.com/KaxaNuk/Researcher), with its `read` skill — one per paper, one per chapter of a book somebody chose, after a plan and a go | a source is read. A later note corrects an earlier one with a callout above the claim, never by smoothing it away |
 | `Bibliotheca/BIBLIOGRAPHY.md` | a person adds the leads; whoever writes a note adds its row | a source is added, or read |
 | `Bibliotheca/LOG.md` | whoever reads a source or audits the folder appends it; the researcher's `read` and `audit` do so themselves | append only. Past entries are never edited |
 | `RESULTS.md` | the AI, from the findings files | a `FINDINGS_N.md` changes |
@@ -251,7 +251,7 @@ Two standing exceptions, and one that has to be asked for:
 
 ## The KaxaNuk app
 
-A strategy can live inside a project the KaxaNuk app made, when `init-strategy` copied it into the
+A strategy can live inside a project the KaxaNuk app made, when `new-strategy` copied it into the
 app's folder: the app then shows what the code builds, from the same folders. It reads files, never
 a job folder it did not write, so the code leaves it these, and nothing else is needed:
 

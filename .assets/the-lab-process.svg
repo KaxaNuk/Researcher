@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
 <title id="title">Your researcher and the Lab: one skill per step</title>
-<desc id="desc">The eight steps of the KaxaNuk research process, each with its skill: 1 Bibliotheca, objective and read; 2 Universe, universe-point-in-time; 3 Data, curator and analyzer; 4 Portfolio, portfolio-construction; 5 Backtest, new-experiment and backtest; 6 Attribution, attribution and alpha; 7 Paper trading, paper-trading-gate; 8 Production, outside the Lab. Beside them, a chat: asked which step you are on, your researcher answers step 5, shows the plan and asks for approval. create-example brings a finished strategy to study; init-strategy starts your own.</desc>
+<desc id="desc">The eight steps of the KaxaNuk research process, each with its skill: 1 Bibliotheca, objective and read; 2 Universe, universe-point-in-time; 3 Data, curator and analyzer; 4 Portfolio, portfolio-construction; 5 Backtest, new-experiment and backtest; 6 Attribution, attribution and alpha; 7 Paper trading, paper-trading-gate; 8 Production, outside the Lab. Beside them, a chat: asked which step you are on, your researcher answers step 5, shows the plan and asks for approval. copy-example brings a finished strategy to study; new-strategy starts your own.</desc>
 <rect x="0" y="0" width="1440" height="810" fill="#f0eee8"/>
 <text x="58" y="66" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#5c5a55" font-weight="600" text-anchor="start" letter-spacing="3">THE RESEARCHER AND THE LAB</text>
 <text x="58" y="134" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="46" fill="#11100e" font-weight="900">YOUR RESEARCHER UNITES THE LAB</text>
@@ -45,9 +45,9 @@
 <text x="850" y="390" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="21" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">Step 5, the backtest. Plan: one Backtest Engine</text>
 <text x="850" y="418" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="21" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">run, kept as a trial. Approve?</text>
 <rect x="850" y="452" width="506" height="1" fill="#4a4844"/>
-<text x="850" y="490" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">create-example</text>
+<text x="850" y="490" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">copy-example</text>
 <text x="850" y="516" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">a finished strategy, to study</text>
-<text x="850" y="560" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">init-strategy &lt;name&gt;</text>
+<text x="850" y="560" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">new-strategy &lt;name&gt;</text>
 <text x="850" y="586" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">your own, with the same folders</text>
 <text x="58" y="684" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">The eight steps are already written in your RESEARCHER.md when you come to invest. Change any of them.</text>
 <text x="58" y="764" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="17" fill="#5c5a55" font-weight="400" text-anchor="start" letter-spacing="0">Plan and approval before writing · the numbers come only from the Lab</text>

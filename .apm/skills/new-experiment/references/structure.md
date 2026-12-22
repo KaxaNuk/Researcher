@@ -2,7 +2,7 @@
 
 The canonical tree of a KaxaNuk Investment Lab strategy repository, as the **KaxaNuk Strategy
 Template** holds it — `templates/strategy/` in `KaxaNuk/Researcher`, copied into a new
-folder by `init-strategy`. The template ships the shape and every file the process expects in it:
+folder by `new-strategy`. The template ships the shape and every file the process expects in it:
 the six folders, the documents at the root, and inside the folders each driver, module, notebook and
 document. Each is a description of what belongs there — a `.py` file as its docstring, a marimo
 notebook as its markdown cells — to be filled in with the strategy's own. The same files, worked
