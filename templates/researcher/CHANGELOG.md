@@ -6,6 +6,17 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `new-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 1.0.2 (2026-12-22)
+
+**PATCH** — opening the map no longer risks leaving a `__marimo__` folder among yours.
+
+**What to do differently:** if you see a `__marimo__` folder in your home, delete it: it holds only
+what marimo remembers of the page.
+
+### Fixed
+- `AGENTS.md`, `README.md` and `map.py` say to open the map with `marimo run`, never `marimo edit`,
+  the one that leaves the folder.
+
 ## 1.0.1 (2026-12-22)
 
 **PATCH** — the home's documents say the new names of eight skills, such as `new-strategy`,

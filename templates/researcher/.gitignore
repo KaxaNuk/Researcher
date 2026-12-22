@@ -65,5 +65,5 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# What the map may leave behind
+# What `marimo edit` leaves behind; `marimo run`, which opens the map, leaves nothing
 __marimo__/

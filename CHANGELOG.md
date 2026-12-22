@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.1.1] - 2026-12-22
+Your home stays tidy: the assistant opens the map in the way that leaves no `__marimo__` folder
+among yours.
+
+**What to do differently:** say `update` in your home, and delete its `__marimo__` folder if it has
+one: it holds only what marimo remembers of the page.
+### Fixed
+- The home template, 1.0.2, says to open the map with `marimo run`, never `marimo edit`. Checked on
+  marimo 0.26.1: `run` leaves nothing, `edit` leaves `__marimo__/` beside `map.py`.
+
 ## [2.1.0] - 2026-12-22
 Eight skills have names that say what they do, the examples are listed by kind, and `SKILLS.md`
 explains in plain words what a skill, a command, an agent and the other pieces are for.

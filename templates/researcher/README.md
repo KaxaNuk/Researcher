@@ -72,8 +72,9 @@ uvx marimo run --sandbox map.py
 
 It opens in the browser. The first time, it downloads what it needs to draw; after that it reads
 this home and sends nothing out. Its last tab changes one section of `RESEARCHER.md`; say *save this
-version* afterwards. This is part of what it shows for *Arya*, a made-up researcher whose owner is a
-teacher: each row is a question, each number the notes that serve it, and an empty cell is a place
+version* afterwards. A `__marimo__` folder appears only if the map was opened with `marimo edit`:
+it is safe to delete. This is part of what it shows for *Arya*, a made-up researcher whose owner is
+a teacher: each row is a question, each number the notes that serve it, and an empty cell is a place
 nobody has read about yet.
 
 ![The map's Knowledge tab for a made-up researcher: notes that serve each question, by

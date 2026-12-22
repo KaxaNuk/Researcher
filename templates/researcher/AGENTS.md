@@ -30,7 +30,7 @@ file and the package need no editing: they read what `RESEARCHER.md` says and fo
 | work in another project | *Joining other projects* | the project's own |
 | teach the researcher something | *Who is speaking* | the researcher's own skill; `new-skill` or `new-agent` for a new piece |
 | know where they are, or read their brief | — | `next`; `briefing` |
-| see the home as a page | — | *open the map*: `uvx marimo run --sandbox map.py`, run in the home |
+| see the home as a page | — | *open the map*: `uvx marimo run --sandbox map.py`, run in the home; never `marimo edit`, which leaves a `__marimo__/` folder among the owner's |
 | share, send or back up | *Keeping you safe* | `security`, `backup` |
 
 ## Who is speaking

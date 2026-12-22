@@ -8,6 +8,8 @@ The map of a researcher's home: open it to see what it holds and how it works.
 
     uvx marimo run --sandbox map.py
 
+Open it with `run`, never `edit`: `edit` leaves a `__marimo__` folder in the home, safe to delete.
+
 It reads the home it sits in and sends nothing out. Notes marked `restricted` and the day's briefs
 are never shown. The one thing it can write is a section of RESEARCHER.md, on the owner's click.
 
