@@ -41,6 +41,20 @@ for somebody who was not in the room:
 
 ---
 
+## 0.30.1 (2026-12-22)
+
+**PATCH** — the documents name the researcher's new words: `create-example` was `init-example`, and
+`new-experiment` holds what `experiment-lifecycle` held. No result changes.
+
+**What to do differently:** nothing in a strategy.
+
+### Changed
+- Drawings go in `.assets/`, no longer in `Images/`, out of the way of the working folders.
+
+- `README.md` and `SETUP.md` say `create-example`.
+- `AGENTS.md`, *First run*: the objective, the reading and a blueprint may come before the setup,
+  since they need no library.
+
 ## 0.30.0 (2026-12-22)
 
 **MINOR** — every book priced is kept in one file, `Experiments/trials.csv`, with the Sharpe its run

@@ -6,6 +6,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.0.0] - 2026-12-22
+Your researcher is simpler: you edit one file, `RESEARCHER.md`, everything it makes goes in one
+folder, `Work/`, and a new one gives you a first result in its first minutes.
+
+**What to do differently:** say `update` in your home, twice. The first time brings the package:
+leave the home's own files as they are. Then open a new conversation and say `update` again: it
+shows the move to the new folders and does it on your go, with nothing lost, and `update undo` takes
+it back. Say *Not now* and your home keeps working with its old folders. The old names still lead to
+the new ones: *The names that changed in 2.0*, in `SKILLS.md`, lists them.
+### Added
+- The first conversation asks your name, what you do and at most three short questions, each with an
+  example and each free to skip. It shows `RESEARCHER.md` filled, waits for one go, and answers what
+  you want to solve first with three readings checked in an open catalogue.
+- `RESEARCHER.md` has a place for each thing you decide: *My process*, *My briefing*, *How I work*,
+  *How I invest*, your rules, projects and questions. For who comes to invest, *My process* is the
+  KaxaNuk process in eight steps, yours to change.
+- `curate`, with the `researcher-curator` agent: what to keep, move or leave in the library, and
+  whether a source is worth your time.
+- `project-notes`: your projects' own documents in the library, and which have fallen behind.
+- `read` takes Word, Excel and PowerPoint files.
+- The library's server, `researcher-library`: Claude Code, Codex and Copilot ask your library the
+  same way. It runs on your computer, never writes, and never shows a note marked restricted.
+- In a new home, `map.py`, a page that draws your library, and a `security` check before every send.
+- `place_home.py`, in `init-researcher`, writes where the home is on each computer.
+### Changed
+- **The home template is 1.0.0**, and its rules, `AGENTS.md`, about half as long.
+- `update` moves an older home on your go: a version tagged before, every file compared after, and
+  the home put back if one is not right.
+- `briefing` takes the place of `brief`: one page, holding what *My briefing* lists. Market levels
+  are optional; your holdings are not read any more, and an older home's `Portfolio/` stays as it
+  is.
+- `init-example` is `create-example`. `audit index` rebuilds the index, as `refresh-index` did.
+- `new-experiment` 1.1.0 holds the document rules and the notebook contract `experiment-lifecycle`
+  held, and a book priced again with the same Sharpe is one trial, whatever the attempt.
+- `ONBOARDING.md`, `SETUP.md`, `init-researcher`, `interview` and `read` were frozen; they changed
+  on the owner's word of 2026-12-22, and `FROZEN.json` has their new fingerprints.
+- The strategy template is 0.30.1 and the worked example 2.5.1: new names, and what
+  may be done before the setup.
+- Pictures live in `.assets/`, out of the way of the folders you work in: this repository's, in
+  place of `assets/readme/`, and the worked example's, in place of `Images/`.
+### Removed
+- `working-philosophy` and `investing-philosophy`: say *ask me how I work* or *ask me how I invest*.
+- `refine`, `refresh-index`, `brief` and `experiment-lifecycle`.
+
 ## [1.59.0] - 2026-12-22
 A groundwork release: nothing changes in your home yet, and the package can already read one laid
 out as version 2.0 will lay it out.

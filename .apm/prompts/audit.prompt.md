@@ -1,7 +1,7 @@
 ---
-description: A review of the library at hand — Knowledge/ at home, a strategy's Bibliotheca/ when invited there — broken links, duplicates, stale index, orphans, frontmatter, unread sources and clippings behind their project, checked by a script; `deep` adds contradictions and gaps. Reports, and appends one line to the log; never fixes on its own. Only when the owner runs it by name, on the library at hand.
+description: A review of the library at hand — Knowledge/ at home, a strategy's Bibliotheca/ when invited there — broken links, duplicates, stale index, orphans, frontmatter, unread sources and clippings behind their project, checked by a script; `deep` adds contradictions and gaps, `index` rebuilds the home's index from the notes. Reports, and appends one line to the log; never fixes on its own. Only when the owner runs it by name, on the library at hand.
 input:
-  - mode: "Optional: deep, the expensive pass that adds contradictions and gaps"
+  - mode: "Optional: deep, the expensive pass that adds contradictions and gaps; or index, to rebuild Knowledge/INDEX.md"
 # layer: base
 ---
 
@@ -14,12 +14,12 @@ repository with a `Bibliotheca/`, or the owner named one by path — *Working in
 alone — the checks that read `RESEARCHER.md` or the home's installed copies are skipped — and say
 so.
 
-Review the library and report; `${input:mode}` set to `deep` adds the expensive pass at the end.
-**Nothing is changed by this command except one entry appended to the library's `LOG.md`** —
-`Knowledge/LOG.md` at home, `Bibliotheca/LOG.md` in a strategy, never the other. That line is one
-of the three writes made without a go of their own, as *Plan first, then write* in the home's
-`AGENTS.md` says: running `audit` by name is the go for it. Fixes are a plan the owner approves
-separately.
+Review the library and report; `${input:mode}` set to `deep` adds the expensive pass at the end, and
+set to `index` goes straight to *Rebuild the index*. **Nothing is changed by this command except one
+entry appended to the library's `LOG.md`** — `Knowledge/LOG.md` at home, `Bibliotheca/LOG.md` in a
+strategy, never the other. That line is one of the three writes made without a go of their own, as
+*Plan first, then write* in the home's `AGENTS.md` says: running `audit` by name is the go for it.
+Fixes are a plan the owner approves separately.
 
 **In the worked example, nothing is appended.** When the folder is the worked example — its
 `README.md` or `AGENTS.md` holds a line reading `<!-- example: begin -->`, the test `next` uses —
@@ -46,7 +46,7 @@ gives only a date; a `> [!WARNING]` callout that links no note; two notes on one
 chapter note no concept page names, a page's claim that links no note, and a study whose first line
 gives no state; every source no note's `local_copy` names, whatever its name or
 its date; and the notes whose `local_copy` is not on this computer, as one line with their count,
-since PDFs are ignored by git and a fresh clone or a copy `init-example` made holds none —
+since PDFs are ignored by git and a fresh clone or a copy `create-example` made holds none —
 `--verbose` lists them. Deeper than a book's folder a file is judged by its frontmatter, and a
 source the owner converted to markdown is left alone once it says `type: mirror`; a hidden folder in
 `Sources/`, such as a clone's `.git/`, holds no source. At home it also finds **a clipping behind
@@ -69,9 +69,8 @@ Report its findings as it groups them, and never make again by hand a check it m
 source's fix is `read <the source>`; one it names beside a note of the same first author and year
 may be that note's under another path, and its fix is the note's `local_copy`, on the owner's go. A
 stale clipping's fix is the project's new `README.md` and `CHANGELOG.md` copied into
-`Sources/Clippings/` on the go, each under the old copy's name with the date or the version after
-it, `README_2026-10-18.md`, then `read`: the old note stays, under a `> [!WARNING]` callout naming
-the new one.
+`Sources/` on the go: `project-notes` does it, one copy and one note per document, brought up to
+date in place.
 
 Then what the script leaves to judgement:
 
@@ -86,7 +85,7 @@ Then what the script leaves to judgement:
 - Concepts a note leans on that no note defines.
 - Concept pages, at home: a claim its note does not support; two pages that contradict each other
   with no `> [!WARNING]` callout; and an idea a page names that no page defines.
-- Studies, at home: the owner's words in a study are theirs, never a finding.
+- `Work/`, at home: the owner's words in a study are theirs, never a finding.
 - An installed copy missing or out of step with its source. The source is the package under
   `~/.apm/apm_modules/` for the skills and commands, and the home's own `.apm/` for the agent and
   for any skill or command of the home's own in `.apm/skills/` or `.apm/prompts/`. The installed
@@ -110,6 +109,7 @@ Then what the script leaves to judgement:
   older `metadata.version` or a folder named with anything but a to z, digits and hyphens; or
   carrying a copy of `RESEARCHER.md` beyond the name, the owner and the path. The fix for the
   first is `interview`, for the second `update`, which writes it again.
+- What deserves to leave, rather than what is broken: a line naming `curate`, never a finding.
 
 ## Step 2: In a strategy, also
 
@@ -167,9 +167,10 @@ chapter's claims brought to the pages it touches, a source added to a page — g
 `update_concept_pages.py`, in the `read` skill's folder: its spec on standard input, never a file in
 the library; run without `--write` its diff is the plan, and the go runs it with `--write`. Append
 one entry to the library's `LOG.md`: `## [YYYY-MM-DD] audit | <N> findings` — or `audit deep` —
-except in the worked example, where nothing is written. Its entries come from `read`, `audit` and
-`refresh-index`, and from `query` when the owner keeps a synthesis page, whose index line `query`
-adds on the same go — so a page whose line `query` added is not a stale-index finding.
+except in the worked example, where nothing is written. Its entries come from the skills and
+commands that write in the library, and from `query` when the owner keeps a synthesis page, whose
+index line `query` adds on the same go — so a page whose line `query` added is not a stale-index
+finding.
 
 **Then save a version**, in the folder whose library this is, at home and in a strategy alike, once
 the log line is in and any fix the owner approved is written. No question is asked: the line and
@@ -186,5 +187,25 @@ only, with `user.email` as `"<>"`, an empty address, and save again; with no `.g
 line that the folder keeps no versions yet. This replaces an older home's *Commit?* question, and
 the owner's own commit in a strategy.
 
-Never touch `Philosophy/`, `Studies/` or the sources. Never fix silently. In a strategy, never write
+## Rebuild the index
+
+At home only, when the owner said *index* or *refresh the index*, or accepts it as the fix for a
+stale index: `Knowledge/INDEX.md` is derived from the notes and can be rebuilt. A strategy's
+`BIBLIOGRAPHY.md` is curated by hand and is never rebuilt: say so.
+
+1. Scan every `.md` under `Knowledge/` except `INDEX.md` and `LOG.md`, by domain folder. A book
+   folder is one entry, its `INDEX.md`, with its chapter files beneath it. A file deeper than that
+   is an entry when its frontmatter makes it one: a note by its `local_copy`, a page by its `type`.
+   Leave out every `type: mirror`.
+2. A note's title is its first heading and its line comes from `## What it changes`, or its opening
+   paragraph; a book's says which chapters were read of how many; a concept or synthesis page's is
+   its first paragraph.
+3. Under each domain, headed as `RESEARCHER.md` spells it, *Concepts* first, then *Sources*, each
+   line a standard markdown link and its description. Domains, pages and notes in alphabetical
+   order, chapters in book order. A line whose note has not changed keeps its words.
+4. Show the diff and wait for the go, *write it and save a version*. On it, write `INDEX.md`, append
+   `## [YYYY-MM-DD] audit index | <N> notes indexed` to `Knowledge/LOG.md`, and save both as *Step
+   4* says. No note is changed.
+
+Never touch `Work/`, `RESEARCHER.md` or the sources. Never fix silently. In a strategy, never write
 at home.

@@ -12,7 +12,7 @@
 > then delete this blockquote.
 >
 > **Once an experiment reports**, the first four sections carry the answer for somebody who was not
-> there, in plain words and with drawings, SVG text in `Images/`; the terms, the claims and their
+> there, in plain words and with drawings, SVG text in `.assets/`; the terms, the claims and their
 > evidence come after them.
 
 ## The main idea

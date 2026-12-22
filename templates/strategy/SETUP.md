@@ -67,7 +67,7 @@ the Backtest Engine's results workbook from `Backtest/` as a backtest of its own
 without the app runs the same; the app can be added to a new one later.
 
 The worked example, `us-golden-flow`, is not copied: every file it works through is already here,
-describing what belongs in it. To read or run it, `init-example` copies it into a folder of its
+describing what belongs in it. To read or run it, `create-example` copies it into a folder of its
 own. Never build on it.
 
 > **For the agent.** If the first commit fails for want of a git identity, ask the user in one open
@@ -277,7 +277,7 @@ assistant.
 
 **In a new strategy nothing runs yet, on purpose:** every `.py` file and notebook says what belongs
 in it. Your assistant writes each one with you, in the order of parts A to H of the template's
-README, and can read the worked example's copy of the same file beside yours (`init-example`, into
+README, and can read the worked example's copy of the same file beside yours (`create-example`, into
 a folder of its own). The first code that runs is `Data/curator.py`, once `OBJECTIVE.md` and the
 seed exist.
 

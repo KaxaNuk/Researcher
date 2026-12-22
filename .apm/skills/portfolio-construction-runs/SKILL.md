@@ -11,9 +11,9 @@ description: >
   per-date weigher and its one causal cut, the traps that make a plausible book wrong, and the
   invariants every rule must pass. It does NOT cover pricing the book (use `backtest-engine-runs`),
   reading what sizing earned (use `alpha-decomposition`), or the documents around the experiment
-  (use `experiment-lifecycle`).
+  (use `new-experiment`).
 metadata:
-  version: 0.9.2
+  version: 0.9.3
   library_version: 2.1.0
   layer: investing
 ---

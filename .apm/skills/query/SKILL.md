@@ -3,14 +3,14 @@ name: query
 description: >
   Load this skill whenever the owner asks what their library says, what they have read about a
   topic, how two sources relate, or what evidence there is for a claim — any question to answer
-  from the library, Philosophy/ and the sources rather than general knowledge: Knowledge/ at home,
-  a strategy's Bibliotheca/ when invited there — or how their own view has changed, from the rounds
-  in Philosophy/Evolution/ — or how a document the owner attaches or names, a contract, a policy, a
+  from the library and the sources rather than general knowledge: Knowledge/ at home, a strategy's
+  Bibliotheca/ when invited there — or how their own view has changed, from what they wrote in
+  RESEARCHER.md — or how a document the owner attaches or names, a contract, a policy, a
   specification, stands against the library and their rules. It walks the index and the links
   before reading, and cites every claim. It does NOT write code or answer questions about files
   outside the library from anything but the library.
 metadata:
-  version: 0.10.2
+  version: 1.0.0
   layer: base
 ---
 
@@ -25,6 +25,13 @@ The question is what the owner asked, in their words. They built this library so
 rest on sources they chose. Answering from general knowledge defeats the point; answering from one
 note in isolation misses the connections that are the library's value.
 
+**The library server, where there is one.** On an assistant that shows the `researcher-library`
+tools, use them to find: `search` for words, `note` for a note's headings or one section, `related`
+for its links, `question` for the notes that serve a numbered question, `work` and `charter` for the
+owner's own. They read the same files, faster, and never return a `restricted` note. They find; the
+notes are still opened before they are cited. Where they are missing, the steps below read the
+files.
+
 1. **Index first.** Read the library's index end to end — `Knowledge/INDEX.md` at home,
    `Bibliotheca/BIBLIOGRAPHY.md` in a strategy, where a row without a note is a lead and not a
    source. Note every note whose line bears on the question, in any domain or part, and for a book
@@ -34,14 +41,13 @@ note in isolation misses the connections that are the library's value.
 2. **Follow the links.** Open those notes and follow the standard markdown links between them
    until the map of what the library holds on this question is complete. Two notes that link to
    each other are one argument; read both. Quote the source's terms where they matter.
-3. **Then the owner's voice.** Read the relevant files in `Philosophy/` at home when the owner's
-   own synthesis is more specific than the library, and cite them as the owner's view, distinct
-   from the sources' — in a strategy, by name in prose, never by link. Never a round file in
-   `Philosophy/Evolution/`, a record, as the home's `AGENTS.md` says. A study in `Studies/` that
-   bears on the question is the owner's work in the same way: name it as theirs, never as evidence
-   — its claims rest on the notes it links, and those are what the answer cites. Test or
-   evaluation material and anything sealed are never opened: found inside the home, they are left
-   unread, named in one line, and said to belong outside it, as the home's *Studies* says.
+3. **Then the owner's voice.** Read *How I work* and *How I invest* in `RESEARCHER.md` when the
+   owner's own view is more specific than the library, and cite it as theirs, by section, distinct
+   from the sources' — in a strategy, by name in prose, never by link. A study in `Work/` that bears
+   on the question is the owner's work in the same way: name it as theirs, never as evidence — its
+   claims rest on the notes it links, and those are what the answer cites. Test or evaluation
+   material and anything sealed are never opened: found inside the home, they are left unread, named
+   in one line, and said to belong outside it.
 4. **In a strategy, then the home library.** Walk `Knowledge/INDEX.md` at home for what the
    researcher has read that the strategy has not. Report it as the researcher's library, not the
    strategy's, and say that the strategy cannot cite it until the source has a note in its
@@ -82,52 +88,29 @@ note in isolation misses the connections that are the library's value.
 
 ## How has my view changed
 
-When the owner asks how their own view has moved — *how has my view changed?*, *what did I say about
-my benchmark the first time?* — the answer is not in the library but in the rounds
-`working-philosophy` and `investing-philosophy` write. Each round is one file in
-`Philosophy/Evolution/`, named by its date, `YYYY-MM-DD.md`, and a second round the same day
-`YYYY-MM-DD-2.md`. This is the one question a round file answers, and it is quoted as the record of
-a round, never as the owner's standing view. **Rounds are compared within one topic**: a level on a
-round's first line is investing, `Work` — or `Field`, as rounds before 1.31.0 wrote it — how the
-owner works, and the two are read apart, never against each other — the topic the owner asks about,
-or each in turn when both have rounds and they name neither.
+When the owner asks how their own view has moved — *how has my view changed?* — the answer is in
+their own words, not in the library:
 
-1. **The topic's rounds, oldest first** — by the date in the name, and on one date by its suffix.
-   Read each one's first line, `# Round <N> · <date> · <level>`, with `Work` or `Field` where a
-   level goes for how the owner works, and its lines by question ID: `- <ID> · <answer>`, or on a
-   retake `- <ID> · <label> · <answer>`, the label *kept*, *changed*, *new* or *still open*. A
-   *kept* line carries no answer: the words are the latest earlier round's for that ID, quoted with
-   that round's date. A question answered before and skipped or explained now carries no label, only
-   its status, and its earlier answer stands. An answer is the owner's typed words, or a status —
-   *not sure yet*, *skipped*, *explained*. A round holds nothing else, so nothing else is quoted
-   from it.
-2. **Compare by ID.** For each question asked in more than one round, use the label the later line
-   carries, against the latest earlier answer. Where a line carries none, say *kept*, *changed*,
-   *new* or *still open* as the interviews define them, and *not asked again* for a question
-   answered before and only skipped or explained since. Quote each answer word for word, in the
-   owner's language, beside its round's date and level, or *Work* — *2026-10-04, Starter* — naming
-   the round by its date in prose, never by a link: a round file is a record, never cited. The
-   levels then and now, on investing, are said once.
-3. **The reading in between**: the notes, linked, that the `read` entries of `Knowledge/LOG.md`
-   list as written, dated on or after the earlier round's date and before the later one's. A
-   read the same day as a round counts after it, as the interviews count it. Name them as what was
-   read in between, never as the cause: whether a note moved the owner is theirs to say.
-4. **The standing view is the topic's file**, `HOW-I-INVEST.md` or `HOW-I-WORK.md`. Where an earlier
-   answer that later changed still stands there as a line — a round's line reads `- **<short
-   question>** <their words> *(round N)*`, an older one without the question — say so: the owner
-   edits it by hand, or with `refine`, never this skill.
+1. **The lines under *How I work* or *How I invest*** in `RESEARCHER.md`, in order of date: an
+   answer is added below the earlier one and never rewritten, so both are there. Quote each word for
+   word, with its date.
+2. **What was saved earlier**: `git -C "<the home>" log --format="%ad %h %s" --date=short --
+   RESEARCHER.md` for the versions, and `git show <version>:RESEARCHER.md` for a section as it
+   stood.
+3. **`Work/How_My_View_Changed/`**, in a home made before 2.0: one file a round, by date, `- <ID> ·
+   <answer>` a line. Compare the same ID across rounds, never a round on work with one on investing.
+4. **The reading in between**: the notes the `read` entries of `Knowledge/LOG.md` list between the
+   two dates, linked, as what was read, never as the cause: that is the owner's to say.
 
-With no round file on the topic, say so in one line, and that `working-philosophy` or
-`investing-philosophy` takes round 1; with one, quote it with its date and level, or *Work*, and say
-there is nothing to compare yet. In a strategy the rounds are read at home and named in prose.
-Nothing is written: the comparison lives in chat, and is never kept as a synthesis page.
+With one answer only, quote it with its date and say there is nothing to compare yet. Nothing is
+written.
 
 ## A document against the library
 
 When the owner attaches or names a document of their own work — a contract, a policy, a
 specification, a draft, a thesis chapter — and asks what their library says about it, go through it
 in its own order, section by section, and for each: what the notes say, linked, and the page where
-the note gives one; the owner's rules in `RESEARCHER.md` (*Non-negotiables*) and `Philosophy/` it
+the note gives one; the owner's rules in `RESEARCHER.md` (*Non-negotiables*) and the views there it
 touches, quoted as theirs; and what the library does not cover, said plainly, with what to read to
 find out. A section nothing in the library bears on is named once in a list, never padded.
 
@@ -156,9 +139,9 @@ strategy's.
 
 ## What this skill will not let you do
 
-- Invent a source, a page or a URL. Where the library, `Philosophy/` and the sources hold nothing,
+- Invent a source, a page or a URL. Where the library and the sources hold nothing,
   the honest answer is that the library does not know, and what to read to find out.
-- Modify the library, `Philosophy/`, `Studies/` or the sources while answering, beyond the three
+- Modify the library, `RESEARCHER.md`, `Work/` or the sources while answering, beyond the three
   files step 7 writes on the owner's go, never a note — and in a strategy, write anything at home.
 - Read or cite test or evaluation material — an exam, an answer key, a blind comparison's scores —
   or anything sealed, wherever it is kept.

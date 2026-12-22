@@ -671,7 +671,8 @@ def test_a_study_under_work_is_checked_and_a_lesson_is_not(
     tmp_path: pathlib.Path,
 ) -> None:
     """
-    Under Work/, a study says its state; a lesson, the record of the owner's view and a brief do not.
+    Under Work/, a study says its state; a lesson, the record of the owner's view, a brief and the
+    folder's own guide do not.
     """
     found = _clean_home(tmp_path)
     names = [
@@ -679,6 +680,7 @@ def test_a_study_under_work_is_checked_and_a_lesson_is_not(
         'Work/Contrato/README.md',
         'Work/Contrato/notas.md',
         'Work/How_My_View_Changed/HOW-I-WORK.md',
+        'Work/README.md',
         'Work/contratos_Lessons/README.md',
     ]
 

@@ -8,7 +8,7 @@ description: >
   repository public, never forces a send, never pulls or merges on its own, and never creates an
   account or signs in for the owner.
 metadata:
-  version: 0.3.2
+  version: 0.3.3
   layer: base
 ---
 
@@ -195,18 +195,20 @@ to look.* — and `git config kaxanuk.autosend paused`.
 When the copy holds versions this computer lacks — saved from another computer — say so, and ask
 `Bring?` (`¿Los traigo?`): *Bring them here*, *Not now*. On *Bring them here*, `git pull --ff-only`,
 only when nothing here differs: no unsaved change and no saved version the copy lacks; otherwise
-stop and explain: two computers saved different versions, and joining them is the owner's choice.
+stop and explain: two computers saved different versions, and joining them is the owner's choice. At
+home, what came holds the other computer's paths: put this one's back as `update`'s *Step 4* does in
+its items 4 and 5 — `place_home.py`, the folder the researcher's skill and agent name, the install —
+and say so in one line.
 
 ## Step 9: What the copy holds
 
 What the folder's saved versions hold, and nothing its `.gitignore` keeps out. At home: the notes,
-the studies, the lessons, `Philosophy/`, `RESEARCHER.md`, `settings.yml` and the clippings in text;
-**not** the
-PDFs and other files kept out of `Sources/`, nor `.extracts/`, `Briefs/`, `Portfolio/` or any
-`.env` — they stay on this computer by design. In a strategy: the code, the documents and the
-notes; not the PDFs, the data, the engines' output or `Config/.env`. Suggest keeping the PDFs and
-`Portfolio/` somewhere private of their own — a personal cloud folder outside the home, or an
-external disk — never in this copy, and never force a kept-out file into it.
+`Work/`, `RESEARCHER.md`, `settings.yml` and the clippings in text; **not** the PDFs and other files
+kept out of `Sources/`, nor `.extracts/`, the briefs, an older home's `Portfolio/` or any `.env` —
+they stay on this computer by design. In a strategy: the code, the documents and the notes; not the
+PDFs, the data, the engines' output or `Config/.env`. Suggest keeping the PDFs and `Portfolio/`
+somewhere private of their own — a personal cloud folder outside the home, or an external disk —
+never in this copy, and never force a kept-out file into it.
 
 **At home, `settings.yml` travels in the copy**, so a new computer is set up from it. On *Step 4*'s
 go, and on *Step 3*'s *Send* when the file lags, `backup` writes two parts of it, shown in the plan
@@ -231,7 +233,7 @@ with `gh` signed in, the one they pick from `gh repo list --visibility private` 
 there, in the same session. `update` rewrites the researcher's skill and the agent's path for the
 new folder, installs the home for the user and sets this computer up from `settings.yml`: the
 package and the home for each assistant it lists, the e-mail and `kaxanuk.autosend` from its
-`versions:`, and the brief, through `brief setup`, which asks only for the go. A choice the file
+`versions:`, and where the library's server is. A choice the file
 leaves empty — or a home from before it — is asked again: the e-mail and *Send?* as *Step 6* and
 *Step 7* say; the name at the first save, as any save asks it. A strategy's clone takes its own
 `SETUP.md` instead. The PDFs and `Portfolio/` come from wherever they were kept, and `.extracts/` is

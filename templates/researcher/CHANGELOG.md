@@ -6,6 +6,36 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `init-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 1.0.0 (2026-12-22)
+
+**MAJOR** — a simpler home: you edit one file, `RESEARCHER.md`, and everything your researcher makes
+goes in one folder, `Work/`.
+
+**What to do differently:** if your home is older, say `update` once to bring the package, and leave
+the home's own files as they are that time. Open a new conversation and say `update` again: it shows
+the move to the new folders and does it on your go, with nothing lost; `update undo` takes it back.
+Say *Not now* and your home keeps working with its old folders.
+
+### Added
+- `Work/README.md`: examples of what goes there, a project, a decision, lessons and your briefs.
+- `RESEARCHER.md` holds it all: *My process*, *My briefing*, *How I work*, *How I invest*, your
+  rules, projects and questions, each section with a line of help and an example. For who comes to
+  invest, *My process* is the KaxaNuk process in eight steps, yours to change.
+- `map.py`, a page that draws your library and edits one section of `RESEARCHER.md`; optional.
+- `.githooks/pre-push`: the `security` check before every send.
+### Changed
+- `Studies/` and `Lessons/` are `Work/`; `Briefs/` is `Work/Briefs/`, still out of git.
+- `AGENTS.md` is about half as long, with a table from every older name to its new one.
+- `README.md` shows how it works, from nothing to a result, and every piece by who it is for.
+- `settings.yml` holds `briefing:` in place of `brief:`, and two lists for your own pieces:
+  `private_names` and `public_names`.
+### Removed
+- `Sources/Clippings/` from a new home: pages and notes go in `Papers/`, and another folder is made
+  when it is needed. Yours stays, with what it holds.
+- `Philosophy/`: how you work and how you invest are sections of `RESEARCHER.md`, and the earlier
+  rounds go to `Work/How_My_View_Changed/`.
+- `Portfolio/` from a new home. One you already have is never moved or deleted.
+
 ## 0.39.0 (2026-12-20)
 
 **MINOR** — the text pulled out of your PDFs lives in a hidden folder, `.extracts/`, so your home

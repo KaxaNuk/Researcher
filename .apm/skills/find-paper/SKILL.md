@@ -20,14 +20,15 @@ Read the home's `RESEARCHER.md` and `AGENTS.md` first.
 3. **Check each work named** in the catalogue, below. One not found keeps *not found* beside it.
 4. **Answer with three**, not a list: the work, the gap it fills, why it comes first, and the folder
    it would go in. Say whether the catalogue lists an open copy. The
-   rest on request. The ones the owner picks may go under their question in `RESEARCHER.md`, as what
-   to find first, on their go.
+   rest on request. The ones the owner picks go, on their go, on the **Find first** line of
+   `RESEARCHER.md`, each with the question it serves, saved as one version.
 
 ## Does it exist, and what is around it
 
 A work named from memory is marked
 *from memory, not checked*; this skill is how it becomes *found in OpenAlex*, with its authors,
-year, venue and DOI as the catalogue gives them.
+year, venue and DOI as the catalogue gives them; a venue that plainly is not the work's is left
+   out, since the catalogue has some wrong.
 
 ```bash
 uv run --no-project python -I "<this skill's folder>/scripts/find_paper.py" "<title or DOI>"
@@ -52,4 +53,4 @@ uv run --no-project python -I "<this skill's folder>/scripts/find_paper.py" "<ti
 - **If the service refuses** (exit 2), say so in one line and stop: no retry through another
   address, a key or a changed user agent.
 
-Nothing is written by this skill; its answer is in chat.
+Nothing else is written by this skill; its answer is in chat.

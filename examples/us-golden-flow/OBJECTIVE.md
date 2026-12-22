@@ -12,7 +12,7 @@
 > then delete this blockquote.
 >
 > **Once an experiment reports**, the first four sections carry the answer for somebody who was not
-> there, in plain words and with drawings, SVG text in `Images/`; the terms, the claims and their
+> there, in plain words and with drawings, SVG text in `.assets/`; the terms, the claims and their
 > evidence come after them.
 
 <!-- example: begin -->
@@ -25,7 +25,7 @@ put more money in the ones that trade the most.**
 
 ## The main idea
 
-![Three questions: is it rising, is its high fresh, how much is it traded](Images/the_idea.svg)
+![Three questions: is it rising, is its high fresh, how much is it traded](.assets/the_idea.svg)
 
 The name is the idea: **golden** for the golden cross, **flow** for the dollars that change hands.
 
@@ -43,7 +43,7 @@ claim below.
 
 ## One month, step by step
 
-![From 690 stocks to 284 that pass both questions to 35 owned](Images/one_month.svg)
+![From 690 stocks to 284 that pass both questions to 35 owned](.assets/one_month.svg)
 
 The last stock in was PFE, at 1.04%; the next, FCX, stayed out because it would have been under 1%.
 Of the 29 stocks held the month before, 16 were sold and 22 new ones bought
@@ -51,7 +51,7 @@ Of the 29 stocks held the month before, 16 were sold and 22 new ones bought
 
 ## Does it work?
 
-![Sharpe ratio and worst fall as each piece is added](Images/what_each_piece_added.svg)
+![Sharpe ratio and worst fall as each piece is added](.assets/what_each_piece_added.svg)
 
 **In the backtest each piece helped, and the result ends a little ahead of the index.**
 

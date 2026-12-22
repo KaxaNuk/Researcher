@@ -10,7 +10,7 @@ description: >
   skill answers a greeting, or when the owner answers its version line — not now, stop reminding
   me, remind me about updates; never on its own otherwise.
 metadata:
-  version: 1.11.0
+  version: 2.0.0
   layer: base
 ---
 
@@ -33,13 +33,13 @@ session is open elsewhere.
 
 | It holds | It is | What follows |
 | --- | --- | --- |
-| `Bibliotheca/`, `Universe/` and `Experiments/`, and the line `<!-- example: begin -->` alone at column 0 in `README.md` or `AGENTS.md`, which a strategy from the template never has: its README quotes the marker inside backticks, which does not count | the worked example, made by `init-example` | say so, and quote its status line, which says how far it went: it is for reading, never built on; a strategy of the owner's own is `init-strategy <name>`. No part of *Step 3* is offered |
+| `Bibliotheca/`, `Universe/` and `Experiments/`, and the line `<!-- example: begin -->` alone at column 0 in `README.md` or `AGENTS.md`, which a strategy from the template never has: its README quotes the marker inside backticks, which does not count | the worked example, made by `create-example` | say so, and quote its status line, which says how far it went: it is for reading, never built on; a strategy of the owner's own is `init-strategy <name>`. No part of *Step 3* is offered |
 | `Bibliotheca/`, `Universe/` and `Experiments/` | a strategy | *Step 3* |
 | `RESEARCHER.md` | a researcher's home | *Step 2* |
 | `.apm/skills/init-strategy/` and `templates/` | the KaxaNuk Researcher package itself | say so: nothing is worked on here; `AGENTS.md` has its rules |
 | `AGENTS.md` with the line `<!-- kaxanuk-starting-point: <kind> -->` alone at column 0 | a project from another KaxaNuk starting point, made by `init-<kind>` | say which kind, and quote its status line where there is one; then its `AGENTS.md`'s `## Next` table, read as *Step 2*'s rows are, from the files on disk — the first *Done when* that fails gives *The next thing* — and reported as a strategy's parts are. With no such table, say its `AGENTS.md` governs, and stop |
 | none of those, and a home is in the session through `--add-dir`, or readable at the path the researcher's skill names | a project the researcher joined | *Joining other projects* in the home's `AGENTS.md` governs, with the project's own rules. Name the home and its one next thing, *Step 2* read at the home's path; here, `query` answers from the library, and what the project teaches goes home as a source, then `read`. No `init-*` command is suggested for this folder |
-| none of those | not a KaxaNuk folder | when a subfolder one level down holds `RESEARCHER.md` or a strategy's three folders, name it so the owner can open it, applying the first row's test, the marker alone on its line, to it: a subfolder that passes it is named as the worked example, for reading, never as a strategy to work in; otherwise say which skill makes one — `init-researcher <name>` once per person, `init-strategy <name>` once per strategy, `init-python-library <name>` for a Python library of their own, `init-example` to read the worked example — and stop |
+| none of those | not a KaxaNuk folder | when a subfolder one level down holds `RESEARCHER.md` or a strategy's three folders, name it so the owner can open it, applying the first row's test, the marker alone on its line, to it: a subfolder that passes it is named as the worked example, for reading, never as a strategy to work in; otherwise say which skill makes one — `init-researcher <name>` once per person, `init-strategy <name>` once per strategy, `init-python-library <name>` for a Python library of their own, `create-example` to read the worked example — and stop |
 
 When a home and a strategy, or a project from another starting point, are both in the session —
 added to it, or named by the researcher's skill — read the strategy or the project: the home is the
@@ -59,11 +59,11 @@ sent to install again.
 | 0 | the folder is a git repository — it holds `.git/` — and its working tree is clean: `git status --short` prints nothing, untracked files under `Sources/` aside, which row 5 reports and which do not block | with no `.git/`, say in one line that the home keeps no versions yet, and offer to start them; on the owner's word, run what `scaffold.py` prints to finish a repository — `git init --quiet --initial-branch=main`, `git add --all`, `git commit --quiet -m "Start from the KaxaNuk Researcher template"` — and say *Saved*. Otherwise name the changes made by hand in plain words, file by file — *your note on Fama 1970*, *RESEARCHER.md* — never the commands, and ask `Save?` (`¿Guardo?`): *Save this version*, *Not now*, listed in chat without a question tool. On *Save this version*, `git add` each file by name, never `--all`, then `git commit -m "<what changed>" -- <those files>`, say *Saved* — sent too when `git config --get kaxanuk.autosend` prints `true`, as `backup` says — and go on from row 1; on *Not now*, nothing more. Wanting a name, ask in one open message, with no options, *What's your name, or what would you like me to call you?*, never invented, and no e-mail; set it in that folder only, with `user.email` as `"<>"`, an empty address, and save again |
 | 1 | `RESEARCHER.md` has no angle-bracketed slot left. *What you are reading for* with no numbered question is not a slot: the template ships it so, and the first `read` asks for question 1 | `interview` — the interview |
 | 2 | `.apm/agents/` holds an agent file named for the researcher, and `.apm/skills/<slug>/` the researcher's skill, its folder named in a to z, digits and hyphens only, whose description names this folder as the home | `interview` again when either is missing: it writes it from `RESEARCHER.md` without repeating the interview; `update` when the skill names another folder — the home has moved — or its folder's name holds anything but a to z, digits and hyphens, such as an accent, which APM deletes on install |
-| 3 | the home is installed for the user: its `apm.yml` lists the assistant in use under `targets:`, and `uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" check <the assistant in use> <slug>` passes (under `KaxaNuk/KaxaNuk-Researcher/` for an install from before 1.25.0), `<slug>` the `name:` the home's agent carries — never `apm deps list -g` alone, which still counts files APM has deleted. | `update`, when the home's `apm.yml` does not list the assistant in use under `targets:` — it proposes the line and installs again; otherwise the same script's `add <the assistant in use>`, `uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target <the assistant in use>`, `uvx --from apm-cli==0.33.0 apm install -g "<this folder>"`, then a new session; a copy still in this folder's `.claude/agents/`, from before the user-scope install, is `update`'s to remove |
-| 4 | this place matches `settings.yml`, read with the file tool, in what it names — an empty value or list names nothing yet, which a new home's does: the file exists; an `assistants:` that lists any assistant lists the one in use; each connector under `brief: connectors` is one this session holds; on the desktop app, a `brief:` whose `parts` are not empty has this home's task in `list_scheduled_tasks`, whose prompt names this home's `Briefs/`; and the home's own git config, `git config --local`, holds a `user.email` and a `kaxanuk.autosend` wherever `versions:` names one — a global `user.email`, which a new computer's setup writes, does not count | `update`, which sets this place up from the file — every assistant it lists, the git settings, the brief through `brief setup` with only its go — and brings the file to a home that lacks it. A connector missing, alone, is not `update`'s: name it with its fix in one line, in the owner's language — in claude.ai, *Settings → Connectors*, connect it; on a company account, an administrator may have to allow it — then `brief setup`, which checks that it reads. After a new account, this is the row that says so |
+| 3 | the home is installed for the user: its `apm.yml` lists the assistant in use under `targets:`, and `uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" check <the assistant in use> <slug>` passes (under `KaxaNuk/KaxaNuk-Researcher/` for an install from before 1.25.0, `_local/KaxaNuk-Researcher/` for one from an archive), `<slug>` the `name:` the home's agent carries — never `apm deps list -g` alone, which still counts files APM has deleted. | `update`, when the home's `apm.yml` does not list the assistant in use under `targets:` — it proposes the line and installs again; otherwise the same script's `add <the assistant in use>`, `uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target <the assistant in use>`, `uvx --from apm-cli==0.33.0 apm install -g "<this folder>"`, then a new session; a copy still in this folder's `.claude/agents/`, from before the user-scope install, is `update`'s to remove |
+| 4 | this place matches `settings.yml`, read with the file tool, in what it names — an empty value or list names nothing yet, which a new home's does: the file exists; an `assistants:` that lists any assistant lists the one in use; and the home's own git config, `git config --local`, holds a `user.email` and a `kaxanuk.autosend` wherever `versions:` names one — a global `user.email`, which a new computer's setup writes, does not count | `update`, which sets this place up from the file — every assistant it lists, the git settings, the library's server — and brings the file to a home that lacks it |
 | 5 | every source under `Sources/` — a PDF, a document or a clipping, not a `.gitkeep` — has a note: `uv run --no-project python "<the read skill's directory>/scripts/unread_sources.py" "<the home>"` lists none as unread. It writes nothing: it matches each file against every note's `local_copy` by its full path, so a comma, a parenthesis or an accent in a name is safe, and it filters by nothing, date included | `read <the first source it lists>`, naming the question it serves; with no numbered question yet, `read <the source>` alone, which asks the owner which question it serves and adds it as question 1. A source it lists beside a note of the same first author and year may be that note's under another path: say so, and its fix is the note's `local_copy`, on the owner's go |
 | 6 | every work on a *Find first* line of `RESEARCHER.md` is in `Sources/`, or the owner took it off the line, which is theirs to edit by hand | find it by its title and authors, then attach it or say where it is saved, and the researcher copies it into `Sources/Papers/` or `Sources/Books/` on the go, then `read`; or, when it cannot be found, take it off the *Find first* line in `RESEARCHER.md` |
-| 7 | `Knowledge/INDEX.md` lists every note and page on disk | `refresh-index` |
+| 7 | `Knowledge/INDEX.md` lists every note and page on disk | `audit index`, which rebuilds it from the notes on the owner's go |
 
 All eight done, the one next thing follows the *Here for* line under *Who* in `RESEARCHER.md`: the
 first row below whose pick is on the line and whose thing is not done yet. *Step 1*'s first-row
@@ -71,23 +71,22 @@ test, the marker alone on its line, tells the worked example from a strategy of 
 
 | Pick | The one next thing | Done when |
 | --- | --- | --- |
-| *Organise what I read, and help with my projects*, or the older *Organise what I read*, or, with none of the four picks, nothing or only their own words — when *Works for* or the projects table names a project or a decision of theirs, not a strategy | `study <it>` at home, for a decision or a project with no folder of its own; for work in a folder of its own, *open me in that project's folder and say hello*, and its row takes the path when the owner says *remember this: <project> lives at <its path>* | `Studies/` holds a study, or the project's row names its path |
-| The same picks, with or without a project | a source into `Sources/` — they attach it or name it, and the researcher copies it into `Sources/Papers/`, `Sources/Books/` or `Sources/Clippings/` on their go — then `read`, which asks which question it serves | `Knowledge/` holds a note |
-| *Learn the basics, step by step* | `investing-philosophy`, at Starter — it teaches one idea after each answer and needs no reading | a round of `investing-philosophy` — a level, not `Work` or `Field`, on its first line — exists in `Philosophy/Evolution/` |
-| *Write down how I invest, and see it evolve* | `working-philosophy` while it has no round, then `investing-philosophy`; once a round on investing exists, `brief setup`, for a daily brief of the markets and holdings they follow, leads the *also* line until `Briefs/` exists | a round of `investing-philosophy` — a level, not `Work` or `Field`, on its first line — exists in `Philosophy/Evolution/` |
-| *Build and test a strategy* | `init-example`, a finished strategy to read — `OBJECTIVE.md`, `RESULTS.md`, Experiment 1 — that needs nothing installed; running it takes a data key, a download of about an hour and a half, KaxaNuk's benchmark and factor files and licences, as its `SETUP.md` says. Then `init-strategy <name>` for their own | a folder beside the home holds `Bibliotheca/`, `Universe/` and `Experiments/`: the example alone → `init-strategy <name>`; a strategy of their own → done, and `next <its path>` leads the *also* line |
+| *Organise what I read, and help with my projects*, or the older *Organise what I read*, or, with none of the four picks, nothing or only their own words — when *Works for* or the projects table names a project or a decision of theirs, not a strategy | `study <it>` at home, for a decision or a project with no folder of its own; for work in a folder of its own, *open me in that project's folder and say hello*, and its row takes the path when the owner says *remember this: <project> lives at <its path>* | `Work/`, or an older home's `Studies/`, holds a study, or the project's row names its path |
+| The same picks, with or without a project | a source into `Sources/` — they attach it or name it, and the researcher copies it into `Sources/Papers/` or `Sources/Books/` on their go — then `read`, which asks which question it serves | `Knowledge/` holds a note |
+| *Learn the basics, step by step* | *ask me how I invest* — a few questions in everyday words, with one plain idea after each answer, and no reading needed; then `teach <a first topic>` | *How I invest* in `RESEARCHER.md` holds a line of the owner's, or an older home's `Philosophy/HOW-I-INVEST.md` does |
+| *Write down how I invest, and see it evolve* | *ask me how I invest*, then *ask me how I work* | the same section holds a line of the owner's |
+| *Build and test a strategy* | `create-example`, a finished strategy to read — `OBJECTIVE.md`, `RESULTS.md`, Experiment 1 — that needs nothing installed; running it takes a data key, a download of about an hour and a half, KaxaNuk's benchmark and factor files and licences, as its `SETUP.md` says. Then `init-strategy <name>` for their own | a folder beside the home holds `Bibliotheca/`, `Universe/` and `Experiments/`: the example alone → `init-strategy <name>`; a strategy of their own → done, and `next <its path>` leads the *also* line |
 
-When every pick's thing is done, the one next thing is the second row's while `Knowledge/` holds
-no note yet. Once it holds one, it is the first of these whose pick is on the line — *Learn the
-basics*, `teach <topic>` on a topic the notes cover; *Write down how I invest*, a new source, and
-`investing-philosophy` again once a note read since its last round is a work the *Bears on* table
-lists, as *Step 4* item 4 says; *Build and test a strategy*, `next <its path>`; the rest, a new
-source, or `query`. Up to three more on one line as *also*: a question added under *What you are
-reading for*, `study <subject>` to work out an idea from the library — `study` alone lists the
-studies — `teach <topic>`, `brief setup` for a daily brief, `init-strategy <name>`, or teaching it
-a tool: its documentation into `Sources/Clippings/`, then `read` — *Growing your researcher* in the
-home's README. Philosophy is never a row that fails: for the other picks, *Step 4* may close with
-it in one line.
+When every pick's thing is done, the one next thing is the second row's while `Knowledge/` holds no
+note yet. Once it holds one, it is the first of these whose pick is on the line — *Learn the
+basics*, `teach <topic>` on a topic the notes cover; *Write down how I invest*, a new source; *Build
+and test a strategy*, `next <its path>`; the rest, a new source, or `query`. Up to three more on one
+line as *also*: a question added under *What you are reading for*, `study <subject>` to work out an
+idea from the library — `study` alone lists the studies — `teach <topic>`, *brief me*, `connect`
+once two domains hold notes, *open the map*, `init-strategy <name>`, or teaching it a tool: its
+documentation into `Sources/Papers/`, then `read` — *Make it yours* in the home's
+README. An empty section of `RESEARCHER.md` is never a row that fails: *Step 4* may close with it in
+one line.
 
 ## Step 3: In a strategy
 
@@ -116,13 +115,13 @@ empty after the work was done.
 | G | The cycle | section 2 of `experiment_N_marimo.py` holds the rule; on this machine `Portfolio/`, `Backtest/` and `Attribution/` hold output; `FINDINGS_N.md` reports, every prediction of the blueprint evaluated | the first of `portfolio-construction-runs`, `backtest-engine-runs`, `attribution-analysis-runs` whose output is missing; `alpha-decomposition` to read it; then `challenge N` once `FINDINGS_N.md` reports. When the engine or the attribution library is not installed, which the notebook's guarded import reports, say the step is skipped for want of a licence and give the access line of `references/investment-lab.md`, in this skill's folder, naming that library; when attribution is installed and reports its index or factor files missing instead, that file's Analytics Factory line. Then move on to what can still be done — `FINDINGS_N.md` for the book, and the journal's open threads |
 | H | The results | `RESULTS.md` has the experiment's row citing `FINDINGS_N.md`; the claim has moved — where `BLUEPRINT_N.md` names one under *The claim this moves*, `OBJECTIVE.md` gives that claim the status `FINDINGS_N.md` says it reached, and so does the row's *Claim moved* where `RESULTS.md` has that column; where the blueprint names none, the statuses in `OBJECTIVE.md` of the claims it tests have moved; and `CHANGELOG.md` has the entry | the missing one of those three |
 
-A to H done for the newest experiment: the next thing is the gate — `Paper_Trading/BITACORA.md`,
-the `paper-trading-gate` skill — its soundness criteria S1 to S5 first, then performance, P1 to P3.
-What follows is the owner's to say, so ask it and propose neither: another iteration of the same
-experiment, as *An experiment iterates* in `experiment-lifecycle` says, or Experiment N+1, as its
-section 6 says, starting again at E. An experiment that reads as sound and regime-dependent may go
-to paper on probation, and one whose performance rows do not all hold at the owner's discretion, on
-the owner's sign-off. The objective, the universe and the data are the strategy's and stay.
+A to H done for the newest experiment: the next thing is the gate — `Paper_Trading/BITACORA.md`, the
+`paper-trading-gate` skill — its soundness criteria S1 to S5 first, then performance, P1 to P3. What
+follows is the owner's to say, so ask it and propose neither: another iteration of the same
+experiment, or Experiment N+1, starting again at E; `new-experiment` opens either. An experiment
+that reads as sound and regime-dependent may go to paper on probation, and one whose performance
+rows do not all hold at the owner's discretion, on the owner's sign-off. The objective, the universe
+and the data are the strategy's and stay.
 
 ## Step 4: Report
 
@@ -133,21 +132,13 @@ In chat, short:
    at home, one line when rows 0 to 7 pass, *setup: all good*, else the failing row alone.
 3. **Next:** one line — the part, the command or skill by name, and what it will ask for; any
    *also*, one line after it.
-4. **Your philosophy**, at home only, one closing line, offered and never pressed; left out when
-   *Next* names either interview. The two come in order. With no round of `working-philosophy` in
-   `Philosophy/Evolution/` — `Work`, or an older `Field`, on its first line: *`working-philosophy`
-   writes down how you work, in your words, and sets the rules I keep with you — about ten minutes,
-   whenever you like.* Else, with no round of `investing-philosophy` — a level on its first line —
-   when *Domains* holds Finance or *Here for* holds *Learn the basics*, *Build and test a strategy*
-   or *Write down how I invest*: *`investing-philosophy`, the second interview, writes down how you
-   invest, in your words, at your level — whenever you like.* Otherwise: the latest round's date, of
-   either interview, and its level or *work* — the newest file
-   name, `YYYY-MM-DD-2.md` after `YYYY-MM-DD.md` — and how many notes came in since. Those are the
-   notes the `read` entries of `Knowledge/LOG.md` dated on or after it — a read the same day counts
-   — list as written, a book's `INDEX.md` and concept pages aside. With no notes since, end with
-   *no notes since*. When notes came in, add that the interview takes the round again —
-   `investing-philosophy` only when one of them is a work the *Bears on* table of its
-   `references/questions.md` lists, matched as the reading map's *Match before proposing* says.
+4. **One thing about you**, at home only, one closing line, offered and never pressed, at most one:
+   the first section of `RESEARCHER.md` still holding only its example, in this order — *My
+   process*, *How I work*, *How I invest* when the owner invests, *My briefing* — with the words
+   that fill it: *say* remember this for step 1*,* ask me how I work*,* ask me how I invest *or*
+   brief me*.* With none empty, and *How I work* or *How I invest* last changed over six months ago,
+   as `git log -1 --format=%ad -- RESEARCHER.md` and the dates of its answers show, the same words
+   again, to see whether the answers still hold.
 5. **A new version**, last, and only when there is one: never a line saying there is none. It
    updates nothing itself, and a failure — offline, a command failing or declined — is silent.
    Every line here is in the owner's language.
@@ -190,6 +181,10 @@ In chat, short:
      `~/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/interview/SKILL.md`, under
      `KaxaNuk/KaxaNuk-Researcher/` for an install from before 1.25.0, not that file's own — one
      line: *Your researcher's skill is behind the package — say `update` to bring it.*
+   - **A home of before 2.0** — it holds `Studies/`, `Lessons/` or `Philosophy/` — when the
+     installed package is 2.0.0 or later and `kaxanuk.movenext` in the same file is absent or past:
+     *Your home can move to the new, simpler folders, nothing lost and with a way back: say
+     `update`.*
    - **In a strategy, the Lab libraries too**, never in the worked example. The same rules, on the
      strategy's own date, `[kaxanuk] labnext` in `<strategy>/.git/config`, written with
      `git -C "<strategy>" config kaxanuk.labnext <date>`; the home's `updatereminder = off` stops

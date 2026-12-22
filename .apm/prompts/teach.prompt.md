@@ -1,7 +1,7 @@
 ---
-description: A multi-session tutor grounded in Knowledge/ — the library checked for the topic first, and a first work read when it holds none, then an interview, then one lesson per session with a retrieval quiz; state in Lessons/<topic>/; with no topic, list the topics. Only when the owner runs it by name.
+description: A multi-session tutor grounded in Knowledge/ — the library checked for the topic first, and a first work read when it holds none, then an interview, then one lesson per session with a retrieval quiz; state in Work/<Topic>_Lessons/; with no topic, list the topics. Only when the owner runs it by name.
 input:
-  - topic: "Optional: the topic to teach; with none, the topics in Lessons/"
+  - topic: "Optional: the topic to teach; with none, the topics already being taught"
 # layer: base
 ---
 
@@ -11,14 +11,14 @@ Every path below is relative to the researcher's home — the folder that holds 
 it first and read its `RESEARCHER.md` and `AGENTS.md`. This command works at home only.
 
 Teach `${input:topic}` from what the owner has read, one lesson per session. Running this command
-names `Lessons/<topic-slug>/`, at the home's root, as the only place it may write — the place, not
-the go: every write still waits for a plan and an explicit go, as `AGENTS.md` requires of every
-command that writes. The home ships no `Lessons/`: the first topic taught creates it, and each new
-topic its own folder in it.
+names `Work/<Topic>_Lessons/` as the only place it may write — the place, not the go: every write
+still waits for a plan and an explicit go, as `AGENTS.md` requires of every command that writes. The
+first topic taught creates its folder, and each new topic its own. A home of before 2.0 that has not
+moved keeps its topics in `Lessons/<topic>/`: continue one where it is.
 
-**No topic.** List the topics in `Lessons/`, each with its mission and its last session from
-`progress.md`, and offer to continue one or start another; with none, say so in one line and ask
-for a topic.
+**No topic.** List the `Work/<Topic>_Lessons/` folders, each with its mission and its last session
+from `progress.md`, and offer to continue one or start another; with none, say so in one line and
+ask for a topic.
 
 **First, the library.** Before any question on a new topic, walk `Knowledge/INDEX.md` for it, the
 concept pages first. With no note bearing on it, say so in one line, then offer up to three works to
@@ -32,29 +32,22 @@ same session, so the first lesson stands on a note; *Later* stops here. Nothing 
 memory.
 
 **A new topic** (no `progress.md` yet), with notes that bear on it: interview the owner first — why
-this topic, what for, what they already know, how they like to learn. Two to four questions. When
-the topic is about investing and `Philosophy/Evolution/` holds a round of `investing-philosophy` — a
-level, not `Work` or `Field`, on its first line — read the newest such round's level, *Starter*,
-*Building* or *Researching*, instead of asking what they already know, and say so in one line for
-them to correct. The newest is, among those rounds, the latest date in the file names, and on that
-date the highest suffix, `YYYY-MM-DD-2.md`. Then show the plan in chat — the mission, the
-preferences, the folder and the files it creates — and ask for the go through the question tool
-where the harness has one: *Go*, described as *write it and save a version*; *Change something*;
-*Stop*. On the go, write the mission and the preferences into `progress.md` and save it alone, as
-item 5 says, with the message `Teach: <topic>, mission`. Never skip the interview; never
-re-interview an existing topic unless the owner says the mission has changed.
+this topic, what for, what they already know, how they like to learn. Two to four questions. Then
+show the plan in chat — the mission, the preferences, the folder and the files it creates — and ask
+for the go through the question tool where the harness has one: *Go*, described as *write it and
+save a version*; *Change something*; *Stop*. On the go, write the mission and the preferences into
+`progress.md` and save it alone, as item 5 says, with the message `Teach: <topic>, mission`. Never
+skip the interview; never re-interview an existing topic unless the owner says the mission has
+changed.
 
 **An existing topic**: read `progress.md` — mission, track, preferences — and pick the next lesson
 just beyond what stuck last time.
 
-**A topic still in `Projects/Teach/<topic-slug>/`** is never started afresh: `update` moves it to
-`Lessons/`. With both, teach from `Lessons/`.
-
 **Every lesson:**
 
 1. Ground it in `Knowledge/` by the same walk as `query`: index first, then links, then notes,
-   and the owner's `Philosophy/` where their own view bears on the concept, cited as theirs, never
-   a round file in `Philosophy/Evolution/`, a record, as the home's `AGENTS.md` says. Cite every
+   and *How I work* or *How I invest* in `RESEARCHER.md` where the owner's own view bears on the
+   concept, cited as theirs. Cite every
    claim with a link. If the library is thin on the topic, say so and name the sources to add to
    `Sources/` — never substitute what you happen to know for what the owner has read.
 2. One tightly scoped concept, tied to the mission and, where it fits, to a strategy the owner is
@@ -74,17 +67,11 @@ just beyond what stuck last time.
    you?*, never invented, and no e-mail; set it in the home only, with `user.email` as `"<>"`, an
    empty address, and save again; with no `.git/`, say in one line that the home keeps no versions
    yet. This replaces an older home's *Commit?* question.
-6. Close the lesson with one line, offered and never pressed, a round of one of the two
-   interviews, as `next` does. With no round of `working-philosophy` in `Philosophy/Evolution/` —
-   `Work` or `Field` on its first line: *`working-philosophy` writes down how you work, in your
-   words, and sets the rules I keep with you — about ten minutes, whenever you like.* Else, with no
-   round of `investing-philosophy` and *Domains* holding Finance or *Here for* holding *Learn the
-   basics*, *Build and test a strategy* or *Write down how I invest*: *`investing-philosophy`
-   writes down how you invest, in your words, at your level — round 1, whenever you like.*
-   Otherwise, the next round of the topic the lesson touched, naming its latest round's date and its
-   level or *work*.
+6. Close the lesson with one line on what the next one would be. When *How I invest* is still empty
+   and the topic is investing, add once, never pressed: *say* ask me how I invest *whenever you
+   like, and I'll write it down in your words.*
 
-Never edit a past session file. Never write outside `Lessons/<topic-slug>/` — a first work's `read`,
-or a round of either interview, is that skill's own run, with its own plan and go, never part of a
-lesson. A lesson teaches an idea, never what to do with money: it never says buy, sell, trim, add or
-hold, and never recommends a product.
+Never edit a past session file. Never write outside the topic's folder — a first work's `read` is
+that skill's own run, with its own plan and go, never part of a lesson. A lesson teaches an idea,
+never what to do with money: it never says buy, sell, trim, add or hold, and never recommends a
+product.

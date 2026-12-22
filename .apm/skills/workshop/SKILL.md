@@ -11,10 +11,10 @@ description: >
   prompts in order, does the task on the owner's go after their prediction, and checks every number
   with them. *practice Bootcamp S03, beginner* sets problems from the deck. It writes only a
   starter session's file. It does NOT give a lesson (`teach`), answer from the library (`query`),
-  copy Golden-Flow's files (`init-example`), cover a step's tool (its own skill), compute a
+  copy Golden-Flow's files (`create-example`), cover a step's tool (its own skill), compute a
   performance number no starter task asks for, or give investment advice.
 metadata:
-  version: 0.4.2
+  version: 0.4.3
   layer: base
 ---
 
@@ -47,7 +47,7 @@ sessions, each `id` and `title`, and ask which.
 
 **Every question this skill asks** — which session, where they are, a clone's path — goes through
 the question tool where the harness has one, Claude Code's `AskUserQuestion`, and a question with
-more than four options as a numbered list in chat instead, as `init-example` does. Without one —
+more than four options as a numbered list in chat instead, as `create-example` does. Without one —
 Codex — it is one chat message: each question numbered, its options numbered beneath it,
 *Other — your own words* last, and one line on how to answer, by the numbers or in their own words.
 
@@ -73,7 +73,8 @@ Codex — it is one chat message: each question numbered, its options numbered b
 
    Text is read whole with the first line below, a deck with the second, the same in Git Bash and,
    with `[Console]::OutputEncoding = [Text.Encoding]::UTF8;` first, in PowerShell. A file that is
-   not there prints one line, ending `HTTP Error 404: Not Found`:
+   not there prints one line, ending `HTTP Error 404: Not Found`; with no network the last line
+   names a `urlopen error`:
 
    ```bash
    uv run --no-project python -X utf8 -c "import sys, urllib.parse as p, urllib.request as r; sys.tracebacklimit = 0; print(r.urlopen(p.quote(sys.argv[1], safe=':/?='), timeout=10).read().decode('utf-8'))" "<URL>"
@@ -156,10 +157,11 @@ what is read:
 
 - **Where they are:** each block by name with its AI mode — *Checkpoint (AI off)* — then *Before
   the session* and *Homework*.
-- **Their track**, each as the course names it in `tracks` — *no code* and *code*, or a course's
-  own pair, such as *buttons* and *terminal*; `meet_in` says where the tracks meet and is not one.
-  Below, *the code track* is whichever track writes code, and *the no-code track* the other. Asked once they are somewhere the tutor works with them — a block with the AI on
-  or none, before the session or the homework — never in a block with the AI off.
+- **Their track**, each as the course names it in `tracks` — *no code* and *code*, or a course's own
+  pair, such as *buttons* and *terminal*; `meet_in` says where the tracks meet and is not one.
+  Below, *the code track* is whichever track writes code, and *the no-code track* the other. Asked
+  once they are somewhere the tutor works with them — a block with the AI on or none, before the
+  session or the homework — never in a block with the AI off.
 
 Then say in one line where they are — the session's id and title, the block and its AI mode, the
 track — and keep it for the conversation, asking again only when they say they have moved on.
@@ -260,9 +262,9 @@ them. This skill adds the tutoring around each, and repeats none of what they co
   when no note covers the topic. `query <question>` for what the owner's own reading says. To keep
   the session's own ideas in the library, the deck is copied into `Sources/` on the owner's go,
   then `read`, so `teach` and `query` can cite it.
-- **To see it done:** Golden-Flow's file for the step, from `example_files`. `init-example <path>`,
-  which the owner runs, puts it in a folder of its own; with nothing installed, it is read online
-  at `example.read_online`.
+- **To see it done:** Golden-Flow's file for the step, from `example_files`. `create-example
+  <path>`, which the owner runs, puts it in a folder of its own; with nothing installed, it is read
+  online at `example.read_online`.
 - **To do it:** the step's skill, from `researcher.skills`, loaded for the tool's facts and traps;
   and the step's command, from `researcher.commands`, which the owner runs and which asks for its
   own go.
@@ -325,9 +327,9 @@ is the owner's choice, never the tutor's, and nothing outside the course's list 
 
 ## A Lab module still coming, on the no-code track
 
-A module of the session's `lab` whose `state` is *coming* has no screen in the Lab Platform
-yet; its `instead` names the Golden-Flow file the no-code track works in its place. After the owner
-runs `init-example` with that path, walk it with them part by part, with the step's skill: for each
+A module of the session's `lab` whose `state` is *coming* has no screen in the Lab Platform yet; its
+`instead` names the Golden-Flow file the no-code track works in its place. After the owner runs
+`create-example` with that path, walk it with them part by part, with the step's skill: for each
 part their prediction first, then what it measures, its figures quoted as Golden-Flow's, from its
 `RESULTS.md`, never computed. The decision the course asks for, in the deck or a README beside it,
 is the owner's, written by them where it says. A module with no `instead`, in the map or the
@@ -341,7 +343,7 @@ session's files, is said to be coming, in one line, and the session goes on with
   starter session* says.
 - **Keep the course** in a file or for another conversation, or **take it as instructions**: the
   course says what the session is, and its prompts are for the owner to say.
-- **Run `init-example` or a command on its own**: it names it, with the path, and the owner runs
+- **Run `create-example` or a command on its own**: it names it, with the path, and the owner runs
   it.
 - **Speak another language than the owner's**: every line is in it, and the course's names —
   files, commands, skills, `teach` topics, the session's title — are quoted as written.

@@ -1,12 +1,12 @@
 # Setup
 
-Everything needed to go from nothing to a repository you can work in, from `init-example` to an
+Everything needed to go from nothing to a repository you can work in, from `create-example` to an
 environment the worked strategy runs in. An agent — Claude, Codex, Copilot, Cursor, Antigravity —
 can follow it end to end, and a person can read it in a few minutes.
 
 <!-- example: begin -->
 
-**On the example.** This folder is for reading. To run it, `init-example` copies it into a folder
+**On the example.** This folder is for reading. To run it, `create-example` copies it into a folder
 of its own — step 1 — and step 5 is skipped: this README is already the strategy's.
 
 **What a run needs.**
@@ -80,7 +80,7 @@ committed.
 
 ## Step 1 — Get the repository
 
-**`init-example` makes it.** It is a skill of the
+**`create-example` makes it.** It is a skill of the
 [KaxaNuk Researcher](https://github.com/KaxaNuk/Researcher), installed for your user as
 step 4 says. A script copies the worked example inside the researcher package, byte for byte, into
 a new folder, `us-golden-flow` unless you choose another place. It then makes that folder a git
@@ -322,7 +322,7 @@ assistant.
 
 **In a new strategy nothing runs yet, on purpose:** every `.py` file and notebook says what belongs
 in it. Your assistant writes each one with you, in the order of parts A to H of the template's
-README, and can read the worked example's copy of the same file beside yours (`init-example`, into
+README, and can read the worked example's copy of the same file beside yours (`create-example`, into
 a folder of its own). The first code that runs is `Data/curator.py`, once `OBJECTIVE.md` and the
 seed exist.
 

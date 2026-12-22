@@ -42,7 +42,7 @@ FAKE_CONTRIBUTING = '\n'.join([
     '',
     '```',
     '.apm/skills/          every skill',
-    'assets/readme/        the pictures',
+    '.assets/              the pictures',
     'tools/                the harness',
     'AGENTS.md, CLAUDE.md  the rules',
     'CONTRIBUTING.md       this file',
@@ -124,7 +124,7 @@ def test_a_layout_names_every_root_entry_and_only_paths_that_exist(
 
     assert problems == [
         'AGENTS.md names templates/gone/, which does not exist',
-        "CONTRIBUTING.md's layout names assets/readme/, which does not exist",
+        "CONTRIBUTING.md's layout names .assets/, which does not exist",
         "CONTRIBUTING.md's layout leaves out README.md",
     ]
 

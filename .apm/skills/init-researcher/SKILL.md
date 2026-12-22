@@ -7,16 +7,16 @@ description: >
   conversation. With a home already made, it offers that one first, and makes a second — a test,
   or another person — only on the owner's word. Only when the owner runs it by name, or as the step
   of the install SETUP.md walks through; never per strategy. It does NOT create a strategy (use
-  `init-strategy`), nor ask how the owner works or invests (`working-philosophy` and
-  `investing-philosophy` do, later).
+  `init-strategy`), nor ask who the owner is (`interview` does).
 metadata:
-  version: 0.9.3
+  version: 1.0.0
+  layer: base
 ---
 
 # Init researcher — a home for the library, once
 
 A researcher is one per person, not per strategy: its library — `Sources/`, `Knowledge/`,
-`Philosophy/` — grows across every strategy and project, and a second home would split it. So this
+`Work/` — grows across every strategy and project, and a second home would split it. So this
 runs once a person, and a second home — a test, or another person on this computer — is made only
 when the owner asks for one. The home is named after the researcher — `Arya`, not `my-researcher`.
 
@@ -64,7 +64,7 @@ in, or written to; the home is the path its researcher's skill names. So:
   - *Use <Existing> (recommended)* — install it for this assistant as `SETUP.md`'s *One researcher
     per person* says — the package with `--target`, `user_targets.py add`, this assistant added
     under `targets:` in the home's `apm.yml` when it is missing there and saved in
-    the home, the home, `check` — and hand over in the interview's *Step 6* words: who and where,
+    the home, the home, `check` — and hand over in the interview's *Step 7* words: who and where,
     and *say `next`*;
   - *Make a second one* — a test, or another person on this computer: a second library, and a
     second researcher in every session until it is removed — then every step below as written, the
@@ -98,22 +98,22 @@ past four options, *Stop* is left out and the other homes are named in the line 
 3. **The place and the go, in one question.** Before asking, look at the path proposed: when it
    exists and is not empty, the question opens with that, in one line, and *Go* proposes `<Name>`
    under another parent. Then `Where?` (`¿Dónde?`), through the question tool:
-   - *Go — make it at <path>*, described as *creates your researcher's home there, then two quick
-     questions about you, and sets it up — about three minutes*, *after bringing the package up to
+   - *Go — make it at <path>*, described as *creates your researcher's home there, then a few short
+     questions, and sets it up — about five minutes*, *after bringing the package up to
      date* added when step 5 will run, and *beside <Existing>, which stays as it is — a second
      researcher in every session until this one is removed* when the owner asked for another home
      and `Another?` was not asked;
    - *Another folder*, which asks for the parent folder only, in chat, puts `<Name>` inside it — a
-     path already ending in `<Name>` is used as is, never nested — looks at that path too, and asks
-     `Where?` again with it;
+     path already ending in `<Name>`, accents aside, is used as is, never nested — looks at that
+     path too, and asks `Where?` again with it;
    - *Stop*, and nothing is made.
 
    The path proposed is built from the name, short and outside any synced folder:
-   `C:\Research\<Name>` on Windows — `D:\Research\<Name>` when a `D:` drive exists —
-   `/Users/<you>/Research/<Name>` on macOS and `/home/<you>/Research/<Name>` on Linux, handed to
-   the script absolute, the home folder spelled out, never `~`. Never a deep path such as
-   `C:\Users\<you>\OneDrive\...`: on Windows a copied path may pass the path limit.
-   *About three minutes* is said here and nowhere else on the way in. Run on *Go* only.
+   `C:\Research\<Name>` on Windows — `D:\Research\<Name>` when `D:` is a fixed drive, never a USB or
+   a network one — `/Users/<you>/Research/<Name>` on macOS and `/home/<you>/Research/<Name>` on
+   Linux, handed to the script absolute, the home folder spelled out, never `~`. Never a deep path
+   such as `C:\Users\<you>\OneDrive\...`: on Windows a copied path may pass the path limit. *About
+   five minutes* is said here and nowhere else on the way in. Run on *Go* only.
 
 4. **On *Go*, one line**, a progress note sent with the first command step 5 or 6 runs, never alone
    — on Codex a message with no command ends the turn — then the next step at once, in the same
@@ -197,18 +197,18 @@ past four options, *Stop* is left out and the other homes are named in the line 
    that folder only, `git config user.name "<their answer>"` and `git config user.email "<>"`, an
    empty address, then run the printed commands there. Then step 7 at once, in the same turn.
 
-7. **Run the interview now**, in this same turn. Read the whole `interview`
-   skill, not only its steps — as a skill when this session lists it, or else its file: `SKILL.md`
-   in the `interview` folder beside this skill's own folder, or
-   `<the package>/.apm/skills/interview/SKILL.md`; a file not found is looked for as *The package*
-   says, never a stop. Then follow it from its *Step 1*, with `<full path>` as the home — read and
-   written by that absolute path, whatever folder the session is open in, even one holding another
-   `RESEARCHER.md` — and the name step 2 took as the researcher's, never judged or asked again. What
-   it must still ask — the owner's name, another short name for the files — goes into question 1, as
-   the interview's *Step 1* says, never a message of its own. Question 1 is what the owner reads
-   next, opened by *Your researcher's home is ready at `<full path>`. Now two quick questions about
-   you, so it is yours.* — the first line of question 1's message, in the same turn. The interview
-   says the rest; its own hand-over ends the run, or goes on into what the owner picks there.
+7. **Run the interview now**, in this same turn. Read the whole `interview` skill, not only its
+   steps — as a skill when this session lists it, or else its file: `SKILL.md` in the `interview`
+   folder beside this skill's own folder, or `<the package>/.apm/skills/interview/SKILL.md`; a file
+   not found is looked for as *The package* says, never a stop. Then follow it from its *Step 1*,
+   with `<full path>` as the home — read and written by that absolute path, whatever folder the
+   session is open in, even one holding another `RESEARCHER.md` — and the name step 2 took as the
+   researcher's, never judged or asked again. What it must still ask — the owner's name, another
+   short name for the files — goes into question 1, as the interview's *Step 1* says, never a
+   message of its own. Question 1 is what the owner reads next, opened by *Your researcher's home is
+   ready at `<full path>`. Now a few short questions about you, so it is yours; say* skip *to any.*
+   — the first line of question 1's message, in the same turn. The interview says the rest; its own
+   hand-over ends the run, or goes on into what the owner picks there.
 
    Only when the owner asks to stop — in chat, at question 1 or before it — one line: *When you're
    ready, open `<full path>` in a new session and say `interview`.* Never offer stopping on your

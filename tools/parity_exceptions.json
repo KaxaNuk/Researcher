@@ -2,7 +2,7 @@
   "examples/us-golden-flow/SETUP.md": [
     {
       "example": [
-        "Everything needed to go from nothing to a repository you can work in, from `init-example` to an",
+        "Everything needed to go from nothing to a repository you can work in, from `create-example` to an",
         "environment the worked strategy runs in. An agent — Claude, Codex, Copilot, Cursor, Antigravity —",
         "can follow it end to end, and a person can read it in a few minutes."
       ],
@@ -28,7 +28,7 @@
     },
     {
       "example": [
-        "**`init-example` makes it.** It is a skill of the"
+        "**`create-example` makes it.** It is a skill of the"
       ],
       "template": [
         "**`init-strategy <strategy-name>` makes it.** It is a skill of the"
@@ -66,7 +66,7 @@
         "the Backtest Engine's results workbook from `Backtest/` as a backtest of its own. A strategy made",
         "without the app runs the same; the app can be added to a new one later.",
         "The worked example, `us-golden-flow`, is not copied: every file it works through is already here,",
-        "describing what belongs in it. To read or run it, `init-example` copies it into a folder of its",
+        "describing what belongs in it. To read or run it, `create-example` copies it into a folder of its",
         "own. Never build on it."
       ]
     },

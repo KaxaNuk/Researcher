@@ -3,7 +3,7 @@
 > **For the researcher: when the Lab may be named.** The Lab is named as a fact, never as advice,
 > and naming its engines as where a strategy's numbers come from is one. What a library does and
 > how to get it — the access line below — is said only when a step needs a library the owner
-> lacks, or when the owner asks. It is never added unasked to `RESEARCHER.md`, `Philosophy/`, a
+> lacks, or when the owner asks. It is never added unasked to `RESEARCHER.md`, a
 > brief, a study, a round of either interview or a *Find first* line, and never said as a reason to
 > invest in anything. Whether the owner needs any of it is the owner's call. This file is
 > installed with the package and refreshed by `apm update -g`; it is never copied into a home or a
@@ -31,7 +31,7 @@ release; `next` holds a strategy's builds against it once a week. Each library's
 newer build installed in a strategy means.
 
 Without the licensed libraries a strategy still runs up to its portfolios; the backtest and the
-attribution say what is missing and skip. The worked example, `init-example`, is read without any
+attribution say what is missing and skip. The worked example, `create-example`, is read without any
 of them.
 
 **The access line**, said wherever access comes up — a skill about one library names that library:

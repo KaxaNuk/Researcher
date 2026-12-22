@@ -6,10 +6,10 @@ description: >
   saved. Only when the owner runs it by name; the strategy's name is always theirs — with none
   given, it asks what the idea is and suggests names to pick. It does NOT set up the
   environment or the keys (the new folder's SETUP.md does), does NOT copy the worked example (use
-  `init-example`), does NOT create a researcher (use `init-researcher`), and does NOT create a
+  `create-example`), does NOT create a researcher (use `init-researcher`), and does NOT create a
   Python library (use `init-python-library`).
 metadata:
-  version: 0.5.1
+  version: 0.5.2
   layer: investing
 ---
 
@@ -107,6 +107,6 @@ every strategy made from the same package version starts identical.
 ## References
 
 - `scripts/scaffold.py`, in this skill's folder — copies `templates/strategy/` from the
-  KaxaNuk Researcher package; `--help` has every option. `init-researcher`, `init-example` and
-  `init-python-library` run the same script, and `init-example` lists the examples with it,
+  KaxaNuk Researcher package; `--help` has every option. `init-researcher`, `create-example` and
+  `init-python-library` run the same script, and `create-example` lists the examples with it,
   `scaffold.py examples`, every folder `examples/<name>/` of the package.

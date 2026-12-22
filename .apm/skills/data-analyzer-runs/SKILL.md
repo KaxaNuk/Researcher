@@ -12,9 +12,9 @@ description: >
   notebook's sections, the traps that make a clean screen wrong, and where the numbers go. It does
   NOT cover the `c_*` and `r_*` columns it reads (`data-curator-custom-calculations`), the
   security master (`universe-point-in-time`), sizing (`portfolio-construction-runs`), the engine
-  (`backtest-engine-runs`), or the documents around the stage (`experiment-lifecycle`).
+  (`backtest-engine-runs`), or the documents around the stage (`new-experiment`).
 metadata:
-  version: 0.5.0
+  version: 0.5.1
   layer: investing
 ---
 
@@ -55,7 +55,7 @@ signal built on it carries anything. It builds no book, runs no engine and sizes
 
 The template ships `Data/analyzer_marimo.py` as its markdown cells — each section says what is
 expected in it — and the worked example, `examples/us-golden-flow/` in the KaxaNuk
-Researcher package, fills every one. Read the example's copy before writing a cell; `init-example`
+Researcher package, fills every one. Read the example's copy before writing a cell; `create-example`
 puts it in a folder of its own. Sections 0 to 4 are what any strategy needs; 5 depends on the
 signal; 7, Verify, ends every one. A strategy made from a template before 0.20.0 has a Jupyter
 notebook, `Data/analyzer.ipynb`: the marimo one comes back through `init-strategy`'s script, run

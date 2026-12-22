@@ -12,7 +12,7 @@ description: >
   give advice, upload a deck the owner did not ask to publish, or write in the home, or in a
   strategy outside its `Research_Insights/`.
 metadata:
-  version: 0.7.0
+  version: 0.7.1
   layer: base
 ---
 
@@ -38,7 +38,7 @@ Ask only what the owner has not said:
 - **The message**: the one sentence the audience should leave with.
 - **The audience**: who sees it, and where — a committee, a client, a class, an event.
 - **The language, the length** in slides, and the shape, 16:9 unless they say otherwise.
-- **The sources**: the files it is built from — a study in `Studies/`, notes in `Knowledge/`, a
+- **The sources**: the files it is built from — a study in `Work/`, notes in `Knowledge/`, a
   strategy's `OBJECTIVE.md`, `RESULTS.md` or `FINDINGS_N.md`, files the owner names or attaches —
   and their own brand files, a logo, fonts and colours, when they have them.
 - **The folder**: from the home or anywhere else, a new folder of its own, its name and place the

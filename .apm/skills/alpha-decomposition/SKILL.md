@@ -12,7 +12,7 @@ description: >
   attribution library's inputs and calling it is `attribution-analysis-runs`; pricing a book is
   `backtest-engine-runs`.
 metadata:
-  version: 0.6.0
+  version: 0.6.1
   layer: investing
 ---
 
@@ -248,8 +248,8 @@ are 6. It is never a rule to trade on, nor a regime to register after the fact.
 ## 5. The worked example — `us-golden-flow`
 
 The KaxaNuk Strategy Template works one strategy through the process in its worked example,
-`examples/us-golden-flow/` in `KaxaNuk/Researcher`, which `init-example` copies into a folder of its
-own. Its final version, Experiment 2's, owns once a month the KN US Equity Core members with a
+`examples/us-golden-flow/` in `KaxaNuk/Researcher`, which `create-example` copies into a folder of
+its own. Its final version, Experiment 2's, owns once a month the KN US Equity Core members with a
 50/200 golden cross whose 252-day high is 63 trading days old or younger, weighted by 63-day traded
 value, none above 25% and none below 1%. The numbers below are measured, not made up for
 illustration: an in-sample backtest over 1999-12-31 to 2026-10-30, priced by the engine at \$0.0075

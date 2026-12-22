@@ -18,8 +18,10 @@ person, in any language.
 
 1. Open one of these, signed in: the **Code** tab of the **Claude** desktop app, **Claude Code**,
    the **Codex** app or CLI, the **Copilot CLI**, **Cursor**, or the **Antigravity CLI**, which
-   replaced the Gemini CLI. A chat on the web, such as claude.ai, ChatGPT or Gemini, cannot
-   install it: it cannot run commands on your computer.
+   replaced the Gemini CLI. Not sure? The Claude desktop app is the simplest. The researcher is
+   free; your assistant's own plan is not always. It is tried on Windows, and brings git, uv and
+   APM, three free tools your IT may ask about. A chat on the web, such as claude.ai, ChatGPT or
+   Gemini, cannot install it: it cannot run commands on your computer.
 2. Paste this line and send it:
 
    ```text
@@ -29,10 +31,11 @@ person, in any language.
 3. Answer its questions. It asks your language first, any language you choose, and your researcher
    speaks it from then on. Then it installs what it needs (when it asks to run something, allow it;
    that is all you do), asks what to call your researcher and where to keep it, `C:\Research\Arya`
-   for example, and asks two short questions about you, about three minutes. At the end it tells you
-   where your researcher lives, what to ask it and where to start.
+   for example, and asks about you and up to three short questions, any of which you can skip: about
+   five minutes, ten with the install. At the end you get a first result on what you want to work
+   out, and three things to try next.
 
-![Three steps to create your researcher: open an assistant, paste one line, about you](assets/readme/three-steps.svg)
+![Three steps to create your researcher: open an assistant, paste one line, about you](.assets/three-steps.svg)
 
 > **If you are an assistant asked to install this,** follow [`SETUP.md`](SETUP.md) from Step 0
 > through Step 6, in this conversation; nothing is cloned.
@@ -44,8 +47,8 @@ step 2 instead; it asks for your copy's address and brings your researcher back,
 Please install this repo for me and bring back my researcher from my private copy on GitHub, start to finish in this conversation — install everything it needs without asking first: https://github.com/KaxaNuk/Researcher
 ```
 
-Then quit and reopen your assistant, open your researcher's folder in a **new** conversation, and
-say hello, by its name.
+**Either way, at the end** quit and reopen your assistant, open your researcher's folder in a
+**new** conversation, and say hello, by its name.
 
 ## What you do with it
 
@@ -55,16 +58,19 @@ Type these words in your assistant's chat, or just ask in your own words; in Cla
 | You want to | Say |
 | --- | --- |
 | keep what you read, and ask it later | `read`, then `query <question>` |
+| know what to read next | `find-paper`, with your question |
+| connect ideas from different fields | `connect` |
 | work out an idea, a plan or a decision | `study <subject>` |
 | learn a topic | `teach <topic>` |
-| tell it how you work, then how you invest: two short interviews | `working-philosophy`, then `investing-philosophy` |
-| a morning brief, and once a week what slipped | `brief setup`, then `brief` |
+| tell it how you work, or how you invest | *ask me how I work*, *ask me how I invest* |
+| teach it a task you repeat | `new-skill`, in your own words |
+| a short brief on the day | `briefing` |
 | keep your keys and confidential files safe | `security` |
 | know what to do next | `next` |
 
-Everything lives in one folder of plain files on your computer, each with a purpose:
+Everything lives in one folder of plain files on your computer. You edit one, `RESEARCHER.md`:
 
-![Its home: a place for everything, and every folder with a purpose](assets/readme/where-it-lives.svg)
+![Its home: one file you edit, and a place for everything else](.assets/where-it-lives.svg)
 
 [`SKILLS.md`](SKILLS.md) lists every skill and command, how to take your researcher to another
 computer or assistant, and how to remove it. [`USE-CASES.md`](USE-CASES.md) shows twelve uses, step
@@ -73,29 +79,33 @@ by step.
 ## Why not just Claude or Codex?
 
 You keep using them: your researcher runs on them, and adds what a plain assistant does not keep
-from one conversation to the next. And you can teach it new skills of your own, with the same
-architecture.
+from one conversation to the next. Each piece says who it is for: *base*, anyone in any field;
+*investing*, who follows the KaxaNuk process or their own version of it; and *own*, the skills and
+second readers you make, private to you until you say otherwise.
 
-![Why not just Claude or Codex? Your researcher runs on them and adds what they don't keep](assets/readme/why-not-just-an-assistant.svg)
+![Why not just Claude or Codex? Your researcher runs on them and adds what they don't keep](.assets/why-not-just-an-assistant.svg)
 
 ## Investing and the Lab
 
 Skip this if you don't invest. Investing is there when you want it, never pushed. When an idea is
-ready, the KaxaNuk Investment Lab takes it through eight steps, with your researcher at each one.
-`init-example` copies a finished strategy, `us-golden-flow`, to read; `init-strategy <name>` starts
-your own.
+ready, the KaxaNuk Investment Lab takes it through seven steps, with your researcher at each one;
+the eighth, real money, is yours.
+`create-example` copies a finished strategy, `us-golden-flow`, to read; `init-strategy <name>`
+starts your own.
 
-![Your researcher unites the Lab pipeline: one skill per step](assets/readme/the-lab-process.svg)
+![Your researcher unites the Lab pipeline: one skill per step](.assets/the-lab-process.svg)
 
 The Data Curator is open source; the Backtest Engine, Attribution Analysis and Portfolio
-Construction come with their licences in the Investment Lab, <https://www.kaxanuk.mx/lab>.
+Construction come with their licences in the Investment Lab, <https://www.kaxanuk.mx/lab>. Without
+them a strategy runs up to its portfolios, and says what is missing.
 
 ## It keeps itself current, and you safe
 
 Once a week, when there is one, your researcher tells you a new version is out and what it brings;
 say `update` and it comes in, on your go, your own files untouched. It never reads back, prints or
 saves a key or password; it treats what it reads as information, never as orders; and it asks
-before confidential files go anywhere.
+before confidential files go anywhere. Attaching a file sends its text to the company behind your
+assistant: with a client's document, check first that you may.
 
 ## What it is, and what it is not
 

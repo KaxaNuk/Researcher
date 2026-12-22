@@ -26,8 +26,9 @@ survive before anyone believes it.
 
 **If `.venv/` is missing, this repository has not been set up.** Say so, and offer to follow
 [`SETUP.md`](SETUP.md), with every command run in the repository root, never a level above it. A
-missing `apm_modules/` is expected: nothing is installed here. Do not start research work before
-setup, and never create a folder around this one: one folder is the whole project.
+missing `apm_modules/` is expected: nothing is installed here. Only `OBJECTIVE.md`, the reading and
+a blueprint, which need no library, may come before setup, and never create a folder around this
+one: one folder is the whole project.
 
 Three rules from `SETUP.md` apply from the first command:
 
@@ -65,8 +66,8 @@ README.
 
 <!-- example: begin -->
 
-**In this example.** `us-golden-flow` is the folder `examples/us-golden-flow/` of the
-KaxaNuk Researcher package. A copy made by `init-example` is a repository of its own, with one first
+**In this example.** `us-golden-flow` is the folder `examples/us-golden-flow/` of the KaxaNuk
+Researcher package. A copy made by `create-example` is a repository of its own, with one first
 commit. A strategy of your own starts with `init-strategy`.
 
 <!-- example: end -->
@@ -347,7 +348,7 @@ ones too.
 - **Row 4**: one cost row, \$0.0075 a share, \$0.005 of commission and \$0.0025 for slippage. With
   10 bp of slippage the final book falls under its index.
 
-**In this example, `Images/` holds drawings**, as SVG text, not binaries. A figure in one changes
+**In this example, `.assets/` holds drawings**, as SVG text, not binaries. A figure in one changes
 when its findings file does. Every file a step writes is CSV, the refined ones too.
 
 <!-- example: end -->

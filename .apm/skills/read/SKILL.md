@@ -2,14 +2,15 @@
 name: read
 description: >
   Load this skill whenever the owner asks to read, file, compile or add a source to the library — a
-  PDF, a paper, a clipping — at home from Sources/ into Knowledge/, a file they attach copied in
+  PDF, a paper, a clipping, a Word, Excel or PowerPoint file — at home from Sources/ into Knowledge/, a file they attach copied in
   first; in a strategy, once OBJECTIVE.md has claims, into a note beside the PDF in Bibliotheca/.
   It extracts a PDF by chapter with a script — a scan made searchable first, on the owner's go —
   asks which chapters serve which question or claim, and writes a note for each chapter read,
   after a plan and the owner's go. It does NOT answer questions from the library (use `query`) or
-  rebuild the index (`refresh-index` does).
+  rebuild the index (`audit` offers it).
 metadata:
-  version: 0.13.0
+  version: 1.0.0
+  layer: base
 ---
 
 # Read — a source into the library, a chapter at a time
@@ -90,9 +91,11 @@ read for the strategy, and its note and its extract are written there, nothing a
 folder whose library this is, lists the sources with no note: every one no note's `local_copy`
 names, by its full path, whatever its name or its date.
 
-**A file the owner attaches or names on their computer is copied in, at home** — a paper into
-`Sources/Papers/`, a book into `Sources/Books/`, an article, notes or a page saved as PDF into
-`Sources/Clippings/` — under its own file name, never over an existing file. When an attachment has
+**A file the owner attaches or names on their computer is copied in, at home** — a book into
+`Sources/Books/`; anything else, a paper, an article, notes, a page saved as PDF or an office file,
+into `Sources/Papers/`, unless a row under *What I am building* in `RESEARCHER.md` gives its kind
+another folder, made with its first file. It is named `Author_Year_Title`, as the home's `AGENTS.md`
+says, never over an existing file. When an attachment has
 no path you can read, ask where it is saved — Downloads, usually — and copy it from there. The copy
 is part of this read's plan, and one go covers the copy and the read; until then the script runs on
 the file where it lies. That copy, and a scan's searchable copy beside it, below, are the only
@@ -157,6 +160,15 @@ it, says so in a line, and `update` offers to rename a home's.
   `--pages` for those pages, from which every chapter is then extracted, and the plan says so. One
   reported *thin* was written with few characters a page — a preface, plates, a page of figures —
   and is checked for prose before a note is planned on it.
+- **A Word, Excel or PowerPoint file** in `Sources/` is turned into text first, on this computer:
+  `uv run "<this skill's directory>/scripts/convert_document.py" "<the home>"
+  "Sources/<folder>/<file>"`. It writes `.extracts/<slug>/document.md`, a cache like any extract,
+  and never reads a web address. **Before the go**, a file still outside `Sources/` is read where it
+  lies by its full path, with `--out "<a temporary folder>"`; once copied in, run it again as above;
+  in a strategy, on the file beside its
+  notes, by hand or as a PDF. A spreadsheet comes out as tables and a deck slide by slide; formulas,
+  charts and layout are lost, so a figure is checked against the file itself, and the note cites the
+  sheet or the slide.
 - **A source that is not a PDF** — a markdown clipping, a transcript — is read directly, whole.
 
 **Exit 1 is a mistake in the command, not in the source** — a chapter number the outline does not
@@ -249,30 +261,30 @@ For each note, decide:
   what a page holds is kept beside the old one under a `> [!WARNING]` callout naming both notes.
 - **What it contradicts or supersedes.** Any claim in an existing note that the chapter conflicts
   with, quoted.
-- **What the owner believes about it.** Any file in `Philosophy/` on the same subject — at home,
-  to be cited from the note; in a strategy, named in prose — never compiled into it, and never a
-  round file in `Philosophy/Evolution/`, a record, as the home's `AGENTS.md` says.
+- **What the owner believes about it.** A line under *How I work* or *How I invest* in
+  `RESEARCHER.md` on the same subject: named in the report as the owner's, never compiled into the
+  note.
 
 What you remember of a well-known book is not the book: nothing is written from memory, and nothing
 from a summary.
 
 ## 5. Present the plan
 
-In chat: for each source, its copy into `Sources/` when it came from outside, the notes it becomes
-— target paths, each with the question or claim it serves, by number — and, for a book, what its
+In chat: for each source, its copy into `Sources/` when it came from outside, the notes it becomes —
+target paths, each with the question or claim it serves, by number — and, for a book, what its
 `INDEX.md` will record for the chapters skimmed and skipped; in a strategy, the row each note adds
 to `BIBLIOGRAPHY.md` or the lead it replaces, under the part it bears on; at home, the concept pages
-it creates and the ones it updates, one line each; links; `Philosophy/` files to cite, never a
-round file in `Philosophy/Evolution/`; contradictions found; new domain folders at home, if any;
-questions to add to `RESEARCHER.md` at home, if any, in the owner's words; and the log line. A
-clipping in markdown or plain text is saved with its note, as a PDF or an extract never is, so the
-plan says so, beside the note it becomes. Then ask for the go through the question tool — *Go*,
-described as *write it and save a version* (*escribirlo y guardar una versión*), *Change something*,
-*Stop* — or in chat where there is none; any of the go words in the home's `AGENTS.md` is the go.
-**On *Change something*, ask again with options, never with an open question**: the changes this
-plan admits, as concrete alternatives — fewer notes or pages, different names, only the notes this
-run, a different domain — and ask for the go again on the revised plan.
-**Never write on silence or on a rejection.**
+it creates and the ones it updates, one line each; links; contradictions found; new domain folders
+at home, if any; questions to add to `RESEARCHER.md` at home, if any, in the owner's words; and the
+log line. When a source looks like an employer's or a client's, the plan says so and asks what its
+note carries, `sensitivity` as `references/note.md` gives it. A clipping in markdown or plain text
+is saved with its note, as a PDF or an extract never is, so the plan says so, beside the note it
+becomes. Then ask for the go through the question tool — *Go*, described as *write it and save a
+version* (*escribirlo y guardar una versión*), *Change something*, *Stop* — or in chat where there
+is none; any of the go words in the home's `AGENTS.md` is the go. **On *Change something*, ask again
+with options, never with an open question**: the changes this plan admits, as concrete alternatives
+— fewer notes or pages, different names, only the notes this run, a different domain — and ask for
+the go again on the revised plan. **Never write on silence or on a rejection.**
 
 ## 6. Write, on approval only
 
@@ -309,22 +321,11 @@ run, a different domain — and ask for the go again on the revised plan.
 
 In chat: what was written, updated and flagged; any gap the source exposed — a concept the library
 leans on with no source behind it — as a suggestion for the sources, naming the work the reading map
-gives as this one's other side when it names one, as a lead; whether the source changes a belief in
-the owner's file in `Philosophy/` — `HOW-I-WORK.md` or `HOW-I-INVEST.md` — as a question for the
-owner to answer there in their words, by hand or in a round of `working-philosophy` or
-`investing-philosophy`; and, at home, the strategy a note could serve, with the `read <strategy>
-<source>` that would carry it there, and a study in `Studies/`, still *idea* or *active*, that the
-note bears on, with the `study <its name>` that would revise it.
-
-At home, where *Domains* holds Finance or *Here for* holds *Learn the basics*, *Build and test a
-strategy* or *Write down how I invest*, one more line: **the investing questions of the owner's
-philosophy the new note bears on.** Match the note's work, by its authors' surnames as the reading
-map's *Match before proposing* says, against the *Bears on* table of `references/questions.md` in
-the `investing-philosophy` skill's folder, and name each question it lists by its ID and its
-*Short*. With a round of it in `Philosophy/Evolution/` — a level, not `Work` or `Field`, on its
-first line — the line gives the last such round's date and offers the next round with
-`investing-philosophy`; with none, it offers round 1. A work the table does not list, or a table
-that cannot be read because the skill is not installed, gets no line.
+gives as this one's other side when it names one, as a lead; whether the source bears on a line the
+owner wrote under *How I work* or *How I invest* in `RESEARCHER.md` — the line quoted, as a question
+for the owner to answer there in their words; and, at home, the strategy a note could serve, with
+the `read <strategy> <source>` that would carry it there, and a study in `Work/`, still *idea* or
+*active*, that the note bears on, with the `study <its name>` that would revise it.
 
 **Then save a version**, on the plan's go, with no second question, in the folder whose library
 this is — every git command, the `backup` skill's send included, as `git -C "<that folder>"` when
@@ -345,8 +346,8 @@ with no `.git/` gets one line, that it keeps no versions yet. In a strategy the 
 - Read a PDF page by page when the script can extract it. The exceptions are the table-of-contents
   pages of a PDF with no outline, and the image of a page whose table, equation or figure the
   extract dropped, or whose OCR text may be wrong — *Page images*, in *step 4*.
-- Write to the sources beyond the copy and the searchable copy *step 2* makes, or to
-  `Philosophy/`, `Studies/` or `Lessons/`. Only the script writes the extracts.
+- Write to the sources beyond the copy and the searchable copy *step 2* makes, to `Work/`, or to
+  `RESEARCHER.md` beyond a question the plan added. Only the scripts write the extracts.
 - Write at home while reading in a strategy — no note, no index line, no log entry, no question in
   `RESEARCHER.md`, no extract. A strategy's source enters the home library only when it is copied
   into `Sources/` at home, on the owner's go, and read there.
@@ -375,6 +376,8 @@ with no `.git/` gets one line, that it keeps no versions yet. In a strategy the 
 - `scripts/check_numbers.py`, in this skill's folder: each figure a note states beside a page
   citation, looked up in the extract on the cited page, elsewhere, or nowhere; `audit deep` runs it,
   and it edits nothing. `--help` has every option.
+- `scripts/convert_document.py`: a Word, Excel or PowerPoint file as text, on this computer. *Step
+  2*.
 - `scripts/ocr_pdf.py`: a scan's searchable copy, `<its name> (OCR).pdf`, beside it, its text read
   by an OCR engine on this computer and laid over each page as invisible text. *Step 2*.
 - `scripts/render_pages.py`: a PDF's pages, or a part of one, as images outside the library, for
@@ -391,6 +394,3 @@ with no `.git/` gets one line, that it keeps no versions yet. In a strategy the 
   where alpha comes from — the ten papers of the two timelines, where each belief sits and its
   other side, the arc's 21 questions and their works, and hints. The one list a work to read may be
   proposed from besides the owner's library; a work in it is a lead, never a citation.
-- `references/questions.md`, in the **`investing-philosophy` skill's** folder, not this one: its
-  *Bears on* table, which works touch which of the owner's philosophy questions, read on demand for
-  the one line in *step 7*. It is that skill's file; this skill reads it and never copies it.

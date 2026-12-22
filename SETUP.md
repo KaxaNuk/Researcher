@@ -51,9 +51,7 @@ a folder at `$HOME/.apm/apm_modules/_local/KaxaNuk-Researcher/`:
 | the copy it makes | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-strategy/scripts/scaffold.py` |
 | step 5, the interview | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/interview/SKILL.md` |
 | step 6, `read`, only if the user brings a document now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/read/SKILL.md` |
-| step 6, `working-philosophy`, only if the user takes it now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/working-philosophy/SKILL.md` |
-| step 6, `investing-philosophy`, only if the user takes it now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/investing-philosophy/SKILL.md` |
-| step 6, `init-example`, only if the user asks for the worked example now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-example/SKILL.md` |
+| step 6, `create-example`, only if the user asks for the worked example now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/create-example/SKILL.md` |
 | step 6, `study`, only if the user starts the study now | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/study.prompt.md` |
 | step 3, a researcher brought back from GitHub | `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/backup/SKILL.md`, its *Step 10*, then `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/update.prompt.md` |
 
@@ -170,21 +168,18 @@ stop.
 
 Read the whole `interview` skill from its installed path and follow it in the same turn as step 4,
 from its *Step 1*, with the new folder as the home, by its absolute path, whatever folder the
-session is open in. It asks two questions about the user — what they do and the projects and topics
-they will work on, then the researcher's voice — in the user's language; what they are here for,
-the domains and the projects are proposed from what they say. Nothing about how they invest is
-asked here. It writes `RESEARCHER.md`, the agent that makes the researcher callable by name and the
-skill that puts it in every session, installs them for the user and saves a first version — the
-user answers the two questions, and nothing more is asked before the hand-over.
+session is open in. It asks the user's name and what they do, then at most three short questions,
+each with an example and free to skip: the steps they follow, what must never be done, and what they
+want to solve first. It shows `RESEARCHER.md` filled in their words, waits for one go, writes it
+with the agent and the skill that make the researcher callable by name, installs them for the user
+and saves a first version.
 
 ## Step 6 — Hand over
 
-The interview's own hand-over ends the conversation: who the researcher is and that it is in every
-folder, where its home is, then one question, `First step`, which recommends a first document — put
-in the home's `Sources` folder, or attached. On *I have a document*, follow `read` from its
-installed path, in this conversation. Only at the end, once that is done or put off: what the user
-can ask it for — one short line a use, and a link to `USE-CASES.md` — the one next thing for what
-they came for, and *not sure what's next? say `next`*.
+The interview gives a first result in chat — what the user would need to know on the first thing
+they want to solve, three readings looked up in an open catalogue, and what would change the answer
+— and closes with who the researcher is, where its home is and three suggestions. The rest is
+`next`'s.
 
 **What "done" looks like:** the home holds `RESEARCHER.md` with no angle-bracketed slot left,
 `.apm/agents/<slug>.agent.md` and `.apm/skills/<slug>/SKILL.md`, and everything is saved:
@@ -196,21 +191,19 @@ uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skill
 ```
 
 On Claude Code, `$HOME/.claude/skills/` also holds `init-strategy`, `read`, `query`, `interview`,
-`working-philosophy`, `investing-philosophy`, `brief` and `backup`, and `$HOME/.claude/agents/`
-holds `blueprint-critic.md`.
+`briefing` and `backup`, and `$HOME/.claude/agents/` holds `researcher-checker.md`.
 
 ---
 
 ## Later
 
-**The user's philosophy, and a daily brief.** In a new session in the home: `working-philosophy`,
-the first interview after this one, on how they work, then `investing-philosophy` on how they
-invest, at their level — and `brief setup`, which schedules the brief on the Claude desktop app
-and says how to run it elsewhere.
+**How the user works and invests, and a brief.** In the home, whenever they like: *ask me how I
+work*, *ask me how I invest*, one question at a time, in their words; and *brief me*, which asks
+once what they want to be told. All three are written in `RESEARCHER.md`.
 
 **A strategy.** In a new session in the home: `init-strategy fcf-yield-quality`. It makes the
 strategy's folder beside the home, from the KaxaNuk Strategy Template; open that folder in a new
-session, and its own `SETUP.md` builds the environment and the keys. `init-example` copies a
+session, and its own `SETUP.md` builds the environment and the keys. `create-example` copies a
 finished strategy to read first.
 
 **Updating.** `update`, in the home, brings every new version: the package, with
@@ -246,8 +239,7 @@ the researcher is tried on; APM installs for others, untried. **Codex gets the s
 agents, and no commands.** The skills land in `~/.agents/skills/` and each agent in
 `~/.codex/agents/<name>.toml`, without its tool list: APM warns that it drops it, so on Codex an
 agent has no tool boundary. No instruction lands either. So the steps a newcomer needs —
-`init-researcher`, `interview`, `next`, `read`, `query`, `working-philosophy`,
-`investing-philosophy`, `brief` — are all skills. A
+`init-researcher`, `interview`, `next`, `read`, `query`, `briefing` — are all skills. A
 command, such as `objective` or `blueprint`, is run there by naming its file — *follow
 `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/objective.prompt.md`* — and once the
 interview has run, the researcher's own skill does this for the user: they name the command, and it
@@ -274,14 +266,14 @@ it: both bring the newest APM back. A machine on any other APM runs the same
 git config --global core.longpaths true
 ```
 
-**What installing the home copies.** `uvx --from apm-cli==0.33.0 apm install -g "<the home>"`,
-which the interview runs, copies the whole home — `.git/`, `Sources/`, `.extracts/`, `Briefs/` and
-`Portfolio/` included — into `~/.apm/apm_modules/_local/<the home's folder name>/`, on the same
-machine, and deploys only its `.apm/`: the researcher's agent and skill. Nothing leaves the
-machine, and each install refreshes the copy. On Windows a deep path in that copy, such as a long
-slug under `.extracts/`, can pass the 260-character limit and fail the install. The fix is a
-shorter path for the home, or fewer deep extracts: `.extracts/` is a cache, which `read`'s script
-makes again from the source.
+**What installing the home copies.** `uvx --from apm-cli==0.33.0 apm install -g "<the home>"`, which
+the interview runs, copies the whole home — `.git/`, `Sources/`, `.extracts/` and `Work/` included —
+into `~/.apm/apm_modules/_local/<the home's folder name>/`, on the same machine, and deploys only
+its `.apm/`, the researcher's agent and skill, and its `apm.yml`'s one server, which reads the
+home's own files. Nothing leaves the machine, and each install refreshes the copy. On Windows a deep
+path in that copy, such as a long slug under `.extracts/`, can pass the 260-character limit and fail
+the install. The fix is a shorter path for the home, or fewer deep extracts: `.extracts/` is a
+cache, which `read`'s script makes again from the source.
 
 **On Windows, `git diff` prints a CRLF warning** for the files the researcher wrote; it is expected
 and harmless — `.gitattributes` normalises them on commit.

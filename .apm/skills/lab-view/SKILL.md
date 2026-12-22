@@ -16,7 +16,7 @@ line in their `RESEARCHER.md` says so, or they have asked before; otherwise wait
 
 | Result | The file | Who writes it | Import it in the Lab |
 | --- | --- | --- | --- |
-| Backtest | `…_backtest_results.xlsx`, one per book | the Backtest Engine, on a **single run** of one book. Its batch mode returns tables and writes no workbook, so a notebook's batch does not leave one | *Backtest → Parameters → Import results* |
+| Backtest | `…_backtest_results.xlsx`, one per book | the Backtest Engine, on a **single run** of one book. Its batch mode returns tables and writes no workbook, so a notebook's batch does not leave one; the worked example's `Experiments/app_workbooks.py` prices those books again, one by one, to write them | *Backtest → Parameters → Import results* |
 | Attribution | `<name>_<UTC time>_attribution_results.xlsx`, one per book | Attribution Analysis, `write_excel_report(result, output_directory, name=…, benchmark_name=…)`, from the same result the findings quote | the menu path is not written down yet: say so, and look for it with the owner |
 
 **What was seen, and when.** Backtest: workbooks of a real strategy, one book a run, imported in

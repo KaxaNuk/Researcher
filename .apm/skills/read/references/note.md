@@ -14,8 +14,9 @@ concept pages and synthesis pages, both described at the end of this file.
 **Language.** A note is written in the owner's language, the one *How it speaks* names in
 `RESEARCHER.md` — in a strategy whose `AGENTS.md` names one language for its team, in that one —
 with the source's own terms and quotations as written. Its file name, the frontmatter fields and
-the headings the skills read — `## Why it is here`, `## What it changes` — stay in English:
-`refresh-index` finds them by name.
+the headings the skills read — `## Why it is here`, `## What it changes` — and the label *Question
+3* stay in English:
+`audit` finds them by name.
 
 ## Paths and names
 
@@ -50,7 +51,7 @@ place: `Grinold_Kahn_ND_Active_Portfolio_Management` for a copy that prints no y
 `citation` says *n.d.* and that no year is printed. Neither is guessed.
 
 At home, a book folder is the only kind of subfolder a domain has, and its `INDEX.md` the only
-per-folder index. A clipping or a transcript — `Sources/Clippings/` at home, `Bibliotheca/Notes/`
+per-folder index. A page or a transcript — in `Sources/` at home, `Bibliotheca/Notes/`
 in a strategy — is a paper for these purposes; in a strategy its note goes in `Papers/`. In a
 strategy the PDF sits beside its note, kept on this computer only; at home it stays in `Sources/`.
 A clipping in markdown or plain text is saved with its note, and `read` says so in its plan.

@@ -14,11 +14,12 @@ accounts and rules.
 
 ## What the researcher keeps, and where
 
-- **The home** (`RESEARCHER.md`, `Philosophy/`, `Knowledge/`, `Studies/`) is saved as versions and,
+- **The home** (`RESEARCHER.md`, `Knowledge/`, `Work/`) is saved as versions and,
   with `backup`, copied to a **private** GitHub repository. It may hold the owner's employer, their
   projects and their views: keep the copy private, and invite no one to it lightly.
-- **Kept off every copy**: PDFs and other source files, `Briefs/`, `Portfolio/`, `.env` files and
-  licences. They stay on the computer, so a backup of the computer is the owner's to keep.
+- **Kept off every copy**: PDFs and other source files, the briefs, an older home's `Portfolio/`,
+  `.env` files and licences. They stay on the computer, so a backup of the computer is the owner's
+  to keep.
 - **Confidential documents** from an employer or a client — contracts, client data, internal
   reports — are copied into the home or a strategy only on the owner's go, knowing they would be
   saved as versions and copied with `backup`. Many employers forbid putting them in a personal

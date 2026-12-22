@@ -27,8 +27,9 @@ the job.
 1. Where the assistant offers the `researcher-library` server, ask it: `question` for the notes that
    serve the question, `search` for the topic, `related` from each page found. Otherwise read
    `Knowledge/INDEX.md` and grep the concept pages.
-2. Keep only pages from **at least two domains**. Read those pages, and of their notes only the
-   claims the pages cite.
+2. Keep only pages from **at least two domains**; with one, say in a line that there is nothing to
+   connect yet and which reading from another field would start it, and stop. Read those pages, and
+   of their notes only the claims the pages cite.
 3. Read the owner's own view where it bears on the question: *How I work* and *How I invest* in
    `RESEARCHER.md`, or `Philosophy/` in an older home.
 

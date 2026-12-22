@@ -135,7 +135,7 @@ KaxaNuk's platform, <https://www.kaxanuk.mx/lab>, drives the same pipeline from 
 
 [`us-golden-flow`](https://github.com/KaxaNuk/Researcher/tree/main/examples/us-golden-flow)
 is these files worked through for one strategy, its own lines between the example markers. Copy it
-whole to read or run it with `init-example`; never build on it.
+whole to read or run it with `create-example`; never build on it.
 
 **Next:** [`SETUP.md`](SETUP.md) to set up, then [`AGENTS.md`](AGENTS.md): the workflow, the bar
 any new signal has to clear, and the five ways a backtest lies.

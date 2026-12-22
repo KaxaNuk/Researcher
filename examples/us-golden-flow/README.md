@@ -7,7 +7,7 @@
 **Once a month, own the large US stocks that are rising and whose yearly high is recent, and put
 more money in the ones that trade the most.**
 
-![Three questions: is it rising, is its high fresh, how much is it traded](Images/the_idea.svg)
+![Three questions: is it rising, is its high fresh, how much is it traded](.assets/the_idea.svg)
 
 > **Hypothetical results.** Every return, Sharpe and fall here is simulated: no money was at stake,
 > and past returns do not guarantee future returns. They come from a backtest on the past prices the
@@ -31,12 +31,13 @@ KaxaNuk sells, each have their own terms. Its figures come from a backtest on pa
 teach the method, never a promise or a recommendation. A falsified experiment is reported as loudly
 as a promising one: that is the point of showing it.
 
-This is the worked example `init-example` copies: for reading and running, never for building on. A
-strategy of your own starts from `init-strategy`. Nothing needs installing to read it.
+This is the worked example `create-example` copies: for reading and running, never for building on.
+A strategy of your own starts from `init-strategy`. Nothing needs installing to read it.
 
 ## Does it work?
 
-![What one million dollars became: the strategy, the index, and the strategy without the recent high](Images/growth.svg)
+![What one million dollars became: the strategy, the index, and the strategy without the recent
+high](.assets/growth.svg)
 
 | 1999-12-31 to 2026-10-30, after commission and slippage | A year | Sharpe | Worst fall |
 | --- | ---: | ---: | ---: |
@@ -80,7 +81,7 @@ less. 99% invested, no sector limit; a stock whose prices stop is sold on its la
 
 ## How it is built
 
-![Seven steps, from the studies to paper trading](Images/how_it_is_built.svg)
+![Seven steps, from the studies to paper trading](.assets/how_it_is_built.svg)
 
 | # | Step | Folder | Here |
 | --- | --- | --- | --- |

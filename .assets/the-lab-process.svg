@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+<title id="title">Your researcher and the Lab: one skill per step</title>
+<desc id="desc">The eight steps of the KaxaNuk research process, each with its skill: 1 Bibliotheca, objective and read; 2 Universe, universe-point-in-time; 3 Data, curator and analyzer; 4 Portfolio, portfolio-construction; 5 Backtest, new-experiment and backtest; 6 Attribution, attribution and alpha; 7 Paper trading, paper-trading-gate; 8 Production, outside the Lab. Beside them, a chat: asked which step you are on, your researcher answers step 5, shows the plan and asks for approval. create-example brings a finished strategy to study; init-strategy starts your own.</desc>
+<rect x="0" y="0" width="1440" height="810" fill="#f0eee8"/>
+<text x="58" y="66" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#5c5a55" font-weight="600" text-anchor="start" letter-spacing="3">THE RESEARCHER AND THE LAB</text>
+<text x="58" y="134" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="46" fill="#11100e" font-weight="900">YOUR RESEARCHER UNITES THE LAB</text>
+<text x="58" y="182" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="46" fill="#11100e" font-weight="900">PIPELINE: ONE SKILL PER STEP<tspan fill="#e8432a">.</tspan></text>
+<rect x="58" y="208" width="362" height="94" fill="#e3e0d8"/>
+<text x="76" y="250" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="27" fill="#e8432a" font-weight="900" text-anchor="start" letter-spacing="0">1</text>
+<text x="120" y="248" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="24" fill="#11100e" font-weight="900" text-anchor="start" letter-spacing="0">Bibliotheca</text>
+<text x="120" y="276" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="16" fill="#b8301b" font-weight="700" text-anchor="start" letter-spacing="0">objective · read</text>
+<rect x="58" y="314" width="362" height="94" fill="#e3e0d8"/>
+<text x="76" y="356" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="27" fill="#e8432a" font-weight="900" text-anchor="start" letter-spacing="0">2</text>
+<text x="120" y="354" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="24" fill="#11100e" font-weight="900" text-anchor="start" letter-spacing="0">Universe</text>
+<text x="120" y="382" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="16" fill="#b8301b" font-weight="700" text-anchor="start" letter-spacing="0">universe-point-in-time</text>
+<rect x="58" y="420" width="362" height="94" fill="#e3e0d8"/>
+<text x="76" y="462" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="27" fill="#e8432a" font-weight="900" text-anchor="start" letter-spacing="0">3</text>
+<text x="120" y="460" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="24" fill="#11100e" font-weight="900" text-anchor="start" letter-spacing="0">Data</text>
+<text x="120" y="488" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="16" fill="#b8301b" font-weight="700" text-anchor="start" letter-spacing="0">curator · analyzer</text>
+<rect x="58" y="526" width="362" height="94" fill="#e3e0d8"/>
+<text x="76" y="568" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="27" fill="#e8432a" font-weight="900" text-anchor="start" letter-spacing="0">4</text>
+<text x="120" y="566" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="24" fill="#11100e" font-weight="900" text-anchor="start" letter-spacing="0">Portfolio</text>
+<text x="120" y="594" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="16" fill="#b8301b" font-weight="700" text-anchor="start" letter-spacing="0">portfolio-construction</text>
+<rect x="432" y="208" width="362" height="94" fill="#e8432a"/>
+<text x="450" y="250" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="27" fill="#11100e" font-weight="900" text-anchor="start" letter-spacing="0">5</text>
+<text x="494" y="248" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="24" fill="#fff" font-weight="900" text-anchor="start" letter-spacing="0">Backtest</text>
+<text x="494" y="276" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="16" fill="#11100e" font-weight="700" text-anchor="start" letter-spacing="0">new-experiment · backtest</text>
+<rect x="432" y="314" width="362" height="94" fill="#e3e0d8"/>
+<text x="450" y="356" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="27" fill="#e8432a" font-weight="900" text-anchor="start" letter-spacing="0">6</text>
+<text x="494" y="354" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="24" fill="#11100e" font-weight="900" text-anchor="start" letter-spacing="0">Attribution</text>
+<text x="494" y="382" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="16" fill="#b8301b" font-weight="700" text-anchor="start" letter-spacing="0">attribution · alpha</text>
+<rect x="432" y="420" width="362" height="94" fill="#e3e0d8"/>
+<text x="450" y="462" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="27" fill="#e8432a" font-weight="900" text-anchor="start" letter-spacing="0">7</text>
+<text x="494" y="460" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="24" fill="#11100e" font-weight="900" text-anchor="start" letter-spacing="0">Paper trading</text>
+<text x="494" y="488" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="16" fill="#b8301b" font-weight="700" text-anchor="start" letter-spacing="0">paper-trading-gate</text>
+<rect x="432" y="526" width="362" height="94" fill="#f0eee8" stroke="#bbb7ad" stroke-dasharray="4 4"/>
+<text x="450" y="568" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="27" fill="#e8432a" font-weight="900" text-anchor="start" letter-spacing="0">8</text>
+<text x="494" y="566" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="24" fill="#5c5a55" font-weight="900" text-anchor="start" letter-spacing="0">Production</text>
+<text x="494" y="594" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="16" fill="#b8301b" font-weight="700" text-anchor="start" letter-spacing="0">outside the Lab</text>
+<rect x="824" y="208" width="558" height="412" fill="#11100e"/>
+<text x="850" y="254" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#ff6a4d" font-weight="700" text-anchor="start" letter-spacing="0">You</text>
+<text x="850" y="288" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="21" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">Which step am I on?</text>
+<rect x="850" y="318" width="506" height="1" fill="#4a4844"/>
+<text x="850" y="356" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#ff6a4d" font-weight="700" text-anchor="start" letter-spacing="0">Your researcher</text>
+<text x="850" y="390" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="21" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">Step 5, the backtest. Plan: one Backtest Engine</text>
+<text x="850" y="418" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="21" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">run, kept as a trial. Approve?</text>
+<rect x="850" y="452" width="506" height="1" fill="#4a4844"/>
+<text x="850" y="490" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">create-example</text>
+<text x="850" y="516" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">a finished strategy, to study</text>
+<text x="850" y="560" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">init-strategy &lt;name&gt;</text>
+<text x="850" y="586" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="19" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">your own, with the same folders</text>
+<text x="58" y="684" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">The eight steps are already written in your RESEARCHER.md when you come to invest. Change any of them.</text>
+<text x="58" y="764" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="17" fill="#5c5a55" font-weight="400" text-anchor="start" letter-spacing="0">Plan and approval before writing · the numbers come only from the Lab</text>
+<text x="1382" y="764" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="17" fill="#5c5a55" font-weight="400" text-anchor="end" letter-spacing="0">kaxanuk.mx</text>
+</svg>

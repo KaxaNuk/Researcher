@@ -21,7 +21,7 @@ falls harder.** It is not proven. Its owner put it on paper on 2026-12-15, at th
 watch it.
 
 ![What one million dollars became: the strategy, the index, and the strategy without the recent
-high](Images/growth.svg)
+high](.assets/growth.svg)
 
 | To know | Go to |
 | --- | --- |
@@ -100,7 +100,7 @@ said beside them.
 <!-- example: begin -->
 
 ![Twenty-two attempts: the fifth found the recent high; the last is the simple
-version](Images/the_22_attempts.svg)
+version](.assets/the_22_attempts.svg)
 
 **In short:** the golden cross alone was too slow to leave. The fifth attempt fixed that, and most
 of what was added afterwards did not help. The tables below are the full record.
@@ -250,7 +250,7 @@ exclusions, and its Verify raises if a blocked name is ever held.
 ### The signal's diagnosis
 
 ![Return over the next 21 days, worst fall of the typical stock, and how many stocks did
-better](Images/what_the_signal_does.svg)
+better](.assets/what_the_signal_does.svg)
 
 **In short:** it protects more than it earns. Most stocks fall less with the signal, and most also
 earn less than by always owning them.

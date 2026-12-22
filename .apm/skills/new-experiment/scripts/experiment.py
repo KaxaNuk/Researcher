@@ -21,8 +21,7 @@ as `experiment-N-<short-name>` and moves the outputs to `Data/Curator/_history/`
 `mentions` lists the lines that state a count, and `compare` checks two folders' `.csv` files byte
 for byte.
 
-The blanks are read from the `references/` folder of the skill this script sits in, or else from the
-`experiment-lifecycle` skill's beside it.
+The blanks are read from the `references/` folder of the skill this script sits in.
 
 Exit code 0 when the subcommand did, or would do, what was asked; 1 when it refuses, the reason on
 the error stream, and when `compare` finds a difference; 2 for a command line it cannot read.
@@ -58,10 +57,9 @@ BLANKS = {
     'journal-template.md': 'JOURNAL_{number}.md',
 }
 NOTEBOOK_BLANK = 'experiment-notebook_marimo.py'
-# Where the blanks are: this skill's own folder first, then the experiment-lifecycle skill's.
+# Where the blanks are: this skill's own folder.
 SCRIPT_PATH = pathlib.Path(__file__).resolve()
-OWN_BLANKS_FOLDER = SCRIPT_PATH.parents[1] / 'references'
-SHARED_BLANKS_FOLDER = SCRIPT_PATH.parents[2] / 'experiment-lifecycle' / 'references'
+BLANKS_FOLDER = SCRIPT_PATH.parents[1] / 'references'
 # The folders `mentions` does not read: the library, the data and what is installed.
 FOLDERS_NOT_SEARCHED = frozenset({
     'Bibliotheca',
@@ -297,32 +295,21 @@ def compare(
 
 def find_blanks_folder() -> pathlib.Path:
     """
-    The folder that holds every blank: this skill's `references/`, or else experiment-lifecycle's.
+    This skill's `references/`, once it is known to hold every blank.
     """
-    folders = [
-        OWN_BLANKS_FOLDER,
-        SHARED_BLANKS_FOLDER,
+    missing = [
+        blank
+        for blank
+        in BLANKS
+        if not (BLANKS_FOLDER / blank).is_file()
     ]
 
-    for folder in folders:
-        holds_all = all(
-            (folder / blank).is_file()
-            for blank
-            in BLANKS
-        )
+    if missing:
+        message = f'{", ".join(missing)} not in {BLANKS_FOLDER}. Update the KaxaNuk Researcher package'
 
-        if holds_all:
+        raise Refusal(message)
 
-            return folder
-
-    looked_in = ' or '.join(
-        str(folder)
-        for folder
-        in folders
-    )
-    message = f'the blanks {", ".join(BLANKS)} are not all in {looked_in}. Update the KaxaNuk Researcher package'
-
-    raise Refusal(message)
+    return BLANKS_FOLDER
 
 
 def main(
@@ -801,7 +788,7 @@ def _fresh_trials(
         raise Refusal(no_row)
 
     known = {
-        f'{row["experiment"]}|{row["attempt"]}|{row["book"]}|{row["sharpe"]}'
+        f'{row["experiment"]}|{row["book"]}|{row["sharpe"]}'
         for row
         in rows
     }
@@ -822,7 +809,7 @@ def _fresh_trials(
 
         seen.add(book)
 
-        if f'{options.number}|{options.attempt}|{book}|{sharpe}' in known:
+        if f'{options.number}|{book}|{sharpe}' in known:
             print(f'kept already, the same Sharpe: {label}')
             continue
 

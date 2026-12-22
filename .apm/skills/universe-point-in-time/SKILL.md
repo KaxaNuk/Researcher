@@ -12,9 +12,9 @@ description: >
   `data-curator-custom-calculations`), the refinery's cross-sectional panel (see the example's
   `Data/refinery.py`), screening a feature (use `data-analyzer-runs`), sizing a book (use
   `portfolio-construction-runs`), or the research process around the stage (use
-  `experiment-lifecycle`).
+  `new-experiment`).
 metadata:
-  version: 0.6.0
+  version: 0.6.1
   layer: investing
 ---
 

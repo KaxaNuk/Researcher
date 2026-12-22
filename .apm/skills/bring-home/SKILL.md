@@ -9,7 +9,7 @@ description: >
   edits or deletes the assistant's memory, never opens another project's memory, a transcript, a
   credential or a settings file, and never brings a key, a token, a password or a holding.
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   layer: base
 ---
 
@@ -68,12 +68,11 @@ goes home* puts it:
 
 | The item is | Where it goes |
 | --- | --- |
-| already in the home — `RESEARCHER.md`, `Philosophy/`, the home's `AGENTS.md` say the same | *already home*: nothing to write |
-| a way of working or a rule | a line under *How it speaks*, or a bullet under *Non-negotiables*, in the owner's words as the memory has them, the first one replacing *None yet.* |
+| already in the home — `RESEARCHER.md` or the home's `AGENTS.md` says the same | *already home*: nothing to write |
+| a way of working or a rule | a line under *How it speaks*, in the step of *My process* it improves, or under *Non-negotiables*, in the owner's words as the memory has them, the first one replacing *None yet.* |
 | a fact about their work — a role, a project, where one lives | a row of the projects table, or a change to *Works for*, shown as a diff |
 | a work or a source to read | a copy into `Sources/` on the go, then `read`; a work with no copy here is named, for the owner to find |
-| a view on their work or on investing | theirs to write in `Philosophy/`, by hand or with `working-philosophy` or `investing-philosophy`: named, never written |
-| a rule about their holdings | theirs to write in `Portfolio/RULES.md`: named, never written |
+| a view on their work or on investing | under *How I work* or *How I invest*, only when the memory quotes the owner's own words, with its date; otherwise named, for them to write |
 | a fact inside one project | stays in that project, in the file its rules give it: named, never written at home |
 | about the assistant, this computer or a tool — a path, a setting, how something installs | stays with the assistant: not the researcher's |
 | a key, a token, a password, an account number, a holding's size | never brought: one line says an item was left, never what it held |
@@ -107,5 +106,5 @@ Then one line: the assistant's memory is as it was; tidying it is the owner's, i
 
 Edit, move or delete an assistant's memory or instruction file; open another project's memory, a
 transcript, a credential or a settings file; bring a key, a token, a password or a holding; write in
-`Philosophy/`, `Portfolio/` or a project; write anything without the go on the plan; quote a memory
+a project; write anything without the go on the plan; quote a memory
 anywhere but the plan and the lines the owner chose.

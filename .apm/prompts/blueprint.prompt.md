@@ -37,10 +37,10 @@ first, when:
   experiment's heading, `**Written YYYY-MM-DD, before any rule was coded.**` It does not change once
   written. The one exception is **a new iteration the owner asks for**: the same aim, a new attempt.
   Then check that the earlier one's findings have reported and that it is tagged
-  `experiment-N-<short-name>`, which `new-experiment` does, and draft over it as
-  `experiment-lifecycle`'s *An experiment iterates* says, naming the iteration it replaces, its tag
-  and what of its results had been seen. Whether an idea is an iteration or a new experiment is the
-  owner's to say: ask, never propose one.
+  `experiment-N-<short-name>`, which `new-experiment` does, and draft over it as *An experiment
+  iterates* in `new-experiment`'s `references/documents.md` says, naming the iteration it replaces,
+  its tag and what of its results had been seen. Whether an idea is an iteration or a new experiment
+  is the owner's to say: ask, never propose one.
 
 **For Experiment 1 the blueprint is already there to fill.** The template ships
 `Experiments/Experiment_1/BLUEPRINT_1.md` as the headings and what belongs under each. Never write
@@ -55,9 +55,9 @@ uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffo
 The owner runs it, and the draft continues from there.
 
 **For N > 1 there is no file yet.** `new-experiment` opens the folder with every blank in it; offer
-that first. By hand, the blank is the `experiment-lifecycle` skill's
+that first. By hand, the blank is the same skill's
 `references/blueprint-template.md` — the example's file with its own lines stripped — copied to
-`Experiments/Experiment_N/BLUEPRINT_N.md` with `N` replaced, as that skill's section 6 says, and
+`Experiments/Experiment_N/BLUEPRINT_N.md` with `N` replaced, and
 `references/journal-template.md` the same way when `JOURNAL_N.md` is missing, for the read-back's
 entry. Offer the copy as the plan, make it on the owner's go — it is saved with the blueprint, in
 *Step 5* — and the draft continues from there.
@@ -78,10 +78,9 @@ entry. Offer the copy as the plan, make it on the owner's go — it is saved wit
 5. `Experiments/Experiment_N/BLUEPRINT_N.md` as shipped — the headings to fill — and for N > 1,
    `FINDINGS_1.md` (Experiment 1 is shared context) but **no other experiment's files** unless the
    owner has written the request and reason into `JOURNAL_N.md` first. Say so if they have not.
-6. The home library, for the domains the thesis touches, and the owner's `Philosophy/` — as
-   contrast and warning, never as a citation. Round files in `Philosophy/Evolution/` are a record
-   of how the owner's answers moved: read them for dates and levels, and cite `HOW-I-INVEST.md`,
-   never a round file, as the owner's view.
+6. The home library, for the domains the thesis touches, and *How I invest* in the home's
+   `RESEARCHER.md` — as contrast and warning, never as a citation; the second is cited as the
+   owner's view, by section.
 7. The reading map, `references/reading-map.md` in the `read` skill's folder — *Seven questions
    before any backtest* and *An idea's anatomy* — as questions to put to the owner, never as a bar
    the draft is held to.
@@ -116,7 +115,8 @@ as the example's.
   changes that may not rescue it — **key risks** and **open questions this experiment does not
   answer**, in the template's terms. For Experiment 1, what it has to beat is the benchmark
   `JOURNAL_1.md` chose — or, in a strategy that still keeps `BRAINSTORMING_1.md`, the one its first
-  entry names.
+  entry names. With neither, ask the owner which benchmark and why it is a fair one, before the rest
+  of the draft: it is that journal's first entry, written on the same go.
   For the falsifying condition, ask the owner for the kill switch — the result that would make them
   drop the idea rather than tune it, the map's *An idea's anatomy* — or propose the one the claim
   already carries in `OBJECTIVE.md`; the condition names it, in their words. With none given, the

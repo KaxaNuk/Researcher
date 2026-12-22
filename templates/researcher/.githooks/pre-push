@@ -1,0 +1,43 @@
+#!/bin/sh
+# layer: base
+# Before anything leaves this computer: the security check runs on the home, and only something to
+# fix (its exit 2) stops the send. Things to look at (exit 3) are said in one line.
+# Turned on once per computer, in the home: git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel) || exit 1
+modules="$HOME/.apm/apm_modules"
+skill="skills/security/scripts/security_check.py"
+check=""
+for candidate in \
+  "$modules/KaxaNuk/Researcher/.apm/$skill" \
+  "$modules/KaxaNuk/KaxaNuk-Researcher/.apm/$skill" \
+  "$modules/_local/KaxaNuk-Researcher/.apm/$skill" \
+  "$modules/_local/Researcher/.apm/$skill" \
+  "$HOME/.claude/$skill" \
+  "$HOME/.agents/$skill"
+do
+  if [ -f "$candidate" ]; then check="$candidate"; break; fi
+done
+if [ -z "$check" ]; then
+  echo "pre-push: not sent. The security check is not installed: install the KaxaNuk Researcher package (say 'update' in your home), then send again." >&2
+  exit 1
+fi
+# A desktop app may not have the shell's PATH, so uv's own folder is looked in too.
+uv=$(command -v uv)
+if [ -z "$uv" ] && [ -x "$HOME/.local/bin/uv" ]; then uv="$HOME/.local/bin/uv"; fi
+if [ -n "$uv" ]; then
+  "$uv" run --no-project python -I "$check" "$root" >/dev/null 2>&1
+elif python3 -c "" >/dev/null 2>&1; then
+  python3 -I "$check" "$root" >/dev/null 2>&1
+elif python -c "" >/dev/null 2>&1; then
+  python -I "$check" "$root" >/dev/null 2>&1
+else
+  echo "pre-push: not sent. The security check needs uv or Python, and neither was found." >&2
+  exit 1
+fi
+status=$?
+case "$status" in
+  0) exit 0 ;;
+  3) echo "pre-push: sent; the security check has things to look at." >&2; exit 0 ;;
+  2) echo "pre-push: not sent. The security check found something to fix: ask your researcher to run 'security' on $root." >&2; exit 1 ;;
+  *) echo "pre-push: not sent. The security check could not run (exit $status)." >&2; exit 1 ;;
+esac

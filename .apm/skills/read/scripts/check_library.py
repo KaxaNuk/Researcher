@@ -781,10 +781,12 @@ def print_report(
         in library.PAGE_KINDS
     )
     source_count = len(library.source_files(found))
+    guide = found.root / 'Work' / 'README.md'
+    guide_count = int(guide.is_file())
     summary = ', '.join([
         library.counted(note_count, 'note'),
         library.counted(page_count, 'page'),
-        library.counted(counts[library.STUDY], 'study file'),
+        library.counted(counts[library.STUDY] - guide_count, 'study file'),
         library.counted(source_count, 'source'),
     ])
     print(f'{found.kind} {found.root.as_posix()}: {summary}')
@@ -1346,12 +1348,14 @@ def _is_study_file(
 ) -> bool:
     """
     Whether a file under `Work/` or `Studies/` is a study itself: a file at its top, or a study
-    folder's `README.md`; never a lesson, nor the record of how the owner's view changed.
+    folder's `README.md`; never a lesson, the record of how the owner's view changed, nor the
+    README.md that says what `Work/` is for.
     """
     parts = path.relative_to(found.root).parts[1:]
     is_record = parts[0].endswith('_Lessons') or parts[0] == 'How_My_View_Changed'
     is_top = len(parts) == 1 or (len(parts) == 2 and parts[1] == 'README.md')
-    is_study = is_top and not is_record
+    is_guide = parts == ('README.md',)
+    is_study = is_top and not is_record and not is_guide
 
     return is_study
 

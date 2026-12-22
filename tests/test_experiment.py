@@ -61,7 +61,7 @@ def fake_blanks(
     _write_blanks(folder)
     monkeypatch.setattr(
         experiment,
-        'OWN_BLANKS_FOLDER',
+        'BLANKS_FOLDER',
         folder,
     )
 
@@ -170,6 +170,37 @@ def test_add_appends_after_an_unfinished_last_line(
     assert lines[1] == '1,2026-01-01,1,first,rule,0.50,old'
     assert lines[2].startswith('2,')
     assert len(lines) == 4
+
+
+def test_add_does_not_count_a_repeated_book_again_in_a_later_attempt(
+    strategy: pathlib.Path,
+) -> None:
+    """
+    A control priced again with the same Sharpe is the same trial, whatever the attempt.
+    """
+    source = _write_summary(strategy)
+    ledger = strategy / 'Experiments' / 'trials.csv'
+    counts = []
+
+    for attempt in ('first', 'second'):
+        arguments = [
+            'add',
+            str(strategy),
+            '1',
+            '--attempt',
+            attempt,
+            '--from',
+            str(source),
+            '--row',
+            'per share',
+            '--write',
+        ]
+        experiment.main(arguments)
+        kept = ledger.read_text(encoding='utf-8')
+        counts.append(kept.count('\n'))
+
+    assert counts[0] > 1
+    assert counts[1] == counts[0]
 
 
 def test_add_refuses_a_file_outside_the_strategy(
@@ -335,33 +366,21 @@ def test_compare_names_each_difference(
     assert 'only in the second: b.csv' in output
 
 
-def test_find_blanks_folder_prefers_its_own_then_the_shared_one(
+def test_find_blanks_folder_refuses_a_folder_missing_one(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: pathlib.Path,
 ) -> None:
     """
-    The skill's own `references/` wins once it holds every blank; before, the shared one is read.
+    A skill whose `references/` lacks a blank says which, rather than half open an experiment.
     """
-    own = tmp_path / 'own'
-    shared = tmp_path / 'shared'
-    own.mkdir()
-    _write_blanks(shared)
     monkeypatch.setattr(
         experiment,
-        'OWN_BLANKS_FOLDER',
-        own,
-    )
-    monkeypatch.setattr(
-        experiment,
-        'SHARED_BLANKS_FOLDER',
-        shared,
+        'BLANKS_FOLDER',
+        tmp_path,
     )
 
-    assert experiment.find_blanks_folder() == shared
-
-    _write_blanks(own)
-
-    assert experiment.find_blanks_folder() == own
+    with pytest.raises(experiment.Refusal, match='blueprint-template'):
+        experiment.find_blanks_folder()
 
 
 def test_mentions_lists_the_lines_that_state_a_count(

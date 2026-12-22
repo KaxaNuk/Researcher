@@ -2,8 +2,12 @@
 # A PDF is ignored wherever it sits, so one filed outside Sources/ by mistake is never pushed.
 *.pdf
 Sources/**/*.epub
+Sources/**/*.doc
 Sources/**/*.docx
+Sources/**/*.ppt
 Sources/**/*.pptx
+Sources/**/*.rtf
+Sources/**/*.xls
 Sources/**/*.xlsx
 Sources/**/*.zip
 Sources/**/*.png
@@ -25,6 +29,9 @@ Sources/**/*.jpeg
 .gemini/
 .opencode/
 .windsurf/
+.grok/
+.kiro/
+.pi/
 apm_modules/
 apm.lock.yaml
 .mcp.json
@@ -37,7 +44,8 @@ apm.lock.yaml
 CLAUDE.local.md
 *.duckdb
 
-# Personal and daily: the briefs and the holdings stay on this machine
+# Personal and daily: the briefs stay on this machine, and so do the holdings of a home made before
+# 2.0, which nothing reads any more. Briefs/ covers Work/Briefs/ too
 Briefs/
 Portfolio/
 
@@ -56,3 +64,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# What the map may leave behind
+__marimo__/

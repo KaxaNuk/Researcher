@@ -15,7 +15,7 @@ description: >
   feature (`data-analyzer-runs`), validate a model out of sample, tutor a session (`workshop`),
   explain the model or its theory (`teach`, at home), or say what the library holds (`query`).
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   layer: investing
 ---
 
@@ -155,8 +155,8 @@ numbers or in their own words.
   changes only on a new plan and go.
 - **One file**, `known_answer_marimo.py`, or a name the owner gives that ends in `_marimo.py`, as
   a strategy's notebooks do.
-- **No version is saved**: the folder is not a repository, as a piece `init-example` copies is not.
-  The notebook is the owner's to keep, move or delete.
+- **No version is saved**: the folder is not a repository, as a piece `create-example` copies is
+  not. The notebook is the owner's to keep, move or delete.
 
 ## Step 3: The plan
 
@@ -245,7 +245,8 @@ checked again, with marimo, by running it on 2026-10-27.
 4. **A miss** is the method's until shown otherwise: the size and the tolerance were set first. Name
    what the recipe's failure suggests to look at; the fix is the owner's, in their own file.
 5. **A record**, when the owner wants one in the strategy — a dated line in `JOURNAL_N.md` — is
-   written as `experiment-lifecycle` says, on its own plan and go, never by this skill.
+   written as `new-experiment`'s `references/documents.md` says, on its own plan and go, never by
+   this skill.
 
 ## What it never does
 

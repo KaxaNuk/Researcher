@@ -17,15 +17,18 @@ anywhere else, say it.
 | find something new in what you have read | `connect`, with a question or two topics | links between fields, each with its relation named, and three to five ideas to try, each with the test that would kill it |
 | know what to read next, or whether a paper exists | `find-paper` | the gaps in your library and three works that would fill them, checked in an open catalogue that is sent only a title or a DOI |
 | teach it a task you repeat, or give it a second reader of your own | `new-skill`, `new-agent` | a piece in your home, tried before it is installed, for every assistant you use; say the task, not the kind of piece; private unless you say otherwise |
-| check a contract, a policy or a draft against what you know | `query`, with the document attached or named | the document section by section, against your notes and your rules, each cited, and what your library does not cover |
-| work out an idea, a plan, a goal or a decision | `study <subject>` | a study in `Studies/`: your words, what your library says for and against, where it stands; on your word, a memo or report drafted from it |
+| check a contract, a policy or a draft against what you know | `query`, with the document attached or named; attaching sends its text to your assistant's company, so check first that you may | the document section by section, against your notes and your rules, each cited, and what your library does not cover |
+| work out an idea, a plan, a goal or a decision | `study <subject>` | a study in `Work/`: your words, what your library says for and against, where it stands; on your word, a memo or report drafted from it |
 | teach it how you work | *remember this* or *learn this*, anywhere | a rule added to `RESEARCHER.md`, or a source to your library, on your go |
 | bring it into any project | open your assistant in that folder and say its name | your researcher, with what it knows; it writes there only on your go |
 | learn a topic | `teach <topic>` | a lesson a session from what you have read, with a quiz |
-| stay informed, on the days you choose | `brief setup`, then `brief` | a dated file: your work, your markets, news on your holdings beside your own rules, once a week your update ready to paste into team chat, and a health check of your home; never advice |
+| know what the day holds | `briefing` | one short page: your calendar, mail and projects, and anything else you list under *My briefing* in `RESEARCHER.md`, market levels included, each figure quoted from a dated source; never advice |
+| keep the library worth trusting | `curate` | what to keep, move, rename or leave, judged against your own questions, and what is worth reading before you spend time on it |
+| have the documents of your projects at hand | `project-notes` | their methodologies and papers copied into `Sources/Projects/`, and which have fallen behind |
+| see what your researcher knows | *open the map* | a page that draws your library and edits one section of `RESEARCHER.md`; optional |
 | present your work | `deck` | an interactive presentation in a folder of its own, built with HyperFrames from your files: every claim cited, every figure quoted, one HTML file that opens offline and a PDF to send |
 | keep your keys, personal data and confidential files safe | `security`, before you share or push | a check of the folder, values never shown, and what to do if a key leaked |
-| write down how you work, then how you invest, and see it evolve | `working-philosophy`, then `investing-philosophy` | two short interviews; your typed answers, word for word, in `Philosophy/` |
+| write down how you work, or how you invest | *ask me how I work*, *ask me how I invest* | a few questions, one at a time, any skipped; your answers, word for word and dated, in `RESEARCHER.md` |
 | know what to do next | `next`, wherever you are | where you stand, and the one thing to do next |
 
 **For investors and builders:**
@@ -34,7 +37,7 @@ anywhere else, say it.
 | --- | --- | --- |
 | explain a strategy to a client, a committee or a class | `pitch-deck` | its story slide by slide, with a result at every step, what failed and what is not known; one HTML file that opens offline and a PDF |
 | build a strategy | `init-strategy <name>`, then `objective`, `blueprint`, `challenge` | a folder on the KaxaNuk Strategy Template: claims before any test, numbers from the Lab's engines |
-| see a strategy worked end to end | `init-example` | `us-golden-flow`, one finished strategy to read (with more examples, it asks which); running it needs keys and licences |
+| see a strategy worked end to end | `create-example` | `us-golden-flow`, one finished strategy to read (with more examples, it asks which); running it needs keys and licences |
 | follow a KaxaNuk Training Workshop | the session, *Bootcamp S03*; *practice Bootcamp S03, beginner* | your researcher as tutor: where you are in the session, your prediction first, hints in levels, nothing done for you while the AI is off; practice problems from the session at your level |
 | check a method before it touches real data | *known-answer test for my half-life estimate* | one notebook in a folder beside your strategy: data simulated from a model whose truth you set, your method run on it, a check that fails loudly when it misses, and one way the method fails; simulated data only |
 | build a Python library of your own | `init-python-library <name>` | a folder laid out like the KaxaNuk Data Curator: tests, docs, a workflow that tests and publishes |
@@ -45,17 +48,17 @@ anywhere else, say it.
 
 | Skill | What it does |
 | --- | --- |
-| `read` | files a source into the library, a note per chapter you pick — a scan made searchable first, on your go; in a strategy, into its `Bibliotheca/` |
+| `read` | files a source into the library — a PDF, Word, Excel or PowerPoint file —, a note per chapter you pick — a scan made searchable first, on your go; in a strategy, into its `Bibliotheca/` |
 | `watch <link>` | a video into the library: its captions fetched, never the video, the chapters you pick read into a note with timestamps in place of pages; when YouTube refuses, it asks you for the transcript |
 | `query <question>` | answers from the library, every claim cited |
 | `connect [question]` | links ideas across fields: each link with its relation, each idea with its notes and the test that would kill it; writes a link on a page only on your go |
 | `find-paper [question or title]` | what your library lacks on a question and the three works to read next; whether a work exists, what it cites and what cites it |
 | `new-skill`, `new-agent` | make a skill or a second reader of your own, in your home, for every assistant you use, with the command, script, hook, instruction or server the task needs; a script checks that nothing private is ever marked to share |
-| `init-researcher`, `init-strategy`, `init-example`, `init-python-library` | make your home, a strategy, the worked example or a Python library, copied by a script, never from memory |
-| `interview` | two short questions about you, then `RESEARCHER.md` and the agent and skill that make it yours; `interview force` starts over |
-| `working-philosophy` | the first interview, for everyone: five open questions on how you work, and the rules your researcher keeps, which go to `RESEARCHER.md` |
-| `investing-philosophy` | the second, for when you invest: why, for whom, what you measure against, and more at your level |
-| `brief [setup]` | a dated file in `Briefs/`, every figure quoted from a dated source; once a week, *Health*: what slipped in your home and the word that fixes it |
+| `init-researcher`, `init-strategy`, `create-example`, `init-python-library` | make your home, a strategy, the worked example or a Python library, copied by a script, never from memory |
+| `interview` | about you and up to three short questions, then `RESEARCHER.md`, the agent and skill that make it yours, and a first result; `interview force` starts over |
+| `curate` | what to keep, move, rename or leave in the library, on your go, and whether a source is worth your time |
+| `project-notes` | your projects' documents in `Sources/Projects/`, each behind or up to date; the notes stay with the project |
+| `briefing` | one page on the day, in `Work/Briefs/`; a part whose connector is missing is said, never filled in |
 | `next [strategy]` | the one next thing; at home, it offers to save what you changed by hand |
 | `workshop [session]` | your tutor in a session of a KaxaNuk Training Workshop, read from the course each time, never from memory; *practice* sets problems at your level |
 | `known-answer [method]` | one notebook beside your strategy that checks your method gives back a truth you set, on simulated data, before it touches real data, and shows one way it fails; never saved as a version |
@@ -69,12 +72,10 @@ anywhere else, say it.
 | `objective [strategy]` | drafts a strategy's `OBJECTIVE.md`, the idea and its claims, before any paper, then from the notes |
 | `blueprint <N> [strategy]` | drafts `BLUEPRINT_N.md` (thesis, rules, predictions), every prediction citing a note or a measurement |
 | `challenge <N> [strategy]` | checks a finished experiment against its own blueprint |
-| `audit [deep]` | reviews the library, by a script: links, duplicates, index, orphans, frontmatter, unread sources, clippings behind their project, stale installs |
-| `refresh-index` | rebuilds `Knowledge/INDEX.md` from what is on disk |
-| `refine <path>` | a voice-preserving editor pass over one of your `Philosophy/` files |
-| `study [subject]` | a study in `Studies/`; with no subject, lists your studies |
+| `audit [deep]` | reviews the library, by a script: links, duplicates, index, orphans, frontmatter, unread sources, clippings behind their project, stale installs; `audit index` rebuilds the index |
+| `study [subject]` | a study in `Work/`; with no subject, lists your studies |
 | `teach <topic>` | one lesson per session, from your library |
-| `update [check]` | brings a new version: the package, and changes to your home's own files shown as a diff; on a new computer, account or assistant, sets it up from `settings.yml` |
+| `update [check]` | brings a new version: the package, and changes to your home's own files shown as a diff; on a new computer, account or assistant, sets it up from `settings.yml`; offers an older home the move to `Work/`, and `update undo` takes it back |
 
 ## The Investment Lab skills
 
@@ -82,8 +83,7 @@ In a strategy's order of steps. The assistant loads each one when the work calls
 
 | Skill | What it covers |
 | --- | --- |
-| `new-experiment` | opens an experiment, or its next attempt, with nothing lost of the one before; keeps every book priced as a trial, with the Sharpe its run wrote |
-| `experiment-lifecycle` | the process: the document architecture, the order of work, the notebook contract, the graduation gate |
+| `new-experiment` | opens an experiment, or its next attempt, with nothing lost of the one before; keeps every book priced as a trial, with the Sharpe its run wrote; its `references/` say what each document and each section of the notebook holds |
 | `universe-point-in-time` | step 2, the investable universe: the seed, the security master, the usable date |
 | `data-curator-custom-calculations` | the Data Curator's `c_*` columns: naming, inputs, the `DataColumn` API |
 | `data-analyzer-runs` | step 3's last block, the analyzer: whether a feature carries signal, before any book is built |
@@ -124,34 +124,59 @@ anywhere without your go. Your home's and every template's `AGENTS.md` carry the
 the assistants that take no instructions.
 
 **The agents are second readers.** Each has one job, reads cold, in a context of its own, and
-reports: none writes, and you decide what stands. The skill that needs one calls it, and you can ask
-for it by name. On an assistant with no agents, your researcher takes the same steps itself.
+reports: each is told never to write, which Codex does not enforce, and you decide what stands. The
+skill that needs one calls it, and you can ask for it by name. On an assistant with no agents, your
+researcher takes the same steps itself.
 
 | Agent | What it reads, and when |
 | --- | --- |
 | `researcher-checker` | a note, findings or a deck, against the sources they cite: every claim and figure where it says it is |
 | `researcher-critic` | a study, a memo or a README, as someone who was not there: what is weak, contradictory or not understood |
 | `researcher-explorer` | your library, on one question: links between fields to try, or the gaps and what would fill them |
+| `researcher-curator` | a folder of sources or a domain of notes, against your questions: what stays, moves or leaves |
 | `blueprint-critic` | a drafted `BLUEPRINT_N.md`, before your go: what would let it pass or fail for the wrong reason |
 | `notebook-critic` | a strategy's code, before its results are read: look-ahead, checks that cannot fail, code that is not the rule |
 | `findings-critic` | a drafted `FINDINGS_N.md`, against its frozen blueprint: what the run does not support |
 
-**Your own skills.** To grow your researcher beyond the Lab, with a tool, a project or a field of
-its own, see *Growing your researcher* in its home's README: four moves, each with the file it
-changes. Say `new-skill` or `new-agent`: it goes in your home's `.apm/` and travels with your home.
+**The library's server**, `researcher-library`, lets Claude Code, Codex and Copilot ask your library
+the same way: it reads, never writes, and never shows a note you marked restricted. It runs on your
+computer. Cursor does not take it yet, nor does Antigravity: there the skills read the files, with
+the same answers.
+
+**The check before every send.** A home keeps `.githooks/pre-push`, which runs the `security` check
+before a copy is sent and stops on a finding.
+
+**Who each piece is for.** Every one carries a layer: `base`, anyone in any field; `investing`, who
+follows the KaxaNuk process or their own version of it. Yours are `own`, private to your home. Say
+`new-skill` or `new-agent`: the piece goes in your home's `.apm/` and travels with it.
+
+## The names that changed in 2.0
+
+| Before | Now |
+| --- | --- |
+| `working-philosophy`, `investing-philosophy` | *ask me how I work*, *ask me how I invest*; sections of `RESEARCHER.md` |
+| `refine` | ask for it: *tidy this section* |
+| `refresh-index` | `audit index` |
+| `brief` | `briefing` |
+| `init-example` | `create-example` |
+| `experiment-lifecycle` | `new-experiment`, and *My process* in `RESEARCHER.md` |
+| `Studies/`, `Lessons/`, `Briefs/` | `Work/` |
+| `Philosophy/` | *How I work* and *How I invest* in `RESEARCHER.md` |
+
+Say an old name and your researcher follows the new one.
 
 ## Take it with you
 
 Your researcher is its home: a folder of plain files on your computer, yours, with a saved version
 of each change, and a private copy on your GitHub once you ask `backup` for one. No assistant's
 account holds it, and its `settings.yml` keeps the choices a computer would otherwise keep — the
-assistants you use, how versions are sent, your brief — so it moves:
+assistants you use, how versions are sent — so it moves:
 
 | To | What you do |
 | --- | --- |
-| **another Claude account**, same computer | nothing for your researcher: the package and your researcher are installed for your computer's user, in `~/.claude/`, not for an account. The connectors your brief reads are the account's: say hello and your researcher names the ones to connect in the new account (on a company account, an administrator may have to allow them); then `brief setup` checks that each can read, asking only for your go |
-| **another computer** | paste the second line under *Install* in the README: it installs the package, brings your home back from your copy, and `update` sets the computer up from `settings.yml` — every assistant you use, how versions are sent, and your brief, asking only for your go. The PDFs and other files `Sources/` keeps out of git, for copyright, and `Portfolio/`, your holdings, are never in the copy: bring them from wherever you keep them. `.extracts/` is made again from the PDFs, and `Briefs/` stays on the old computer. A strategy has its own copy, and its clone follows its own `SETUP.md` |
-| **another assistant** — Codex, Copilot, Cursor, Antigravity | add it under `assistants:` in your home's `settings.yml` and say `update`, or open it and paste the line under *Install*: either installs the package and your home for that assistant. On Codex the skills and your researcher's agent arrive, not the commands: name one, `update` or `study`, and it follows the command's file; with no question tool there, questions come numbered in chat. Antigravity takes neither the commands nor an agent, so there your researcher is its skill and a command is followed from its file, as on Codex |
+| **another Claude account**, same computer | nothing for your researcher: the package and your researcher are installed for your computer's user, in `~/.claude/`, not for an account. The connectors your brief reads are the account's: connect them again in the new one (on a company account, an administrator may have to allow them) |
+| **another computer** | paste the second line under *Install* in the README: it installs the package, brings your home back from your copy, and `update` sets the computer up from `settings.yml` — every assistant you use, how versions are sent and where the library's server is, asking only for your go. The PDFs and other files `Sources/` keeps out of git, for copyright, and an older home's `Portfolio/`, are never in the copy: bring them from wherever you keep them. `.extracts/` is made again from the PDFs, and `Work/Briefs/` stays on the old computer. A strategy has its own copy, and its clone follows its own `SETUP.md` |
+| **another assistant** — Codex, Copilot, Cursor, Antigravity | open it and paste the line under *Install*, or say `update` there: either installs the package and your home for that assistant. On Codex the skills and your researcher's agent arrive, not the commands: name one, `update` or `study`, and it follows the command's file; with no question tool there, questions come numbered in chat. Antigravity takes neither the commands nor an agent, so there your researcher is its skill and a command is followed from its file, as on Codex |
 
 **What stays behind:** your conversations and what you shared from them stay with the account they
 were made in, and so do its connectors and the skills you turned on there. What an assistant

@@ -30,7 +30,7 @@ stops the next one:
 
 Of the parity exceptions, the example's README.md is its own, its CHANGELOG.md shares only what
 comes before its entries, its OBJECTIVE.md only what comes before its body, and the template's
-AGENTS.md has a status banner the example replaces. SETUP.md's init-example lines are recorded in
+AGENTS.md has a status banner the example replaces. SETUP.md's create-example lines are recorded in
 tools/parity_exceptions.json: --record-parity writes them anew, to be run only once each recorded
 difference has been read and is one AGENTS.md allows.
 
@@ -122,12 +122,6 @@ LAYOUT_ENTRY = re.compile(r'^[^\s,]+(?:, [^\s,]+)*')
 # Who a piece is for, in its frontmatter: `layer: base` under a skill's metadata, and `# layer: base`
 # as a comment anywhere else, since some assistants warn of a key they do not know.
 LAYER_LINE = re.compile(r'^(?:  |# )layer: (?P<layer>\S+)[ \t]*$', re.M)
-# The frozen skills, whose layer waits for the owner's word on a frozen file.
-LAYER_PENDING = frozenset({
-    '.apm/skills/init-researcher/SKILL.md',
-    '.apm/skills/interview/SKILL.md',
-    '.apm/skills/read/SKILL.md',
-})
 # The line length of the Bloom Code check in a template of each kind, and in its examples.
 LINE_LENGTHS = {
     'python-library': 120,
@@ -142,7 +136,7 @@ MARKED_BLOCK = re.compile(
     re.M | re.S,
 )
 MARKDOWN_COLUMNS = 100
-NAMED_PATH = re.compile(r'`(?P<path>(?:\.apm|assets|examples|templates|tests|tools)/[^`\s<>*{}\N{HORIZONTAL ELLIPSIS}]*)`')
+NAMED_PATH = re.compile(r'`(?P<path>(?:\.apm|\.assets|examples|templates|tests|tools)/[^`\s<>*{}\N{HORIZONTAL ELLIPSIS}]*)`')
 NO_EXAMPLE = 'no worked example found: no folder examples/<name>/ holds a README.md and a kind with a template'
 PARITY_EXCEPTIONS = REPOSITORY / 'tools' / 'parity_exceptions.json'
 PARITY_SUFFIXES = frozenset({
@@ -282,14 +276,9 @@ def check_layers() -> CheckResult:
     """
     Every piece of the package says who it is for, and none is its owner's own.
     """
-    problems = [
-        problem
-        for problem in layer_problems(REPOSITORY)
-        if problem.split(':')[0] not in LAYER_PENDING
-    ]
     result = CheckResult(
         name='layers',
-        problems=problems,
+        problems=layer_problems(REPOSITORY),
     )
 
     return result

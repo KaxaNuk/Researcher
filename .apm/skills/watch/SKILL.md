@@ -7,11 +7,11 @@ description: >
   video) into a Markdown transcript; the owner picks which chapters serve which question; on their
   go the transcript is copied into Sources/Videos/ and read into a note in Knowledge/, timestamps
   in place of pages, the concept pages it touches updated, as the `read` skill does. When YouTube
-  refuses, it stops and asks the owner for the transcript. It does NOT write in Philosophy/ (the
-  owner's view is theirs, through `working-philosophy`), read a PDF (use `read`), or answer from
+  refuses, it stops and asks the owner for the transcript. It does NOT write the
+  owner's view for them, read a PDF (use `read`), or answer from
   the library (use `query`).
 metadata:
-  version: 0.2.1
+  version: 0.2.2
   layer: base
 ---
 
@@ -78,20 +78,20 @@ One message: the video's title, speaker, channel, date, length and which caption
 the chapters as the script numbered them, with their times, and beside each a proposal — **read**,
 **skim** or **skip** — and the question it would serve, by its number, judged from the titles and
 the owner's questions. An intro, a host's announcements and credits are proposed *skip*. Then ask
-through the question tool as `read`'s *step 3* does: *Take the proposal as it stands*; *Change
-some chapters*; *Read everything*; *Outline only*. The three open answers of `read` — a new
-question, *the other side of question N*, *background reading* — stay open, and a question with no
-number yet is asked first, exactly as there. A fourth is open here: *background for my philosophy*,
-for a talk on how to work or invest — `## Why it is here` then names `Philosophy/HOW-I-WORK.md` or
-`HOW-I-INVEST.md` as what the reading is for, with any question it also serves by number, and the
-report's questions for the owner (*step 7*) are its point.
+through the question tool as `read`'s *step 3* does: *Take the proposal as it stands*; *Change some
+chapters*; *Read everything*; *Outline only*. The three open answers of `read` — a new question,
+*the other side of question N*, *background reading* — stay open, and a question with no number yet
+is asked first, exactly as there. A fourth is open here: *for how I work*, or *how I invest*, for a
+talk on either — `## Why it is here` then names that section of `RESEARCHER.md` as what the reading
+is for, with any question it also serves by number, and the report's questions for the owner (*step
+7*) are its point.
 
 ## 4. Read what was chosen, and decide
 
 Read each chosen chapter of the transcript in full, from the file in the temporary folder. A
 skimmed chapter is read for one line. Then decide, as `read`'s *step 4* does, where the note goes,
-its citation, what it links to, the concept pages it touches, what it contradicts and which file in
-`Philosophy/` speaks to the same subject — with these differences:
+its citation, what it links to, the concept pages it touches, what it contradicts and which line of
+*How I work* or *How I invest* speaks to the same subject — with these differences:
 
 - **One note per video**, named `Speaker_Year_Title.md`: the speaker as the video names them —
   its title, its description or the host's introduction in the transcript — never from memory;
@@ -118,7 +118,7 @@ and nothing from a summary.
 
 As `read`'s *step 5*: the copy of the transcript to `Sources/Videos/<the note's name>.md`, never
 over an existing file; the note's path and the question it serves; the concept pages created and
-updated, one line each; links; the `Philosophy/` file to cite; contradictions; questions to add to
+updated, one line each; links; contradictions; questions to add to
 `RESEARCHER.md`, in the owner's words; and the log line. The transcript is text, so it is saved
 with its note, as a clipping is; the plan says so. Then *Go* — *write it and save a version* —,
 *Change something*, *Stop*; on *Change something*, options, never an open question.
@@ -143,20 +143,19 @@ with its note, as a clipping is; the plan says so. Then *Go* — *write it and s
   and a provenance line that names the captions: *Chapters 2-12, 3:44-31:12, from YouTube's
   auto-generated English captions.*
 - The concept pages, the index and the log entry, as `read`'s *step 6* says, its scripts used the
-  same way. A concept page cites notes only and never links to `Philosophy/`: where the owner's
-  file speaks to the talk, the link is in the note. The log entry's kind is `watch`, and its
-  `read:` line names the chapters read, skimmed and skipped.
+  same way. A concept page cites notes only and never `RESEARCHER.md`. The log entry's kind is
+  `watch`, and its `read:` line names the chapters read, skimmed and skipped.
 - The version saved, as *step 7* says: every file written, the transcript with its note, by name,
   in one save named `Watch: <Speaker Year, short title>`.
 
 ## 7. Report, and save
 
 As `read`'s *step 7*: what was written and flagged, the gaps, the strategy or study a note could
-serve, and whether the talk bears on a belief in `Philosophy/HOW-I-WORK.md` or `HOW-I-INVEST.md` —
-as a question for the owner to answer there in their own words, by hand or in a round of
-`working-philosophy` or `investing-philosophy`. The researcher writes nothing in `Philosophy/`, not
-even the talk's ideas the owner agreed with. Then save a version as `read` does, the transcript
-with its note, the commit named `Watch: <Speaker Year, short title>`, said in one line: *Saved*.
+serve, and whether the talk bears on a line under *How I work* or *How I invest* in `RESEARCHER.md`
+— as a question for the owner to answer there in their own words. The researcher writes nothing
+there, not even the talk's ideas the owner agreed with. Then save a version as `read` does, the
+transcript with its note, the commit named `Watch: <Speaker Year, short title>`, said in one line:
+*Saved*.
 
 ## What this skill will not let you do
 
@@ -165,7 +164,7 @@ with its note, the commit named `Watch: <Speaker Year, short title>`, said in on
   YouTube will not give a script.
 - Write the transcript into `Sources/` before the go, over an existing file, or anywhere but
   `Sources/Videos/`; or move, rename or edit a transcript once it is there.
-- Write in `Philosophy/`, `Studies/` or `Lessons/`, or in a strategy.
+- Write in `Work/`, or in a strategy.
 - Fill a chapter, a name or a figure from memory, from a summary or from another site.
 - Write a note for a chapter the owner did not choose, or a question or reason they did not give.
 - Write a plan or a report as a file. The chat and the log entry are the record.

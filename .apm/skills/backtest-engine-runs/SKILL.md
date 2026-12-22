@@ -10,11 +10,11 @@ description: >
   report (CAGR, Sharpe, Sortino, VaR, CVaR, drawdown, annual returns). It covers the two inputs the
   engine reads and the layouts it detects, the licence and its environment variable, and how the
   engine is called from a KaxaNuk Strategy Template repository. It does NOT cover the research process or
-  the notebook contract (use `experiment-lifecycle`), running the attribution library (use
+  the notebook contract (use `new-experiment`), running the attribution library (use
   `attribution-analysis-runs`), reading attribution output (use `alpha-decomposition`), or authoring
   Data Curator `c_*` columns (use `data-curator-custom-calculations`).
 metadata:
-  version: 0.8.0
+  version: 0.8.1
   library_version: 0.68.0
   layer: investing
 ---

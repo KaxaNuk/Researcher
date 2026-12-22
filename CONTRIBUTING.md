@@ -34,13 +34,12 @@ instead, all in one conversation. *Removing it*, in [`SKILLS.md`](SKILLS.md), un
 | --- | --- | --- | --- |
 | 1 | anywhere | `init-researcher Arya` | the researcher's home, named after it, then the interview, which writes `RESEARCHER.md`, the agent and the researcher's skill, installs them for your user and saves a first version. The install in [`SETUP.md`](SETUP.md) runs this for you |
 | 2 | the home | `read` | your first note: attach or name a document, copied into `Sources/` on your go; the first `read` asks which question it serves and keeps it as question 1 |
-| 3 | the home | `working-philosophy`, `investing-philosophy`, `brief setup` | when you like: how you work, then how you invest, in your words, and a daily brief |
+| 3 | the home | *ask me how I work*, *ask me how I invest*, `briefing` | when you like: how you work or invest, in your words, and a page on the day |
 | 4 | the home | `init-strategy fcf-yield-quality` | your first strategy, a repository of its own beside the home; its `SETUP.md` finishes the setup |
 | 5 | the strategy | `objective` | the strategy's claims, before any paper; then the order of work, A to H, in the template's README, which the strategy's links to |
 
-The reading map covers investment research; `working-philosophy` covers how the owner works, in any
-field, and `investing-philosophy` how they invest, and a researcher for another field grows by
-reading.
+The reading map covers investment research; a researcher for another field grows by reading, with
+`find-paper` for what to read next.
 
 ## What is in here
 
@@ -57,7 +56,7 @@ templates/python-library/
                       KaxaNuk Data Curator, named for its owner by init-python-library
 examples/<name>/      the worked examples, one folder each: today one, us-golden-flow, a strategy
                       worked through every folder of the template
-assets/readme/        the README's pictures: slides of the KaxaNuk presentation, saved as SVG text
+.assets/              the README's pictures: slides of the KaxaNuk presentation, saved as SVG text
 tools/                the harness: check.py, every check a commit passes; install_check.py, the
                       install a release is tried with; release.py, the release; lab_versions.py,
                       each Lab library's newest release against the package's record;
@@ -132,7 +131,7 @@ lines, marked as `AGENTS.md` says (in a notebook, also every marked block inside
 example-only cell), and compares the rest with the template's copy, blank lines aside, notebooks
 cell by cell, by cell id. The exceptions `AGENTS.md` lists are applied: the example's `README.md` is
 its own, its `CHANGELOG.md` shares only what comes before its entries, the template's `OBJECTIVE.md`
-body and its `AGENTS.md` status banner are what the example replaces. `SETUP.md`'s `init-example`
+body and its `AGENTS.md` status banner are what the example replaces. `SETUP.md`'s `create-example`
 lines are recorded in `tools/parity_exceptions.json`; when a change to either copy moves them, the
 check names each difference, and once each has been read and is one `AGENTS.md` allows,
 
@@ -202,7 +201,7 @@ uv run --no-project python -I tools/install_check.py
 ```
 
 It checks a project-scope install for Claude: every skill, command, rule and agent the package
-holds, today 36, 9, 3 and 6, deployed with no warning. Then a user-scope install in a new home:
+holds, today 35, 7, 3 and 7, deployed with no warning. Then a user-scope install in a new home:
 Claude, then Codex put on APM's list by `user_targets.py add`, then Codex, then `apm update -g`,
 with each assistant holding what the package holds. Last, the deployed `scaffold.py` makes a
 strategy, a researcher's home and the worked example from that install. It works in a folder of
@@ -237,14 +236,14 @@ uv run --no-project python "$S" check claude sofia
 uv run --no-project python "$S" check codex sofia
 ```
 
-Both checks pass. On disk, `~/.claude/` holds the package's 36 skills and `sofia` in `skills/`, 9
-commands, 3 rules and 7 agents, the package's 6 and `sofia.md`; `~/.agents/skills/` the same 37
-skills; and `~/.codex/agents/` 7 agents, the package's 6 and `sofia.toml`.
+Both checks pass. On disk, `~/.claude/` holds the package's 35 skills and `sofia` in `skills/`, 7
+commands, 3 rules and 8 agents, the package's 7 and `sofia.md`; `~/.agents/skills/` the same 36
+skills; and `~/.codex/agents/` 8 agents, the package's 7 and `sofia.toml`.
 
 **If the release changes a skill, a command or a script**, walk the rest of the newcomer's path by
 hand on each run's first assistant, once in Spanish and once on Codex, an assistant with no question
-tool: `next`, `read` on one clipping, a round of `working-philosophy` and one of
-`investing-philosophy` at Starter, `brief setup` and `brief`, and `init-strategy`; and
+tool: `next`, `read` on one clipping, *ask me how I work*, `briefing`, *open the map*,
+and `init-strategy`; and
 `init-python-library`, with `next` in the folder it makes, `workshop` on one session, *Bootcamp
 S03*, and `known-answer` on one recipe, beside the strategy `init-strategy` made, when the release
 changes them.

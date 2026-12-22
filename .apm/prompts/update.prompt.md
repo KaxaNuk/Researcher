@@ -1,487 +1,243 @@
 ---
-description: Bring a new version of the researcher into this home — the skills and commands with apm update -g, and any change to the home's own files shown as a diff against the template in the package — keeping RESEARCHER.md, Philosophy/, Knowledge/ and the agent as they are, but for the agent's name and path, and writing the researcher's skill for a home that lacks it or holds one behind the template; and set this computer, account or assistant up from the home's settings.yml — every assistant it lists, how versions are signed and sent, the brief; plan first, the owner's go, then update. From a strategy, the package only and a report of the Lab libraries, nothing written there. Only when the owner runs it by name.
+description: Bring a new version of the researcher into this home — the skills, commands and agents with apm update -g, and what changed in the home's own files shown as a diff against the template — keeping everything the owner wrote; offer a home of before 2.0 its move to the new folders, once, with a way back; and set this computer, account or assistant up from the home's settings.yml. Plan first, the owner's go, then update. From a strategy, the package only and a report of the Lab libraries, nothing written there. Only when the owner runs it by name.
 input:
-  - mode: "Optional: check, to report what is new without changing anything"
+  - mode: "Optional: check, to report what is new without changing anything; or undo, to put back the folders of before 2.0"
 # layer: base
 ---
 
 # Update the researcher
 
 Every path below is relative to the researcher's home — the folder that holds `RESEARCHER.md`, the
-one the researcher's skill names when the session is elsewhere. Every git command runs there, the
-`backup` skill's send included, as `git -C "<absolute path to the home>"` when the session is open
-elsewhere. Find it first and read its `RESEARCHER.md` and `AGENTS.md`.
+one the researcher's skill names when the session is elsewhere. Every git command runs there, as
+`git -C "<absolute path to the home>"` when the session is open elsewhere. Find it first and read
+its `RESEARCHER.md` and `AGENTS.md`. `<package>` is `$HOME/.apm/apm_modules/KaxaNuk/Researcher`;
+`KaxaNuk/KaxaNuk-Researcher` beside it for an install from before 1.25.0.
 
-**From a strategy, the package only.** A strategy installs no skills, and its files are its own
-from the day `init-strategy` made it: `update` writes nothing in it. Run there, it brings the
-package — *Step 1* item 3, *Step 2*'s first item and *Step 4* item 1, with *Step 3*'s plan and go
-between and *Step 5*'s package lines after. It also reports the Lab libraries the strategy runs on
-as `next`'s *Step 4* item 5 does, whatever its weekly date says; each upgrade is the owner's,
-between experiments. The home's own files are updated from the home: say so in one line. A strategy
-that still holds `Bibliotheca/Extracts/`, the former name of `Bibliotheca/.extracts/`, is told so
-in one line: `read` keeps using it as it is, and renaming it to `.extracts` hides it — the owner's
-to do, with a line for `Bibliotheca/.extracts/` in the strategy's `.gitignore`.
+**From a strategy, the package only.** `update` writes nothing in a strategy. Run there, it brings
+the package — *Step 1* item 2, *Step 2*'s first item and *Step 4* item 1, with *Step 3*'s plan and
+go between — and reports the Lab libraries the strategy runs on as `next`'s *Step 4* item 5 does,
+whatever its weekly date says; each upgrade is the owner's, between experiments.
 
 The researcher arrives in two parts, and each updates its own way:
 
-- **The skills and commands** are one package, `KaxaNuk/Researcher`, installed once for
-  the user. `apm update -g` brings its next version to every folder at once, and nothing in the
-  home's history changes.
+- **The skills, commands and agents** are one package, `KaxaNuk/Researcher`, installed once for the
+  user. `apm update -g` brings its next version to every folder at once.
 - **The home's own files** — `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `LICENSE`,
-  `apm.yml`, `.gitignore` and `.gitattributes` — were copied from `templates/researcher/` in the
-  KaxaNuk Researcher package when the home was made. When the package's copy changes, the difference
-  is shown, never merged: the owner's home may have renamed its prose. `LICENSE` is compared without
-  its copyright line, which is the owner's to keep and never proposed back to KaxaNuk. In `apm.yml`
-  the comments, `includes` and `dependencies` are compared. Its `name`, `version`, `description`,
-  `author` and `targets` are the owner's, but for an assistant the template's `targets:` lists and
-  the home's does not, proposed as a line to add. The version is theirs by a rule of its own, which
-  the report in *Step 5* gives in these words: "The home's own version in `apm.yml` is yours:
-  `interview` sets it to 0.1.0, you bump it with each entry you add to `CHANGELOG.md`, and `update`
-  reads the *Brought to template* line there, never this field." A `GEMINI.md` that `apm compile`
-  wrote in the home — it carries `<!-- Generated by APM CLI -->` — is shown as a diff against the
-  template's and replaced on the go.
+  `apm.yml`, `.gitignore`, `.gitattributes`, `map.py` and `.githooks/` — were copied from the
+  package's `templates/researcher/`. What changed there is shown as a diff and brought across on the
+  go, never merged silently.
 
-The owner's files are never touched: `RESEARCHER.md`, `Philosophy/` — its round files in
-`Philosophy/Evolution/` included, which nothing edits once an interview has written them —
-`Knowledge/`, `Sources/`, `Studies/`, `Lessons/`, `Briefs/`, `Portfolio/`, the agent file in
-`.apm/agents/`, and any skill or command of the home's own in `.apm/skills/` or `.apm/prompts/`.
-`settings.yml` is the owner's as well: `update` writes only its `assistants:`, and a home's first
-copy of it, filled from this computer, each on the owner's go and shown as a diff.
-The exceptions are four, each on the owner's go: the `Projects/` a home made before template
-0.10.0 still has, which *Step 2* reads and *Step 4* moves or removes; the empty `Studies/` a home
-made before template 0.12.0 lacks, whose `.gitkeep` *Step 4* brings from the template; the
-`Extracts/` a home made before template 0.39.0 still has, the cache `read`'s script fills, which
-*Step 4* renames to `.extracts/`; and the
-researcher's skill, `.apm/skills/<slug>/SKILL.md`, which *Step 4* writes as `interview` gives it
-when the home lacks it or *Step 2* finds it behind the template. In the agent, *Step 4* changes
-its file name and `name:` when the slug changes and its *on this machine* path when that is not
-this folder, nothing else.
-`${input:mode}` set to `check` reports what is new and stops, changing nothing.
+**What the owner wrote is never changed**: `RESEARCHER.md`, `Knowledge/`, `Sources/`, `Work/`, the
+agent, their own pieces in `.apm/`, and in a home of before 2.0 `Studies/`, `Lessons/`,
+`Philosophy/`, `Briefs/` and `Portfolio/`. The exceptions, each shown in the plan and written on the
+go only: the move of *Step 2*, and with it the sections `RESEARCHER.md` lacks; the researcher's
+skill, when it is missing, behind or names another folder; the agent's name and path;
+`settings.yml`'s `assistants:`; and a piece of the home's own that has the name of one of the
+package's.
+
+`${input:mode}` set to `check` reports what is new and stops, changing nothing. Set to `undo`, go to
+*Taking the move back*.
 
 ## Step 1: Pre-flight
 
-1. **Everything must be saved, for the update.** `git status --short`. Anything unsaved — name it
-   in plain words, file by file (*your note on Fama 1970*, *RESEARCHER.md*), never the commands,
-   and ask `Save?` (`¿Guardo?`): *Save this version*, *Stop*. On *Save this version*, save it as
-   `next`'s row 0 does — `git add` each file by name, never `--all`, and `git commit` — and go on;
-   on *Stop*, stop. In `check` mode, which changes nothing, unsaved files do not stop the check:
-   report them as one line and go on. A home with no `.git/` keeps no versions yet: the update
-   stops and the check says so in one line; `next` offers to start them.
-2. **A home from before the user-scope install.** Any of these means the home predates it, and this
-   update is the migration, which *Step 4* carries out:
-   - `.apm/skills/` or `.apm/prompts/` holding `read`, `query` or the researcher's commands;
-   - `scripts/extract.py` or `references/note.md` at the root;
-   - `apm.yml` naming any KaxaNuk package under `dependencies` — `KaxaNuk/Researcher`,
-     `KaxaNuk/KaxaNuk-Agent-Skills/researcher` or `.../kaxanuk`.
-   Edits the owner made to those skill copies are named in the plan, one line each —
-   `git log --oneline -- .apm/skills .apm/prompts scripts references` shows whether there are any —
-   because the package's version replaces them.
-3. **APM is the version this package is installed with.** APM 0.33.0 installs this package
-   cleanly. APM 0.29.1 to 0.31.0 staged each package under about 148 more characters of folders,
-   the worked example's longest paths passed Windows' 260-character limit, and the install failed
-   with `WinError 3` or `WinError 206`. So every command below that runs APM names
-   `apm-cli==0.33.0` itself. `apm --version` should also say `0.33.0`, since a command typed by
-   hand runs the `apm` on the path; any other version: say so, and put the pinned install first in
-   the plan, ahead of the update —
-
-   ```bash
-   uv tool install apm-cli==0.33.0
-   ```
-
-   Never `apm self-update`, which brings the newest APM back.
+1. **Everything must be saved first.** `git status --short`. Name anything unsaved in plain words,
+   file by file, and ask `Save?` (`¿Guardo?`): *Save this version*, *Stop*. On *Save this version*,
+   `git add` each file by name, never `--all`, and `git commit`. In `check` mode, report it as one
+   line and go on. A home with no `.git/` keeps no versions yet: the update stops, and `next` offers
+   to start them.
+2. **APM is 0.33.0**, the version this package is installed with, so every command below names
+   `apm-cli==0.33.0` itself. When `apm --version` says another, the plan puts
+   `uv tool install apm-cli==0.33.0` first. Never `apm self-update`.
 
 ## Step 2: What is new
 
-- **The package.** The installed version is the `version:` of the package's entry in
-  `~/.apm/apm.lock.yaml`, read with the file tool — the entry whose `repo_url` or
-  `materialization_repo_url` is `kaxanuk/researcher`, or `kaxanuk/kaxanuk-researcher` for an
-  install from before 1.25.0, in any case, never a `source: local` one; an install under that former
-  name moves to the new one, as *Step 4* says. `uvx --from apm-cli==0.33.0 apm deps list -g`
-  names the same. The newest is the first tag
-  this prints, `v` and the version:
+- **The package.** Installed: the `version:` of its entry in `~/.apm/apm.lock.yaml`, read with the
+  file tool — `repo_url` or `materialization_repo_url` `kaxanuk/researcher`, or
+  `kaxanuk/kaxanuk-researcher`, in any case, never a `source: local` one. Newest: the first tag this
+  prints.
 
   ```bash
   git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=10 ls-remote --tags --refs --sort=-v:refname https://github.com/KaxaNuk/Researcher
   ```
 
-  The copy under `~/.apm/apm_modules/` stays at the installed version until *Step 4*, so what is
-  new is read on GitHub, in the `main` that `apm update -g` brings. Two commands read it; both run
-  the same in Git Bash and PowerShell, with `[Console]::OutputEncoding = [Text.Encoding]::UTF8;`
-  before them in PowerShell 5.1. The first prints the entries of a changelog there above a version,
-  newest first, and nothing when there are none — never the whole root `CHANGELOG.md`, past 140 KB.
-  Run it with `CHANGELOG.md` and the installed version, and take every entry it prints. The second
-  prints one file of that `main` whole, by its path in the package.
+  What is new is read on GitHub, since the copy here stays old until *Step 4*. The first command
+  below prints a changelog's entries above a version; the second, one file of the package. In
+  PowerShell 5.1 put `[Console]::OutputEncoding = [Text.Encoding]::UTF8;` before them.
 
   ```bash
   uv run --no-project python -X utf8 -c "import sys,urllib.request as u;f,v=sys.argv[1:3];t=u.urlopen('https://raw.githubusercontent.com/KaxaNuk/Researcher/main/'+f,timeout=10).read().decode().splitlines();h=[i for i,l in enumerate(t) if l[:3]=='## '];e=[i for i in h if t[i].split()[1:2] in ([v],['['+v+']'])];print('\n'.join(t[h[0]:e[0]]) if e else 'No entry for '+v+' in '+f)" CHANGELOG.md <installed version>
   uv run --no-project python -X utf8 -c "import sys,urllib.request as u;sys.stdout.write(u.urlopen('https://raw.githubusercontent.com/KaxaNuk/Researcher/main/'+sys.argv[1],timeout=10).read().decode())" templates/researcher/AGENTS.md
   ```
 
-  Offline, or a command that fails: say so in one line and stop, since nothing can be compared.
-- **The home's files.** The home's `CHANGELOG.md` names the template version it is at — its newest
-  *Brought to template* entry, or else the newest template version in it. The first command, run
-  with `templates/researcher/CHANGELOG.md` and that version, prints the template's entries above
-  it, and the newest heading it prints is the current template version. For each of the home's own
-  files above, compare the home's copy with the package's under `templates/researcher/`, which the
-  second command prints, section by section and in both directions: what the package's copy says
-  that the home's does not, and what the home's copy carries that the package's dropped or renamed
-  — a `.gitignore` line, a section, a product or file name. A home that has run `update` four times
-  can still carry lines the template removed. A rename of a product or a file name is substance;
-  the owner's renaming of *the researcher* and *the owner* is not. Such a home differs everywhere in
-  wording, and its `README.md` opens with a paragraph of its own: report what changed in substance,
-  not in names. In `apm.yml` compare `includes` and `dependencies` as well as the comments.
-- **A home at or ahead of the template.** When the home's template version is at or above the one
-  `templates/researcher/CHANGELOG.md` names on GitHub — the first command prints nothing, or *No
-  entry for* that version: a home made from a checkout with `--package`, or from a release not yet
-  pushed — the home is current: say so. Nothing it has is proposed for removal, because what the
-  GitHub copy lacks may be what a newer template added. A `Projects/` it still holds is listed all
-  the same, as the next item says.
-- **The owner's files, read and never written.** The template's `RESEARCHER.md` headings — not its
-  slots, nor the blockquote the interview deletes — and the blockquotes of `Knowledge/INDEX.md` and
-  `Knowledge/LOG.md`, each against the home's. Every difference is a *by hand* line in *Step 3* and
-  *Step 5*, never a change `update` makes: those files are the owner's. Template 0.16.0 adds a line
-  a home made before it lacks: *Here for* under *Who* in `RESEARCHER.md` — what the owner is here
-  for, among the four the interview proposes, or their own words. When the home has no such line, it
-  is a *by hand* line, quoted from the template. A *Here for* holding the older *Organise what I
-  read* is no *by hand* line: every skill reads it as *Organise what I read, and help with my
-  projects*. The same release points *What you believe* to `HOW-I-INVEST.md` and takes *Where it
-  sits* and its *Add later* line out of the template: the home's own prose there is the owner's, and
-  stays unless they take it out by hand. Template 0.23.0 ships `Philosophy/` holding only a
-  `.gitkeep`, which is never brought across: `Philosophy/` is the owner's, and each interview makes
-  what a round needs. The home's `HOW-I-INVEST.md` stays as it is, and its headings are no longer
-  compared. A missing one — the file, or a heading such as 0.16.0's `## Why I invest` — is no *by
-  hand* line: `investing-philosophy` starts the file, or adds the heading, when a round needs it.
-  *Non-negotiables* is the owner's too: template 0.23.0 ships it as *None yet.*, the rules asked
-  later by `working-philosophy`, and the rules a home holds there — an older template's three
-  included — stay as they are, with no *by hand* line. The agent file is theirs as well: a line
-  `interview` now writes into a new agent's body is a *by hand* line too. That line dates from
-  0.16.0; quote it as 0.23.0 words it, in place of the 0.16.0 sentence that cites `HOW-I-INVEST.md`
-  alone, where the agent has it: *Round files in `Philosophy/Evolution/` are a record of how the
-  owner's answers moved: read them for dates and levels, and cite the owner's file in `Philosophy/`
-  — `HOW-I-WORK.md` or `HOW-I-INVEST.md` — never a round file, as the owner's view.* A second is a
-  *by hand* line as well, in *You never write*: `working-philosophy` *to write down how they
-  work,* `investing-philosophy` *how they invest*, in place of *`philosophy` to write down how they
-  work or how they invest*, or the older *to write down how they invest*. The researcher's skill is
-  theirs too, unless *Step 4* writes it afresh: the first line goes in its item 2, *Read the home
-  first*, by hand. After either edit, `uvx --from apm-cli==0.33.0 apm install -g "<absolute path to
-  the home>"` deploys it.
-- **`Briefs/` and `Portfolio/`.** From template 0.16.0 the home's `.gitignore` ignores both — the
-  daily brief `brief` writes, and the holdings and rules the owner keeps for its *Portfolio* part —
-  and `AGENTS.md` gives each a row in its folder table. They are compared like any other lines of
-  those two files, and the `.gitignore` lines are said first in the plan, so they are in place
-  before a first `brief setup` and no holding is ever saved in a version. When either folder exists
-  already and `git ls-files Briefs Portfolio` lists a file, say so: a line in `.gitignore` does not
-  take a file out of the versions already saved, and what to do about it is the owner's. `update`
-  never writes in either folder, and the template ships neither: `brief setup` creates
-  `Portfolio/` when the owner opts into its *Portfolio* part, and the first brief `Briefs/`.
-- **`Projects/`, whenever the home still has one**, whatever template version it is at, so a move
-  the owner declined once is offered again. Until 0.10.0 the template shipped an empty `Projects/`;
-  from 0.10.0 `teach` keeps its lessons in `Lessons/<topic>/`, and from 0.12.0 the owner's own work
-  from the library is a study in `Studies/`. List what the home's `Projects/` holds, sorted three
-  ways. Each `Projects/Teach/<topic>/` is to move to `Lessons/<topic>/`. Every other file or folder
-  at the top of `Projects/` is to move to `Studies/` under the same name — `Projects/GPU_Compute.md`
-  to `Studies/GPU_Compute.md` — at the same depth, so its links into `Knowledge/` still resolve.
-  When nothing is left but `Projects/.gitkeep`, it is to be removed, and the folder with it. A
-  destination that exists already is listed instead, and nothing moves onto it. A file that moves is
-  a study from then on: say that its first line may want a state, the owner's to add by hand or with
-  `study`. The list goes in the report. A home with no `Projects/` has nothing to do here.
-- **`Studies/`, when the home lacks it** — a home made before template 0.12.0: its `.gitkeep` is
-  to come from the template, so the folder is there to see.
-- **The researcher's skill and the install for the user**, whatever template version the home is
-  at. `<slug>` is the researcher's name made safe for a folder, by the rule `interview`'s *Step 4*
-  gives — `Sofía` becomes `sofia` — and the name keeps its accents in the skill's text. APM deletes
-  any other character from a folder name — `sofía` would deploy as `sofa` — so a slug that keeps
-  an accent never installs under its own name. The skill is to be written as `interview`'s *Step 4*
-  gives it, from `RESEARCHER.md` and this folder's absolute path, when the home has an agent in
-  `.apm/agents/` and no skill of the same `name:`. It is written again when the home's skill names
-  a folder other than this one, is behind the template — its `metadata.version` below the one
-  `interview`'s *Step 4* gives, as a skill without the items *A greeting, or what now* and *A
-  command, where the assistant has none* is — or has a slug that breaks the rule, such as an
-  accent, when it moves to `.apm/skills/<slug>/`. The version `interview` gives is read on GitHub,
-  in `.apm/skills/interview/SKILL.md`, by the second command, since the installed copy is the old
-  one until *Step 4*. Written again, it is shown as a diff against the home's: a line there that
-  no template gave is the owner's, kept where it stands and shown as kept. A slug that changes
-  moves the agent with it, on the same go: its file to `.apm/agents/<slug>.agent.md` and its
-  `name:` to `<slug>`. An agent whose *on this machine* path is not this folder has it set to this
-  folder on the same go, shown in the plan: beside `name:`, the only edit to that file. When the
-  skill or the agent is written, or the user's folder of the assistant in use lacks the agent or the
-  skill, as `next`'s row 3 checks, the home is to be installed for the user. And an agent an install
-  inside the home deployed there — `.claude/agents/<slug>.md`, or the agent's file in another
-  assistant's folder inside the home — is to be deleted: it is git-ignored, it shadows the user's
-  copy in every session at home, and it goes stale the first time the agent changes. The copies a
-  changed slug leaves in the user's folder are to be deleted too: the skill and the agent there
-  whose `name:` is the old slug, under the name APM gave them — `~/.claude/skills/sofa/` for
-  `sofía`.
-- **`targets:` in `apm.yml`, whatever template version the home is at.** Installing a home reaches
-  only the assistants listed under `targets:` both in its `apm.yml` and in `~/.apm/apm.yml`. Each
-  one the template's lists — the second command, run with `templates/researcher/apm.yml` — and the
-  home's does not is to be added as a line, and the home then installed for the user; the home's
-  other lines there are the owner's, and stay.
-- **`Extracts/`, whatever template version the home is at.** The text `read`'s script pulls out of
-  the PDFs lives in `.extracts/` since template 0.39.0, hidden so a vault and a search pass it by.
-  A home that holds `Extracts/` and no `.extracts/` is to have the folder renamed, nothing in it
-  changed and nothing deleted; until then the scripts keep using it. A home that holds both is told
-  so in one line and neither is touched: which to keep is the owner's.
-- **`settings.yml`, and this place against it, whatever template version the home is at.** The
-  file keeps what a computer or an account would otherwise keep, so this place is set up from it.
-  - **A home without it** — one made before template 0.30.0 — is to get it from the template, as
-    *Step 4* item 3 brings a file, filled from this computer and shown as a diff: `assistants:`,
-    each one `~/.apm/apm.yml` lists under `targets:` that the home's `apm.yml` lists too, read with
-    the file tool; `versions:`, `email` from `git config user.email` — an address, or `"<>"` for
-    none — and `send` from `git config --get kaxanuk.autosend`, `paused` read as `true`, each left
-    empty when git has none; and `brief:`, on the desktop app, from this home's task, which
-    `list_scheduled_tasks` finds as `brief setup` does — its parts, measures, questions, *Week*'s
-    day and folders and connectors, read from its prompt, and `when` from its schedule, in words.
-  - **The assistant in use**, when `assistants:` lacks it, is to be added.
-  - **Each assistant `assistants:` lists** whose files are missing here — the same script's
-    `check <assistant> <slug>` exits 1 — is to have the package and the home installed for it, as
-    *Step 4* item 6 does. One the owner does not use on this computer is theirs to leave out, by
-    *Change something*; it stays in the file. One outside the five the researcher is tried on —
-    `claude`, `codex`, `copilot`, `cursor`, `antigravity` — such as `gemini` or `windsurf`, is not
-    set up: the
-    plan and the report say so in one line, and it stays in the file.
-  - **`versions:`**, where this home's own git config — `git config --local`, since the global
-    `user.email` a new computer's setup writes signs every folder — has no `user.email` or no
-    `kaxanuk.autosend` and the file has one, is to be set from it.
-  - **`brief:`**, when its `parts` are not empty and this place has no task of this home's — on
-    the desktop app, `list_scheduled_tasks` shows none whose prompt names this home's `Briefs/` —
-    is to be scheduled again: `brief setup` follows the update in the same session, from the saved
-    choices, asking only for its go. Each connector `brief: connectors` names that this session
-    lacks is named in the plan, with its fix in one line: in claude.ai, *Settings → Connectors*,
-    connect it; on a company account an administrator may have to allow it. Away from the desktop
-    app nothing is scheduled: `brief`, said each morning, follows the file.
-- **Report in chat:** first the installed package version, as `apm deps list -g` names it, and the
-  home's template version — the two a problem report to `lab@kaxanuk.mx` names. Then the versions
-  crossed, newest first, one line each on what changed, and every **What to do differently**
-  instruction that applies to this home, in full. Those instructions are the point of the update;
-  never summarise them away.
-- **All current?** Say so, with those two versions, and stop — unless the home still has a
-  `Projects/` or an `Extracts/`, lacks `Studies/` or a `targets:` line the template lists, or its
-  researcher's skill
-  or the install for the user is missing or behind, or the agent names another folder, or it lacks
-  `settings.yml`, or this place differs from it, which go on to the plan as the items above list
-  them. **`check` mode?** Stop here.
+  Offline, or a command that fails: say so in one line and stop.
+- **The home's files.** The home's `CHANGELOG.md` names the template it is at, in its newest
+  *Brought to template* entry, or else the newest template version in it. The first command, with
+  `templates/researcher/CHANGELOG.md` and that version, prints what came after. Compare each of the
+  home's own files with the template's, in both directions and in substance: the owner's renaming of
+  *the researcher* is not a change, and the README's opening paragraph is theirs. `LICENSE` is
+  compared without its copyright line. In `apm.yml` compare the comments, `includes`, `dependencies`
+  and the assistants `targets:` lacks; `name`, `version`, `description` and `author` are the
+  owner's, and the `researcher-library` entry is written by the script of *Step 4* item 4. A home at
+  or ahead of the template is current: nothing it has is proposed for removal.
+- **The move to `Work/`, for a home of before 2.0** — one with `Studies/`, `Lessons/`,
+  `Philosophy/`, `Briefs/` or `Projects/`. The script plans it and changes nothing:
 
-## Step 3: Show the plan, wait for the go
+  ```bash
+  uv run --no-project python -I "<package>/.apm/skills/init-researcher/scripts/migrate_home.py" "<the home>"
+  ```
 
-In chat: the pinned APM install, when *Step 1* asked for it; the package's move to its new address,
-`KaxaNuk/Researcher`, when it is installed under its former one; the package versions before and
-after;
-for each home file, the sections to bring across, quoted, in the home's own names, the `targets:`
-lines to add to `apm.yml`, and each file the home lacks, to bring across whole — `Studies/.gitkeep`
-among them, when the folder is missing; what a migration removes; each move out of `Projects/` and
-its removal, path by path, and what stays there; `Extracts/` renamed to `.extracts/`, when the home
-holds the former; the researcher's skill, shown whole when new and as
-a diff when written again, the agent's move when the slug changes and its path when it names another
-folder, the install for the user and each copy to delete; `settings.yml`'s change as a diff, each
-assistant to install for, the git settings to set, each connector to connect again, and, when the
-brief is to be scheduled here, that `brief setup` follows with only its go; and what the owner will
-have to do by hand
-afterwards, one line for each heading, line or blockquote of their own files that the template
-changed. When a strategy the session is in, or one the table *The strategies and projects it works
-on* in `RESEARCHER.md` lists, has a `BLUEPRINT_N.md` saved and no `FINDINGS_N.md` that reports yet,
-one more line, with the version its *Drafted with* stamp names: *Experiment N was drafted with
-X.Y.Z; `challenge` will name both versions — update now, or after its findings.* Then ask for the go
-through the question tool — *Go*, described as *update it and save a version*; *Change something*;
-*Stop* — and update on *Go* only; in chat, any of the go words in the home's `AGENTS.md` is the go.
+  An installed package older than 2.0.0 has no such script: this run brings the package only, and
+  the move is offered by a second `update`, in a new session. Offer the move whole, on its own
+  question: *Go*, *Change something*, *Not now*. **On *Not now* the home keeps working with its old
+  folders**, every skill reads them, and the date goes in the home's git config, `kaxanuk.movenext`,
+  three months on; the owner can say *move my home* any day. With the move come, as lines of the
+  same plan:
+  - `AGENTS.md` and `README.md` from the template, since they name the new folders; each line of
+    theirs that no template gave is quoted, and kept under the section it belongs to;
+  - the sections `RESEARCHER.md` lacks — *What I am building*, *My process*, *My briefing* — each
+    with the template's example, for the owner to fill. When *Here for* names investing, or the
+    table lists a strategy, *My process* is offered already written, from
+    `references/investing-process.md` in the `interview` skill's folder. An older *What you believe*
+    is offered for removal once its lines are under *How I invest*; nothing else there changes;
+  - `brief:` in `settings.yml` as lines of *My briefing*, and the words of its scheduled task;
+  - the holdings part of the old brief, which is gone: `Portfolio/` is left where it is, unread.
+- **Pieces with the same name.** A skill, command or agent in the home's `.apm/` named like one of
+  the package's would replace it in every folder. For each, compare the two and say in a line what
+  only the home's does. Ask: *Use the package's* — the home's copy is taken out with `git rm`, and
+  stays in its earlier versions; *Keep mine* — renamed `<name>-mine`, folder and `name:` both. A
+  server of the home's own called `researcher-library`, in `.apm/mcp/`, is one of them: it leaves
+  together with the home's older `map.py`, which reads it, and the template's `map.py` comes in. A
+  piece of the home's own that the package does now under another name — `convert-document`, which
+  is part of `read` — is named, and stays unless the owner says otherwise.
+- **Retired pieces.** The package no longer has `working-philosophy`, `investing-philosophy`,
+  `refine`, `refresh-index`, `experiment-lifecycle`, `init-example` and `brief`. *Older names* in
+  the template's `AGENTS.md` says what each is now: quote the ones the home's own files or pieces
+  name.
+- **The researcher's skill**, `.apm/skills/<slug>/SKILL.md`, `<slug>` made from the researcher's
+  name as `interview`'s *Step 4* says. It is written, as that step gives it, when the home has an
+  agent and no skill; and written again when it names another folder, when its `metadata.version` is
+  below the one that step gives — read on GitHub by the second command — or when its slug breaks the
+  rule, in which case the agent's file and `name:` move with it. Shown as a diff; a line no template
+  gave is the owner's and is kept. An agent whose *on this machine* path is another folder is set to
+  this one. An agent file deployed inside the home, `.claude/agents/<slug>.md`, is to be deleted: it
+  goes stale.
+- **`Extracts/`** in the home, with no `.extracts/`, is to be renamed `.extracts/`, a cache git
+  ignores. With both, say so and touch neither.
+- **This place, against `settings.yml`.** A home without the file gets it from the template, filled
+  from this computer: `assistants:` from `~/.apm/apm.yml`, `versions:` from the home's git config.
+  The assistant in use, missing from `assistants:`, is to be added; each one listed whose files are
+  missing here — `user_targets.py check` exits 1 — is to be installed for, among `claude`, `codex`,
+  `copilot`, `cursor` and `antigravity`; any other is named in one line. Where the home's own git
+  config, `git config --local`, lacks `user.email` or `kaxanuk.autosend` and `versions:` has one, it
+  is to be set. A connector *My briefing* names and this session lacks is said with its fix: in
+  claude.ai, *Settings → Connectors*.
+
+**Report in chat:** both versions, installed and new, of the package and of the template; the
+versions crossed, newest first, a line each; and every **What to do differently** that applies here,
+in full.
+
+## Step 3: The plan
+
+Short, in the owner's language, in this order: the package, from and to; the home's files, what
+comes across; the move, when there is one, folder by folder as the script printed it; the sections
+to add; the pieces with the same name; the researcher's skill and agent; what is set up on this
+computer; and what is left for the owner to do by hand. When a strategy of the table has a blueprint
+saved and no findings yet, one line: *Experiment N was drafted with X.Y.Z: update now, or after its
+findings.* Then the go, through the question tool: *Go*, *Change something*, and *Not now* or
+*Stop*; only *Go* writes.
 
 ## Step 4: Update
 
-1. **The package**, after `uv tool install apm-cli==0.33.0` when *Step 1* found another APM. First
-   `add` the assistant in use to the `targets:` of `$HOME/.apm/apm.yml` — while that list leaves it
-   out, every update deletes its files — by the script of the installed package's `init-researcher`
-   skill, when it has one; then update:
+1. **The package.** The assistant in use goes on APM's list first, since while that list lacks it
+   every update deletes its files:
 
    ```bash
-   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" add <the assistant in use>
+   uv run --no-project python "<package>/.apm/skills/init-researcher/scripts/user_targets.py" add <the assistant in use>
    uvx --from apm-cli==0.33.0 apm update -g --yes
    ```
 
-   **A package installed under its former address**, `KaxaNuk/KaxaNuk-Researcher` — its lock
-   entry's `repo_url` is `kaxanuk/kaxanuk-researcher` — moves to `KaxaNuk/Researcher` in place of
-   that update: the same `add`, from its folder, then the former package out and the new one in,
-   for every assistant on APM's list. The home's own package stays installed.
+   The go of *Step 3* is the confirmation `--yes` gives. One installed under its former address
+   moves: `add` as above, then `apm uninstall -g KaxaNuk/KaxaNuk-Researcher` and `apm install -g
+   KaxaNuk/Researcher`, each through `uvx --from apm-cli==0.33.0`. Check with `uvx --from
+   apm-cli==0.33.0 apm deps list -g`. Then, for each assistant on the list, the script's `clashes
+   <the assistant>`: when it exits 1, ask the `Same name` question of `SETUP.md`'s step 2; on
+   *Rename mine*, its `keep-mine <the assistant>`, the package installed again, and `clashes` once
+   more. With `antigravity`, `sync-antigravity` too. Last, move the weekly check a week on: `git -C
+   "<home>" config kaxanuk.updatenext <today + 7 days, YYYY-MM-DD>`.
+2. **The move**, when approved, before any other change in the home, with the updated package's
+   script:
 
    ```bash
-   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/KaxaNuk-Researcher/.apm/skills/init-researcher/scripts/user_targets.py" add <the assistant in use>
-   uvx --from apm-cli==0.33.0 apm uninstall -g KaxaNuk/KaxaNuk-Researcher
-   uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher
+   uv run --no-project python -I "<package>/.apm/skills/init-researcher/scripts/migrate_home.py" "<the home>" --write
    ```
 
-   A package without the script — 1.3.5 and older — updates first; then run `add` from the updated
-   package, the package install below with `--target <the assistant in use>`, the home's install
-   as item 5 gives it, and the same script's `check <the assistant in use> <slug>`.
-
-   The owner's go in *Step 3* is the confirmation, so `--yes` skips APM's own `[y/N]` prompt,
-   which an agent's shell cannot answer; without it the update stops with an error. Then check
-   `uvx --from apm-cli==0.33.0 apm deps list -g`: it lists `KaxaNuk/Researcher` at the new
-   version; a package it still marks orphaned deploys nothing any more. The old
-   `KaxaNuk-Agent-Skills` packages deployed skills under the same names as the package's, so if any
-   of the package's skills or commands is missing afterwards, deploy it again with the command
-   below.
-
-   For a migration, install it instead — it is new at user scope — then `add`, as above:
-
-   ```bash
-   uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target <the owner's agent>
-   ```
-
-   Then, for each assistant on APM's list, look for the owner's own skills, commands and agents
-   under the package's names — a new version may bring a name the owner already uses — which an
-   install keeps and leaves the package's out for, by the updated package's script:
-
-   ```bash
-   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" clashes <the assistant>
-   ```
-
-   When it exits 1, ask the `Same name` question of `SETUP.md`'s step 2, in its words; on *Rename
-   mine*, run the same script's `keep-mine <the assistant>`, then
-   `uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher` and `clashes` once more. The
-   question is the one this update asks after the plan's go. With `antigravity` on the list, the
-   same script's `sync-antigravity` runs too, so the new version reaches its app.
-
-   Either way, the date `next` keeps for its weekly version line then moves a week on, in the
-   home's git config — from a strategy too, at the home the researcher's skill names; it is never
-   saved or sent anywhere:
-
-   ```bash
-   git -C "<home>" config kaxanuk.updatenext <today + 7 days, YYYY-MM-DD>
-   ```
-
-2. **The migration, for a home from before the user-scope install.** `git rm -r` the researcher's
-   own skill and command copies under `.apm/skills/` and `.apm/prompts/`, and `scripts/` and
-   `references/` at the root; empty `dependencies.apm` in `apm.yml` to `[]`; keep `.apm/agents/`,
-   and any skill or command the owner wrote themselves, which the package does not carry. Then
-   `uvx --from apm-cli==0.33.0 apm install --target <the owner's agent>` in the home, which removes
-   the copies it deployed before; the agent it deploys there is deleted in item 5, once the home is
-   installed for the user.
-3. **The home's files**, the sections and the `targets:` lines the owner approved. A file the home
-   has is edited in place, in the home's own names, and nothing else in it changes. A file the home
-   lacks — one a later template added, such as `.gitattributes` or `Studies/.gitkeep` — is brought
-   across whole by the script in the `init-strategy` skill's folder, run from the home's root, never
-   written from memory. It copies the one path and never overwrites:
+   It tags the version before as `before-2.0`, compares every file after, and puts the home back
+   when one is missing: then say so, and stop there. Run `check_library.py`, in the `read` skill's
+   folder: no finding that was not there before. Save the move alone, `git add` on the paths it
+   printed, as *Move to Work*.
+3. **The home's files**, as approved. One the home has is edited in place; one it lacks is brought
+   by the script, which never overwrites, and never written from memory:
 
    ```bash
    uv run --no-project python "<the init-strategy skill's directory>/scripts/scaffold.py" researcher . --only <path>
    ```
 
-4. **`Projects/`**, the moves and the removal the owner approved, by git, so each file keeps its
-   history — once `Studies/.gitkeep` has come across in the item above:
+   A home of before 2.0 that chose *Not now* gets none of the new `AGENTS.md`, `README.md` or
+   `map.py`: they name folders it does not have. Then the sections of `RESEARCHER.md`, the pieces
+   with the same name, and `Extracts/` renamed.
+4. **What depends on this computer.** The library's server and the check before a push:
 
    ```bash
-   mkdir -p "<home>/Lessons"
-   git mv Projects/Teach/<topic> Lessons/<topic>
-   rmdir "<home>/Projects/Teach"
-   git mv Projects/<name> Studies/<name>
-   git rm Projects/.gitkeep
+   uv run --no-project python -I "<package>/.apm/skills/init-researcher/scripts/place_home.py" "<the home>" --write
    ```
 
-   `mkdir` and the first `git mv` only when a topic moves: a home with none gets no `Lessons/`,
-   which the first `teach` makes. One `git mv` per topic and per other file or folder, never onto a
-   destination that exists, which would nest one inside the other. `rmdir` once `Projects/Teach/`
-   is empty, and `git rm` only when nothing but `Projects/.gitkeep` is left, which removes the
-   folder with it. What the owner chose to keep in `Projects/` stays where it is.
-
-   Then `Extracts/`, when the owner approved it, once `.gitignore` carries its `.extracts/` line
-   from the item above — a rename of a folder git ignores, so no git command and nothing to save:
-
-   ```bash
-   mv "<home>/Extracts" "<home>/.extracts"
-   ```
-
-   Never onto a `.extracts/` that exists, and never a delete.
-5. **The researcher's skill and the install for the user**, as the owner approved — the install
-   alone, below, when only `targets:` gained a line. When the slug changed, `git mv` the old skill
-   folder to `.apm/skills/<slug>/` and the agent to `.apm/agents/<slug>.agent.md`, so both keep
-   their history, and set the agent's `name:` to `<slug>`. Set the agent's *on this machine* path to
-   this folder when it names another. Write `.apm/skills/<slug>/SKILL.md`; install the home beside
-   the package, so the agent and the skill reach every folder, and `check` its files are there —
+   It writes in `apm.yml` where this computer keeps the server and the home, and turns on the home's
+   `.githooks/`. Run it on every update: after a move or on a new computer, the path is another.
+5. **The researcher's skill and agent**, as approved, then the home installed for the user, and
+   checked:
 
    ```bash
    uvx --from apm-cli==0.33.0 apm install -g "<absolute path to the home>"
-   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" check <the assistant in use> <slug>
+   uv run --no-project python "<package>/.apm/skills/init-researcher/scripts/user_targets.py" check <the assistant in use> <slug>
    ```
 
-   — and delete each copy *Step 2* listed: the agent's inside the home, and the skill and the agent
-   the old slug left in the user's folder. The install copies the whole home — `.git/`, `Sources/`,
-   `.extracts/`, `Briefs/` and `Portfolio/` included — into
-   `~/.apm/apm_modules/_local/<folder name>/` on this machine, refreshed by each install, and
-   deploys only its `.apm/`; nothing leaves the machine. On Windows a long `.extracts/` path in that
-   copy can pass the 260-character limit and fail the install: the fix, the owner's to choose, is a
-   shorter home path or fewer deep extracts, a regenerable cache.
-6. **This place, from `settings.yml`**, as the owner approved. The file first — brought from the
-   template by item 3's script and filled, or its `assistants:` line added — and nothing else in it
-   changed. Then, for each assistant to install for, the package, its line in `~/.apm/apm.yml` and
-   its `check`, with the home installed once after the last `add`:
-
-   ```bash
-   uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target <assistant>
-   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" add <assistant>
-   uvx --from apm-cli==0.33.0 apm install -g "<absolute path to the home>"
-   uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/init-researcher/scripts/user_targets.py" check <assistant> <slug>
-   ```
-
-   For `antigravity`, the same script's `sync-antigravity` runs before its `check`, so the
-   Antigravity app reads the skills too.
-
-   Then the git settings the plan named, in the home only: `git config user.email <it>`, with
-   `"<>"` for none, and `git config kaxanuk.autosend` with `true` or `false`. The brief is
-   scheduled after the report, as *Step 5* says.
-7. **The template version.** Add one entry at the top of the home's `CHANGELOG.md` — the date,
-   *Brought to template X.Y.Z*, a line for each section brought across or declined, one for what
-   left `Projects/` and what stayed, one for `Studies/` when it came, one for the researcher's skill
-   when it was written, and one for `settings.yml` when it came or changed — whatever the owner
-   declined. The file then names the version the home is now at, and the next `update` reports
-   only the versions after it. Nothing else in the file changes: it is the home's history.
-8. **Then save a version**, on the plan's go, with no second question: `git add` every file
-   written above, by name, never `--all` — what `git mv` and `git rm` did is staged already — and
-   `git commit -m "Update: brought to template X.Y.Z"`; to the owner, *Saved*, in one plain line,
-   never the commands. The copies deleted in item 5 are git-ignored or outside the home, and leave
-   nothing to save. When `git config --get kaxanuk.autosend` prints `true`, it also goes to their
-   copy on GitHub, as the `backup` skill says. If git wants a name, ask in one open message, with no
-   options, *What's your name, or what would you like me to call you?*, never invented, and no
-   e-mail; set it in the home only, with `user.email` as `"<>"`, an empty address, and save again.
-   This replaces an older home's *Commit?* question.
+   The install copies the whole home into `~/.apm/apm_modules/_local/` on this computer and deploys
+   only its `.apm/`; nothing leaves it. On Windows a path past 260 characters fails it: a shorter
+   home path, or fewer deep extracts, is the fix.
+6. **This place, from `settings.yml`**: the file or its line; for each assistant to install for,
+   `apm install -g KaxaNuk/Researcher --target <assistant>`, `add <assistant>`, the home installed
+   once after the last, and only then `check`, which fails while the home is not installed; then the
+   git settings, in the home only.
+7. **The record.** One entry at the top of the home's `CHANGELOG.md`: the date, *Brought to template
+   X.Y.Z*, or, for a home that stays with its old folders, *Package X.Y.Z; the move to 2.0 not
+   made*, and a line for each thing brought across, moved or declined.
+8. **Save a version**, on the plan's go: `git add` every file written, by name, never `--all`, and
+   `git commit -m "Update: brought to template X.Y.Z"`; to the owner, *Saved*. When `git config
+   --get kaxanuk.autosend` prints `true`, it is sent too, as `backup` says, the tag `before-2.0`
+   left here. If git wants a name, ask *What's your name, or what would you like me to call you?*,
+   and no e-mail; set it in the home only, with `user.email` as `"<>"`, and save again.
 
 ## Step 5: Report
 
-In chat and nowhere else:
+In chat and nowhere else: the versions before and after; what moved, and that *update undo* takes it
+back; every **What to do differently** left to the owner; what they declined; the pieces renamed or
+taken out; what was set up on this computer and what was not; and that the new skills appear in a
+**new** session, not this one. The home's own version in `apm.yml` is theirs, and `update` never
+reads it. When `settings.yml` names a `gold_set` and the package moved, one line: *A new version:
+your gold set is due — <the folder>; its* `README.md` *says how.* Never run it: a session that holds
+the library opens neither its questions nor its key.
 
-- the package versions, before and after;
-- the home's template version, before and after, and the rule for the home's own version in
-  `apm.yml`, in the words above;
-- every **What to do differently** instruction, again, as a list of what is now the owner's to do;
-- the *by hand* lines: each heading, line or blockquote of the owner's files that the template
-  changed, for the owner to carry across or leave;
-- for a migration, what was removed, and that the skills now live at user scope;
-- what left `Projects/` — each move and the removal — and each path left there for the owner, and
-  that a file moved into `Studies/` may want a state on its first line;
-- that `Extracts/` is now `.extracts/`, hidden and otherwise as it was, when it was renamed;
-- the sections of the home's files brought across, and those the owner declined;
-- the researcher's skill, when it was written, with the owner's lines it kept, and the agent's new
-  name or path when either changed; and, once `check` passes, that the home is now installed for
-  the user, so the researcher is in every folder — else what it found missing, and an offer to try
-  again;
-- each of the owner's own skills, commands or agents that kept the package's of the same name
-  out, and whether it was renamed to `<name>-mine` or kept, leaving that part of the package out;
-- what was set up from `settings.yml` — each assistant installed for and its `check`, the git
-  settings set — and what was not: each connector to connect again, by name, with its fix;
-- that the new skills and commands appear in a **new** session, not this one;
-- when the package's version moved and `settings.yml`'s `gold_set` names a folder outside this home,
-  that the gold set is due, in one line: *A new version: your gold set is due — <the folder>; its*
-  `README.md` *says how.* Never offered when nothing moved, never run unasked.
+Nothing is appended to `Knowledge/LOG.md`, which records the library.
 
-**The gold set** is the owner's check that a new version keeps the researcher's answers good: a
-few questions, each with what a good answer must hold, kept outside the home, as its *Studies* says
-of test material, and named by `gold_set` in `settings.yml`, which the owner fills by hand. Its
-`README.md` is the owner's protocol: each question answered by the researcher and by an assistant
-with no home, neither seeing the key, the answers shuffled and scored blind against it. Each run
-adds one line to its `scores.csv`: the date, the package's version, the home template's, and each
-side's score. `update` only says it is due: no session that holds this home's library opens the
-folder's questions or key, and the run is a session of its own, started in that folder.
+## Taking the move back
 
-When the plan said the brief is to be scheduled here, follow the `brief` skill's *brief setup* in
-this session, after the report: its saved choices skip its questions, and its go is the owner's.
+*update undo*, or *put my old folders back*. With everything saved, show what it does and wait for
+the go: the script's `--undo` puts every moved file back and names what was written since, which
+stays. Then save a version. The old skills come back only with the old package, for who asks: `uvx
+--from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher#v1.53.0`.
 
-Nothing is appended to `Knowledge/LOG.md`: that log records reads, audits, index refreshes and kept
-synthesis pages, not version changes — the changelogs are the record of what changed.
+## Never
+
+- Delete a file of the owner's, or write over one.
+- Run `apm install` inside the home, or make the move without its own *Go*.
+- Call the home updated when a check failed: say which, and offer to try again.

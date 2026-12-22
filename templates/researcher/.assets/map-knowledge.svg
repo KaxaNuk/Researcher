@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+<title id="title">What the library knows, and where it is empty</title>
+<desc id="desc">Four questions of a made-up teacher against three domains, with the number of notes that serve each. Question 1: three notes in Learning Science. Question 2: two in Assessment, one in Classroom Practice, one in Learning Science. Question 3: two in Assessment, one in Classroom Practice. Question 4: two in Classroom Practice. The other cells are empty.</desc>
+<rect width="1200" height="300" fill="#ffffff"/>
+<text x="670" y="40" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#2b2a27" text-anchor="middle">Assessment</text>
+<text x="870" y="40" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#2b2a27" text-anchor="middle">Classroom Practice</text>
+<text x="1070" y="40" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="17" font-weight="600" fill="#2b2a27" text-anchor="middle">Learning Science</text>
+<text x="556" y="93" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="16" fill="#2b2a27" text-anchor="end">1. How often should an idea come back for students to keep it?</text>
+<rect x="572" y="60" width="196" height="52" fill="#eceae4"/>
+<rect x="772" y="60" width="196" height="52" fill="#eceae4"/>
+<rect x="972" y="60" width="196" height="52" fill="#2f74b5"/>
+<text x="1070" y="93" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="19" font-weight="600" fill="#ffffff" text-anchor="middle">3</text>
+<text x="556" y="149" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="16" fill="#2b2a27" text-anchor="end">2. Do low-stakes quizzes help, or only tire the class?</text>
+<rect x="572" y="116" width="196" height="52" fill="#7fb2dc"/>
+<text x="670" y="149" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="19" font-weight="600" fill="#2b2a27" text-anchor="middle">2</text>
+<rect x="772" y="116" width="196" height="52" fill="#c3daee"/>
+<text x="870" y="149" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="19" font-weight="600" fill="#2b2a27" text-anchor="middle">1</text>
+<rect x="972" y="116" width="196" height="52" fill="#c3daee"/>
+<text x="1070" y="149" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="19" font-weight="600" fill="#2b2a27" text-anchor="middle">1</text>
+<text x="556" y="205" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="16" fill="#2b2a27" text-anchor="end">3. How do I give feedback that students act on?</text>
+<rect x="572" y="172" width="196" height="52" fill="#7fb2dc"/>
+<text x="670" y="205" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="19" font-weight="600" fill="#2b2a27" text-anchor="middle">2</text>
+<rect x="772" y="172" width="196" height="52" fill="#c3daee"/>
+<text x="870" y="205" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="19" font-weight="600" fill="#2b2a27" text-anchor="middle">1</text>
+<rect x="972" y="172" width="196" height="52" fill="#eceae4"/>
+<text x="556" y="261" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="16" fill="#2b2a27" text-anchor="end">4. When does group discussion help weaker students rather than hide them?</text>
+<rect x="572" y="228" width="196" height="52" fill="#eceae4"/>
+<rect x="772" y="228" width="196" height="52" fill="#7fb2dc"/>
+<text x="870" y="261" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="19" font-weight="600" fill="#2b2a27" text-anchor="middle">2</text>
+<rect x="972" y="228" width="196" height="52" fill="#eceae4"/>
+</svg>

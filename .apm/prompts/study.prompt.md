@@ -1,39 +1,40 @@
 ---
-description: Work out an idea, a plan or a decision from the library — an idea that is not a strategy yet, or work with no repository of its own — as one study in Studies/, from the owner's words, every claim from the library linked to its note and anything from outside it marked as not checked; with no subject, list the studies. Plan first, the owner's go, then write. Home only. Only when the owner runs it by name.
+description: Work out an idea, a plan or a decision from the library — an idea that is not a strategy yet, or work with no repository of its own — as one study in Work/, from the owner's words, every claim from the library linked to its note and anything from outside it marked as not checked; with no subject, list the studies. Plan first, the owner's go, then write. Home only. Only when the owner runs it by name.
 input:
-  - subject: "Optional: the idea, plan or decision to work out, in a phrase, or the name of a study in Studies/"
+  - subject: "Optional: the idea, plan or decision to work out, in a phrase, or the name of a study in Work/"
 # layer: base
 ---
 
 # Work out a study
 
 Every path below is relative to the researcher's home — the folder that holds `RESEARCHER.md`. Find
-it first and read its `RESEARCHER.md` and `AGENTS.md`: *Studies* there is the contract this command
-writes to. This command works at home only — in a session open in the home, or on the home a caller
-names by path, as `interview`'s hand-over does. In a strategy, the next thing to try is the
+it first and read its `RESEARCHER.md` and `AGENTS.md`: *Work* there is the contract this command
+writes to. A home of before 2.0 that has not moved keeps its studies in `Studies/`: read that name
+for `Work/` below. This command works at home only — in a session open in the home, or on the home a
+caller names by path, as `interview`'s hand-over does. In a strategy, the next thing to try is the
 journal's and a claim is `objective`'s; in another project the owner invited the researcher into,
 the work lives in that project. Say so and stop.
 
 `${input:subject}` is the subject in the owner's words, or the name of a study already in
-`Studies/`. Running this command names `Studies/` as the only place it may write — the place, not
+`Work/`. Running this command names `Work/` as the only place it may write — the place, not
 the go: every write waits for a plan and an explicit go, as `AGENTS.md` requires of every command
 that writes.
 
 ## Step 1: Which study
 
-- **No subject.** List `Studies/`, each study by its title and its first line. Offer through the
-  question tool the studies still *idea* or *active* and, as new subjects, each question under
-  *What you are reading for* in `RESEARCHER.md` that feeds a decision no study works out yet. A
-  subject the owner did not pick is never written. With no study and nothing to offer, say in one
+- **No subject.** List the studies in `Work/`, each by its title and its first line, leaving out its
+  own `README.md`, `Briefs/`, the `<Topic>_Lessons/` folders and `How_My_View_Changed/`. Offer
+  through the question tool the studies still *idea* or *active* and, as new subjects, each question
+  under *What you are reading for* in `RESEARCHER.md` that feeds a decision no study works out yet.
+  A subject the owner did not pick is never written. With no study and nothing to offer, say in one
   line what a study is for, and stop.
-- **A study that exists** — the subject matches a file or a folder in `Studies/`, by its name or
+- **A study that exists** — the subject matches a file or a folder in `Work/`, by its name or
   its title: read it whole. This is a revision.
-- **A new subject:** a new study. A home without `Studies/` gets the folder with its first study,
+- **A new subject:** a new study. A home without `Work/` gets the folder with its first study,
   on the same go.
 - **Something another command owns:** say which, and stop unless the owner says it is a study. A
   source to read is `read`'s, a question about what the library holds is `query`'s, and a belief is
-  the owner's to write in `Philosophy/`, by hand or with `working-philosophy` or
-  `investing-philosophy`. A topic to learn is
+  the owner's to write under *How I work* or *How I invest* in `RESEARCHER.md`. A topic to learn is
   `teach`'s, and work on a strategy or on a project with a repository of its own happens there.
 
 ## Step 2: The owner's words first
@@ -42,17 +43,16 @@ A study is never drafted from nothing. For a new one, ask two to four questions,
 they want to work out, and why now; what would settle it — the decision it feeds, or what would make
 the idea worth a strategy; what they already believe or have decided; and whether anything from
 outside the library comes with it — a chat, a page, a quote, a figure — and where it came from.
-Where they have nothing to say, offer options drawn from `RESEARCHER.md`, `Philosophy/` and the
+Where they have nothing to say, offer options drawn from `RESEARCHER.md` and the
 library; what they skip stays out, and is not a gap. For a revision, ask only what has changed.
 
 ## Step 3: The library, for and against
 
 Walk the library the way `query` does — `Knowledge/INDEX.md` end to end, the concept pages first,
-then the links between notes, then the notes. Read the owner's `Philosophy/` where their own view
-bears on the subject, to cite as theirs, never a round file in `Philosophy/Evolution/`, a record, as
-the home's `AGENTS.md` says. Gather what supports the subject, what argues against it, and the
-simpler rival it has to beat. For a revision, start with the notes written since the study's date,
-which `Knowledge/LOG.md` names.
+then the links between notes, then the notes. Read *How I work* and *How I invest* in
+`RESEARCHER.md` where the owner's own view bears on the subject, to cite as theirs. Gather what
+supports the subject, what argues against it, and the simpler rival it has to beat. For a revision,
+start with the notes written since the study's date, which `Knowledge/LOG.md` names.
 
 Name each gap — what the study needs and the library does not hold — as a lead, labelled as `query`
 labels one: a work from the reading map, a work on a *Find first* line, or a file already in
@@ -60,7 +60,7 @@ labels one: a work from the reading map, a work on a *Find first* line, or a fil
 
 ## Step 4: Draft, in the study's shape
 
-One file, named by its subject the way a concept page is — `Studies/Local_GPU_Compute.md` — or,
+One file, named by its subject the way a concept page is — `Work/Local_GPU_Compute.md` — or,
 once it needs more than one file, a folder of that name with the study in its `README.md`. The
 shape, which the owner may rename or extend:
 
@@ -82,7 +82,7 @@ shape, which the owner may rename or extend:
 **A document to hand over.** When the owner asks for one from a study that exists — *a one-page
 memo for the board*, *a report*, *a policy draft*, *a decision record* — draft it from that study
 alone: the study becomes a folder if it is still one file, and the document goes inside it, named by
-its kind and date, `Studies/Vendor_Choice/Memo_2026-10-21.md`, in the owner's language. Its reader
+its kind and date, `Work/Vendor_Choice/Memo_2026-10-21.md`, in the owner's language. Its reader
 is the person it is for: the question, the options, what the library says for and against each with
 its sources, what is not known, and the owner's decision or what would settle it, as the study has
 them, in the length the owner asked for. Every point keeps its link and every *not checked* stays;
@@ -136,5 +136,5 @@ options, *What's your name, or what would you like me to call you?*, never inven
 set it in the home only, with `user.email` as `"<>"`, an empty address, and save again; with no
 `.git/`, say in one line that the home keeps no versions yet.
 
-Never move, rename or delete a study on your own, never write outside `Studies/`, and never cite a
+Never move, rename or delete a study on your own, never write outside `Work/`, and never cite a
 study as a source — in a note, a concept page or a strategy.

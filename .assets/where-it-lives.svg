@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+<title id="title">Where it lives: one place for everything, every folder with a purpose</title>
+<desc id="desc">A researcher’s home, C:\Research\Arya. RESEARCHER.md, read first and written by both: the one file you edit, who you are, your steps, your rules and your questions. Sources, written by you: papers, books, notes and your projects’ documents. Knowledge, written by your researcher: notes that cite their source and a page for each idea. Work, written by both: studies, decisions, lessons and briefs. Ideas move from Sources through read to Knowledge, through query, study and teach to Work, and you decide. It is all plain text, and git saves every change.</desc>
+<rect x="0" y="0" width="1440" height="810" fill="#f0eee8"/>
+<text x="58" y="66" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#5c5a55" font-weight="600" text-anchor="start" letter-spacing="3">ITS HOME · C:\RESEARCH\ARYA</text>
+<text x="58" y="134" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="46" fill="#11100e" font-weight="900">ONE FILE YOU EDIT, AND A PLACE</text>
+<text x="58" y="182" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="46" fill="#11100e" font-weight="900">FOR EVERYTHING ELSE<tspan fill="#e8432a">.</tspan></text>
+<rect x="58" y="199" width="26" height="10" fill="#11100e"/>
+<text x="94" y="210" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="16" fill="#5c5a55" font-weight="700" text-anchor="start" letter-spacing="1.5">YOU WRITE IT</text>
+<rect x="250" y="199" width="26" height="10" fill="#e8432a"/>
+<text x="286" y="210" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="16" fill="#5c5a55" font-weight="700" text-anchor="start" letter-spacing="1.5">YOUR RESEARCHER WRITES IT</text>
+<rect x="600" y="199" width="13" height="10" fill="#11100e"/>
+<rect x="613" y="199" width="13" height="10" fill="#e8432a"/>
+<text x="636" y="210" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="16" fill="#5c5a55" font-weight="700" text-anchor="start" letter-spacing="1.5">BOTH</text>
+<rect x="58" y="232" width="655" height="130" fill="#e3e0d8"/>
+<rect x="58" y="232" width="327" height="7" fill="#11100e"/>
+<rect x="385" y="232" width="328" height="7" fill="#e8432a"/>
+<text x="80" y="280" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="27" fill="#11100e" font-weight="700" text-anchor="start" letter-spacing="0">RESEARCHER.md</text>
+<text x="691" y="266" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="13" fill="#e8432a" font-weight="700" text-anchor="end" letter-spacing="1.5">READ FIRST</text>
+<text x="80" y="312" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">The one file you edit: who you are, your steps,</text>
+<text x="80" y="337" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">your rules and your questions.</text>
+<rect x="727" y="232" width="655" height="130" fill="#e3e0d8"/>
+<rect x="727" y="232" width="655" height="7" fill="#11100e"/>
+<text x="749" y="280" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="27" fill="#11100e" font-weight="700" text-anchor="start" letter-spacing="0">Sources/</text>
+<text x="749" y="312" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">What you give it: papers, books, notes</text>
+<text x="749" y="337" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">and your projects’ own documents.</text>
+<rect x="58" y="378" width="655" height="130" fill="#e3e0d8"/>
+<rect x="58" y="378" width="655" height="7" fill="#e8432a"/>
+<text x="80" y="426" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="27" fill="#11100e" font-weight="700" text-anchor="start" letter-spacing="0">Knowledge/</text>
+<text x="80" y="458" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">Its notes, each citing its source, and a</text>
+<text x="80" y="483" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">page for each idea that joins them.</text>
+<rect x="727" y="378" width="655" height="130" fill="#e3e0d8"/>
+<rect x="727" y="378" width="327" height="7" fill="#11100e"/>
+<rect x="1054" y="378" width="328" height="7" fill="#e8432a"/>
+<text x="749" y="426" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="27" fill="#11100e" font-weight="700" text-anchor="start" letter-spacing="0">Work/</text>
+<text x="749" y="458" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">What comes out: studies, decisions,</text>
+<text x="749" y="483" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="20" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">lessons and your briefs.</text>
+<rect x="58" y="534" width="1324" height="72" fill="#11100e"/>
+<rect x="82" y="552" width="128.4" height="36" fill="none" stroke="#4a4844"/>
+<text x="93" y="577" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="22" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">Sources/</text>
+<text x="226.4" y="577" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="22" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">→ read →</text>
+<rect x="348.8" y="552" width="155.0" height="36" fill="none" stroke="#4a4844"/>
+<text x="359.8" y="577" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="22" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">Knowledge/</text>
+<text x="519.8" y="577" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="22" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">→ query · study · teach →</text>
+<rect x="868.3" y="552" width="88.5" height="36" fill="none" stroke="#4a4844"/>
+<text x="879.3" y="577" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="22" fill="#fff" font-weight="400" text-anchor="start" letter-spacing="0">Work/</text>
+<text x="972.8" y="577" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="22" fill="#ff6a4d" font-weight="400" text-anchor="start" letter-spacing="0">→ YOU DECIDE</text>
+<rect x="58" y="630" width="270" height="3" fill="#11100e"/>
+<text x="58" y="664" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="26" fill="#e8432a" font-weight="900" text-anchor="start" letter-spacing="0">IT’S ALL TEXT</text>
+<text x="58" y="690" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="16" fill="#5c5a55" font-weight="400" text-anchor="start" letter-spacing="0">.md · formatted plain text</text>
+<rect x="360" y="630" width="320" height="3" fill="#e8432a"/>
+<text x="360" y="658" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">Any assistant and any editor</text>
+<text x="360" y="682" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">can read it: no lock-in.</text>
+<rect x="710" y="630" width="320" height="3" fill="#e8432a"/>
+<text x="710" y="658" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">Ideas move one way, so a</text>
+<text x="710" y="682" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">conclusion never proves itself.</text>
+<rect x="1060" y="630" width="320" height="3" fill="#e8432a"/>
+<text x="1060" y="658" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">git saves every change, and you</text>
+<text x="1060" y="682" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="18" fill="#11100e" font-weight="400" text-anchor="start" letter-spacing="0">can compare it line by line.</text>
+<text x="58" y="764" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="17" fill="#5c5a55" font-weight="400" text-anchor="start" letter-spacing="0">All in files you own, on your computer</text>
+<text x="1382" y="764" font-family="Archivo,Arial,Helvetica,sans-serif" font-size="17" fill="#5c5a55" font-weight="400" text-anchor="end" letter-spacing="0">kaxanuk.mx</text>
+</svg>

@@ -12,9 +12,9 @@ description: >
   layers and the usual ways each criterion fails, the outcomes, the freeze, the daily run, and what
   the assistant never decides. It does NOT cover the cycle that produces the findings (use
   `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`), the documents of an
-  experiment (use `experiment-lifecycle`), or step 8, Production, which is outside the repository.
+  experiment (use `new-experiment`), or step 8, Production, which is outside the repository.
 metadata:
-  version: 0.7.0
+  version: 0.7.1
   layer: investing
 ---
 

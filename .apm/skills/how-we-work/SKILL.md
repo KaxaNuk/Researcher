@@ -7,10 +7,10 @@ description: >
   how to publish a release. It covers where work lands — on `main`, a branch only when a review
   is wanted — the `issues/<number>` branch name, the checklist before a commit and which saves
   made on the owner's go skip it, the changelog format and Semantic Versioning as KaxaNuk applies
-  it. It does NOT cover the research process itself (use `experiment-lifecycle`) or Python style
+  it. It does NOT cover the research process itself (use `new-experiment`) or Python style
   (the `python-bloom-code` and `python-pep8` instructions).
 metadata:
-  version: 0.6.1
+  version: 0.6.2
   layer: base
 ---
 
