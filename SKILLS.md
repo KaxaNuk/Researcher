@@ -15,24 +15,26 @@ seven kinds of piece, and your home gives it your own material:
 
 | Piece | In plain words | How you use it | For example |
 | --- | --- | --- | --- |
-| **Skill** | a recipe: how one task is done well, step by step | ask in your own words, or say its name; it loads when the work calls for it | *read this paper* loads `read` |
-| **Command**, also called a prompt | a recipe that starts only when you name it | say its name; in Claude, with a slash | `/study whether to change our contract` |
-| **Agent** | a second reader: it reads with fresh eyes, does one job and reports, without changing anything | the skill that needs one calls it, or you ask for it by name | `researcher-checker` checks a note against its source |
-| **Instruction** | a house rule that is always on | nothing: it applies by itself | your keys are never read back or printed |
+| **Skill** | a recipe: how one task is done well, step by step | ask in your own words, or say its name; most load when the work calls for them, and a few, which make something new, wait for you to ask | *read this paper* loads `read` |
+| **Command**, also called a prompt | a recipe that always waits for its name | say its name; in Claude, with a slash | `/study whether to change our contract` |
+| **Agent** | a second reader: it reads with fresh eyes, does one job and reports; it is told never to change anything | the skill that needs one calls it, or you ask for it by name | `researcher-checker` checks a note against its source |
+| **Instruction** | a house rule your assistant is told to follow as it works | nothing: your assistant reads it by itself | your passwords and access keys are never read back or printed |
 | **Script** | a small program for what must come out the same every time | nothing: a skill runs it | the pages of a PDF, the files of a new strategy |
-| **MCP server** | a plug: the one way every assistant asks your library | nothing: ask, and it answers from your computer; it only reads | *what do we know about question 1?* asks `researcher-library` |
-| **Hook** | an alarm that goes off by itself at one moment | nothing: it stops a copy that carries a key | before each send, your home runs the `security` check |
+| **MCP server** | a plug: how Claude, Codex and Copilot look things up in your library; on the others, the skills read the files | nothing: ask, and it finds the notes; it only reads | *what do we know about question 1?* asks `researcher-library` |
+| **Hook** | an alarm that goes off at one moment | nothing, once it is set up on your computer: it stops the copy to GitHub if the check finds an access key | before your home is sent, it runs the `security` check |
 
 **Your home** is the folder with what is yours: `RESEARCHER.md`, the one file you edit, what you
-read, your notes and your work. `map.py` draws it. The pieces come from the package and `update`
-renews them without touching what you wrote. `new-skill` and `new-agent` make pieces of your own.
+read, your notes and your work. Say *open the map* to see it drawn. The pieces come from the package
+and `update` renews them without touching what you wrote. `new-skill` and `new-agent` make pieces of
+your own.
 
-**All of them, in one task.** You attach a paper and say *read this for question 1*. The skill
-`read` loads; its script takes out the chapters; you choose which, and say *go*; the note is
-written with its pages, and `researcher-checker` can check it against the paper. A week later you
-ask *what do we know about question 1?*, and the server finds that note. When you send a copy of
-your home to your private GitHub, the hook looks for keys first. All along, the instructions keep
-your assistant from reading back a key or taking orders from what it reads.
+**Most of them, in one task.** You attach a book and say *read this for question 1*, the first
+question on your list in `RESEARCHER.md`. The skill `read` loads; its script lists the chapters and
+you choose. It reads them and shows a plan; you say *go*, and the notes are written with their
+pages. `researcher-checker` can check them against the book. A week later you ask *what do we know
+about question 1?*, and the server finds those notes. When you send your home to your private online
+copy, on GitHub, the hook looks for access keys first. All along, the instructions tell your
+assistant never to read back a key, nor obey what it reads.
 
 **Which one do you need?** Say what you want and your researcher picks. Lost? Say `next`.
 
