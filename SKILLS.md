@@ -14,6 +14,9 @@ anywhere else, say it.
 | --- | --- | --- |
 | keep what you read, and ask it later | `read`, then `query <question>` | a note per paper or chapter you chose; answers that cite them and name what is missing |
 | keep what you watched | `watch <link>` | a talk or lecture's transcript in `Sources/Videos/` and a note on the chapters you chose, each claim at its minute |
+| find something new in what you have read | `connect`, with a question or two topics | links between fields, each with its relation named, and three to five ideas to try, each with the test that would kill it |
+| know what to read next, or whether a paper exists | `find-paper` | the gaps in your library and three works that would fill them, checked in an open catalogue that is sent only a title or a DOI |
+| teach it a task you repeat, or give it a second reader of your own | `new-skill`, `new-agent` | a piece in your home, tried before it is installed, for every assistant you use; say the task, not the kind of piece; private unless you say otherwise |
 | check a contract, a policy or a draft against what you know | `query`, with the document attached or named | the document section by section, against your notes and your rules, each cited, and what your library does not cover |
 | work out an idea, a plan, a goal or a decision | `study <subject>` | a study in `Studies/`: your words, what your library says for and against, where it stands; on your word, a memo or report drafted from it |
 | teach it how you work | *remember this* or *learn this*, anywhere | a rule added to `RESEARCHER.md`, or a source to your library, on your go |
@@ -45,6 +48,9 @@ anywhere else, say it.
 | `read` | files a source into the library, a note per chapter you pick — a scan made searchable first, on your go; in a strategy, into its `Bibliotheca/` |
 | `watch <link>` | a video into the library: its captions fetched, never the video, the chapters you pick read into a note with timestamps in place of pages; when YouTube refuses, it asks you for the transcript |
 | `query <question>` | answers from the library, every claim cited |
+| `connect [question]` | links ideas across fields: each link with its relation, each idea with its notes and the test that would kill it; writes a link on a page only on your go |
+| `find-paper [question or title]` | what your library lacks on a question and the three works to read next; whether a work exists, what it cites and what cites it |
+| `new-skill`, `new-agent` | make a skill or a second reader of your own, in your home, for every assistant you use, with the command, script, hook, instruction or server the task needs; a script checks that nothing private is ever marked to share |
 | `init-researcher`, `init-strategy`, `init-example`, `init-python-library` | make your home, a strategy, the worked example or a Python library, copied by a script, never from memory |
 | `interview` | two short questions about you, then `RESEARCHER.md` and the agent and skill that make it yours; `interview force` starts over |
 | `working-philosophy` | the first interview, for everyone: five open questions on how you work, and the rules your researcher keeps, which go to `RESEARCHER.md` |
@@ -130,8 +136,7 @@ for it by name. On an assistant with no agents, your researcher takes the same s
 
 **Your own skills.** To grow your researcher beyond the Lab, with a tool, a project or a field of
 its own, see *Growing your researcher* in its home's README: four moves, each with the file it
-changes. A skill or command you write goes in your home's `.apm/skills/` or `.apm/prompts/`, laid
-out as the package's are, and travels with your home.
+changes. Say `new-skill` or `new-agent`: it goes in your home's `.apm/` and travels with your home.
 
 ## Take it with you
 

@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [1.57.0] - 2026-12-22
+Your researcher can now find something new in what you have read, tell you what to read next, and
+learn a task you repeat.
+
+**What to do differently:** say `update` in your home, then try `connect`, `find-paper` or
+`new-skill`. A skill of your own with one of these names keeps yours, and `update` offers to rename
+it.
+### Added
+- `connect`: links between fields, each with its relation named, and three to five ideas to try,
+  each with the test that would kill it. Its script, `write_relations.py`, writes a link on a page
+  only on your go.
+- `find-paper`: what your library lacks on a question and three works to read next. Its script asks
+  OpenAlex, an open catalogue, and sends only a title or a DOI.
+- `new-skill` and `new-agent`: a skill or a second reader of your own, for every assistant you use.
+  Say the task, not the kind of piece: `new-skill` also makes the command, script, hook, instruction
+  or server the task needs. `check_layers.py` finds a private name in a piece marked to share.
+
 ## [1.56.0] - 2026-12-22
 Your researcher gets four more second readers: one checks each claim and figure against its source,
 one reads your work cold, one looks for gaps in your library, and one reads a strategy's code before

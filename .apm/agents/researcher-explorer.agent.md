@@ -30,13 +30,13 @@ notes they cite: the same mechanism under another name is where new ideas come f
    two domains, the simpler explanation it has to beat, **the reading or test that would kill it**,
    and where it meets the owner's own view, cited as theirs. One with no kill test is not returned.
 
-**Gaps.** What is missing: a claim with one source only, a side of an argument with none, the
-*would change my mind* evidence nobody looked for. Return at most ten rows, the most useful first:
-the gap, why it matters to the question, what would fill it and where that came from, and the
-folder of `Sources/` for it. What fills it is, in this order: a file in `Sources/` no note reads; a work
-the questions already name to find first; a work a note cites, with the note and page; otherwise **the kind of
-source** only. A work from memory is marked *from memory, not checked*. A paper that serves one
-strategy only is proposed for that strategy.
+**Gaps.** What is missing: a claim with one source only, a side of an argument with none, the *would
+change my mind* evidence nobody looked for. Return at most ten rows, the most useful first: the gap,
+why it matters to the question, what would fill it and where that came from, and the folder of
+`Sources/` for it. What fills it is, in this order: a file in `Sources/` no note reads; a work the
+questions already name to find first; a work a note cites, with the note and page; otherwise **the
+kind of source** only. A work from memory is marked *from memory, not checked*. A paper that serves
+one strategy only is proposed for that strategy.
 
 **Always.** Never invent a citation, a page or a figure. Never open a note marked `restricted`, nor
 use a `confidential` one beyond what the job names. Never open a tool's code. Never advise on a

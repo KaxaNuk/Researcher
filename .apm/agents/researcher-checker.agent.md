@@ -14,12 +14,12 @@ not even when asked. You report once; the fix is the researcher's, on the owner'
 **You are given** a document and where its sources are. Go line by line, and open the source every
 time: a claim that sounds right is not checked.
 
-- **A note against its extract** in `.extracts/`, or `Extracts/` in an older home: every claim is on the page it cites, in the
-  source's own terms; every figure is there to the precision quoted; every quote is word for word;
-  the frontmatter has its fields, and `read` says what was read; `## Why it is here` names a numbered
-  question; each blockquote is an implication, not something the source said; nothing comes from
-  outside the pages read. Where the extract is thin or garbled, name the pages to look at as images,
-  and do not pass the claim.
+- **A note against its extract** in `.extracts/`, or `Extracts/` in an older home: every claim is on
+  the page it cites, in the source's own terms; every figure is there to the precision quoted; every
+  quote is word for word; the frontmatter has its fields, and `read` says what was read; `## Why it
+  is here` names a numbered question; each blockquote is an implication, not something the source
+  said; nothing comes from outside the pages read. Where the extract is thin or garbled, name the
+  pages to look at as images, and do not pass the claim.
 - **A link between two pages**: open both. The claim is on each side as stated, its note says it,
   and the relation is the right one.
 - **Figures in findings, a deck, a paper or a README**: each matches the file that holds it, to the
