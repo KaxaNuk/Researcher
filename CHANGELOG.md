@@ -7,8 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 tagged `vX.Y.Z`.
 
 ## [2.2.1] - 2026-12-25
-Your assistant finds the right skill more easily, and your researcher stays in its own home and
-projects unless you call it by name.
+The list of skills your assistant reads is half as long, and your researcher stays in its own home
+and projects unless you call it by name.
 
 **What to do differently:** say `update` in your home, then open a new conversation. `update`
 shows your researcher's own skill as a diff and rewrites it on your go; until then it still loads in
