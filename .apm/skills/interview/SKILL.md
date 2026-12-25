@@ -311,7 +311,7 @@ description: >
   <absolute path to the home>. It says who is speaking, where what is learned goes and what may be
   written. It does NOT answer from the library (use `query`).
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   layer: own
 ---
 

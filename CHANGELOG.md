@@ -7,11 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 tagged `vX.Y.Z`.
 
 ## [2.2.1] - 2026-12-25
-Your assistant finds the right skill more easily, and a new researcher stays in its own home and
+Your assistant finds the right skill more easily, and your researcher stays in its own home and
 projects unless you call it by name.
 
-**What to do differently:** say `update` in your home, then open a new conversation. A researcher
-already made keeps its own skill as it was written, so it still loads in every session.
+**What to do differently:** say `update` in your home, then open a new conversation. `update`
+shows your researcher's own skill as a diff and rewrites it on your go; until then it still loads in
+every session.
 ### Added
 - `tools/check.py` checks the descriptions: a skill, command, rule or agent over 400 characters, or
   with none, fails.
@@ -23,11 +24,13 @@ already made keeps its own skill as it was written, so it still loads in every s
 - `new-skill`, 1.0.1, asks the same of a piece you make, and its templates say it.
 ### Fixed
 - Two researchers on one computer no longer both claim every session. The skill `interview` writes
-  for a new researcher loads first in its home and in the projects of its table; anywhere else, only
-  when its owner calls it by name. `SETUP.md` says so where it offers a second one.
+  for a researcher, its template now 1.1.0, loads first in its home and in the projects of its
+  table; anywhere else, only when its owner calls it by name. `SETUP.md` says so where it offers a
+  second one, and `next` and `update` see that a researcher already made is behind.
 - **The frozen files moved, on the owner's word**, for this only: the descriptions of `read`,
-  `interview` and `new-researcher`, and the text on when a researcher comes, in `interview` and
-  `SETUP.md`. The first run asks and says the same as before, so `ONBOARDING.md` is unchanged.
+  `interview` and `new-researcher`, and the text on when a researcher comes, in `interview`,
+  with its template's version, and `SETUP.md`. The first run asks and says the same as
+  before, so `ONBOARDING.md` is unchanged.
 
 ## [2.2.0] - 2026-12-22
 Your library can be asked from another app too, such as Claude Desktop's chat: your researcher gives
