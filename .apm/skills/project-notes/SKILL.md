@@ -1,8 +1,12 @@
 ---
 name: project-notes
-description: Keep the library's copies of the owner's own projects' documents current and single — each project's README and CHANGELOG, in `Sources/Projects/`, one file per document, the newest only, with one note for it in `Knowledge/`. The projects are those of the table in `RESEARCHER.md`. Use when the owner asks "are my project notes current?", "update what you know about <project>", "actualiza las notas de mis proyectos", after a project releases a version, or when `audit` reports a stale clipping. A script compares; the skill shows what changed and, on the owner's go, replaces the copy and updates its note in place. It does NOT read, quote or copy a project's code, follow a client's project, add a project not followed yet without asking, or write anything without the go.
+description: >
+  Keep the library's copies of the owner's own projects' documents current: each project's README
+  and CHANGELOG, and one note for each. Use for "are my project notes current?", "update what you
+  know about <project>", "actualiza las notas de mis proyectos", after a project's release, or when
+  `audit` finds a stale clipping. It does NOT read a project's code, or follow a client's project.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   layer: base
 ---
 

@@ -17,6 +17,7 @@ stops the next one:
     layout          every repository path AGENTS.md and CONTRIBUTING.md name is there, CONTRIBUTING.md's
                     layout lists every root entry git tracks, and its counts of the package's skills,
                     commands, rules and agents are what .apm/ holds
+    descriptions    every skill, command, rule and agent describes itself in 400 characters at most
     layers          every skill, command, rule and agent says who it is for, `base` or `investing`;
                     a piece of its owner's own never ships
     tested scripts  every script a skill ships has its test file, tests/test_<its name>.py
@@ -54,6 +55,7 @@ __all__ = [
     'CheckResult',
     'changed_markdown_paths',
     'check_bloom_code',
+    'check_descriptions',
     'check_frozen_files',
     'check_layout',
     'check_markdown',
@@ -64,6 +66,7 @@ __all__ = [
     'check_tests',
     'check_versions',
     'configure_console',
+    'description_problems',
     'git',
     'layout_problems',
     'main',
@@ -97,6 +100,10 @@ HELD_PATTERNS = {
 KIND_MARKER = re.compile(r'^<!-- kaxanuk-starting-point: (?P<kind>[a-z][a-z-]*) -->[ \t]*$', re.M)
 # A CHANGELOG entry's heading: the package's `## [X.Y.Z] - date`, a template's `## X.Y.Z (date)`.
 CHANGELOG_ENTRY = re.compile(r'^## \[?(?P<version>\d+\.\d+\.\d+)\]?(?: - | \()\d{4}-\d{2}-\d{2}\)?\s*$', re.M)
+# What a piece says of itself, in its frontmatter: on one line, or folded over the indented lines below
+# it. An assistant's list of skills holds so many characters and drops whole descriptions past them.
+DESCRIPTION = re.compile(r'^description:(?P<text>.*(?:\n[ \t]+\S.*)*)', re.M)
+DESCRIPTION_MAX_LENGTH = 400
 EXAMPLE_BEGIN_MARKERS = frozenset({
     '# --- example: begin ---',
     '<!-- example: begin -->',
@@ -249,6 +256,18 @@ def check_bloom_code() -> CheckResult:
     result = CheckResult(
         name='bloom code',
         problems=problems,
+    )
+
+    return result
+
+
+def check_descriptions() -> CheckResult:
+    """
+    Every piece of the package has a description an assistant's list can hold.
+    """
+    result = CheckResult(
+        name='descriptions',
+        problems=description_problems(REPOSITORY),
     )
 
     return result
@@ -589,6 +608,27 @@ def configure_console() -> None:
             pass
 
 
+def description_problems(
+    root: pathlib.Path,
+) -> list[str]:
+    """
+    Each skill, command, rule and agent under a root whose description is missing or over the limit,
+    by its path and its length.
+    """
+    descriptions = {
+        path.relative_to(root): _description(path)
+        for pattern in HELD_PATTERNS.values()
+        for path in root.glob(pattern)
+    }
+    problems = [
+        f'{path.as_posix()}: a description of {len(text)} characters; from 1 to {DESCRIPTION_MAX_LENGTH}'
+        for path, text in sorted(descriptions.items())
+        if not 0 < len(text) <= DESCRIPTION_MAX_LENGTH
+    ]
+
+    return problems
+
+
 def git(
     arguments: list[str],
 ) -> subprocess.CompletedProcess:
@@ -671,6 +711,7 @@ def main(
         check_frozen_files,
         check_parity,
         check_layout,
+        check_descriptions,
         check_layers,
         check_tested_scripts,
         check_markdown,
@@ -1030,6 +1071,21 @@ def _count_problems(
         problems.append('CONTRIBUTING.md gives no count of what the package holds: "today N, N, N and N"')
 
     return problems
+
+
+def _description(
+    path: pathlib.Path,
+) -> str:
+    """
+    The description a piece's frontmatter gives, on one line, empty when it gives none.
+    """
+    text = path.read_text(encoding='utf-8')
+    frontmatter = text.partition('\n---')[0]
+    found = DESCRIPTION.search(frontmatter)
+    words = found['text'].split() if found else []
+    folded = words[1:] if words[:1] in (['>'], ['>-']) else words
+
+    return ' '.join(folded)
 
 
 def _example_kind(

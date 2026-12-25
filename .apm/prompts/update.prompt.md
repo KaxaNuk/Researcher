@@ -1,5 +1,5 @@
 ---
-description: Bring a new version of the researcher into this home — the skills, commands and agents with apm update -g, and what changed in the home's own files shown as a diff against the template — keeping everything the owner wrote; offer a home of before 2.0 its move to the new folders, once, with a way back; and set this computer, account or assistant up from the home's settings.yml. Plan first, the owner's go, then update. From a strategy, the package only and a report of the Lab libraries, nothing written there. Only when the owner runs it by name.
+description: Bring a new version of the researcher into this home, its skills, commands and agents and the home's own files, keeping everything the owner wrote; or set up a new computer, account or assistant from settings.yml. Only when the owner runs it by name. Plan first, their go, then update. It does NOT write in a strategy, or keep a copy online (use `backup`).
 input:
   - mode: "Optional: check, to report what is new without changing anything; or undo, to put back the folders of before 2.0"
 # layer: base

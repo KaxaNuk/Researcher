@@ -1,16 +1,13 @@
 ---
 name: security
 description: >
-  Keep the owner's keys, personal data and confidential files safe. Load it before anything leaves
-  the computer — a push, a backup, a send, a folder shared or made public — and whenever the owner
-  asks about security: "is this safe to share?", "did I leak something?", "I pasted my key",
-  "should this repository be public?", "check before I push", a suspicious e-mail or link, or the
-  same in their language. It runs a read-only check of a home, a strategy or a library by a script,
-  values never shown; walks the owner through a leaked key; and answers from its practices. It
-  does NOT read a secret's value, rotate a key, change an account's or the computer's settings,
-  or rewrite saved versions for the owner.
+  Keep the owner's keys, personal data and confidential files safe. Load before anything leaves the
+  computer, a push, a backup, a send, a shared folder, and for "is this safe to share?", "did I
+  leak something?", "I pasted my key", "should this repository be public?", a suspicious e-mail or
+  link, in any language. It does NOT read a secret's value, rotate a key or change an account's
+  settings.
 metadata:
-  version: 0.1.1
+  version: 0.1.2
   layer: base
 ---
 

@@ -1,18 +1,13 @@
 ---
 name: alpha-decomposition
 description: >
-  Load this skill when a KaxaNuk Investment Lab strategy beats its benchmark and the question
-  becomes "is the signal doing anything, or is this a factor exposure wearing the signal's name?".
-  Use it to read Attribution Analysis output in two layers and a third pass — Brinson-Fachler, the
-  factor model, Brinson-Fachler again on the residual — to decompose idiosyncratic return into
-  selection, sizing and timing by building counterfactual books the Backtest Engine can price, to
-  run the exclusion-filter test when the factor model is blind to an absolute rule, and to evidence
-  the gate's performance criterion P2. It does NOT run the engine or the attribution library for
-  you — it says which books to price and how to read the numbers that come back. Shaping the
-  attribution library's inputs and calling it is `attribution-analysis-runs`; pricing a book is
-  `backtest-engine-runs`.
+  Load when a KaxaNuk strategy beat its benchmark and the question is whether its signal did it, or
+  a factor exposure wearing the signal's name. It reads the attribution in layers, splits what is
+  left into selection, sizing and timing, and evidences the gate's P2. It does NOT run the
+  attribution library (use `attribution-analysis-runs`) or price a book (use
+  `backtest-engine-runs`).
 metadata:
-  version: 0.6.1
+  version: 0.6.2
   layer: investing
 ---
 

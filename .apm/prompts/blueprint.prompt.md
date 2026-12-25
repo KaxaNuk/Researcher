@@ -1,5 +1,5 @@
 ---
-description: Draft BLUEPRINT_N.md in place for a strategy, once its objective has claims and its investable universe exists — thesis, rules, predictions — with every prediction citing a Bibliotheca note or an analyzer measurement, the draft put to a critic and its rule read back to the owner on one worked date; plan first, the owner's go, then write, before the rule. Only when the owner runs it by name, on a strategy they name or are working in.
+description: Draft a strategy's BLUEPRINT_N.md before its rule is coded, thesis, rules and predictions, each prediction citing a note or a measurement. Only when the owner runs it by name, once the objective has claims and the universe exists. Plan first, their go, then write. It does NOT open an experiment (use `new-experiment`) or judge a finished one (use `challenge`).
 input:
   - experiment: "The experiment number N"
   - strategy: "Optional: path to the strategy repository, if not the one the session is in"

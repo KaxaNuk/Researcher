@@ -1,16 +1,13 @@
 ---
 name: copy-example
 description: >
-  Copy a KaxaNuk example into a new folder to study or run it — a finished strategy, today
-  us-golden-flow, or the exercise of a workshop's session, once the package holds one — or one of
-  its files, such as Data/analyzer_marimo.py, into a folder of its own to read beside a strategy's
-  own, from the copy inside the researcher package, by a script; with several examples, it asks
-  which. Only when the owner runs it by name, or by an older name, `create-example` or
-  `init-example`. It does NOT start a
-  strategy of the owner's own (use `new-strategy`), does NOT bring back a template file a strategy
-  lacks (`new-strategy`'s script with `--only` does), and never builds on the example.
+  Copy a finished KaxaNuk example into a new folder, to study or run: a strategy, today
+  us-golden-flow, or a workshop session's exercise; or one of its files, to read beside your own.
+  Only when the owner runs it by name, or by an older name, `create-example` or `init-example`. It
+  does NOT start a strategy of the owner's own, or bring back a template file one lacks (use
+  `new-strategy`).
 metadata:
-  version: 1.1.0
+  version: 1.1.1
   layer: investing
 ---
 

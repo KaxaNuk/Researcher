@@ -1,17 +1,13 @@
 ---
 name: next
 description: >
-  Say where the owner stands — in the researcher's home or in a strategy — and the one thing to do
-  next, with the command or skill that does it, read from the files on disk as a checklist; at most
-  once a week, one line more when a new version of the researcher, or in a strategy of a Lab
-  library, is out. Nothing is written but a version the owner picks to save, in part E a late
-  read-back entry on the owner's go, and the dates of that weekly check, in git config, never saved
-  or sent anywhere. Takes an optional path to a strategy, when the session is not open in it. Only
-  when the owner runs it by name, when the researcher's skill answers a greeting, or when the owner
-  answers its version line — not now, stop reminding me, remind me about updates; never on its own
+  Say where the owner stands, in the researcher's home or in a strategy, and the one thing to do
+  next, with the command or skill that does it. Only when the owner runs it by name, when the
+  researcher's skill answers a greeting, or when the owner answers its version line: not now, stop
+  reminding me, remind me about updates. It does NOT do that next thing, or run on its own
   otherwise.
 metadata:
-  version: 2.0.0
+  version: 2.0.1
   layer: base
 ---
 

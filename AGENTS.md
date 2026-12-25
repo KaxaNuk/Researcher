@@ -104,10 +104,10 @@ its book is frozen and runs in its owner's repository.
   install of the second replaces a same-named skill of the first, with a warning, and overwrites a
   same-named command silently. The last install wins.
 - **`tools/check.py` passes before any commit**: ruff, the Bloom Code check, the frozen files, the
-  template and the example in step, the layout documents against the tree, a test file for every
-  skill's script, the Markdown rules below, the versions, the private words and the tests, as
-  `CONTRIBUTING.md`'s *Development* shows, and `tools/release.py` runs it again before anything
-  reaches `main`. There is no CI.
+  template and the example in step, the layout documents against the tree, each piece's description
+  at 400 characters at most, a test file for every skill's script, the Markdown rules below, the
+  versions, the private words and the tests, as `CONTRIBUTING.md`'s *Development* shows, and
+  `tools/release.py` runs it again before anything reaches `main`. There is no CI.
 - **Markdown you write or change is wrapped at 100 columns**, with no literal tab and LF line
   endings. A line inside a fenced code block, a table row, a line carrying a URL, the YAML
   frontmatter at the top of a file and a line copied verbatim from a strategy's fixed or

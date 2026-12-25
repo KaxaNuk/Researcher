@@ -1,18 +1,13 @@
 ---
 name: query
 description: >
-  Load this skill whenever the owner asks what their library says, what they have read about a
-  topic, how two sources relate, or what evidence there is for a claim — any question to answer
-  from the library and the sources rather than general knowledge: Knowledge/ at home, a strategy's
-  Bibliotheca/ when invited there — or how their own view has changed, from what they wrote in
-  RESEARCHER.md — or how a document the owner attaches or names, a contract, a policy, a
-  specification, stands against the library and their rules. It walks the index and the links
-  before reading, and cites every claim. Also when the owner asks to connect their library to
-  another app, such as Claude Desktop's chat, or for its MCP server: it gives the block to
-  paste. It does NOT write code or answer questions about files outside the library from anything
-  but the library.
+  Load whenever the owner asks what their library says, what they have read on a topic, how two
+  sources relate, what evidence a claim has, how their own view changed, or how a contract or
+  policy they attach stands against it. Every claim is cited. Also to connect the library to
+  another app, or its MCP server. It does NOT add a source (use `read`), propose new ideas (use
+  `connect`) or write code.
 metadata:
-  version: 1.1.0
+  version: 1.1.1
   layer: base
 ---
 
@@ -168,6 +163,7 @@ strategy's.
 
 ## What this skill will not let you do
 
+- Write code, or answer about files outside the library from anything but the library.
 - Invent a source, a page or a URL. Where the library and the sources hold nothing,
   the honest answer is that the library does not know, and what to read to find out.
 - Modify the library, `RESEARCHER.md`, `Work/` or the sources while answering, beyond the three

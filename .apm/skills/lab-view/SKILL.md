@@ -1,8 +1,13 @@
 ---
 name: lab-view
-description: Get a result into the KaxaNuk Lab, to look at it there — which file the Lab imports for each kind of result, which library writes it, how to check it, and where to import it. Use after a backtest or an attribution has run, to ask the owner whether they want to see it in the Lab, and when they say "I want to see it in the Lab", "import this in the Lab", "quiero verlo en el Lab", "what format does the Lab need?". One table holds every kind the Lab reads, and gains a row when it learns another. It does NOT run the strategy's backtest or attribution (their own skills do), upload anything, or decide a result.
+description: >
+  Get a result into the KaxaNuk Lab, to look at it there: which file the Lab imports, who writes
+  it, how to check it, where to import it. Use after a backtest or an attribution has run, and for
+  "I want to see it in the Lab", "quiero verlo en el Lab", "what format does the Lab need?". It
+  does NOT run either one (use `backtest-engine-runs` or `attribution-analysis-runs`) or upload
+  anything.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   layer: investing
 ---
 
@@ -53,4 +58,5 @@ seen working.
 
 - Upload a file, sign in to the Lab, or save a workbook as a version.
 - Quote a figure from the Lab in the findings: the findings quote the run.
+- Decide a result: it shows one.
 - Read, quote or copy a library's code.

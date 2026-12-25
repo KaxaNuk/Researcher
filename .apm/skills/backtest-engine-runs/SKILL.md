@@ -1,20 +1,13 @@
 ---
 name: backtest-engine-runs
 description: >
-  Load this skill whenever a run of the KaxaNuk Backtest Engine is being set up, executed, debugged
-  or read. Use it when the user asks to install `kaxanuk-backtest-engine`, initialise its project
-  files, shape a portfolio weight file or market-data files for it, fill in
-  `backtest_engine_parameters.xlsx`, call `PyArrowBacktester`, the batch mode
-  (`MultiPortfolioBacktester`) or the `kaxanuk.backtest_engine` CLI, price commission, slippage and
-  the cash's interest inside the engine, add a benchmark, or read the returned tables and the Excel
-  report (CAGR, Sharpe, Sortino, VaR, CVaR, drawdown, annual returns). It covers the two inputs the
-  engine reads and the layouts it detects, the licence and its environment variable, and how the
-  engine is called from a KaxaNuk Strategy Template repository. It does NOT cover the research process or
-  the notebook contract (use `new-experiment`), running the attribution library (use
-  `attribution-analysis-runs`), reading attribution output (use `alpha-decomposition`), or authoring
-  Data Curator `c_*` columns (use `data-curator-custom-calculations`).
+  Load to install, set up, run, debug or read the KaxaNuk Backtest Engine
+  (`kaxanuk-backtest-engine`): weight and price files, parameters workbook, licence, batch mode,
+  costs, a benchmark, and the report's CAGR, Sharpe and drawdown. It does NOT size a book (use
+  `portfolio-construction-runs`), run attribution (use `attribution-analysis-runs`) or open an
+  experiment (use `new-experiment`).
 metadata:
-  version: 0.8.1
+  version: 0.8.2
   library_version: 0.68.0
   layer: investing
 ---
@@ -76,6 +69,9 @@ before `data`, as the worked example does. The log file is UTF-8.
 **Every performance figure in a KaxaNuk strategy comes from this engine.** There is deliberately no
 second, lighter simulator: one that disagreed would only let a reader pick the number they
 preferred.
+
+What the attribution's output means is `alpha-decomposition`'s, and a `c_*` column of the Data
+Curator is `data-curator-custom-calculations`'.
 
 ## 1. Install it without leaking the key
 

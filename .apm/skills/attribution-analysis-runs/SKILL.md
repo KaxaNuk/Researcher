@@ -1,19 +1,13 @@
 ---
 name: attribution-analysis-runs
 description: >
-  Load this skill whenever a run of the KaxaNuk Attribution Analysis library is being set up,
-  executed, debugged or read. Use it when the user asks to install `kaxanuk-attribution_analysis`,
-  initialise its project files, shape the four inputs it reads (market data, daily portfolio and
-  benchmark weights, benchmark returns, per-factor returns), turn a backtested book into the daily
-  weights it requires, fill in `attribution_analysis_parameters.xlsx`, call the CLI or
-  `performance_attribution.main`, call `attribute()` with `AttributionInputs` in memory, write
-  the workbook the KaxaNuk Lab imports, or get the allocation / selection / interaction, the
-  by-segment and the per-factor tables back out. It covers the exact input layouts, the traps that produce a
-  clean-looking but wrong run, and how step 6 is called from a KaxaNuk Strategy Template repository. It
-  does NOT cover what the numbers mean for a strategy (use `alpha-decomposition`) or running the
-  backtest that produced the book (use `backtest-engine-runs`).
+  Load to install, set up, run, debug or read KaxaNuk Attribution Analysis
+  (`kaxanuk-attribution_analysis`): its four inputs, its parameters workbook, `attribute()`, the
+  tables by segment and by factor, the workbook the KaxaNuk Lab imports. It does NOT say what the
+  numbers mean for a strategy (use `alpha-decomposition`) or run the backtest behind the book (use
+  `backtest-engine-runs`).
 metadata:
-  version: 0.9.2
+  version: 0.9.3
   library_version: 0.8.0
   layer: investing
 ---

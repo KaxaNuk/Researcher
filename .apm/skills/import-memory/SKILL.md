@@ -1,16 +1,13 @@
 ---
 name: import-memory
 description: >
-  Bring what an assistant remembered on its own into the researcher's home, so it travels to every
-  computer, account and assistant: read that assistant's memory for the folder the session is in,
-  and its user-level instructions, sort each item as the home's AGENTS.md sorts what is learned,
-  and write the ones the owner picks into RESEARCHER.md, plan first, on their go. Only when the
-  owner runs it by name, or by its older name, `bring-home`, or asks to bring an assistant's memory
-  home, in their language. It never edits or deletes the assistant's memory, never opens another
-  project's memory, a transcript, a credential or a settings file, and never brings a key, a token,
-  a password or a holding.
+  Bring what an assistant remembered on its own into the researcher's home, so every computer,
+  account and assistant has it. Only when the owner runs it by name, or by its older name,
+  `bring-home`, or asks to bring that memory home, in any language. Plan first, then their go. It
+  does NOT edit the assistant's memory, open another project's, or bring a key, a password or a
+  holding.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   layer: base
 ---
 

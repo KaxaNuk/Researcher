@@ -1,20 +1,13 @@
 ---
 name: universe-point-in-time
 description: >
-  Load this skill whenever you build, extend, run or debug the Universe stage of a KaxaNuk Strategy
-  Template repository — `Universe/Investable_Universe.csv` and `Universe/universe_marimo.py`,
-  step 2. Use it when the user asks what belongs in the seed, how to add or change the securities
-  a strategy trades, why delisted names are kept, how to build or refresh `Security_Master.csv`,
-  how to reconcile a provider against the seed, what a recycled identifier is, why classifications
-  are prefixed `current_`, what belongs in `Data_Issues.csv`, or from which date a universe is
-  usable. It covers the seed's contract, the two-layer master, the checks and the usable date. It
-  does NOT cover downloading prices (the Data stage, `Data/curator.py`, with
-  `data-curator-custom-calculations`), the refinery's cross-sectional panel (see the example's
-  `Data/refinery.py`), screening a feature (use `data-analyzer-runs`), sizing a book (use
-  `portfolio-construction-runs`), or the research process around the stage (use
-  `new-experiment`).
+  Load to build, change, run or debug the Universe stage of a KaxaNuk strategy, step 2: which
+  securities go in the seed, why delisted names stay, `Security_Master.csv`, recycled identifiers,
+  `Data_Issues.csv`, the usable date. It does NOT download prices (use
+  `data-curator-custom-calculations`), screen a feature (use `data-analyzer-runs`) or size a book
+  (use `portfolio-construction-runs`).
 metadata:
-  version: 0.6.1
+  version: 0.6.2
   layer: investing
 ---
 
@@ -52,6 +45,9 @@ comes back from the template through `new-strategy`'s script, run from the strat
 `scaffold.py strategy . --only Universe/universe_marimo.py` — by its own path, because
 `--only Universe` stops over the seed, which is already the strategy's own — and an old notebook's
 cells are moved into it by hand, then the old file deleted. Never write the notebook from memory.
+
+The refinery's cross-sectional panel is in the example's `Data/refinery.py`, and the research
+process around the stage is `new-experiment`'s.
 
 ## 1. The seed is the whole decision
 

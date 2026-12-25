@@ -1,8 +1,12 @@
 ---
 name: new-experiment
-description: Open an experiment in a strategy, or the next attempt of one — the folder with its blank blueprint, journal, findings and notebook; or the tag on the attempt before, its outputs moved aside and clean folders to run in — and keep the list of trials, each with the Sharpe the engine wrote. Use when the owner says "new experiment", "let's try another version of the rule", "next iteration", "nuevo experimento", "otro intento", "how many trials do we have?", or "does it give the same result twice?". Only the owner opens one. It does NOT write the blueprint (use `blueprint`), run a backtest, compute a figure, or suggest a new experiment because one failed.
+description: >
+  Open an experiment in a strategy, or its next attempt, and keep the list of trials. Use for "new
+  experiment", "let's try another version of the rule", "next iteration", "nuevo experimento",
+  "otro intento", "how many trials do we have?", "does it give the same result twice?". Only the
+  owner opens one. It does NOT write the blueprint (use `blueprint`) or run a backtest.
 metadata:
-  version: 1.1.0
+  version: 1.1.1
   layer: investing
 ---
 

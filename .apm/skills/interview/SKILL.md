@@ -1,13 +1,11 @@
 ---
 name: interview
 description: >
-  Interview the owner in a few short questions and write RESEARCHER.md in their words — who they
-  are, the steps they follow, what must never be done, what they want to solve first — then make the
-  researcher callable by name in every session, install it, save a first version and give a first
-  result in minutes. Only when the owner runs it by name, or as the last step of the install
-  SETUP.md or new-researcher walk through; "interview force" starts over. Also when the owner says
-  "ask me how I work" or "ask me how I invest", in any words: one question at a time, only what they
-  type kept, in RESEARCHER.md. It does NOT give advice, or read a source (use `read`).
+  Interview the owner in a few short questions, write RESEARCHER.md in their words, set the
+  researcher up by name and give a first result. Only when the owner runs it by name, or as the
+  last step of the install; "interview force" starts over. Also when they say "ask me how I work"
+  or "ask me how I invest", in any words. It does NOT make the home (use `new-researcher`) or give
+  advice.
 metadata:
   version: 3.0.0
   layer: base
@@ -296,25 +294,22 @@ parse it installs the agent with no tool boundary at all. An em-dash is safe. **
 `RESEARCHER.md`**, which the agent reads at the start of every run, so there is one source of
 truth; and **it takes no web tools**, because answers rest on the sources the owner chose.
 
-**The researcher's skill makes it present in every session.** The agent is called by name; the
-skill is seen by every session on the machine — in any folder, on any assistant APM deploys to —
-so the researcher is there without the home being added, answers the same way when asked who is
-speaking, and sends what it is taught home. Write `.apm/skills/<slug>/SKILL.md`, the same `<slug>`
-as the agent — a skill and an agent may share a name — with the agent:
+**The researcher's skill brings it by invitation.** The agent is called by name; the skill is
+installed for every folder on the machine, on any assistant APM deploys to, and loads first only in
+the home and in the projects of its table; anywhere else, when the owner calls the name. So the
+researcher is there without the home being added, answers the same way when asked who is speaking,
+sends what it is taught home, and two on one computer never claim the same session. Write
+`.apm/skills/<slug>/SKILL.md`, the same `<slug>` as the agent — a skill and an agent may share a
+name — with the agent:
 
 ```markdown
 ---
 name: <slug>
 description: >
-  Load first in every session, before the first answer, and whenever <owner> says hello or <Name>,
-  asks what now, what <Name> can do or who they are talking to, asks <Name> to learn or remember
-  something, names a command on an assistant with none — update, study, teach and the rest — works
-  on their research — a strategy, a paper, a claim, a blueprint, a study — or asks <Name> for help
-  with any project of theirs. <Name> is <owner>'s researcher, and in every session on this machine
-  <Name> is who <owner> is talking to, whatever engine runs it; its home, library and rules are at
-  <absolute path to the home>. It says who is speaking, where what is learned goes, and what may be
-  written from here. It does NOT answer from the library (the `query` skill, or the `<slug>` agent,
-  does).
+  Load first when the session is in <Name>'s home or in a project of the table in its RESEARCHER.md;
+  anywhere else, only when <owner> calls <Name> by name. <Name> is <owner>'s researcher; its home is
+  <absolute path to the home>. It says who is speaking, where what is learned goes and what may be
+  written. It does NOT answer from the library (use `query`).
 metadata:
   version: 1.0.0
   layer: own

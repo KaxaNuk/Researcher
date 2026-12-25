@@ -1,17 +1,12 @@
 ---
 name: watch
 description: >
-  Load this skill whenever the owner gives a video's link — a YouTube talk, a lecture, an
-  interview, a podcast — or a video's transcript, and asks to watch it, read it, take its main
-  ideas or add it to the library. A script fetches the video's details and captions (never the
-  video) into a Markdown transcript; the owner picks which chapters serve which question; on their
-  go the transcript is copied into Sources/Videos/ and read into a note in Knowledge/, timestamps
-  in place of pages, the concept pages it touches updated, as the `read` skill does. When YouTube
-  refuses, it stops and asks the owner for the transcript. It does NOT write the
-  owner's view for them, read a PDF (use `read`), or answer from
-  the library (use `query`).
+  Load whenever the owner gives a video's link, a talk, a lecture, an interview, a podcast, or its
+  transcript, and asks to watch it, read it, take its main ideas or add it to the library. It
+  becomes a note on the chapters they pick, with timestamps. Plan first, then their go. It does NOT
+  download the video, read a PDF (use `read`) or answer from the library (use `query`).
 metadata:
-  version: 0.2.2
+  version: 0.2.3
   layer: base
 ---
 
@@ -167,6 +162,7 @@ transcript with its note, the commit named `Watch: <Speaker Year, short title>`,
 - Write in `Work/`, or in a strategy.
 - Fill a chapter, a name or a figure from memory, from a summary or from another site.
 - Write a note for a chapter the owner did not choose, or a question or reason they did not give.
+- Write the owner's view for them.
 - Write a plan or a report as a file. The chat and the log entry are the record.
 
 ## References

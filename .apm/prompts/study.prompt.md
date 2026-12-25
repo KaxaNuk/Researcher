@@ -1,5 +1,5 @@
 ---
-description: Work out an idea, a plan or a decision from the library — an idea that is not a strategy yet, or work with no repository of its own — as one study in Work/, from the owner's words, every claim from the library linked to its note and anything from outside it marked as not checked; with no subject, list the studies. Plan first, the owner's go, then write. Home only. Only when the owner runs it by name.
+description: Work out an idea, a plan or a decision as one study in Work/, from the owner's words and what the library says for and against, each claim linked to its note; with no subject, list the studies. Only when the owner runs it by name, at home. Plan first, their go, then write. It does NOT answer a question (use `query`) or draft a strategy's claims (use `objective`).
 input:
   - subject: "Optional: the idea, plan or decision to work out, in a phrase, or the name of a study in Work/"
 # layer: base

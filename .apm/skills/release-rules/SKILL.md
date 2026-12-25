@@ -1,16 +1,12 @@
 ---
 name: release-rules
 description: >
-  Load this skill whenever work in a KaxaNuk repository is about to be committed, branched, merged,
-  versioned or released. Its older name is `how-we-work`. Use it when the user asks where work
-  lands, how to name a branch, what to check before a commit, how to write a changelog entry, which
-  version number a change takes, or how to publish a release. It covers where work lands — on
-  `main`, a branch only when a review is wanted — the `issues/<number>` branch name, the checklist
-  before a commit and which saves made on the owner's go skip it, the changelog format and Semantic
-  Versioning as KaxaNuk applies it. It does NOT cover the research process itself (use
-  `new-experiment`) or Python style (the `python-bloom-code` and `python-pep8` instructions).
+  Load when work in a KaxaNuk repository is about to be committed, branched, merged, versioned or
+  released: where it lands, the branch's name, the checks before a commit, the changelog entry, the
+  version number. Its older name is `how-we-work`. It does NOT cover the research process (use
+  `new-experiment`), Python style (use `bloom-code-lint`) or a leaked key (use `security`).
 metadata:
-  version: 0.7.0
+  version: 0.7.1
   layer: base
 ---
 
@@ -19,6 +15,8 @@ metadata:
 The same procedure in every KaxaNuk repository, so nobody has to explain it before sharing a tool.
 Fewer meetings, more commits with their reasoning attached: a change that carries its changelog
 entry is reviewable at any hour; a change proposed in a call is not.
+
+How Python is written is in the `python-bloom-code` and `python-pep8` instructions.
 
 ## 1. Work lands on `main`
 

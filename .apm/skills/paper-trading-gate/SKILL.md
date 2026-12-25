@@ -1,20 +1,12 @@
 ---
 name: paper-trading-gate
 description: >
-  Load this skill whenever a KaxaNuk Strategy Template repository asks whether an experiment
-  graduates to paper trading, step 7 — `Paper_Trading/BITACORA.md`, `promote.py`, `daily_update.py`,
-  `record.py` and `Paper_Trading_N/paper_trading_N.py`. Use it when the user asks what the
-  graduation gate is, how its soundness criteria S1 to S5 and its performance criteria P1 to P3 are
-  evidenced, which of its four outcomes a `FINDINGS_N.md` reaches — graduates, sound and
-  regime-dependent, on paper at the owner's discretion, or not sound — how a graduated book is frozen, what the daily run does and where
-  it writes, what is registered before day one, why the parameters are frozen, what a promoted
-  experiment's folder is named, or what the gate's status section should hold. It covers both
-  layers and the usual ways each criterion fails, the outcomes, the freeze, the daily run, and what
-  the assistant never decides. It does NOT cover the cycle that produces the findings (use
-  `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`), the documents of an
-  experiment (use `new-experiment`), or step 8, Production, which is outside the repository.
+  Load when the question is whether an experiment graduates to paper trading, step 7 of a KaxaNuk
+  strategy, or how its book is frozen and run each day: criteria S1 to S5 and P1 to P3, the four
+  outcomes, `BITACORA.md`, `promote.py`, `daily_update.py`. It does NOT produce the findings (use
+  `backtest-engine-runs`, then `alpha-decomposition`) or cover step 8, Production.
 metadata:
-  version: 0.7.1
+  version: 0.7.2
   layer: investing
 ---
 
@@ -30,6 +22,9 @@ already tidied up. `Paper_Trading/BITACORA.md` is **the gate, not a log** — a 
 what graduation means and what has to be true before it happens. It is named apart from
 `JOURNAL_N.md` so the two are never confused. Step 8, Production, is not here: a strategy leaves
 the repository when it is funded.
+
+The findings come from `backtest-engine-runs`, `attribution-analysis-runs` and
+`alpha-decomposition`, and an experiment's documents are `new-experiment`'s.
 
 ## When to Use
 

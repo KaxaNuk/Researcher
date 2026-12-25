@@ -1,15 +1,12 @@
 ---
 name: bloom-code-lint
 description: >
-  Run this skill after writing, editing or reviewing any Python file in a KaxaNuk repository — a
-  Lab library, a strategy, the KaxaNuk Researcher package, or any repository whose `AGENTS.md`,
-  `CLAUDE.md` or README names Bloom Code — and before reporting that work as done. It runs a
-  deterministic checker that reports every violation of the mechanical Bloom Code rules with a
-  remediation hint. Do not use it elsewhere, where the project's own style applies, nor for
-  non-Python files, nor as a substitute for the project's configured linter or formatter (ruff,
-  flake8, black), which cover PEP 8.
+  Run after writing, editing or reviewing a Python file in a KaxaNuk repository, or in one whose
+  `AGENTS.md`, `CLAUDE.md` or README names Bloom Code, and before calling that work done. A script
+  names each break of the Bloom Code rules and its fix. Do NOT use it elsewhere, on files that are
+  not Python, or in place of the project's own linter or formatter.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   layer: base
 ---
 
@@ -18,6 +15,9 @@ metadata:
 Use it in a KaxaNuk repository — a Lab library, a strategy, the KaxaNuk Researcher package, or any
 repository whose `AGENTS.md`, `CLAUDE.md` or README names Bloom Code. Elsewhere, follow the
 project's own style, and do not run it.
+
+It does not replace the linter or formatter the project configures, such as ruff, flake8 or black,
+which cover PEP 8.
 
 ## What it does
 `scripts/bloom_code_check.py` parses each Python file with `ast` and `tokenize` and prints one line

@@ -1,8 +1,12 @@
 ---
 name: briefing
-description: The owner's brief, any day, with only what they asked to have in it — their day, what they are working on, what is stalled, messages that wait on them, the team, a week ready to paste, the health of the home, a few market measures — in chat, and kept on this computer. Use when they ask for a brief, "brief me", "dame un brief", "how are we doing", "what am I working on", "cómo vamos", "qué me falta", "mi semana", say the older `brief` or `brief setup`, or want to change what their brief holds. The first time it asks what they want and keeps the answer in `RESEARCHER.md`. It does NOT say what to do next in the library (use `next`), send a message, give advice, compute a figure, follow holdings or save its file as a version.
+description: >
+  The owner's brief, any day, with only what they asked to have in it: projects, what is stalled,
+  messages waiting, their week. Use for "brief me", "dame un brief", "how are we doing", "what am I
+  working on", "cómo vamos", "qué me falta", "mi semana", or to change what it holds. It does NOT
+  say what to do next (use `next`), send a message, give advice or compute a figure.
 metadata:
-  version: 2.0.0
+  version: 2.0.1
   layer: base
 ---
 
@@ -35,7 +39,8 @@ Show the *My briefing* lines that follow from the answers, and on the go write t
 briefing* from them instead of asking, but for the holdings part, which is gone, and on the go empty
 that key. Its scheduled task still says `brief`: offer to change its words, on their go.
 
-**To change it**, the owner edits those lines, or says the change: shown, then written on the go.
+**To change it**, the owner edits those lines, or says the change, or the older `brief setup`:
+shown, then written on the go.
 
 ## Prepare it
 

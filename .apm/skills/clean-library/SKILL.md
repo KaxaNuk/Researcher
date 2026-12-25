@@ -1,8 +1,12 @@
 ---
 name: clean-library
-description: Keep the library small enough to think with — propose what stays, moves, is renamed or leaves, a folder or a domain at a time, against what the owner says they are building, and on their go carry it out so that a source, its note, its extract, its links and the index move together. Use when the owner asks to "curate", "clean the library", "limpia", "what can we remove?", "rename the sources", after a batch of reads, or when `audit` reports duplicates or stale notes. A script scores each note; the skill shows a table naming each file and writes nothing without the go. It decides what deserves to stay; what is broken is `audit`'s. It does NOT delete a source for good (it moves out of the home, and emptying that folder is the owner's), remove a note in a real contradiction, or curate a strategy's `Bibliotheca/`.
+description: >
+  Decide what stays in the library, moves, is renamed or leaves, a folder or a domain at a time,
+  against what the owner is building. Use for "clean the library", "curate", "limpia", "what can we
+  remove?", "rename the sources", or when `audit` finds duplicates or stale notes. Nothing moves
+  without their go. It does NOT look for what is broken (use `audit`) or delete a source for good.
 metadata:
-  version: 1.1.0
+  version: 1.1.1
   layer: base
 ---
 
@@ -12,6 +16,9 @@ Read the home's `RESEARCHER.md` and `AGENTS.md` first: *What I am building* says
 each folder of `Sources/`, and *The library* in `AGENTS.md` is the contract this skill carries out.
 With that section still holding only its example, ask the owner in one question what the reading is
 for, and write it on their go, before judging anything. Home only. One folder or one domain a run.
+
+`audit` finds what is broken; this skill decides what deserves to stay. Say it too after a batch of
+reads. A strategy's `Bibliotheca/` is never cleaned here.
 
 ## Step 1: Score, with the script
 
@@ -64,7 +71,7 @@ pointing at nothing:
   cites it alone, and its cite where others remain; its link in `Work/`, replaced by plain words
   saying its note was removed, with the date. Its source and extract folder move to
   `<the home's folder>-Removed/<date>/`, beside the home, with a `LIST.txt` of what left. Never a
-  delete.
+  delete: emptying that folder is the owner's.
 - **A page left with no source** is listed for the owner, never emptied silently.
 - A table row linking a removed note is dropped; a `sources:` line naming it is taken out.
 

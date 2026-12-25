@@ -1,20 +1,13 @@
 ---
 name: workshop
 description: >
-  Load this skill when the owner says they are working through a session of a KaxaNuk Training
-  Workshop — the Investment Bootcamp, *Bootcamp S03* — or asks for help with one, its homework or
-  its checkpoint. It reads the course map at the end of the workshop's README.md and the session's
-  deck, from a local clone or the public repository, in the owner's language where the course has
-  it, never from memory; places the owner in the session's block and on their track, no code or
-  code; and tutors as the course asks: their prediction first, hints in three levels, nothing done
-  for them while the AI is off; in a starter session, with `ai_role: doer`, it offers the deck's
-  prompts in order, does the task on the owner's go after their prediction, and checks every number
-  with them. *practice Bootcamp S03, beginner* sets problems from the deck. It writes only a
-  starter session's file. It does NOT give a lesson (`teach`), answer from the library (`query`),
-  copy Golden-Flow's files (`copy-example`), cover a step's tool (its own skill), compute a
-  performance number no starter task asks for, or give investment advice.
+  Tutor the owner through a session of a KaxaNuk Training Workshop, such as the Investment
+  Bootcamp: *Bootcamp S03*, its homework, its checkpoint, or *practice Bootcamp S03, beginner*. It
+  asks for their prediction first and gives hints, never the answer while the AI is off. It does
+  NOT teach a topic outside a session (use `teach`), answer from the library (use `query`) or give
+  advice.
 metadata:
-  version: 0.4.4
+  version: 0.4.5
   layer: base
 ---
 
@@ -339,6 +332,7 @@ session's files, is said to be coming, in one line, and the session goes on with
 
 ## What it never does
 
+- **Compute a performance number** no starter task asks for, or give investment advice.
 - **Write a file.** The first artefact, the homework, `RESULTS.md` and every document the course
   asks for are the owner's, or the work of the command they run, on its own plan and go. The one
   exception is a starter session's file, with `ai_role: doer`, built on the owner's go as *A

@@ -290,13 +290,15 @@ one*, *another one*, in any words — ask once, through the question tool, `Anot
   install the home and run `check` as *Another assistant* says, and hand over:
   who and where, as the interview's hand-over says it, and *say `next`*;
 - *Make a second one* — a test, or another person on this computer: a second library, and a second
-  researcher in every session until it is removed — then `new-researcher` from its step 2, as step
-  3 says, the interview included, under a name other than <Name>;
+  researcher, which comes in its own home and projects, and elsewhere only when called by name —
+  then `new-researcher` from its step 2, as step 3 says, the interview included, under a name other
+  than <Name>;
 - *Stop*.
 
 When the user already asked for another, ask nothing: `new-researcher` runs from its step 2, under
 a name other than <Name>, and its `Where?` says once, in *Go*'s description, that the new home will
-sit beside <Name>, a second researcher in every session until it is removed. *Use <Name>* is how a
-researcher an assistant lost comes back: paste the README's line in that assistant again.
+sit beside <Name>, a second researcher that comes in its own home and projects, and elsewhere only
+when called by name. *Use <Name>* is how a researcher an assistant lost comes back: paste the
+README's line in that assistant again.
 
 APM's own reference, for any error it prints: <https://microsoft.github.io/apm/llms.txt>.

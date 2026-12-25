@@ -1,13 +1,11 @@
 ---
 name: read
 description: >
-  Load this skill whenever the owner asks to read, file, compile or add a source to the library — a
-  PDF, a paper, a clipping, a Word, Excel or PowerPoint file — at home from Sources/ into
-  Knowledge/, a file they attach copied in first; in a strategy, once OBJECTIVE.md has claims, into
-  a note beside the PDF in Bibliotheca/. It extracts a PDF by chapter with a script — a scan made
-  searchable first, on the owner's go — asks which chapters serve which question or claim, and
-  writes a note for each chapter read, after a plan and the owner's go. It does NOT answer questions
-  from the library (use `query`) or rebuild the index (`audit` offers it).
+  Load whenever the owner asks to read, file, compile or add a source to the library: a PDF, a
+  paper, a clipping, a Word, Excel or PowerPoint file. It becomes a note for each chapter they
+  pick, at home, or in a strategy whose OBJECTIVE.md has claims. Plan first, then their go. It does
+  NOT take a video (use `watch`), answer from the library (use `query`) or rebuild the index (use
+  `audit`).
 metadata:
   version: 1.0.0
   layer: base

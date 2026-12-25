@@ -1,19 +1,12 @@
 ---
 name: portfolio-construction-runs
 description: >
-  Load this skill whenever a book is sized in a KaxaNuk Strategy Template repository — step 4, the rule
-  cell and `Experiments/portfolio_construction.py` — or the KaxaNuk Portfolio Construction library is
-  installed, configured, called or debugged. Use it when the user asks to pick or compare a sizing
-  method (equal weight, inverse volatility, risk parity, HRP, mean-variance, the KN Index), call
-  `build_allocator` or `run_pipeline`, build point-in-time eligibility, lag a signal, choose
-  rebalance dates, add a no-trade band, a weight cap or a minimum holding count, leave cash to the
-  engine, or write the weight file the Backtest Engine reads. It covers installing the library and its licence, the
-  per-date weigher and its one causal cut, the traps that make a plausible book wrong, and the
-  invariants every rule must pass. It does NOT cover pricing the book (use `backtest-engine-runs`),
-  reading what sizing earned (use `alpha-decomposition`), or the documents around the experiment
-  (use `new-experiment`).
+  Load to size a book in a KaxaNuk strategy, step 4, or to install, call or debug the KaxaNuk
+  Portfolio Construction library: equal weight, inverse volatility, risk parity, HRP,
+  mean-variance, eligibility, rebalance dates, weight caps, the weight file. It does NOT price the
+  book (use `backtest-engine-runs`) or say what its sizing earned (use `alpha-decomposition`).
 metadata:
-  version: 0.9.3
+  version: 0.9.4
   library_version: 2.1.0
   layer: investing
 ---
@@ -92,6 +85,8 @@ the first call.
 - **2.0.1, the README** now agrees with the changelog on three points `references/api.md` records
   apart at 1.28.0: `calendars` installs QuantLib, input files are CSV or Parquet, and the examples
   live in `examples/`.
+
+The documents around the experiment are `new-experiment`'s.
 
 ## 1. Install it, and keep it installed
 

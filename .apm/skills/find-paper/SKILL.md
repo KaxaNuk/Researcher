@@ -1,8 +1,12 @@
 ---
 name: find-paper
-description: Find what to read next on a question, and check that a published work exists — what the library lacks on it, the works that would fill the gap, and what each cites and is cited by, from OpenAlex's open catalogue. Use when the owner asks "what should I read next on question 5?", "what are we missing on X?", "qué leo ahora sobre…", "does this paper exist?", "what cites Fama-French 1993?", "find the DOI", and before a work is named as a lead. A script asks the catalogue; it sends only the title or the DOI. It does NOT download a paper (the owner fetches it and attaches it), read one, write a note, or prove a work does not exist.
+description: >
+  Find what to read next on a question, and check that a published work exists, in OpenAlex's open
+  catalogue. Use for "what should I read next on question 5?", "what are we missing on X?", "qué
+  leo ahora sobre…", "does this paper exist?", "what cites Fama-French 1993?", "find the DOI", and
+  before a work is named as a lead. It does NOT download a paper, or read one (use `read`).
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   layer: base
 ---
 

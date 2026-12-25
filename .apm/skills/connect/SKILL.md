@@ -1,8 +1,13 @@
 ---
 name: connect
-description: Connect ideas across the domains of the library into something new to try — links between concept pages, each with its relation named, and three to five conjectures, each anchored in notes from different domains with the test that would kill it. Use when the owner asks "what connects X and Y?", "connect", "conecta", "give me ideas from what we have read", "what could we try on question 3?", or wants something new out of the library rather than what one source says. It answers in chat; links the owner keeps are written on the pages by a script, on their go. It does NOT answer what the library says on a topic (use `query`), write a study (use `study`), state a conjecture as a finding, compute a number or give advice.
+description: >
+  Connect ideas across the fields of the library into something new to try: links between pages,
+  and three to five conjectures, each with the test that would kill it. Use for "what connects X
+  and Y?", "conecta", "give me ideas from what we have read", "what could we try on question 3?".
+  It does NOT answer what the library says (use `query`), write a study (use `study`) or give
+  advice.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   layer: base
 ---
 
@@ -94,3 +99,4 @@ by `researcher-checker`, which opens both pages; one that fails is dropped. Then
   conjecture without naming it as such.
 - Connect through a client's or an employer's material: it stays apart unless the owner says so.
 - Present a conjecture as something the library says.
+- Compute a number, or give advice.

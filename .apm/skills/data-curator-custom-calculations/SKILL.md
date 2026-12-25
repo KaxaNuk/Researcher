@@ -1,19 +1,12 @@
 ---
 name: data-curator-custom-calculations
 description: >
-  Load this skill whenever you need to author, modify, review or debug a KaxaNuk Data Curator custom
-  calculation, meaning any `c_*` feature function that becomes an output column. Use it when the
-  user asks to install or upgrade the Data Curator, or run `Data/curator.py`; to add a custom
-  calculation, computed column, custom indicator, feature or financial metric; when they mention
-  `custom_calculations.py`, `custom_calculation_modules`, `Output_Columns`, `DataColumn`, or column
-  tags like `m_*`, `f_*`, `fbs_*`, `fcf_*`, `fis_*`, `d_*`, `s_*`, `c_*`; or when they want to
-  compute a ratio, moving average, momentum, volatility, returns or signal from curated market or
-  fundamental data; or when a downloaded value looks wrong, before it is reported as a bug. It
-  covers the library and its upgrade, naming, valid input columns, the DataColumn API,
-  composition, wiring the column into the output, for configuration files and runs of `main()`,
-  and whether a wrong value is the provider's or the library's.
+  Load to write, change or debug a KaxaNuk Data Curator custom calculation, a `c_*` column: a
+  ratio, momentum, volatility, any feature from market or fundamental data; to install or upgrade
+  the Data Curator, or run `Data/curator.py`; or when a downloaded value looks wrong, before it is
+  reported as a bug. It does NOT test whether a feature carries signal (use `data-analyzer-runs`).
 metadata:
-  version: 0.9.4
+  version: 0.9.5
   library_version: 0.51.0
   layer: investing
 ---

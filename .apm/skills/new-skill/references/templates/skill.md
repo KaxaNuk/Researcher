@@ -1,6 +1,6 @@
 ---
 name: <name>
-description: <What it does, in one sentence.> Use when <the words and situations that call for it, in the owner's language too>. It does NOT <what a reader might expect it to do and it does not>.
+description: <What it does, in one sentence.> Use when <the words and situations that call for it, in the owner's language too>. It does NOT <what a reader might expect it to do and it does not; name the piece to use instead>. <At most 400 characters in all.>
 metadata:
   version: 0.1.0
   layer: own

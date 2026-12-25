@@ -1,16 +1,13 @@
 ---
 name: new-strategy
 description: >
-  Create a new KaxaNuk strategy repository in a new folder, from the KaxaNuk Strategy Template that
-  ships inside the researcher package — copied by a script, byte for byte, its first version
-  saved. Only when the owner runs it by
-  name, or by its older name, `init-strategy`; the strategy's name is always theirs — with none
-  given, it asks what the idea is and suggests names to pick. It does NOT set up the
-  environment or the keys (the new folder's SETUP.md does), does NOT copy the worked example (use
-  `copy-example`), does NOT create a researcher (use `new-researcher`), and does NOT create a
-  Python library (use `new-python-library`).
+  Create a new KaxaNuk strategy in a new folder, from the strategy template, named by the owner.
+  Only when the owner runs it by name, or by its older name, `init-strategy`. It does NOT set up
+  the environment or the keys (the new folder's SETUP.md does), copy the worked example (use
+  `copy-example`), or create a researcher (use `new-researcher`) or a Python library (use
+  `new-python-library`).
 metadata:
-  version: 0.6.0
+  version: 0.6.1
   layer: investing
 ---
 

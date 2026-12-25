@@ -1,20 +1,13 @@
 ---
 name: data-analyzer-runs
 description: >
-  Load this skill whenever the Analyzer block of a KaxaNuk Strategy Template repository is
-  written, run, read or debugged — `Data/analyzer_marimo.py`, the last block of step 3, where a
-  feature earns a backtest or is dropped before any book is built. Use it when the user asks
-  whether a feature carries signal, how to compute an information coefficient or information
-  ratio, over which horizons, on which pool, how to check coverage, diversification or a
-  cross-sectional rank, what a fitted signal's look-ahead costs, what to write in `RESULTS.md`
-  under *Before any experiment*, where a new experiment's signal is computed, or which predictions
-  the analyzer allows a blueprint to make. It covers the
-  notebook's sections, the traps that make a clean screen wrong, and where the numbers go. It does
-  NOT cover the `c_*` and `r_*` columns it reads (`data-curator-custom-calculations`), the
-  security master (`universe-point-in-time`), sizing (`portfolio-construction-runs`), the engine
-  (`backtest-engine-runs`), or the documents around the stage (`new-experiment`).
+  Load to write, run, read or debug `Data/analyzer_marimo.py`, the last block of step 3 in a
+  KaxaNuk strategy: does a feature carry signal, its information coefficient, horizons, coverage
+  and look-ahead, before any book is built. It does NOT write `c_*` columns (use
+  `data-curator-custom-calculations`), build the universe (use `universe-point-in-time`) or price a
+  book (use `backtest-engine-runs`).
 metadata:
-  version: 0.5.1
+  version: 0.5.2
   layer: investing
 ---
 
@@ -40,6 +33,10 @@ Data/analyzer_marimo.py                                     ->  Analyzer/  chart
 `Universe/universe_marimo.py` profiles the *catalogue* — what exists, what is missing, when each
 security becomes usable. The analyzer looks at the **content**: what the data says, and whether the
 signal built on it carries anything. It builds no book, runs no engine and sizes nothing.
+
+The `r_*` columns it reads are made in the Refinery, as `data-curator-custom-calculations` says.
+Sizing a book is `portfolio-construction-runs`', and the documents around the stage are
+`new-experiment`'s.
 
 ## When to Use
 

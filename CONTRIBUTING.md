@@ -104,6 +104,8 @@ Each check prints `ok` or `FAIL`, with what failed under it, and a failure never
 - **the layout**: every repository path `AGENTS.md` and `CONTRIBUTING.md` name in backticks is
   there, placeholders aside; the layout above lists every root entry git tracks; and its counts of
   the package's skills, commands, rules and agents are what `.apm/` holds;
+- **the descriptions**: every skill, command, rule and agent describes itself in 400 characters at
+  most, since an assistant's list of skills drops whole descriptions when it overflows;
 - **the layers**: every skill, command, rule and agent says in its frontmatter who it is for:
   `base`, anyone in any field, or `investing`; one of its owner's own never comes here;
 - **the tested scripts**: every script a skill ships has its test file, `tests/test_<its name>.py`;

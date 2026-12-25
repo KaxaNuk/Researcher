@@ -1,14 +1,12 @@
 ---
 name: backup
 description: >
-  Keep a copy of the researcher's home — or of a strategy — off this computer, on a private GitHub
-  repository: make it, send each new saved version there, and bring it back on a new computer.
-  Only when the owner asks — "keep a copy", "back up", "save it online", "a new computer", "what
-  is a commit", or the same in their language — never offered on its own. It never makes a
-  repository public, never forces a send, never pulls or merges on its own, and never creates an
-  account or signs in for the owner.
+  Keep a private copy of the researcher's home, or of a strategy, on GitHub, send each new version
+  there, and bring it back on a new computer. Only when the owner asks, in any language: "back up",
+  "keep a copy", "save it online", "a new computer", "what is a commit"; never offered on its own.
+  It does NOT make a repository public, force a send, merge, or create an account or sign in.
 metadata:
-  version: 0.3.3
+  version: 0.3.4
   layer: base
 ---
 

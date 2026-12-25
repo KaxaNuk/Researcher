@@ -1,14 +1,11 @@
 ---
 name: new-researcher
 description: >
-  Create a KaxaNuk researcher's home, once per person — ask the language, the researcher's name and
-  where to put it, bring the package to its newest version with apm update -g, copy the home
-  template inside it by a script, its first version saved — then run the interview in the same
-  conversation. With a home already made, it offers that one first, and makes a second — a test,
-  or another person — only on the owner's word. Only when the owner runs it by name, or by its
-  older name, `init-researcher`, or as the step
-  of the install SETUP.md walks through; never per strategy. It does NOT create a strategy (use
-  `new-strategy`), nor ask who the owner is (`interview` does).
+  Create a KaxaNuk researcher's home, once per person: its language, its name and its place, then
+  the interview in the same conversation. Only when the owner runs it by name, or by its older
+  name, `init-researcher`, or as the step of the install SETUP.md walks through; a second home only
+  on their word. It does NOT create a strategy (use `new-strategy`) or ask who the owner is (use
+  `interview`).
 metadata:
   version: 1.1.0
   layer: base

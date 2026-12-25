@@ -1,8 +1,12 @@
 ---
 name: new-skill
-description: Make a new skill or command for a task the owner repeats, as an APM piece in the home's `.apm/`, so every assistant gets it. Use when the owner says "new skill", "make a skill for…", "I keep doing X", "automate this", "add a tool for…", "nuevo skill", "crea un skill", or asks how to teach the researcher something it can do again. It checks that no piece does it already, drafts it from a template, tries it and installs it on the owner's go; where the task needs a script, a hook, an instruction or a server, it makes that too. It does NOT make an agent (use `new-agent`), install an outside package without the owner's own approval, or edit the package's pieces.
+description: >
+  Make a new skill or command for a task the owner repeats, kept in the home for every assistant.
+  Use for "new skill", "make a skill for…", "I keep doing X", "automate this", "add a tool for…",
+  "nuevo skill", "crea un skill", or how to teach the researcher a task. It does NOT make an agent
+  (use `new-agent`), install an outside package unapproved, or edit the package's pieces.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   layer: base
 ---
 
@@ -75,7 +79,10 @@ why in two lines.
 
 Copy the template from `references/templates/`, fill it, and show the draft in chat with its path.
 A description says **when to use it and what it does not do**: it is the only part every assistant
-reads before loading the rest. Ask for the go: *Go*, *Change something*, *Stop*.
+reads before loading the rest. **At most 400 characters.** The first 200 say what it is for and when
+to use it, in the owner's words, since some assistants cut there; then what it does not do, naming
+the piece to use instead. Longer ones fill the assistant's list, which then drops descriptions
+whole. The rest goes in the piece's own text. Ask for the go: *Go*, *Change something*, *Stop*.
 
 ## Step 4: Install and try
 

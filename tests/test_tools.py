@@ -64,6 +64,45 @@ FAKE_FILES = (
 )
 
 
+def test_a_description_over_the_limit_or_missing_is_a_problem(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A description of 400 characters passes, on one line or folded; one of 401, or none, is named with
+    its length, and the folding mark and the line breaks do not count.
+    """
+    half = 'x' * 200
+    pieces = {
+        '.apm/prompts/long.prompt.md': f'---\ndescription: {half}{half}x\n# layer: base\n---\nText.\n',
+        '.apm/prompts/short.prompt.md': f'---\ndescription: {half}{half}\n# layer: base\n---\nText.\n',
+        '.apm/skills/long/SKILL.md': f'---\ndescription: >\n  {half}\n  {half}\nmetadata:\n---\nText.\n',
+        '.apm/skills/none/SKILL.md': '---\nname: none\n---\ndescription: outside\n',
+        '.apm/skills/short/SKILL.md': f'---\ndescription: >\n  {half}\n  {half[1:]}\nmetadata:\n---\n',
+    }
+
+    for relative_path, text in pieces.items():
+        path = tmp_path / relative_path
+        path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+        path.write_text(
+            text,
+            encoding='utf-8',
+        )
+
+    named = [
+        problem.split(';')[0]
+        for problem in check.description_problems(tmp_path)
+    ]
+
+    assert named == [
+        '.apm/prompts/long.prompt.md: a description of 401 characters',
+        '.apm/skills/long/SKILL.md: a description of 401 characters',
+        '.apm/skills/none/SKILL.md: a description of 0 characters',
+    ]
+
+
 def test_a_layout_count_that_differs_from_the_package_is_a_problem(
     tmp_path: pathlib.Path,
 ) -> None:

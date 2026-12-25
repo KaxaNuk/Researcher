@@ -1,5 +1,5 @@
 ---
-description: A review of the library at hand — Knowledge/ at home, a strategy's Bibliotheca/ when invited there — broken links, duplicates, stale index, orphans, frontmatter, unread sources and clippings behind their project, checked by a script; `deep` adds contradictions and gaps, `index` rebuilds the home's index from the notes. Reports, and appends one line to the log; never fixes on its own. Only when the owner runs it by name, on the library at hand.
+description: Review the library at hand, Knowledge/ at home or a strategy's Bibliotheca/, by a script, for broken links, duplicates, orphans, a stale index and unread sources; `deep` adds contradictions and gaps, `index` rebuilds the home's index. Only when the owner runs it by name. It reports, and adds one line to the log. It does NOT fix anything, or decide what should leave (use `clean-library`).
 input:
   - mode: "Optional: deep, the expensive pass that adds contradictions and gaps; or index, to rebuild Knowledge/INDEX.md"
 # layer: base

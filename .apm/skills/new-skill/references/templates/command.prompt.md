@@ -1,5 +1,5 @@
 ---
-description: <One thing produced.> Only when the owner runs it by name.
+description: <One thing produced.> Only when the owner runs it by name. <At most 400 characters in all.>
 # layer: own
 ---
 

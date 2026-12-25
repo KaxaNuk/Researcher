@@ -1,22 +1,13 @@
 ---
 name: test-method
 description: >
-  Load this skill when the owner asks to check a method before it touches real data — *a
-  known-answer test for my half-life estimate* — or when a session of a KaxaNuk Training Workshop
-  names it among its skills, by this name or its older one, `known-answer`, even where the course
-  still lists it as coming. It plans, and on the
-  owner's go writes, one marimo notebook in a new folder of the owner's naming beside their
-  strategy: data simulated from a model whose truth is set and seeded (an AR(1) and its half-life, a
-  GBM's drift and volatility, a regression's beta, a factor model's loadings, a planted signal's IC,
-  clusters with known members, a two-state regime, a GARCH(1,1) and its forecast, a classifier's
-  coefficients, AUC and calibration), the owner's method run on it, a Verify section that raises
-  when the method misses the truth by more than a stated tolerance, and one way the method fails, so
-  the check is seen to bite. The owner runs it. It does NOT run the notebook, write in a strategy, a
-  course's clone or the home, read the owner's real data, compute a figure about a book, screen a
-  feature (`data-analyzer-runs`), validate a model out of sample, tutor a session (`workshop`),
-  explain the model or its theory (`teach`, at home), or say what the library holds (`query`).
+  Check a method before it touches real data, on simulated data whose truth is known: "a
+  known-answer test for my half-life estimate". Use when the owner asks, or when a KaxaNuk
+  workshop's session names it, also by its older name, `known-answer`. It writes one notebook,
+  which the owner runs. It does NOT screen a real feature (use `data-analyzer-runs`) or explain the
+  theory (use `teach`).
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   layer: investing
 ---
 

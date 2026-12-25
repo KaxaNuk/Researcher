@@ -1,8 +1,12 @@
 ---
 name: new-agent
-description: Make a new agent for the researcher — a second reader with one job, in a clean context, that reports and never writes — as an APM piece in the home's `.apm/agents/`, so every assistant that has agents gets it. Use when the owner says "new agent", "I want someone who reviews…", "a second pair of eyes on…", "nuevo agente", "crea un agente", or when the same review is being improvised again and again. It checks that no agent does it already, drafts it, tries it on a planted fault and installs it on the owner's go. It does NOT make a skill or a command (use `new-skill`), or an agent that writes, sends or decides.
+description: >
+  Make a new agent for the researcher: a second reader with one job, that reports and never writes,
+  kept in the home. Use for "new agent", "I want someone who reviews…", "a second pair of eyes
+  on…", "nuevo agente", "crea un agente", or when the same review is improvised again and again. It
+  does NOT make a skill or a command (use `new-skill`), or an agent that writes, sends or decides.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   layer: base
 ---
 

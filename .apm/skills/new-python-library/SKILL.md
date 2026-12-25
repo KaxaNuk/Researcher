@@ -1,17 +1,13 @@
 ---
 name: new-python-library
 description: >
-  Create a new Python library — code to install and import, never the researcher's library of
-  reading — in a new folder, from the KaxaNuk Python Library Template inside the researcher
-  package, laid out like the KaxaNuk Data Curator: copied by a script byte for byte, its first
-  version saved, then named by a second script and saved again. Only when the owner runs it by
-  name, or by its older name, `init-python-library`, or in a copy not yet named; its name is always
-  theirs — with none given, it asks what the library will do and suggests names to pick. It does NOT
-  build the environment or publish anything (`next`, in the new folder, leads there), does NOT
-  create a strategy (use `new-strategy`), and does NOT add a source to the library of reading
-  (`read` does).
+  Create a new Python library, code to install and import, in a new folder from the KaxaNuk
+  template, under a name the owner chooses. Only when the owner runs it by name, or by its older
+  name, `init-python-library`, or in a copy not yet named. It does NOT publish anything, create a
+  strategy (use `new-strategy`), or add a source to the researcher's library of reading (use
+  `read`).
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   layer: base
 ---
 

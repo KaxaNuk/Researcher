@@ -1,18 +1,12 @@
 ---
 name: deck
 description: >
-  Make an interactive presentation from the owner's own work — a study, a strategy's results, their
-  notes or files they name — as a deck with slides, reveals, branches and presenter notes, in a
-  folder of its own, or in a strategy's `Research_Insights/`. Only when the owner asks for a deck, a
-  presentation or slides, or the same in their language. It writes the brief and every slide's
-  content from the owner's files, every claim cited and every figure quoted from the file that holds
-  it, and builds the deck with HyperFrames' `slideshow` skill, installed from its own source on the
-  owner's go, and hands it over as one HTML file that opens offline, beside a PDF. Plan first, the
-  owner's go, then build. It does NOT render a video (HyperFrames' own skills do), compute a figure,
-  give advice, upload a deck the owner did not ask to publish, or write in the home, or in a
-  strategy outside its `Research_Insights/`.
+  Make an interactive presentation from the owner's own work, a study, results, notes or files they
+  name, as one HTML file that opens offline and a PDF. Only when the owner asks for a deck, a
+  presentation or slides, in any language. Plan first, their go, then build. It does NOT tell a
+  strategy's pitch (use `pitch-deck`), render a video, compute a figure, or publish a deck unasked.
 metadata:
-  version: 0.7.1
+  version: 0.7.2
   layer: base
 ---
 
@@ -229,5 +223,6 @@ owner, slide by slide; each change is theirs, every changed figure read again fr
   here: they come from HyperFrames, updated there.
 - **Install anything without the owner's go**, or upload a deck they did not ask to publish.
 - **Compute a figure, or advise.**
+- **Render a video**: HyperFrames' own skills do.
 - **Write in the home, or in a strategy outside its `Research_Insights/`.** It reads their files and
   writes only in the deck's folder.

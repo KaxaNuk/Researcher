@@ -1,17 +1,12 @@
 ---
 name: pitch-deck
 description: >
-  Make the pitch deck of a KaxaNuk strategy: the presentation that explains, to someone who was not
-  there, what the strategy does, why it should work, how it was built, what failed, what it earned,
-  what it costs and what is not known. Only when the owner asks for a strategy's pitch deck, or to
-  present, explain or show a strategy, or the same in their language. It gives the flow of slides,
-  what each must answer and the file each figure is quoted from, reads the strategy and tells the
-  owner what is missing before anything is built, and gives the look; then the `deck` skill builds
-  it as one HTML file that opens offline and a PDF. Plan first, the owner's go, then build. It does
-  NOT make a deck of anything else (use `deck`), run the engine, compute a performance figure, give
-  advice or publish.
+  Make a KaxaNuk strategy's pitch deck: what it does, why it should work, how it was built, what
+  failed, what it earned and what is not known, for someone who was not there. Only when the owner
+  asks to present, explain or show a strategy, in any language. Plan first, their go, then `deck`
+  builds it. It does NOT make a deck of anything else (use `deck`), run the engine or publish.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   layer: investing
 ---
 
