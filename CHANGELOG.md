@@ -25,12 +25,13 @@ every session.
 ### Fixed
 - Two researchers on one computer no longer both claim every session. The skill `interview` writes
   for a researcher, its template now 1.1.0, loads first in its home and in the projects of its
-  table; anywhere else, only when its owner calls it by name. `SETUP.md` says so where it offers a
-  second one, and `next` and `update` see that a researcher already made is behind.
+  table; anywhere else, only when its owner calls it by name. `SETUP.md` and
+  `new-researcher` say so where they offer a second one, and `next` and `update` see that a
+  researcher already made is behind.
 - **The frozen files moved, on the owner's word**, for this only: the descriptions of `read`,
   `interview` and `new-researcher`, and the text on when a researcher comes, in `interview`,
-  with its template's version, and `SETUP.md`. The first run asks and says the same as
-  before, so `ONBOARDING.md` is unchanged.
+  with its template's version, `new-researcher` and `SETUP.md`. The first run asks and says the same
+  as before, so `ONBOARDING.md` is unchanged.
 
 ## [2.2.0] - 2026-12-22
 Your library can be asked from another app too, such as Claude Desktop's chat: your researcher gives

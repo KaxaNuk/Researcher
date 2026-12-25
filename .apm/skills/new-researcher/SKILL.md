@@ -65,8 +65,9 @@ in, or written to; the home is the path its researcher's skill names. So:
     the home, the home, `check` — and hand over in the interview's *Step 7* words: who and where,
     and *say `next`*;
   - *Make a second one* — a test, or another person on this computer: a second library, and a
-    second researcher in every session until it is removed — then every step below as written, the
-    interview included, under a name other than <Existing>;
+    second researcher, which comes in its own home and projects, and elsewhere only when called by
+    name — then every step below as written, the interview included, under a name other than
+    <Existing>;
   - *Stop*, and nothing is installed or made.
 - **When the owner asked for another**, ask nothing: run every step below as written, under a name
   other than <Existing>.
@@ -99,8 +100,8 @@ past four options, *Stop* is left out and the other homes are named in the line 
    - *Go — make it at <path>*, described as *creates your researcher's home there, then a few short
      questions, and sets it up — about five minutes*, *after bringing the package up to
      date* added when step 5 will run, and *beside <Existing>, which stays as it is — a second
-     researcher in every session until this one is removed* when the owner asked for another home
-     and `Another?` was not asked;
+     researcher that comes in its own home and projects, and elsewhere only when called by name*
+     when the owner asked for another home and `Another?` was not asked;
    - *Another folder*, which asks for the parent folder only, in chat, puts `<Name>` inside it — a
      path already ending in `<Name>`, accents aside, is used as is, never nested — looks at that
      path too, and asks `Where?` again with it;
