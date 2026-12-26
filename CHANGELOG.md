@@ -6,6 +6,52 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.3.0] - 2026-12-25
+Your researcher reviews the week with you, finds an answer to a full question, and draws itself as
+one page.
+
+**What to do differently:** say `update` in your home, then open a new conversation. `update`
+proposes the new `draw_map.py` in place of `map.py`. Then, once a week, say *weekly review*; and say
+*ask me how I work* again: it has new questions.
+### Added
+- `briefing`, 2.1.0: *the weekly review*. What was finished, with the file that shows it; where you
+  are stuck, with two or three ways out and one first step under an hour; and at most three fronts,
+  which you choose. In a blind test of three real problems, the assistant with no home was preferred
+  in all three: its answers ended in a small dated step, and the researcher's did not.
+- *Ask me how I work* asks how you treat people, clients, your own mistakes, and days when work and
+  home clash. In a test, the researcher guessed four of its owner's ten decisions; these were the
+  ones it missed.
+- `audit deep` looks up each quote of four words or more on the page its note cites, and names the
+  right page when it is on another: `check_numbers.py`.
+### Changed
+- The server's `search` takes a full question. It used to ask that a note hold every word of it, so
+  a question found nothing; now it leaves out the words every question has, ignores accents and
+  plurals, ranks the rest by how rare each is, and says which words a result lacks.
+- The map is a page, `map.html`, drawn by `draw_map.py` with no server and nothing to download. It
+  no longer edits `RESEARCHER.md`. The home's template, 1.2.0, has it. A restricted note never shows
+  on it, nor the name of a confidential one, its changelog and scorecard included.
+- `blueprint` never shows a draft its critic has not read, and says who read it; `next`, 2.0.2, says
+  when nobody did. In a test, no session asked `blueprint-critic` to read a blueprint by itself.
+- `import-memory` sorts a file the owner names, and never brings a permission or a rule that loosens
+  the home's; `connect` does not take a shared source for support; `challenge` reads a blueprint
+  rewritten for a later attempt; `new-agent`'s template names the only tools a reader uses; `teach`
+  writes *not assessed* for a quiz nobody answered; `new-python-library` names what it left blank.
+  Each came from trying the piece on a copy.
+- `deck` has its figures checked by `researcher-checker`, and read cold by `researcher-critic` when
+  the deck is for others, before the owner sees it.
+### Fixed
+- `update` and `new-skill` say to run `sync-antigravity` after the home is installed: without it the
+  Antigravity app went on with the older skills, and nothing said so.
+- The home's `AGENTS.md` says a file is edited in place. One assistant of four, asked to finish two
+  sections of a study, wrote only those two and lost the rest, the owner's words among them.
+- A review of the 49 pieces found no two that do the same job, and these lines out of date:
+  `alpha-decomposition` described the attribution library before 0.4.0; `new-skill` proposed that a
+  piece little used should leave; `clean-library` left out that a `confidential` note is never
+  proposed; `watch` ignored the folder the owner's charter gives for a talk; and `SKILLS.md` said
+  `project-notes` copies papers, where it copies a README and a changelog.
+### Removed
+- `map.py`, the marimo page: `draw_map.py` does its work.
+
 ## [2.2.1] - 2026-12-25
 The list of skills your assistant reads is half as long, and your researcher stays in its own home
 and projects unless you call it by name.

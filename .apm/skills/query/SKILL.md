@@ -7,7 +7,7 @@ description: >
   another app, or its MCP server. It does NOT add a source (use `read`), propose new ideas (use
   `connect`) or write code.
 metadata:
-  version: 1.1.1
+  version: 1.2.0
   layer: base
 ---
 
@@ -23,7 +23,8 @@ rest on sources they chose. Answering from general knowledge defeats the point; 
 note in isolation misses the connections that are the library's value.
 
 **The library server, where there is one.** On an assistant that shows the `researcher-library`
-tools, use them to find: `search` for words, `note` for a note's headings or one section, `related`
+tools, use them to find: `search` for words or a full question, asked in the language of the notes
+and not the owner's, `note` for a note's headings or one section, `related`
 for its links, `question` for the notes that serve a numbered question, `work` and `charter` for the
 owner's own. They read the same files, faster, and never return a `restricted` note. They find; the
 notes are still opened before they are cited. Where they are missing, the steps below read the

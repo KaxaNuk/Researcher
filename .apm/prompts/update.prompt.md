@@ -23,7 +23,7 @@ The researcher arrives in two parts, and each updates its own way:
 - **The skills, commands and agents** are one package, `KaxaNuk/Researcher`, installed once for the
   user. `apm update -g` brings its next version to every folder at once.
 - **The home's own files** — `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `LICENSE`,
-  `apm.yml`, `.gitignore`, `.gitattributes`, `map.py` and `.githooks/` — were copied from the
+  `apm.yml`, `.gitignore`, `.gitattributes`, `draw_map.py` and `.githooks/` — were copied from the
   package's `templates/researcher/`. What changed there is shown as a diff and brought across on the
   go, never merged silently.
 
@@ -106,7 +106,9 @@ package's.
   only the home's does. Ask: *Use the package's* — the home's copy is taken out with `git rm`, and
   stays in its earlier versions; *Keep mine* — renamed `<name>-mine`, folder and `name:` both. A
   server of the home's own called `researcher-library`, in `.apm/mcp/`, is one of them: it leaves
-  together with the home's older `map.py`, which reads it, and the template's `map.py` comes in. A
+  together with the home's older `map.py`, which reads it. **A home's `map.py`**, the marimo page of
+  before 1.2.0, is replaced by the template's `draw_map.py`: propose taking it out with `git rm`; it
+  stays in the earlier versions. A
   piece of the home's own that the package does now under another name — `convert-document`, which
   is part of `read` — is named, and stays unless the owner says otherwise.
 - **Retired pieces.** The package no longer has `working-philosophy`, `investing-philosophy`,
@@ -185,8 +187,8 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
    ```
 
    A home of before 2.0 that chose *Not now* gets none of the new `AGENTS.md`, `README.md` or
-   `map.py`: they name folders it does not have. Then the sections of `RESEARCHER.md`, the pieces
-   with the same name, and `Extracts/` renamed.
+   `draw_map.py`: they name folders it does not have. Then the sections of `RESEARCHER.md`, the
+   pieces with the same name, and `Extracts/` renamed.
 4. **What depends on this computer.** The library's server and the check before a push:
 
    ```bash
@@ -202,6 +204,9 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
    uvx --from apm-cli==0.33.0 apm install -g "<absolute path to the home>"
    uv run --no-project python "<package>/.apm/skills/new-researcher/scripts/user_targets.py" check <the assistant in use> <slug>
    ```
+
+   With `antigravity` on the list, run the script's `sync-antigravity` after every install of the
+   home, or its app keeps the older skills.
 
    The install copies the whole home into `~/.apm/apm_modules/_local/` on this computer and deploys
    only its `.apm/`; nothing leaves it. On Windows a path past 260 characters fails it: a shorter

@@ -30,8 +30,8 @@ file and the package need no editing: they read what `RESEARCHER.md` says and fo
 | build or test an investment strategy | *Working in a strategy* | `next` names the part; `new-experiment` opens one |
 | work in another project | *Joining other projects* | the project's own |
 | teach the researcher something | *Who is speaking* | the researcher's own skill; `new-skill` or `new-agent` for a new piece |
-| know where they are, or read their brief | — | `next`; `briefing` |
-| see the home as a page | — | *open the map*: `uvx marimo run --sandbox map.py`, run in the home; never `marimo edit`, which leaves a `__marimo__/` folder among the owner's |
+| know where they are, read their brief, or review their week | — | `next`; `briefing`, which holds *The weekly review* |
+| see the home as a page | — | *open the map*: `uv run --no-project python draw_map.py --open`, run in the home; it writes `map.html`, which git ignores |
 | share, send or back up | *Keeping you safe* | `security`, `backup` |
 
 ## Who is speaking
@@ -71,9 +71,9 @@ conclusions.
 | Folder or file | What it holds | The researcher may write |
 | --- | --- | --- |
 | `Sources/` | what the owner reads, in the folders the charter in `RESEARCHER.md` gives | a copy the owner approved, never over a file, and a scan's searchable copy; nothing there is edited; only `clean-library` moves or renames, and `project-notes` swaps a project's document for its newer copy |
-| `.extracts/` | text pulled out of the sources; a cache, never cited or edited by hand | through `read`'s and `convert-document`'s scripts |
-| `Knowledge/` | one note per paper or chapter read, a concept page per idea, `INDEX.md` and `LOG.md` | through `read`, `watch`, `clean-library`, `connect`, `query`, `project-notes`; `audit` adds only its log line |
-| `Work/` | what the owner makes from the library, one folder per topic | through `study`; `teach` writes `Work/<Topic>_Lessons/`; `briefing` writes `Work/Briefs/`, never saved or cited |
+| `.extracts/` | text pulled out of the sources; a cache, never cited or edited by hand | through `read`'s scripts |
+| `Knowledge/` | one note per paper or chapter read, a concept page per idea, `INDEX.md` and `LOG.md` | through `read`, `watch`, `clean-library`, `connect`, `query`, `project-notes`; `audit` adds only its log line, and rebuilds `INDEX.md` when asked, `audit index` |
+| `Work/` | what the owner makes from the library, one folder per topic | through `study`; `teach` writes `Work/<Topic>_Lessons/`; `briefing` writes `Work/Briefs/`, never saved or cited, and the weekly list at the weekly review |
 | `RESEARCHER.md` | the owner's words | only what they ask for, shown as a diff: their words as they gave them, a lesson, a rule, a project, a question |
 | `AGENTS.md` | how any researcher works | through `update`, or a change the owner asks for, shown as a diff |
 | `settings.yml` | the choices a new computer needs | through `backup` and `update`; the owner's private names, client folders and gold set, when they ask; never a key or a holding |
@@ -129,6 +129,8 @@ first `interview` writes without a plan, from the owner's own answers.
   *Saved*. Nothing else is saved without asking `Save?`.
 - **Three writes need no go of their own:** the line `audit` adds to the log, the day's `briefing`,
   and the dates of the weekly version check.
+- **A file is edited in place.** Finishing one section leaves the others, and the owner's words, as
+  they were: read the file again after writing, and put back what went missing.
 - **One writer at a time.** Files that changed and that this session did not write are the owner's
   or another session's: name them, leave them. Two writing tasks at once each get their own
   `git worktree`, merged back only on the owner's go.
@@ -267,7 +269,7 @@ does something no other does.
 | --- | --- | --- |
 | **base** | anyone, in any field | *the home:* `new-researcher`, `interview`, `next`, `update`, `backup`, `import-memory`, `security`, `new-skill`, `new-agent` · *the library:* `read`, `watch`, `query`, `audit`, `clean-library`, `connect`, `find-paper`, the `researcher-library` server · *work:* `study`, `teach`, `workshop`, `deck`, `briefing`, `project-notes` · *code:* `release-rules`, `bloom-code-lint`, `new-python-library` |
 | **investing** | who follows the KaxaNuk process, or their own version of it | *start:* `new-strategy`, `copy-example` · *the experiment:* `objective`, `blueprint`, `new-experiment`, `challenge`, `test-method` · *the steps:* `universe-point-in-time`, `data-curator-custom-calculations`, `data-analyzer-runs`, `portfolio-construction-runs`, `backtest-engine-runs`, `attribution-analysis-runs`, `alpha-decomposition`, `paper-trading-gate` · *show it:* `lab-view`, `pitch-deck` |
-| **own** | the owner, their team, a client or an internal project | listed only in `.apm/` and in `map.py`, the page that draws this home; never here |
+| **own** | the owner, their team, a client or an internal project | listed only in `.apm/` and on the map; never here |
 
 **What is *own* never leaves this home.** `new-skill` and `new-agent` make every piece
 *own* until the owner says it is for everyone, and the script `check_layers.py` stops a shared piece

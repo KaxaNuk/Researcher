@@ -7,7 +7,7 @@ description: >
   attribution library (use `attribution-analysis-runs`) or price a book (use
   `backtest-engine-runs`).
 metadata:
-  version: 0.6.2
+  version: 0.6.3
   layer: investing
 ---
 
@@ -45,16 +45,13 @@ record:
 
 The third pass is what the first cut alone cannot give: a book that looks like skilful stock-picking
 in Brinson-Fachler can be a persistent low-beta or momentum tilt that happened to pay over the
-sample. The attribution library does not run Brinson-Fachler on residual returns directly, so build
-the residual series from the factor model's output: `calc_pct_area()` names it `f_idio_returns`,
-`cummulative_pct_decomp()` names it `idio_returns`. Run the first cut on it in the notebook, and
-say in `FINDINGS_N.md` that it was done that way. Getting those tables out at all is
-`attribution-analysis-runs`.
+sample. It is a second run of the library, with the factor model's idiosyncratic returns in place of
+the assets' own and the factor model off: `attribution-analysis-runs` says how. Say in
+`FINDINGS_N.md` that it was done that way.
 
-**Know what the library calls allocation.** On 0.2.0, KaxaNuk's Attribution Analysis computes the
-three effects **per asset and per date** — its methodology page gives the formulas, and
-`attribution-analysis-runs` repeats them — not by group; the worked example, on 0.5.0, runs the
-textbook formula by KN sector, the book's cash a segment of its own. An allocation number is a
+**Know what the library calls allocation.** From 0.4.0, KaxaNuk's Attribution Analysis runs the
+textbook formula by segment; the worked example uses KN sectors, the book's cash a segment of its
+own. The older figures, one per asset, remain only as `legacy`. An allocation number is a
 statement about groups only when the effects were computed by group; `FINDINGS_N.md` says which was
 run, and whether its cumulative figures are summed daily effects or linked, compounded ones.
 

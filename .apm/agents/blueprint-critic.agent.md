@@ -1,6 +1,6 @@
 ---
 name: blueprint-critic
-description: Reviews a draft BLUEPRINT_N.md and the read-back of its rule cold, before the owner's go — returns objections with the line and the evidence, and never writes. Use when a strategy's blueprint has been drafted and not yet committed.
+description: Reviews a draft BLUEPRINT_N.md and the read-back of its rule cold, before the owner's go — returns objections with the line and the evidence, and never writes. Use whenever a blueprint is drafted, or the owner asks to review, criticise or find what is wrong with one, before it is saved.
 tools: Read, Grep, Glob
 # layer: investing
 ---

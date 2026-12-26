@@ -55,7 +55,8 @@ just beyond what stuck last time.
 3. Show the lesson's plan first — the one concept, the notes it will cite, the file name — and wait
    for the go, *write it and save a version*. Then write it as `sessions/NNNN-<name>.md`, run it
    interactively in chat, and close with a short retrieval quiz that also touches earlier sessions.
-4. Append one row to the track in `progress.md`: date, lesson, what stuck, what did not. That row
+4. Append one row to the track in `progress.md`: date, lesson, what stuck, what did not, or
+   *not assessed* when the quiz was not answered. That row
    is part of the same run, on the same go, the way a `LOG.md` entry is; it needs no second go.
 5. **Then save a version**, in the home, on the same go, with no second question. Every git
    command, the `backup` skill's send included, runs as `git -C "<absolute path to the home>"` when

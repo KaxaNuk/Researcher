@@ -36,7 +36,7 @@ flowchart LR
 | `Sources/` | what you read: books and papers; another folder appears when you need it | you attach a file, it is filed on your go |
 | [`Knowledge/`](Knowledge/INDEX.md) | one note per paper or chapter, and a page per idea that joins them | your researcher, with `read` |
 | `Work/` | what comes out: studies, decisions, lessons, briefs. One folder or file per topic | both, with `study` and `teach` |
-| `map.py` | the page that draws all of this, and edits `RESEARCHER.md` | nobody: it is a tool |
+| `draw_map.py` | draws all of this as one page, `map.html` | nobody: it is a tool |
 | `.assets/` | this page's image | — |
 | `.apm/` | the pieces made in this home | your researcher, with `new-skill` and `new-agent` |
 | `settings.yml` | what a new computer needs to be set up the same way | the skills, on your go |
@@ -67,18 +67,18 @@ The map is optional. Say *open the map*, or type this in a terminal opened in th
 [`uv`](https://docs.astral.sh/uv/) installed:
 
 ```bash
-uvx marimo run --sandbox map.py
+uv run --no-project python draw_map.py --open
 ```
 
-It opens in the browser. The first time, it downloads what it needs to draw; after that it reads
-this home and sends nothing out. Its last tab changes one section of `RESEARCHER.md`; say *save this
-version* afterwards. A `__marimo__` folder appears only if the map was opened with `marimo edit`:
-it is safe to delete. This is part of what it shows for *Arya*, a made-up researcher whose owner is
-a teacher: each row is a question, each number the notes that serve it, and an empty cell is a place
-nobody has read about yet.
+It writes one file, `map.html`, and opens it in the browser. The page needs no server and no
+internet, and says who your researcher is, what it understands of you, what it knows, what it can
+do, how you work and how it has grown. It holds your own words, so git leaves it out of every saved
+version. To change what it says, change `RESEARCHER.md`, then draw it again. This is part of what
+it shows for *Arya*, a made-up researcher whose owner is a teacher: each bar is the notes that serve
+a question, and a question with none is a place nobody has read about yet.
 
-![The map's Knowledge tab for a made-up researcher: notes that serve each question, by
-domain](.assets/map-knowledge.svg)
+![Part of the map of a made-up researcher: the notes that serve each question, one question with
+none, and the notes in each field](.assets/map-knowledge.svg)
 
 ## The pieces
 
@@ -145,7 +145,7 @@ a skill for any step that needs one.
 
 ## Make it yours
 
-- **Change how it speaks or works:** `RESEARCHER.md`, by hand, in the map, or with *remember this*.
+- **Change how it speaks or works:** `RESEARCHER.md`, by hand, or with *remember this*.
 - **A task you repeat:** *new skill*. **A second pair of eyes:** *new agent*. Each is drafted, tried
   and installed on your go; open a new conversation to use it. Say the task, not the kind of piece:
   *new skill* also makes the command, script, hook, instruction or server when the task needs one.

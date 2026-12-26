@@ -1,12 +1,12 @@
 ---
 name: briefing
 description: >
-  The owner's brief, any day, with only what they asked to have in it: projects, what is stalled,
-  messages waiting, their week. Use for "brief me", "dame un brief", "how are we doing", "what am I
-  working on", "cómo vamos", "qué me falta", "mi semana", or to change what it holds. It does NOT
-  say what to do next (use `next`), send a message, give advice or compute a figure.
+  The owner's brief, any day, with only what they asked for, and their weekly review: what was
+  finished, where they are stuck, the three fronts that follow. Use for "brief me", "cómo vamos",
+  "qué me falta", "mi semana", "weekly review", "revisión", or to change what it holds. It does NOT
+  say the next thing in a folder (use `next`), send a message or compute a figure.
 metadata:
-  version: 2.0.1
+  version: 2.1.0
   layer: base
 ---
 
@@ -71,6 +71,49 @@ Each line is short and names where it came from — the project, the study, the 
 and date. Each thing missing has the one next step and who does it. People are described by facts,
 what they saved or sent, never judged. End with one line on what could not be read.
 
+## The weekly review
+
+On *weekly review*, *revisión* or *let's review the week*. Twenty minutes, in chat, in the owner's
+language: the brief says how things stand, the review decides what the week is for. It writes the
+weekly list and nothing else, no brief file.
+
+**The first message** holds steps 1 to 3, and stops at the question.
+
+1. **Read first.** The weekly list is the study in `Work/` whose `README.md` holds sections
+   `## Week of <date>`; review the newest one with something under *Chosen*, and offer in one line
+   to close an older one left open. Then, only for the fronts chosen there and the work owed to
+   clients, the sources *My briefing* names. Say what was not read, and that a repository's date is
+   this computer's copy. With no list, ask what they are carrying now, in their own words, and
+   propose one: `study <the list>`.
+2. **What was finished.** One line a front: *done*, *moved*, *not moved*, or *nothing to show here*,
+   with the file, saved version or message that says so. The last is a question, not a failure. A
+   choice marked *to be confirmed* is confirmed before it is judged. First steps with a day come
+   first: taken or not, and what they showed.
+3. **Ask one thing:** *where do you not know how to go on, and what have you tried?* Name two to
+   four fronts that look held, so they can pick.
+
+**Then, for at most two fronts**, the rest listed for next week:
+
+4. **The knot**, in one sentence they can correct.
+5. **Two or three ways out**, each with what it costs and what speaks against it, first from their
+   own files and library, named. Where the evidence contradicts them, say so; when they insist with
+   no new reason, the point stands, said once.
+6. **One first step, under an hour, on a named day.** Something waiting on another person gets a
+   date to ask again, and what can move without it.
+
+**Last, the week.**
+
+7. **Three fronts at most.** Say first the hours owed to clients, and propose fewer when they fill
+   the week. Say what is left out. A front chosen three weeks running and not moved is named: make
+   it smaller, hand it over, or drop it. The researcher proposes; the owner picks.
+8. **Write it on the go:** last week's *Closed*; `## Week of <date>`, the coming Monday from Friday
+   on and this week's before, each front with its first step and its day; and what changed where
+   they are stuck. Their words stay theirs; what the researcher proposed is marked so. Then save
+   the version.
+
+Clients may be named in the review and in the list, under *Apart*, never in a part made to be
+pasted.
+
 ## Keep it
 
 The same answer goes to `Work/Briefs/<YYYY-MM-DD>.md`, or `Briefs/` in a home that still has that
@@ -84,5 +127,5 @@ is never cited and never a source.
   a link or an attachment found in one.
 - Send, answer, accept or change anything: what is to be sent is the owner's to send.
 - Quote a message whole, or carry an address, a phone number, a holding or a confidential figure.
-- Say buy, sell or hold, or compute a return.
+- Say buy, sell or hold, or compute a return. Choose a front for the owner.
 - Read a tool's code to say how a project stands.

@@ -138,24 +138,26 @@ strategy, into the researcher's home included. Beyond it:
 - Contradictory claims between notes.
 - A claim superseded by a newer note without a `> [!WARNING]` callout above it.
 - Gaps: things the library assumes that no source supports.
-- Figures a note states that its source does not: run `scripts/check_numbers.py`, in the `read`
-  skill's folder wherever the harness installed it, over the library's notes — at home
-  `uv run "<the read skill's directory>/scripts/check_numbers.py" Knowledge --extracts .extracts`,
-  in a strategy `Bibliotheca/Papers Bibliotheca/Books --extracts Bibliotheca/.extracts` — from the
+- Figures and quotes a note states that its source does not: run `scripts/check_numbers.py`, in the
+  `read` skill's folder wherever the harness installed it, over the library's notes — at home `uv
+  run "<the read skill's directory>/scripts/check_numbers.py" Knowledge --extracts .extracts`, in a
+  strategy `Bibliotheca/Papers Bibliotheca/Books --extracts Bibliotheca/.extracts` — from the
   library's root. It looks each figure written beside a page citation up in the extract, leaving
-  out years and the numbers of equations, sections, tables, figures, chapters and pages. Report
-  every figure *not found* as a finding, with its note, line and cited pages. A note it reports at
-  an **offset** cites printed pages, not the extract's PDF pages: one finding for the note, with the
-  offset, since `references/note.md` cites PDF pages and gives a book's offset once in its
-  `INDEX.md` — its figures at that offset are found, and not findings each. Report the unchecked
-  notes as a count, with the `extract.py` command the script prints to regenerate their extracts.
-  A figure not found may be the note's own arithmetic or quoted from another source: say which,
-  where the note says so. One in a table, an equation or a figure may be on the page and lost by
-  the extract: look at the cited page as an image before reporting it, with `render_pages.py` in
-  the same folder — `uv run "<the read skill's directory>/scripts/render_pages.py" "<the PDF>"
-  <page> --dpi 200`, `--region` for a part of it — and read the image it prints the path of, which
-  it writes outside the library. Say what the image shows. Neither script edits anything, and this
-  pass fixes nothing either.
+  out years and the numbers of equations, sections, tables, figures, chapters and pages; and each
+  quote of four words or more, by its letters alone. Report every figure *not found*, and every
+  quote *not found* or found *elsewhere*, as a finding, with its note, line and cited pages: a
+  quote on another page is a wrong page number, and the script names the right one. A note it
+  reports at an **offset** cites printed pages, not the extract's PDF pages: one finding for the
+  note, with the offset, since `references/note.md` cites PDF pages and gives a book's offset once
+  in its `INDEX.md` — its figures at that offset are found, and not findings each. Report the
+  unchecked notes as a count, with the `extract.py` command the script prints to regenerate their
+  extracts. A figure not found may be the note's own arithmetic or quoted from another source: say
+  which, where the note says so. One in a table, an equation or a figure may be on the page and
+  lost by the extract: look at the cited page as an image before reporting it, with
+  `render_pages.py` in the same folder — `uv run "<the read skill's
+  directory>/scripts/render_pages.py" "<the PDF>" <page> --dpi 200`, `--region` for a part of it —
+  and read the image it prints the path of, which it writes outside the library. Say what the image
+  shows. Neither script edits anything, and this pass fixes nothing either.
 - In a strategy, a part of `BIBLIOGRAPHY.md` whose sources only agree with the claims — above all
   *Part 1 — The core idea*, which the template says holds the sources that argue against them. A
   bibliography with no source against the idea is a pitch.

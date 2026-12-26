@@ -6,7 +6,7 @@ description: >
   on…", "nuevo agente", "crea un agente", or when the same review is improvised again and again. It
   does NOT make a skill or a command (use `new-skill`), or an agent that writes, sends or decides.
 metadata:
-  version: 1.0.1
+  version: 1.0.2
   layer: base
 ---
 

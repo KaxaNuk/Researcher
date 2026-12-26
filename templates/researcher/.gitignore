@@ -65,5 +65,8 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# What `marimo edit` leaves behind; `marimo run`, which opens the map, leaves nothing
+# The map, drawn again whenever it is asked for: it holds the owner's own words
+map.html
+
+# What the map of before 1.2.0 could leave behind
 __marimo__/

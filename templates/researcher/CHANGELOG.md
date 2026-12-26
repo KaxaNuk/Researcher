@@ -6,6 +6,24 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `new-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 1.2.0 (2026-12-25)
+
+**MINOR** — your home is drawn as one page that opens with a double click, and the week has a
+review.
+
+**What to do differently:** say *open the map* to draw it; `map.py` can go, and `update` proposes
+it. Once a week, say *weekly review*.
+
+### Added
+- `draw_map.py`, which writes `map.html`; git leaves that page out of every saved version.
+- `AGENTS.md` names *The weekly review*, in `briefing`.
+
+### Changed
+- The README's picture shows the new page.
+
+### Removed
+- `map.py`, the marimo page that needed a server and a download.
+
 ## 1.1.0 (2026-12-22)
 
 **MINOR** — your library can be asked from another app too, such as Claude Desktop's chat.

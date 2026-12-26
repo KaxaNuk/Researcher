@@ -6,7 +6,7 @@ description: >
   remove?", "rename the sources", or when `audit` finds duplicates or stale notes. Nothing moves
   without their go. It does NOT look for what is broken (use `audit`) or delete a source for good.
 metadata:
-  version: 1.1.1
+  version: 1.1.2
   layer: base
 ---
 
@@ -48,8 +48,8 @@ Where the assistant has agents, hand this step to `researcher-curator`, with the
 and check its table before showing it.
 
 **Never proposed:** a note in a real contradiction between sources; its `> [!WARNING]` is the
-record. A project's document in `Sources/Projects/` is `project-notes`' to keep current, not this
-skill's to remove.
+record. Nor one marked `confidential` whose document lives outside the home. A project's document
+in `Sources/Projects/` is `project-notes`' to keep current, not this skill's to remove.
 
 ## Step 3: The table, then the go
 

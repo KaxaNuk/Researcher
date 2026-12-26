@@ -7,7 +7,7 @@ description: >
   strategy (use `new-strategy`), or add a source to the researcher's library of reading (use
   `read`).
 metadata:
-  version: 0.3.1
+  version: 0.3.2
   layer: base
 ---
 
@@ -169,7 +169,8 @@ memory, and the naming adds no text of its own: the status line, the `## [Unrele
    thing is building the environment, `uv sync`, which the agent there runs for them; and that
    GitHub, Read the Docs and PyPI are theirs to open, later, each when `next` names it. For one they
    will never publish, its status line says *not published* — the owner's words, written there in
-   that session — and `next` leaves Read the Docs and PyPI out.
+   that session — and `next` leaves Read the Docs and PyPI out. Name what was left blank: the one
+   sentence on what it does, and `github-owner` in the addresses.
 
 ## References
 

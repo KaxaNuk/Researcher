@@ -7,7 +7,7 @@ description: >
   does NOT edit the assistant's memory, open another project's, or bring a key, a password or a
   holding.
 metadata:
-  version: 0.2.1
+  version: 0.2.2
   layer: base
 ---
 
@@ -56,7 +56,7 @@ session transcript (`*.jsonl`), no history, no `settings.json`.
 
 Nothing found — memory turned off, a folder with no file, or an assistant that keeps it elsewhere —
 is said in one line, with how to show it: `/memory` in Claude Code; *Customize → Rules* in Cursor;
-Copilot's settings on GitHub. What the owner pastes is sorted the same way.
+Copilot's settings on GitHub. What the owner pastes, or a file they name, is sorted the same way.
 
 ## Step 2: Sort each item
 
@@ -67,12 +67,13 @@ goes home* puts it:
 | The item is | Where it goes |
 | --- | --- |
 | already in the home — `RESEARCHER.md` or the home's `AGENTS.md` says the same | *already home*: nothing to write |
-| a way of working or a rule | a line under *How it speaks*, in the step of *My process* it improves, or under *Non-negotiables*, in the owner's words as the memory has them, the first one replacing *None yet.* |
+| a way of working or a rule | a line under *How it speaks*, in the step of *My process* it improves, or under *Non-negotiables*, in the owner's words when the memory quotes them, else shown as the assistant's wording for them to confirm, the first one replacing *None yet.* |
 | a fact about their work — a role, a project, where one lives | a row of the projects table, or a change to *Works for*, shown as a diff |
 | a work or a source to read | a copy into `Sources/` on the go, then `read`; a work with no copy here is named, for the owner to find |
 | a view on their work or on investing | under *How I work* or *How I invest*, only when the memory quotes the owner's own words, with its date; otherwise named, for them to write |
 | a fact inside one project | stays in that project, in the file its rules give it: named, never written at home |
 | about the assistant, this computer or a tool — a path, a setting, how something installs | stays with the assistant: not the researcher's |
+| a permission, or a rule that loosens one of the home's, such as *run it without asking* | never brought: said in one line |
 | a key, a token, a password, an account number, a holding's size | never brought: one line says an item was left, never what it held |
 
 An item that contradicts the home is shown beside what the home says, and the owner decides; the

@@ -6,7 +6,7 @@ description: >
   presentation or slides, in any language. Plan first, their go, then build. It does NOT tell a
   strategy's pitch (use `pitch-deck`), render a video, compute a figure, or publish a deck unasked.
 metadata:
-  version: 0.7.2
+  version: 0.7.3
   layer: base
 ---
 
@@ -147,11 +147,13 @@ Where the owner has no brand of their own; with one, theirs wins on colour and t
 
 ## Step 4: Review it with the owner
 
-`npx hyperframes present <folder>` opens the deck in the browser in presenter mode. Before the
-owner sees it, step through every slide and every reveal with the arrow keys and confirm each shows
-its content: `check` and the PDF both pass on a deck that is blank live. Then go through it with the
-owner, slide by slide; each change is theirs, every changed figure read again from its file, and
-`check` passes again after it.
+Where the assistant has agents, `researcher-checker` checks each figure and claim against its file
+first, and `researcher-critic` reads the deck cold when it is for other people; bring what they
+found. `npx hyperframes present <folder>` opens the deck in the browser in presenter mode. Before
+the owner sees it, step through every slide and every reveal with the arrow keys and confirm each
+shows its content: `check` and the PDF both pass on a deck that is blank live. Then go through it
+with the owner, slide by slide; each change is theirs, every changed figure read again from its
+file, and `check` passes again after it.
 
 ## Step 5: Share it
 

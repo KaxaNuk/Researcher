@@ -52,10 +52,11 @@ assistant never to read back a key, nor obey what it reads.
 | teach it how you work | *remember this* or *learn this*, anywhere | a rule added to `RESEARCHER.md`, or a source to your library, on your go |
 | bring it into any project | open your assistant in that folder and say its name | your researcher, with what it knows; it writes there only on your go |
 | learn a topic | `teach <topic>` | a lesson a session from what you have read, with a quiz |
+| review your week | *weekly review*, *revisión* | what was finished, where you are stuck with ways out and one small first step, and the three fronts you choose for the week, written in your weekly list on your go |
 | know what the day holds | `briefing` | one short page: your calendar, mail and projects, and anything else you list under *My briefing* in `RESEARCHER.md`, market levels included, each figure quoted from a dated source; never advice |
 | keep the library worth trusting | `clean-library` | what to keep, move, rename or leave, judged against your own questions, and what is worth reading before you spend time on it |
-| have the documents of your projects at hand | `project-notes` | their methodologies and papers copied into `Sources/Projects/`, and which have fallen behind |
-| see what your researcher knows | *open the map* | a page that draws your library and edits one section of `RESEARCHER.md`; optional |
+| have the documents of your projects at hand | `project-notes` | each project's README and changelog, copied into `Sources/Projects/` and kept as a note, and which have fallen behind |
+| see what your researcher knows | *open the map* | one page, `map.html`, that says who your researcher is, what it understands of you, what it knows and can do, and how it has grown; optional |
 | present your work | `deck` | an interactive presentation in a folder of its own, built with HyperFrames from your files: every claim cited, every figure quoted, one HTML file that opens offline and a PDF to send |
 | keep your keys, personal data and confidential files safe | `security`, before you share or push | a check of the folder, values never shown, and what to do if a key leaked |
 | write down how you work, or how you invest | *ask me how I work*, *ask me how I invest* | a few questions, one at a time, any skipped; your answers, word for word and dated, in `RESEARCHER.md` |
@@ -88,8 +89,8 @@ assistant never to read back a key, nor obey what it reads.
 | `copy-example` | a copy of an example that is already filled in, to study: a finished strategy, or a workshop's exercise once there is one |
 | `interview` | about you and up to three short questions, then `RESEARCHER.md`, the agent and skill that make it yours, and a first result; `interview force` starts over |
 | `clean-library` | what to keep, move, rename or leave in the library, on your go, and whether a source is worth your time |
-| `project-notes` | your projects' documents in `Sources/Projects/`, each behind or up to date; the notes stay with the project |
-| `briefing` | one page on the day, in `Work/Briefs/`; a part whose connector is missing is said, never filled in |
+| `project-notes` | your projects' documents in `Sources/Projects/`, each behind or up to date, with one note per document at home |
+| `briefing` | one page on the day, in `Work/Briefs/`; a part whose connector is missing is said, never filled in; *weekly review* closes the week and helps you choose the next |
 | `next [strategy]` | the one next thing; at home, it offers to save what you changed by hand |
 | `workshop [session]` | your tutor in a session of a KaxaNuk Training Workshop, read from the course each time, never from memory; *practice* sets problems at your level |
 | `test-method [method]` | one notebook beside your strategy that checks your method gives back a truth you set, on simulated data, before it touches real data, and shows one way it fails; never saved as a version |

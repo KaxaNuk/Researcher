@@ -6,7 +6,7 @@ description: >
   becomes a note on the chapters they pick, with timestamps. Plan first, then their go. It does NOT
   download the video, read a PDF (use `read`) or answer from the library (use `query`).
 metadata:
-  version: 0.2.3
+  version: 0.2.4
   layer: base
 ---
 
@@ -111,17 +111,18 @@ and nothing from a summary.
 
 ## 5. Present the plan
 
-As `read`'s *step 5*: the copy of the transcript to `Sources/Videos/<the note's name>.md`, never
-over an existing file; the note's path and the question it serves; the concept pages created and
-updated, one line each; links; contradictions; questions to add to
-`RESEARCHER.md`, in the owner's words; and the log line. The transcript is text, so it is saved
-with its note, as a clipping is; the plan says so. Then *Go* — *write it and save a version* —,
-*Change something*, *Stop*; on *Change something*, options, never an open question.
+As `read`'s *step 5*: the copy of the transcript to `Sources/Videos/<the note's name>.md`, or to
+the folder *What I am building* gives for a talk instead, never over an existing file; the note's
+path and the question it serves; the concept pages created and updated, one line each; links;
+contradictions; questions to add to `RESEARCHER.md`, in the owner's words; and the log line. The
+transcript is text, so it is saved with its note, as a clipping is; the plan says so. Then *Go* —
+*write it and save a version* —, *Change something*, *Stop*; on *Change something*, options, never
+an open question.
 
 ## 6. Write, on approval only
 
-- The transcript copied from the temporary folder to `Sources/Videos/` under the note's name,
-  never over a file. `Sources/Videos/` is made if it is missing. That copy is the only write into
+- The transcript copied from the temporary folder to that folder under the note's name, never over
+  a file. The folder is made if it is missing. That copy is the only write into
   `Sources/`.
 - The note, in `references/note.md`'s paper shape, with this frontmatter:
 

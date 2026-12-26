@@ -3,13 +3,13 @@
 # dependencies = ["pypdf[crypto]>=4.0"]
 # ///
 """
-The figures a note states, looked up on the pages it cites: the check `audit deep` runs.
+The figures and quotes a note states, looked up on the pages it cites: the check `audit deep` runs.
 
-For every figure a note writes beside a page citation, it opens the extract of the note's
+For every figure and every quote a note writes beside a page citation, it opens the extract of the note's
 `local_copy` — the folder `extract.py` writes — and looks for the figure on the cited pages, then
 on every other page of the extract. It reads; it never edits a note or an extract, and it has no
 opinion about whether a figure is right: one on its cited page may still be quoted out of context,
-and one found nowhere may be the note's own arithmetic. It says where to look.
+and one found nowhere may be the note's own arithmetic, or lost by the extract. It says where to look.
 
     uv run check_numbers.py Knowledge                       every note under Knowledge/, extracts in ./.extracts
     uv run check_numbers.py NOTE.md BOOK_FOLDER --extracts Bibliotheca/.extracts
@@ -30,6 +30,11 @@ What it reads
                 section, a table, a figure, a chapter, a page, a footnote, in English or Spanish:
                 eq. (12), section 4.2, Table 3, sección 2.1, \\tag{7}. Compared without separators,
                 percent or sign: a PDF's minus comes out as a hyphen, a dash or a glyph of its own
+    a quote     four words or more between double quotation marks, straight, curly or angled, in the
+                same block as a citation. Compared by its letters and digits alone, so a line broken
+                by a hyphen, a capital or an accent changes nothing; words left out, marked … or [...],
+                or put in, [that], part it in pieces the page must hold, each of them. One that runs on to the next page
+                is on both
 
 Each figure is on page (a cited page holds it), elsewhere (another page does, listed), or not found.
 When at least three of the lines holding a note's figures found elsewhere, and most of them, sit at
@@ -46,12 +51,13 @@ Options
                     there and Extracts, its former name, is beside it, that folder is read
     --verbose       every figure with its outcome, not only those not found
 
-Exit codes: 0 no figure not found · 1 usage: a path that does not exist, no note to read, or a
-command line the parser rejects · 2 at least one figure not found.
+Exit codes: 0 nothing not found · 1 usage: a path that does not exist, no note to read, or a
+command line the parser rejects · 2 at least one figure or quote not found.
 Without uv: pip install "pypdf[crypto]", then python check_numbers.py ... — extract.py, beside
 this file, needs it.
 """
 import argparse
+import bisect
 import collections
 import dataclasses
 import itertools
@@ -59,6 +65,7 @@ import pathlib
 import re
 import sys
 import typing
+import unicodedata
 
 SCRIPT_DIRECTORY = pathlib.Path(__file__).resolve().parent
 
@@ -169,6 +176,16 @@ REFERENCE = re.compile(
     ]),
     re.IGNORECASE,
 )
+COMBINING_MARK = re.compile(r'[\u0300-\u036f]')
+# What a note quotes: the text between double quotation marks, straight, curly or angled.
+QUOTE = re.compile(r'"([^"“”]+)"|“([^"“”]+)”|«([^«»]+)»')
+# Words left out, or the note's own put in: `…`, `...`, `[that]`.
+QUOTE_GAP = re.compile(r'\[[^\]]*\]|\.\s?\.\s?\.|…')
+# Fewer words than this between quotation marks name a term; they do not quote a sentence.
+MINIMUM_QUOTE_WORDS = 4
+# The least of a quote each of two pages must hold for it to run over from one to the next.
+MINIMUM_PIECE_LETTERS = 8
+NOT_LETTER_OR_DIGIT = re.compile(r'[\W_]+')
 YEAR_RANGE = range(
     1500,
     2100,
@@ -225,14 +242,15 @@ class FigureOutcome:
 @dataclasses.dataclass(frozen=True)
 class NoteReport:
     """
-    What the check found in one note: every cited figure's outcome, the uncited count and the offset
-    its citations seem to sit at, or why the note was unchecked.
+    What the check found in one note: every cited figure's outcome, the uncited count, the offset its
+    citations seem to sit at and every cited quote's outcome, or why the note was unchecked.
     """
     path: pathlib.Path
     outcomes: list[FigureOutcome]
     uncited_figures: int
     unchecked_reason: str | None
     offset: int | None = None
+    quotes: list[FigureOutcome] = dataclasses.field(default_factory=list)
 
 
 class CommandLineParser(argparse.ArgumentParser):
@@ -316,22 +334,43 @@ def check_note(
         in figures
         if figure.cited_pages
     ]
-    offset = consistent_offset(located)
-    outcomes = located if offset is None else [
-        relocate_at_offset(
-            outcome,
-            offset,
-            page_values,
-        )
-        for outcome
-        in located
+    quotes = [
+        quote
+        for block
+        in split_blocks(text)
+        for quote
+        in quotes_in_block(block)
     ]
+    page_quotes = quotes_by_page(
+        quotes,
+        pages,
+    )
+    located_quotes = [
+        locate_figure(
+            quote,
+            page_quotes,
+        )
+        for quote
+        in quotes
+    ]
+    offset = consistent_offset([*located, *located_quotes])
+    outcomes = _at_offset(
+        located,
+        offset,
+        page_values,
+    )
+    quote_outcomes = _at_offset(
+        located_quotes,
+        offset,
+        page_quotes,
+    )
     report = NoteReport(
         path=note_path,
         outcomes=outcomes,
         uncited_figures=len(figures) - len(outcomes),
         unchecked_reason=None,
         offset=offset,
+        quotes=quote_outcomes,
     )
 
     return report
@@ -605,7 +644,7 @@ def main(
         for report
         in reports
         for outcome
-        in report.outcomes
+        in [*report.outcomes, *report.quotes]
     )
     exit_code = 2 if not_found else 0
 
@@ -649,7 +688,8 @@ def print_report(
     verbose: bool,
 ) -> None:
     """
-    One note's summary line, its figures not found, and, with `verbose`, every other figure.
+    One note's summary line, its figures not found, its quotes on another page or on none, and, with
+    `verbose`, every other one.
     """
     name = report.path.as_posix()
 
@@ -666,19 +706,30 @@ def print_report(
         in report.outcomes
         if verbose or outcome.outcome == 'not found'
     ]
+    # A quote on another page is one wrong page number, so it is always listed.
+    shown_quotes = [
+        outcome
+        for outcome
+        in report.quotes
+        if verbose or outcome.outcome in {'elsewhere', 'not found'}
+    ]
 
-    for outcome in shown:
+    if report.quotes:
+        quote_summary = _outcome_counts(report.quotes)
+        print(f'  {len(report.quotes)} cited quotes — {quote_summary}')
+
+    for outcome in [*shown, *shown_quotes]:
         print(_outcome_line(outcome))
 
     if report.offset is not None:
         at_offset = sum(
             1
             for outcome
-            in report.outcomes
+            in [*report.outcomes, *report.quotes]
             if outcome.outcome == 'at offset'
         )
         offset_line = ' '.join([
-            f'  offset {report.offset:+d}: {at_offset} figures sit on the PDF page {report.offset:+d}',
+            f'  offset {report.offset:+d}: {at_offset} figures and quotes sit on the PDF page {report.offset:+d}',
             'from the one cited, so the note seems to cite printed pages; a book\'s INDEX.md says its',
             'offset once',
         ])
@@ -707,7 +758,97 @@ def print_totals(
     unchecked_count = len(reports) - len(checked)
     totals = _outcome_counts(outcomes)
     checked_count = len(checked)
+    quotes = [
+        outcome
+        for report
+        in checked
+        for outcome
+        in report.quotes
+    ]
     print(f'{len(reports)} notes: {checked_count} checked, {unchecked_count} unchecked; figures {totals}')
+
+    if quotes:
+        print(f'quotes {_outcome_counts(quotes)}')
+
+
+def quotes_by_page(
+    quotes: list[Figure],
+    pages: dict[int, str],
+) -> dict[int, frozenset[str]]:
+    """
+    The quotes each page holds: whole, or from its end on to the next page.
+    """
+    if not quotes:
+
+        return {}
+
+    letters = {
+        page: _letters_only(page_text)
+        for page, page_text
+        in pages.items()
+    }
+    found = {
+        page: frozenset(
+            quote.value
+            for quote
+            in quotes
+            if _holds_quote(quote.value, page_letters)
+            or _runs_over(
+                quote.value,
+                page,
+                letters,
+            )
+        )
+        for page, page_letters
+        in letters.items()
+    }
+
+    return found
+
+
+def quotes_in_block(
+    block: Block,
+) -> list[Figure]:
+    """
+    The quotes a block with a citation states, each as a figure whose value is its letters and digits,
+    its pieces parted by a space where words were left out.
+    """
+    whole = ' '.join(
+        line_text
+        for _, line_text
+        in block.lines
+    )
+    joined = _without_links(whole)
+    pages = cited_pages(joined)
+    line_lengths = [
+        len(line_text) + 1
+        for _, line_text
+        in block.lines
+    ]
+    starts = list(itertools.accumulate(line_lengths, initial=0))
+    matches = [
+        match
+        for match
+        in QUOTE.finditer(joined)
+        if pages
+        and match.group(0).count(' ') >= MINIMUM_QUOTE_WORDS - 1
+    ]
+    quotes = [
+        Figure(
+            line=_line_at(
+                block,
+                starts,
+                match.start(),
+            ),
+            text=match.group(0)[1:-1],
+            value=_quote_value(match.group(0)),
+            cited_pages=pages,
+        )
+        for match
+        in matches
+    ]
+
+    return quotes
 
 
 def relocate_at_offset(
@@ -789,6 +930,31 @@ def split_blocks(
         blocks.append(_make_block(current))
 
     return blocks
+
+
+def _at_offset(
+    located: list[FigureOutcome],
+    offset: int | None,
+    page_values: dict[int, frozenset[str]],
+) -> list[FigureOutcome]:
+    """
+    The outcomes once the note's offset is known; as they were when it has none.
+    """
+    if offset is None:
+
+        return located
+
+    relocated = [
+        relocate_at_offset(
+            outcome,
+            offset,
+            page_values,
+        )
+        for outcome
+        in located
+    ]
+
+    return relocated
 
 
 def _blank(
@@ -952,6 +1118,22 @@ def _figure_text(
     return without_tags
 
 
+def _holds_quote(
+    value: str,
+    page_letters: str,
+) -> bool:
+    """
+    Whether a page's letters hold every piece of a quote.
+    """
+    held = all(
+        piece in page_letters
+        for piece
+        in value.split()
+    )
+
+    return held
+
+
 def _is_year(
     text: str,
 ) -> bool:
@@ -963,6 +1145,35 @@ def _is_year(
     is_year = is_four_digits and int(text) in YEAR_RANGE
 
     return is_year
+
+
+def _letters_only(
+    text: str,
+) -> str:
+    """
+    A text's letters and digits alone, lower case and without accents, so neither the hyphen of a broken
+    line nor a joined pair of letters tells two texts apart.
+    """
+    decomposed = unicodedata.normalize(
+        'NFKD',
+        text.casefold(),
+    )
+    bare = COMBINING_MARK.sub('', decomposed)
+
+    return NOT_LETTER_OR_DIGIT.sub('', bare)
+
+
+def _line_at(
+    block: Block,
+    starts: list[int],
+    position: int,
+) -> int:
+    """
+    The number of the block's line that a position of its joined text falls on.
+    """
+    index = bisect.bisect_right(starts, position) - 1
+
+    return block.lines[index][0]
 
 
 def _make_block(
@@ -1051,6 +1262,87 @@ def _page_range(
     pages = range(first_page, last_page + 1)
 
     return pages
+
+
+def _quote_value(
+    text: str,
+) -> str:
+    """
+    A quote as it is compared: the letters and digits of each piece, a space where words were left out.
+    """
+    pieces = [
+        _letters_only(piece)
+        for piece
+        in QUOTE_GAP.split(text)
+    ]
+
+    return ' '.join(
+        piece
+        for piece
+        in pieces
+        if piece
+    )
+
+
+def _runs_over(
+    value: str,
+    page: int,
+    letters: dict[int, str],
+) -> bool:
+    """
+    Whether a quote starts on a page and ends on the next, whatever header or footer stands between, or
+    the page is the next one.
+    """
+    neighbours = [
+        letters.get(page - 1, ''),
+        letters[page],
+        letters.get(page + 1, ''),
+    ]
+    whole = any(
+        _holds_quote(
+            value,
+            page_letters,
+        )
+        for page_letters
+        in neighbours
+    )
+    solid = value.replace(' ', '')
+    spans = any(
+        _splits_between(
+            solid,
+            first,
+            second,
+        )
+        for first, second
+        in itertools.pairwise(neighbours)
+    )
+
+    return spans and not whole
+
+
+def _splits_between(
+    solid: str,
+    first: str,
+    second: str,
+) -> bool:
+    """
+    Whether a first page holds the opening of a quote and the second all the rest, neither a mere word.
+    """
+    cuts = range(
+        MINIMUM_PIECE_LETTERS,
+        len(solid) - MINIMUM_PIECE_LETTERS + 1,
+    )
+    openings = itertools.takewhile(
+        lambda cut: solid[:cut] in first,
+        cuts,
+    )
+    longest = max(
+        openings,
+        default=0,
+    )
+    splits = longest > 0 and solid[longest:] in second
+
+    return splits
 
 
 def _unchecked_source(

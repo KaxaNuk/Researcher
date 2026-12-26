@@ -59,6 +59,79 @@ def test_check_note_finds_each_figure_on_its_page_elsewhere_or_nowhere(
     ]
 
 
+def test_check_note_finds_each_quote_on_its_page_elsewhere_or_nowhere(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A quote is found by its letters alone: over a line broken by a hyphen, with words left out, and on
+    from one page to the next; one on another page names it, and one of three words is a term.
+    """
+    extracts = tmp_path / '.extracts'
+    _write_extract(
+        extracts,
+        12,
+        [
+            'Momentum is a persis-\ntent feature of the data. It never fails for',
+            'long, but when it does the losses are large and sudden.',
+        ],
+    )
+    note = _write_note(
+        tmp_path / 'Knowledge' / 'Finance' / 'Pérez_2021_Señales.md',
+        LOCAL_COPY,
+        [
+            '- It says "momentum is a persistent feature of the data" (p. 12).',
+            '- «Momentum is … of the data» (p. 12).',
+            '- “It never fails for long, but when it does” (p. 12).',
+            '- He adds, over two lines,',
+            '  "the losses are large and sudden" (p. 12).',
+            '- "The losses are always small" (p. 13), the "so called premium" (p. 13).',
+            '',
+            'An uncited "sentence that no citation backs at all".',
+        ],
+    )
+    report = check_numbers.check_note(
+        note,
+        extracts,
+    )
+    found = [
+        [
+            quote.figure.line,
+            quote.outcome,
+            quote.other_pages,
+        ]
+        for quote
+        in report.quotes
+    ]
+
+    assert found == [
+        [
+            7,
+            'on page',
+            [],
+        ],
+        [
+            8,
+            'on page',
+            [],
+        ],
+        [
+            9,
+            'on page',
+            [],
+        ],
+        [
+            11,
+            'elsewhere',
+            [13],
+        ],
+        [
+            12,
+            'not found',
+            [],
+        ],
+    ]
+
+
 def test_check_note_finds_the_offset_of_a_note_that_cites_printed_pages(
     tmp_path: pathlib.Path,
 ) -> None:

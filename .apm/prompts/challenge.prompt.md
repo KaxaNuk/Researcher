@@ -27,8 +27,9 @@ command asks whether the run treated them that way. `${input:experiment}` is the
   `<!-- example: begin -->`, the test `next` uses. The example is for reading and running, never
   built on; a strategy of the owner's own is `new-strategy <name>`.
 - **No `Experiments/Experiment_N/BLUEPRINT_N.md`, or it is not filled** — it lacks the line
-  `blueprint` writes under the experiment's heading, `**Written YYYY-MM-DD, before any rule was
-  coded.**` — there is no hypothesis to check the run against: `blueprint`, E.
+  `blueprint` writes under the experiment's heading,
+  `**Written YYYY-MM-DD, before any rule was coded.**`, or its *Rewritten* line of a later attempt
+  — there is no hypothesis to check the run against: `blueprint`, E.
 - **No `FINDINGS_N.md`, or it reports nothing yet** — the cycle is still running. Say so and stop;
   challenging a run in progress invites the findings to be written to match.
 - **Home** — there is no experiment here. Say so and stop.
@@ -117,7 +118,8 @@ is quoted from `FINDINGS_N.md` or `RESULTS.md`, with its source named.
     git log --diff-filter=A --format='%h %cs' -- <note>
     ```
 
-    The blueprint's commit is the first line the first command prints. The note must have entered
+    The blueprint's commit is the first line the first command prints; for a blueprint rewritten for
+    a later attempt, search for its own *Rewritten* line instead. The note must have entered
     git before it, and the first `YYYY-MM-DD` in its frontmatter's `read` field must fall on or
     before that commit's date. A note that entered with the blueprint or after it, or whose `read`
     field holds no date that parses, is a finding: it cannot be shown to have informed the

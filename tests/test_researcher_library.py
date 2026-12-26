@@ -194,6 +194,46 @@ def test_a_path_out_of_the_home_is_refused(
     assert 'outside-words' not in json.dumps(replies)
 
 
+def test_a_question_finds_what_answers_it(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    A full question finds the note that holds its telling words, without their accents or their number,
+    and says which words a result lacks; two words that no file holds together still give the nearest.
+    """
+    home = _home(tmp_path)
+    _write(
+        home,
+        {
+            'Knowledge/Finanzas/Costos_de_operar.md': (
+                '---\ntype: concept\n---\n# Costos\n\nLa comisión de cada operación baja el rendimiento.\n'
+            ),
+        },
+    )
+    replies = _replies(
+        home,
+        _calls([
+            ('search', {'query': '¿Cuánto bajan las comisiones el rendimiento de una operacion?'}),
+            ('search', {'query': 'comisión zafiro'}),
+            ('search', {'query': 'de la'}),
+        ]),
+    )
+    question, nearest, common = [
+        _payload(reply)
+        for reply
+        in replies
+    ]
+
+    assert question['results'][0]['path'] == 'Knowledge/Finanzas/Costos_de_operar.md'
+    assert question['results'][0]['without'] == ['bajan']
+    assert nearest['matches'] == 0
+    assert _column(
+        nearest['results'],
+        'without',
+    ) == [['zafiro']]
+    assert common['matches'] >= 1
+
+
 def test_a_restricted_readme_hides_its_folder(
     tmp_path: pathlib.Path,
 ) -> None:

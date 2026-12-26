@@ -6,7 +6,7 @@ description: >
   "nuevo skill", "crea un skill", or how to teach the researcher a task. It does NOT make an agent
   (use `new-agent`), install an outside package unapproved, or edit the package's pieces.
 metadata:
-  version: 1.0.1
+  version: 1.0.2
   layer: base
 ---
 
@@ -86,13 +86,14 @@ whole. The rest goes in the piece's own text. Ask for the go: *Go*, *Change some
 
 ## Step 4: Install and try
 
-On the go: write the files and install the home. A hook or a server of the home's own starts running
-with that install, on every assistant listed, so its draft says in plain words what it runs, when,
-and what it can read — the go covers exactly that. One that comes from an outside package is never
-installed here: the owner approves it themselves, with `uvx --from apm-cli==0.33.0 apm approve
-<package>`. Give the one line to try in a **new** session, and see it work there. Run
-`check_layers.py`; then save a version. At the next review, a piece nobody used, or that does what
-another does, is proposed to leave rather than kept.
+On the go: write the files and install the home; with Antigravity, then run `sync-antigravity`, in
+`user_targets.py` of the `new-researcher` skill, or its app keeps the older copy. A hook or a
+server of the home's own starts running with that install, on every assistant listed, so its draft
+says in plain words what it runs, when, and what it can read — the go covers exactly that. One
+that comes from an outside package is never installed here: the owner approves it themselves, with
+`uvx --from apm-cli==0.33.0 apm approve <package>`. Give the one line to try in a **new** session,
+and see it work there. Run `check_layers.py`; then save a version. At the next review, a piece
+that does what another does is proposed to leave. Little use alone is no reason.
 
 ## Never
 

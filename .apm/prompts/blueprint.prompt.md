@@ -139,7 +139,8 @@ as the example's.
 ## Step 4: Put the draft to its critic
 
 The blueprint does not change once written, so its weak spots are found now, not at `challenge`.
-Where the assistant can call a subagent and the `blueprint-critic` agent is installed, hand it the
+**This step is never skipped, and no draft is shown before it.** Where the assistant can call a
+subagent and the `blueprint-critic` agent is installed, hand it the
 draft, the experiment number, the strategy's path and the read-back *Step 5* will show, prepared
 now, and bring its objections back to show beside the draft. The critic reads and objects; it
 writes nothing, and the owner's go stays the only go. Where the assistant cannot call a subagent,
@@ -177,14 +178,16 @@ library is yours to check:
 
 ## Step 5: Show, wait, then write
 
-Show the draft in chat, the critic's objections beside it — each with what the draft does about it,
-changed or kept and why — or the line saying the command reviewed it itself. Then list: the leads
-(notes to write first), the predictions the owner should be willing to be wrong about, the analyzer
-sections still to run, the seven questions they left open and whether the kill switch is theirs or
-still the draft's, and **anything the bar in `AGENTS.md` asks for that the draft does not have**
-— a control differing in exactly one thing on the rule's own dates, a trial count if variants will
-be ranked, the one falsification condition — so the owner meets now what graduation will ask, not at
-the gate.
+Open with one line, *Read by `blueprint-critic`: N objections, M changed the draft*, or *Reviewed
+by the command itself: no second reader here*. The read-back entry of `JOURNAL_N.md` carries the
+same line, so `next` sees who read it. Show the draft in chat, the critic's objections beside it —
+each with what the draft does about it, changed or kept and why — or the line saying the command
+reviewed it itself. Then list: the leads (notes to write first), the predictions the owner should
+be willing to be wrong about, the analyzer sections still to run, the seven questions they left
+open and whether the kill switch is theirs or still the draft's, and **anything the bar in
+`AGENTS.md` asks for that the draft does not have** — a control differing in exactly one thing on
+the rule's own dates, a trial count if variants will be ranked, the one falsification condition —
+so the owner meets now what graduation will ask, not at the gate.
 
 **Read the rule back**, because code can follow a blueprint faithfully and still not be the book its
 owner meant. The rule in one plain sentence, in the owner's words where they gave them, then one

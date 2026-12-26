@@ -4,7 +4,7 @@ researcher-library: a read-only MCP server over a researcher's home.
 Standard library only, stdio transport, no network, and it never writes. Any assistant that speaks
 the Model Context Protocol gets the same seven tools over the same files:
 
-  search    notes and concept pages matching words, with the lines that match
+  search    notes and concept pages that answer words or a full question, with the lines that match
   note      one note or page: frontmatter, headings, and a section's text
   related   what a note or page links to and what links to it, with typed relations
   question  the notes that serve a numbered question in RESEARCHER.md
@@ -31,6 +31,7 @@ RESEARCHER.md.
 """
 import dataclasses
 import json
+import math
 import os
 import pathlib
 import re
@@ -78,6 +79,150 @@ RELATION = re.compile(
 SOURCE_NAME = re.compile(
     r'^[A-Z][^_ ]*(?:_(?:de|del|la|las|los|y|e|of|the|and|[A-Z0-9][^_ ]*))*_(?:\d{4}|ND)_',
 )
+
+COMBINING_MARK = re.compile(r'[\u0300-\u036f]')
+# The words every question holds, in English and Spanish, folded: they say nothing of its subject.
+COMMON_WORDS = frozenset({
+    'a',
+    'about',
+    'al',
+    'algo',
+    'an',
+    'and',
+    'are',
+    'as',
+    'at',
+    'be',
+    'been',
+    'but',
+    'by',
+    'can',
+    'como',
+    'con',
+    'could',
+    'cual',
+    'cuales',
+    'cuando',
+    'cuanto',
+    'de',
+    'del',
+    'desde',
+    'did',
+    'do',
+    'does',
+    'donde',
+    'el',
+    'ella',
+    'ellos',
+    'en',
+    'entre',
+    'era',
+    'es',
+    'esa',
+    'ese',
+    'eso',
+    'esta',
+    'este',
+    'esto',
+    'for',
+    'from',
+    'fue',
+    'ha',
+    'had',
+    'han',
+    'has',
+    'have',
+    'hay',
+    'how',
+    'i',
+    'if',
+    'in',
+    'into',
+    'is',
+    'it',
+    'its',
+    'la',
+    'las',
+    'le',
+    'les',
+    'lo',
+    'los',
+    'mas',
+    'may',
+    'me',
+    'mi',
+    'muy',
+    'my',
+    'ni',
+    'no',
+    'nos',
+    'not',
+    'o',
+    'of',
+    'on',
+    'or',
+    'our',
+    'para',
+    'pero',
+    'por',
+    'porque',
+    'puede',
+    'que',
+    'quien',
+    'se',
+    'segun',
+    'ser',
+    'should',
+    'si',
+    'sin',
+    'so',
+    'sobre',
+    'son',
+    'su',
+    'sus',
+    'te',
+    'than',
+    'that',
+    'the',
+    'their',
+    'them',
+    'then',
+    'there',
+    'these',
+    'they',
+    'this',
+    'those',
+    'tiene',
+    'to',
+    'tu',
+    'un',
+    'una',
+    'uno',
+    'us',
+    'was',
+    'we',
+    'were',
+    'what',
+    'when',
+    'where',
+    'which',
+    'who',
+    'why',
+    'will',
+    'with',
+    'would',
+    'y',
+    'ya',
+    'you',
+    'your',
+})
+# Up to this many words, a query names a thing and a file must hold them all; past it, it is a question.
+MOST_WORDS_ALL_NEEDED = 3
+# A file that lacks a word is shown only when the words it holds are at least this part of the query.
+LEAST_HELD_SHARE = 0.4
+QUERY_PUNCTUATION = '.,;:!?¿¡()[]{}"\'«»“”‘’…*`'
+# A plural, English or Spanish, is searched without its ending, so either number is found.
+PLURAL = re.compile(r'^(\w{3,}[dlnr])es$|^(\w{3,}[^\Ws])s$')
 
 CHARTER_OPTIONAL_SECTION = 'What I am building'
 QUESTIONS_SECTION = 'What you are reading for'
@@ -137,6 +282,16 @@ class Restrictions:
     folders: frozenset[pathlib.Path]
     paths: frozenset[pathlib.Path]
     terms: re.Pattern | None
+
+
+@dataclasses.dataclass(frozen=True)
+class SearchHit:
+    """
+    A file that holds some of a query's words, which ones, and how well it answers.
+    """
+    file: HomeFile
+    held: list[str]
+    score: float
 
 
 @dataclasses.dataclass(frozen=True)
@@ -298,6 +453,20 @@ def _find_file(
     return found
 
 
+def _folded(
+    text: str,
+) -> str:
+    """
+    A text as it is searched: lower case, and without accents.
+    """
+    decomposed = unicodedata.normalize(
+        'NFD',
+        text.casefold(),
+    )
+
+    return COMBINING_MARK.sub('', decomposed)
+
+
 def _front(
     text: str,
 ) -> dict[str, str]:
@@ -402,6 +571,41 @@ def _handle(
     return reply
 
 
+def _held_count(
+    line: str,
+    words: list[str],
+) -> int:
+    """
+    How many of the words a line holds, however it is cased or accented.
+    """
+    folded = _folded(line)
+    held = [
+        word
+        for word
+        in words
+        if word in folded
+    ]
+
+    return len(held)
+
+
+def _held_share(
+    hit: SearchHit,
+    weights: dict[str, float],
+) -> float:
+    """
+    What part of the query a file holds, each word by its weight.
+    """
+    held_weight = sum(
+        weights[term]
+        for term
+        in hit.held
+    )
+    total_weight = sum(weights.values())
+
+    return held_weight / total_weight
+
+
 def _hidden_names(
     path: pathlib.Path,
     raw: str,
@@ -426,24 +630,6 @@ def _hidden_names(
     ]
 
     return names
-
-
-def _holds_any(
-    line: str,
-    words: list[str],
-) -> bool:
-    """
-    Whether a line holds one of the words, however it is cased.
-    """
-    lowered = line.lower()
-    held = [
-        word
-        for word
-        in words
-        if word in lowered
-    ]
-
-    return bool(held)
 
 
 def _home_problem(
@@ -840,6 +1026,111 @@ def _scrub(
     return '\n'.join(kept)
 
 
+def _search_card(
+    snapshot: Snapshot,
+    hit: SearchHit,
+    terms: list[str],
+) -> dict:
+    """
+    A search result: the file's card, the lines that hold most of the words, and the words it lacks.
+    """
+    counted = [
+        (_held_count(line, hit.held), line.strip()[:240])
+        for line
+        in hit.file.text.splitlines()
+        if not line.startswith(('---', '  - '))
+    ]
+    holding = [
+        pair
+        for pair
+        in counted
+        if pair[0]
+    ]
+    best = sorted(
+        holding,
+        key=lambda pair: -pair[0],
+    )
+    card = _card(
+        snapshot,
+        hit.file,
+    )
+    card['lines'] = [
+        line
+        for _, line
+        in best[:3]
+    ]
+    lacking = [
+        term
+        for term
+        in terms
+        if term not in hit.held
+    ]
+
+    if lacking:
+        card['without'] = lacking
+
+    return card
+
+
+def _search_score(
+    path: pathlib.Path,
+    folded: str,
+    weights: dict[str, float],
+    average_length: float,
+) -> float:
+    """
+    How well a file answers the words: each counts by how rare it is in the library, its repeats count
+    less and less, a long file gets no credit for its length, and a word in the file's name counts more.
+    """
+    stem = _folded(path.stem)
+    relative_length = 0.25 + 0.75 * len(folded) / max(average_length, 1)
+    repeats = {
+        term: folded.count(term)
+        for term
+        in weights
+    }
+    score = sum(
+        weight * (repeats[term] / (repeats[term] + 1.2 * relative_length) + (term in stem))
+        for term, weight
+        in weights.items()
+    )
+
+    return score
+
+
+def _search_terms(
+    query: str,
+) -> list[str]:
+    """
+    The words of a query that say what it is about, each once: no accent, no plural, no punctuation
+    around it, and none of the words every question holds, unless it holds nothing else.
+    """
+    stripped = [
+        word.strip(QUERY_PUNCTUATION)
+        for word
+        in _folded(query).split()
+    ]
+    words = [
+        word
+        for word
+        in stripped
+        if word
+    ]
+    telling = [
+        word
+        for word
+        in words
+        if word not in COMMON_WORDS
+    ]
+    singular = [
+        PLURAL.sub(r'\1\2', word)
+        for word
+        in telling or words
+    ]
+
+    return list(dict.fromkeys(singular))
+
+
 def _section(
     text: str,
     heading: str,
@@ -939,6 +1230,32 @@ def _source_files(
     ]
 
     return found
+
+
+def _term_weights(
+    terms: list[str],
+    folded_texts: dict[pathlib.Path, str],
+) -> dict[str, float]:
+    """
+    How much each word tells: the fewer files hold it, the more; one no file holds tells nothing.
+    """
+    total = len(folded_texts)
+    holders = {
+        term: sum(
+            term in folded
+            for folded
+            in folded_texts.values()
+        )
+        for term
+        in terms
+    }
+    weights = {
+        term: math.log(1 + total / (count + 0.5)) if count else 0.0
+        for term, count
+        in holders.items()
+    }
+
+    return weights
 
 
 def _terms_pattern(
@@ -1324,74 +1641,87 @@ def _tool_search(
     arguments: dict,
 ) -> dict:
     """
-    The notes and pages whose text holds every word of the query, the best first.
+    The notes and pages that best answer the query, the best first: those holding every word of it,
+    and, for a longer question or when none does, those holding its rarer words.
     """
-    query = unicodedata.normalize(
-        'NFC',
-        str(arguments.get('query', '')),
-    )
-    words = query.lower().split()
+    query = str(arguments.get('query', ''))
+    terms = _search_terms(query)
     asked = int(arguments.get('limit', 15))
     limit = max(asked, 0)
     wanted = arguments.get('kind')
+    folded_texts = {
+        file.path: _folded(file.text)
+        for file
+        in snapshot.library
+        if not wanted or _kind(file.meta) == wanted
+    }
+    weights = _term_weights(
+        terms,
+        folded_texts,
+    )
+    total_length = sum(
+        len(folded)
+        for folded
+        in folded_texts.values()
+    )
+    average_length = total_length / max(len(folded_texts), 1)
     hits = []
 
     for file in snapshot.library:
-        lowered = file.text.lower()
-
-        if wanted and _kind(file.meta) != wanted:
-            continue
-
-        missing = [
-            word
-            for word
-            in words
-            if word not in lowered
+        folded = folded_texts.get(file.path, '')
+        held = [
+            term
+            for term
+            in terms
+            if term in folded
         ]
 
-        if not words or missing:
+        if not held:
             continue
 
-        stem = file.path.stem.lower()
-        occurrences = sum(
-            lowered.count(word)
-            for word
-            in words
+        score = _search_score(
+            file.path,
+            folded,
+            weights,
+            average_length,
         )
-        in_name = sum(
-            word in stem
-            for word
-            in words
-        )
-        lines = [
-            line.strip()[:240]
-            for line
-            in file.text.splitlines()
-            if _holds_any(line, words)
-            and not line.startswith(('---', '  - '))
-        ]
-        card = _card(
-            snapshot,
-            file,
-        )
-        card['lines'] = lines[:3]
-        hits.append({
-            'card': card,
-            'score': occurrences + 20 * in_name,
-        })
+        hits.append(SearchHit(
+            file=file,
+            held=held,
+            score=score,
+        ))
 
+    complete = [
+        hit
+        for hit
+        in hits
+        if len(hit.held) == len(terms)
+    ]
+    is_question = len(terms) > MOST_WORDS_ALL_NEEDED
+    partial = [
+        hit
+        for hit
+        in hits
+        if len(hit.held) < len(terms)
+        and _held_share(hit, weights) >= LEAST_HELD_SHARE
+    ]
+    candidates = [*complete, *partial] if is_question or not complete else complete
     ranked = sorted(
-        hits,
-        key=lambda hit: -hit['score'],
+        candidates,
+        key=lambda hit: -hit.score,
     )
     results = [
-        hit['card']
+        _search_card(
+            snapshot,
+            hit,
+            terms,
+        )
         for hit
         in ranked[:limit]
     ]
 
     return {
-        'matches': len(hits),
+        'matches': len(complete),
         'results': results,
     }
 
@@ -1429,12 +1759,14 @@ def _tools() -> dict[str, Tool]:
     tools = {
         'search': Tool(
             description=' '.join([
-                'Find notes and concept pages whose text holds every word of the query.',
-                'Returns paths, kind and matching lines.',
+                'Find the notes and concept pages that answer a few words or a full question, the best first.',
+                'Ask in the language the notes are written in.',
+                'Returns paths, kind, matching lines, and under `without` the words a result lacks;',
+                '`matches` counts only the files that hold every word.',
             ]),
             handler=_tool_search,
             properties={
-                'query': _text_argument('words to look for'),
+                'query': _text_argument('words to look for, or a question'),
                 'kind': _text_argument('note, concept or synthesis; omit for all'),
                 'limit': {'type': 'integer'},
             },

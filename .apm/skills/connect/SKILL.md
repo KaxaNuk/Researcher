@@ -7,7 +7,7 @@ description: >
   It does NOT answer what the library says (use `query`), write a study (use `study`) or give
   advice.
 metadata:
-  version: 1.0.1
+  version: 1.0.2
   layer: base
 ---
 
@@ -49,7 +49,7 @@ relation is one of six:
 
 | Relation | When |
 | --- | --- |
-| supports | B's evidence makes A's claim more likely |
+| supports | B's evidence makes A's claim more likely; citing the same source is not support |
 | contradicts | both cannot hold as stated; neither is smoothed |
 | supersedes | B is a later or better-identified result on the same thing |
 | part of | A is a component of B |
