@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.3.1] - 2026-12-26
+The first page explains your researcher with an example, and says sooner what to know before you
+install it.
+
+**What to do differently:** nothing. Your researcher works as before.
+### Changed
+- `README.md` shows an example conversation first, invented and marked so, and two slides of the
+  Investment Bootcamp: how you teach it, and the first result.
+- What it costs, what it installs and where it has been tried come before the install, no longer
+  inside its steps. The first step says to open an empty folder.
+- It says that your researcher can be wrong, that what it reads goes to your assistant's company,
+  what is sent to OpenAlex, and what is free and what KaxaNuk sells.
+- `teach`, `security` and the Lab are described as what they do, no more.
+
 ## [2.3.0] - 2026-12-26
 Your researcher reviews the week with you, finds an answer to a full question, and draws itself as
 one page.

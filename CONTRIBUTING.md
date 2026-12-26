@@ -56,7 +56,7 @@ templates/python-library/
                       KaxaNuk Data Curator, named for its owner by new-python-library
 examples/<name>/      the worked examples, one folder each: today one, us-golden-flow, a strategy
                       worked through every folder of the template
-.assets/              the README's pictures: slides of the KaxaNuk presentation, saved as SVG text
+.assets/              the README's pictures: slides of KaxaNuk's decks, saved as SVG
 tools/                the harness: check.py, every check a commit passes; install_check.py, the
                       install a release is tried with; release.py, the release; lab_versions.py,
                       each Lab library's newest release against the package's record;

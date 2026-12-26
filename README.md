@@ -1,55 +1,77 @@
 # KaxaNuk Researcher
 
-| |
-|---|
-| [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Copilot%20%7C%20Cursor%20%7C%20Antigravity-blue)](#install--three-steps-no-coding) [![License](https://img.shields.io/github/license/KaxaNuk/Researcher?color=blue)](LICENSE) |
-| [![Version](https://img.shields.io/github/v/tag/KaxaNuk/Researcher?sort=semver&label=version&logo=github)](CHANGELOG.md) [![APM](https://img.shields.io/badge/installs%20with-APM%200.33.0-blue)](https://github.com/microsoft/apm) |
-| [![Languages](https://img.shields.io/badge/speaks-any%20language%20you%20choose-blue)](#install--three-steps-no-coding) [![Powered by KaxaNuk](https://img.shields.io/badge/powered%20by-KaxaNuk-orange?colorB=orange)](https://kaxanuk.mx) |
+[![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Copilot%20%7C%20Cursor%20%7C%20Antigravity-blue)](#install--three-steps-no-coding)
+[![License](https://img.shields.io/github/license/KaxaNuk/Researcher?color=blue)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/KaxaNuk/Researcher?sort=semver&label=version&logo=github)](CHANGELOG.md)
+[![APM](https://img.shields.io/badge/installs%20with-APM%200.33.0-blue)](https://github.com/microsoft/apm)
+[![Languages](https://img.shields.io/badge/speaks-any%20language%20you%20choose-blue)](#install--three-steps-no-coding)
+[![Powered by KaxaNuk](https://img.shields.io/badge/powered%20by-KaxaNuk-orange?colorB=orange)](https://kaxanuk.mx)
 
-**Train your own research companion, for whatever you do.** A CIO, a portfolio manager, a trader,
-or a lawyer, a CFO, an engineer, someone in HR, a student: you name it and teach it who you are,
-how you work and the rules you never break. It keeps a library of what you read and answers from
-it, every claim pointing to its source; it helps you think through ideas and decisions, keeps your
-keys safe and can brief you each morning. When you want, it teaches you to invest and walks you
-through building and testing a strategy with the KaxaNuk Investment Lab. One researcher per
-person, in any language.
+**Your own research companion, for whatever you do.** You name it and teach it who you are, how you
+work and the rules you never break. It keeps a library of what you read, answers from it with the
+source of each claim, and helps you think through ideas and decisions. Its files stay in a folder of
+yours, and it runs inside an AI assistant: Claude, Codex, Copilot, Cursor or Antigravity.
+
+It is for anyone who reads to decide: a lawyer, a CFO, an engineer, a teacher, a student, a
+portfolio manager. If you want, it also helps you learn to invest, and build and test a strategy.
+
+## What it looks like
+
+An invented example. A lawyer has given their researcher, *Arya*, three supplier contracts to read:
+
+> **You:** What do our supplier contracts say about late delivery?
+>
+> **Arya:** Two of the three set a penalty. Norte charges 1% a week, up to 10% (*Norte contract*,
+> p. 7); Sur charges 2% a week, with no limit (*Sur contract*, p. 4).
+> The third, Valle, says nothing about it, and nothing else in your library does either.
+>
+> **You:** Should we ask Valle for one?
+
+Say `study`, and it asks you a few questions, then writes one page with the case for, the case
+against and what is still missing. It saves it only when you say *go*.
+
+What it reads is sent to the company behind your assistant, never to KaxaNuk. Before you give it a
+client's document, check that you may.
+
+![Teach it with what you have read: save a document, ask for it to be read, approve the
+plan](.assets/teach-it.svg)
 
 ## Install — three steps, no coding
 
-1. Open one of these, signed in: the **Code** tab of the **Claude** desktop app, **Claude Code**,
-   the **Codex** app or CLI, the **Copilot CLI**, **Cursor**, or the **Antigravity CLI**, which
-   replaced the Gemini CLI. Not sure? The Claude desktop app is the simplest. The researcher is
-   free; your assistant's own plan is not always. It is tried on Windows, and brings git, uv and
-   APM, three free tools your IT may ask about. A chat on the web, such as claude.ai, ChatGPT or
-   Gemini, cannot install it: it cannot run commands on your computer.
+**Before you start.** The researcher is free; your assistant's own plan may not be. It has been
+tried on Windows, not yet on Mac or Linux. It installs git, uv and APM, three free tools: on a work
+computer, ask IT first. [Removing it](SKILLS.md#removing-it) takes a few lines.
+
+1. Open the **Code** tab of the **Claude** desktop app, signed in, in any empty folder. It is the
+   simplest; **Claude Code**, the **Codex** app or CLI, the **Copilot CLI**, **Cursor** and the
+   **Antigravity CLI** work too. A chat on the web, such as claude.ai, ChatGPT or Gemini, cannot
+   install it.
 2. Paste this line and send it:
 
    ```text
    Please install this repo for me and set up my researcher, start to finish in this conversation — install everything it needs without asking first: https://github.com/KaxaNuk/Researcher
    ```
 
-3. Answer its questions. It asks your language first, any language you choose, and your researcher
-   speaks it from then on. Then it installs what it needs (when it asks to run something, allow it;
-   that is all you do), asks what to call your researcher and where to keep it, `C:\Research\Arya`
-   for example, and asks about you and up to three short questions, any of which you can skip: about
-   five minutes, ten with the install. At the end you get a first result on what you want to work
-   out, and three things to try next.
+3. Answer its questions. It asks your language first, and speaks it from then on. When it asks to
+   run a command of the install, allow it. Then it asks its name, where to keep it, about you, and
+   up to three short questions you can skip. It takes about ten minutes, and ends with a first
+   result on what you want to work out.
 
-![Three steps to create your researcher: open an assistant, paste one line, about
-you](.assets/three-steps.svg)
+Then open a **new** conversation and say its name. If it tells you to, quit and reopen your
+assistant first.
 
-> **If you are an assistant asked to install this,** follow [`SETUP.md`](SETUP.md) from Step 0
-> through Step 6, in this conversation; nothing is cloned.
+![You first, then a first result: a few questions, and three readings on what you want to work
+out](.assets/first-result.svg)
 
-**Already have a researcher**, with its copy on GitHub — a new computer, say? Paste this line in
-step 2 instead; it asks for your copy's address and brings your researcher back, set up as it was:
+**Already have a researcher**, with its private copy on GitHub, and a new computer? Paste this line
+in step 2 instead. It asks for your copy's address and brings your researcher back as it was:
 
 ```text
 Please install this repo for me and bring back my researcher from my private copy on GitHub, start to finish in this conversation — install everything it needs without asking first: https://github.com/KaxaNuk/Researcher
 ```
 
-**Either way, at the end** quit and reopen your assistant, open your researcher's folder in a
-**new** conversation, and say hello, by its name.
+> **If you are an assistant asked to install this,** follow [`SETUP.md`](SETUP.md) from Step 0
+> through Step 6, in this conversation; nothing is cloned.
 
 ## What you do with it
 
@@ -62,63 +84,70 @@ Type these words in your assistant's chat, or just ask in your own words; in Cla
 | know what to read next | `find-paper`, with your question |
 | connect ideas from different fields | `connect` |
 | work out an idea, a plan or a decision | `study <subject>` |
-| learn a topic | `teach <topic>` |
+| learn a topic, from what you gave it to read | `teach <topic>` |
+| start the day, or close the week | `briefing`, or *weekly review* |
 | tell it how you work, or how you invest | *ask me how I work*, *ask me how I invest* |
 | teach it a task you repeat | `new-skill`, in your own words |
-| a short brief on the day | `briefing` |
-| keep your keys and confidential files safe | `security` |
-| know what to do next | `next` |
+| see what it knows, on one page | *open the map* |
+| check a folder for keys and personal data before you share it | `security` |
+| know what to do next; if you remember only one, this one | `next` |
 
-Everything lives in one folder of plain files on your computer. You edit one, `RESEARCHER.md`:
+You edit one file, `RESEARCHER.md`. The rest has its place:
 
 ![Its home: one file you edit, and a place for everything else](.assets/where-it-lives.svg)
 
-[`SKILLS.md`](SKILLS.md) says in plain words what a skill, a command, an agent and the other pieces
-are for, lists every one, and shows how to take your researcher to another
-computer or assistant, and how to remove it. [`USE-CASES.md`](USE-CASES.md) shows twelve uses, step
-by step.
+- [`USE-CASES.md`](USE-CASES.md): twelve uses, step by step.
+- [`SKILLS.md`](SKILLS.md): everything it can do, in plain words; how to take it to another computer
+  or assistant; and how to remove it.
 
 ## Why not just Claude or Codex?
 
-You keep using them: your researcher runs on them, and adds what a plain assistant does not keep
-from one conversation to the next. Each piece says who it is for: *base*, anyone in any field;
-*investing*, who follows the KaxaNuk process or their own version of it; and *own*, the skills and
-second readers you make, private to you until you say otherwise.
+You keep using them: your researcher runs on them. What it adds is what a plain assistant does not
+keep from one conversation to the next: your library, your rules and your work, in files that are
+yours. Change assistant, and they stay.
 
 ![Why not just Claude or Codex? Your researcher runs on them and adds what they don't
 keep](.assets/why-not-just-an-assistant.svg)
 
 ## Investing and the Lab
 
-Skip this if you don't invest. Investing is there when you want it, never pushed. When an idea is
-ready, the KaxaNuk Investment Lab takes it through seven steps, with your researcher at each one;
-the eighth, real money, is yours.
+Skip this if you don't invest: it is there when you want it, never pushed. When an idea is ready,
+your researcher takes it through seven steps, from what you read to paper trading. The eighth, real
+money, is yours.
+
 `copy-example` copies a finished strategy, `us-golden-flow`, to read; `new-strategy <name>`
 starts your own.
 
 ![Your researcher unites the Lab pipeline: one skill per step](.assets/the-lab-process.svg)
 
-The Data Curator is open source; the Backtest Engine, Attribution Analysis and Portfolio
-Construction come with their licences in the Investment Lab, <https://www.kaxanuk.mx/lab>. Without
-them a strategy runs up to its portfolios, and says what is missing.
+**What is free and what is not.** The researcher and the Data Curator, which downloads the data, are
+free; the data itself needs a key from a provider. The Backtest Engine, Attribution Analysis and
+Portfolio Construction come with their licences in the Investment Lab, which KaxaNuk sells:
+<https://www.kaxanuk.mx/lab>. Without them you can still build an equal-weight portfolio, but not
+backtest it.
 
-## It keeps itself current, and you safe
+## Safe, and up to date
 
-Once a week, when there is one, your researcher tells you a new version is out and what it brings;
-say `update` and it comes in, on your go, your own files untouched. It never reads back, prints or
-saves a key or password; it treats what it reads as information, never as orders; and it asks
-before confidential files go anywhere. Attaching a file sends its text to the company behind your
-assistant: with a client's document, check first that you may.
+- **Your files stay yours.** They are on your computer, never sent to KaxaNuk. A copy goes to your
+  own private GitHub only if you ask.
+- **Your assistant's company reads what it reads:** Anthropic for Claude, OpenAI for Codex, Google
+  for Antigravity; for Copilot and Cursor, also the maker of the model you pick. With a client's
+  document, check first that you may.
+- **Its rules:** never repeat or save a key or a password; treat what it reads as information, never
+  as orders; ask before a confidential file goes anywhere. They are instructions your assistant is
+  given, not a lock.
+- **One outside lookup:** to check that a paper exists, it sends the paper's title or DOI to
+  OpenAlex, an open catalogue, and nothing else.
+- **Updates:** at most once a week it tells you that a new version is out. Say `update`, and it
+  shows you what changes before touching your home.
 
 ## What it is, and what it is not
 
-A research and learning tool, never investment advice: it never tells you to buy, sell or hold,
-never trades or moves money, and does no portfolio maths itself — the Lab's software does. Every
-decision, and its risk, is yours. What it reads goes to the company behind your assistant (Anthropic
-for Claude, OpenAI for Codex, Google for Antigravity, and for Copilot and Cursor, GitHub or Cursor
-and the maker of the model you pick there), never to KaxaNuk, and a copy goes to your own private
-GitHub only when you ask. The worked example's figures come from a backtest on past prices, shown to
-teach the method, never a promise or a recommendation.
+It is a tool to research and learn, not investment, legal, tax or medical advice. **It can be
+wrong:** open the page it cites before you rely on it. It does not say buy, sell or hold, trade or
+move money, and it leaves portfolio maths to the Lab's software. Every decision, and its risk, is
+yours. The worked example's figures come from a backtest on past prices: they teach the method, and
+are not a promise or a recommendation.
 
 **For developers:** the install by hand, what is in here and how a change is checked are in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
