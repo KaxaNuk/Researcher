@@ -10,7 +10,8 @@ tagged `vX.Y.Z`.
 The first page explains your researcher with an example, and says sooner what to know before you
 install it.
 
-**What to do differently:** nothing. Your researcher works as before.
+**What to do differently:** nothing in your researcher. If you copied `us-golden-flow`, or its
+`banded_book`, take the corrected line from the new copy.
 ### Changed
 - `README.md` shows an example conversation first, invented and marked so, whose sources are the
   worked example's own notes, and two slides of the Investment Bootcamp: how you teach it, and the
@@ -20,6 +21,10 @@ install it.
 - It says that your researcher can be wrong, that what it reads goes to your assistant's company,
   what is sent to OpenAlex, and what is free and what KaxaNuk sells.
 - `teach`, `security` and the Lab are described as what they do, no more.
+### Fixed
+- The worked example, `us-golden-flow` 3.0.0: its half-point band counted a day the book did not
+  hold. The rule's Sharpe goes from 0.323 to 0.324. The code is corrected; its documents keep the
+  published figures, and its journals give both.
 
 ## [2.3.0] - 2026-12-26
 Your researcher reviews the week with you, finds an answer to a full question, and draws itself as

@@ -41,6 +41,21 @@ for somebody who was not in the room:
 
 ---
 
+## 3.0.0 (2026-12-26)
+
+**MAJOR** — the code now gives slightly different figures from the published ones. The half-point
+band measured a held name's drift from the close before the last fill, one day before the book
+held it.
+
+**What to do differently:** before you quote a figure to the third decimal, read the corrected
+ones in `JOURNAL_1.md` and `JOURNAL_2.md`, under 2026-12-26. The findings, `RESULTS.md` and the
+deck keep the published figures, as the owner decided.
+
+### Fixed
+- `banded_book`, in `Experiments/portfolio_construction.py`, reads the drift from the last fill. In
+  Experiment 2 the rule's Sharpe goes from 0.323 to 0.324 and its control's from 0.194 to 0.193; in
+  Experiment 1 the rule's goes from 0.207 to 0.210. No row of either gate changes its verdict.
+
 ## 2.5.2 (2026-12-22)
 
 **PATCH** — the documents name the researcher's new words: `new-strategy` was `init-strategy`,

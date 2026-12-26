@@ -129,8 +129,10 @@ def banded_book(
     when its target differs from that weight by no more than `band`; every other name -- an entry,
     an exit, a held name whose target moved further -- is traded.  The decision is made on
     `decision_prices`, the close before the fill, so it uses nothing the person placing the orders
-    could not see; the kept weight is then written as it stands at `fill_prices`, the fill, which is
-    how "leave this name alone" is said in a weight file.
+    could not see.  The drift it reads starts at the last fill, where the book was struck, never the
+    close before it, which would count a day the book did not hold (corrected 2026-12-26,
+    `JOURNAL_2.md`).  The kept weight is then written as it stands at `fill_prices`, the fill, which
+    is how "leave this name alone" is said in a weight file.
 
     The traded names share what the kept names leave of a book invested to `invested`, in
     proportion to their targets: what the kept names hold over their targets comes out of the
@@ -199,7 +201,7 @@ def banded_book(
         target = targets.loc[date]
         decided = _drifted(
             previous_weights,
-            decision_prices.loc[previous_date],
+            fill_prices.loc[previous_date],
             decision_prices.loc[date],
         )
         at_fill = _drifted(

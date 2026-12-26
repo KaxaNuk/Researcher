@@ -203,3 +203,26 @@ rather than copying it.
   so the two do not sum to one. The viewer's table says so in its title.
 - The days after 2026-10-31 are too few to read for skill, and change nothing in the rule or in the
   published figures. They are in the owner's record, not here.
+
+## 2026-12-26 — the band counted a day the book did not hold
+
+- **What was wrong.** In `banded_book`, the drift the band reads ran from the close *before* the last
+  fill. The book is struck at the fill, so that first day was a return it did not hold. The end was
+  right, so nothing saw the future, and the weight a kept name is written at was already measured
+  from the fill. Only the choice between keeping a name and trading it was touched, near the
+  half-point edge.
+- **How much, decisions:** 226 of the rule's 9,656 on held names flip, 121 to traded and 105 to kept.
+- **How much, the engine.** Measured in the owner's repository, the one line corrected and the same
+  data, at $0.0075 a share, published then corrected. This copy was not run again:
+
+  | Book | CAGR | Sharpe | Worst fall |
+  | --- | --- | --- | --- |
+  | `golden_cross_recent_high` | 10.18% → 10.18% | 0.323 → 0.324 | −59.6% → −59.5% |
+  | `golden_cross_50_200` | 7.14% → 7.08% | 0.194 → 0.193 | −79.2% → −79.4% |
+  | `no_signal` | 4.74% → 4.93% | 0.090 → 0.097 | −91.7% → −91.6% |
+  | `equal_weight` | 7.83% → 7.87% | 0.256 → 0.258 | −58.2% → −58.1% |
+
+  Idiosyncratic return 208.99 → 210.36; Brinson-Fachler selection 244.33 → 244.58. P1 and P2 hold as
+  before.
+- **Only the code changes**, as the owner decided: the findings, `RESULTS.md` and the deck keep the
+  published figures, so a rerun differs from them in the third decimal.

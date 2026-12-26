@@ -936,4 +936,12 @@ tools. Tags and commits named live in that repository.
   security. The builder now carries the rename, recognised by the listing's last price date.
 - Outcome / decision: the example is version 2.0.1. No figure moves, and this copy was not run.
 
+## 2026-12-26 — the band counted a day the book did not hold
+
+- `banded_book`, which both experiments use, read a held name's drift from the close before the last
+  fill, a day the book did not hold. The line is corrected; `JOURNAL_2.md`, same date, tells it whole.
+- **What moves here**, measured in the owner's repository: the rule's Sharpe 0.207 → 0.210, its CAGR
+  7.16% → 7.22%, its idiosyncratic return 61.94 → 65.34. The experiment stays falsified, and the
+  documents keep the published figures.
+
 <!-- example: end -->
