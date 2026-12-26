@@ -6,7 +6,7 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `new-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
-## 1.2.0 (2026-12-25)
+## 1.2.0 (2026-12-26)
 
 **MINOR** — your home is drawn as one page that opens with a double click, and the week has a
 review.

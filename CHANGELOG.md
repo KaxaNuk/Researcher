@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
-## [2.3.0] - 2026-12-25
+## [2.3.0] - 2026-12-26
 Your researcher reviews the week with you, finds an answer to a full question, and draws itself as
 one page.
 
