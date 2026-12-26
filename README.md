@@ -15,34 +15,10 @@ yours, and it runs inside an AI assistant: Claude, Codex, Copilot, Cursor or Ant
 It is for anyone who reads to decide: a lawyer, a CFO, an engineer, a teacher, a student, a
 portfolio manager. If you want, it also helps you learn to invest, and build and test a strategy.
 
-## What it looks like
-
-Sam works in operations and is learning to invest. Sam has read a few papers with *Arya*, their
-researcher. The conversation is invented; the notes it cites are real, in this repository's example:
-
-> **Sam:** Does a trend rule beat the index?
->
-> **Arya:** Your library does not settle it. For: trend following earned a positive average return
-> in every decade since 1880
-> ([Hurst, Ooi & Pedersen, 2017](examples/us-golden-flow/Bibliotheca/Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md)),
-> though with futures, not single stocks. A simple moving average helped more by softening the falls
-> than by raising the return
-> ([Faber, 2007](examples/us-golden-flow/Bibliotheca/Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md)).
-> Against: after a panic, the stocks that fell most rebound, and a trend rule has already sold them
-> ([Daniel & Moskowitz, 2016](examples/us-golden-flow/Bibliotheca/Papers/Daniel_Moskowitz_2016_Momentum_Crashes.md)).
-> Missing: a test on the stocks you would buy, with costs.
-
-Say `study`, and it asks a few questions, then writes one page with the case for, the case against
-and what is still missing. It saves it only when you say *go*. It works the same with contracts,
-policies or manuals.
-
-What it reads is sent to the company behind your assistant, never to KaxaNuk. Before you give it a
-client's document, check that you may.
-
-![Teach it with what you have read: save a document, ask for it to be read, approve the
-plan](.assets/teach-it.svg)
-
 ## Install — three steps, no coding
+
+![Three steps to create your researcher: open an assistant, paste one line, about
+you](.assets/three-steps.svg)
 
 **Before you start.** The researcher is free; your assistant's own plan may not be. It has been
 tried on Windows, not yet on Mac or Linux. It installs git, uv and APM, three free tools: on a work
@@ -78,6 +54,33 @@ Please install this repo for me and bring back my researcher from my private cop
 
 > **If you are an assistant asked to install this,** follow [`SETUP.md`](SETUP.md) from Step 0
 > through Step 6, in this conversation; nothing is cloned.
+
+## What it looks like
+
+Sam works in operations and is learning to invest. Sam has read a few papers with *Arya*, their
+researcher. The conversation is invented; the notes it cites are real, in this repository's example:
+
+> **Sam:** Does a trend rule beat the index?
+>
+> **Arya:** Your library does not settle it. For: trend following earned a positive average return
+> in every decade since 1880
+> ([Hurst, Ooi & Pedersen, 2017](examples/us-golden-flow/Bibliotheca/Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md)),
+> though with futures, not single stocks. A simple moving average helped more by softening the falls
+> than by raising the return
+> ([Faber, 2007](examples/us-golden-flow/Bibliotheca/Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md)).
+> Against: after a panic, the stocks that fell most rebound, and a trend rule has already sold them
+> ([Daniel & Moskowitz, 2016](examples/us-golden-flow/Bibliotheca/Papers/Daniel_Moskowitz_2016_Momentum_Crashes.md)).
+> Missing: a test on the stocks you would buy, with costs.
+
+Say `study`, and it asks a few questions, then writes one page with the case for, the case against
+and what is still missing. It saves it only when you say *go*. It works the same with contracts,
+policies or manuals.
+
+What it reads is sent to the company behind your assistant, never to KaxaNuk. Before you give it a
+client's document, check that you may.
+
+![Teach it with what you have read: save a document, ask for it to be read, approve the
+plan](.assets/teach-it.svg)
 
 ## What you do with it
 
