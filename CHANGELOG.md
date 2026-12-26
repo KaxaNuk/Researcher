@@ -12,8 +12,9 @@ install it.
 
 **What to do differently:** nothing. Your researcher works as before.
 ### Changed
-- `README.md` shows an example conversation first, invented and marked so, and two slides of the
-  Investment Bootcamp: how you teach it, and the first result.
+- `README.md` shows an example conversation first, invented and marked so, whose sources are the
+  worked example's own notes, and two slides of the Investment Bootcamp: how you teach it, and the
+  first result.
 - What it costs, what it installs and where it has been tried come before the install, no longer
   inside its steps. The first step says to open an empty folder.
 - It says that your researcher can be wrong, that what it reads goes to your assistant's company,

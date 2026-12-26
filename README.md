@@ -17,18 +17,24 @@ portfolio manager. If you want, it also helps you learn to invest, and build and
 
 ## What it looks like
 
-An invented example. A lawyer has given their researcher, *Arya*, three supplier contracts to read:
+Sam works in operations and is learning to invest. Sam has read a few papers with *Arya*, their
+researcher. The conversation is invented; the notes it cites are real, in this repository's example:
 
-> **You:** What do our supplier contracts say about late delivery?
+> **Sam:** Does a trend rule beat the index?
 >
-> **Arya:** Two of the three set a penalty. Norte charges 1% a week, up to 10% (*Norte contract*,
-> p. 7); Sur charges 2% a week, with no limit (*Sur contract*, p. 4).
-> The third, Valle, says nothing about it, and nothing else in your library does either.
->
-> **You:** Should we ask Valle for one?
+> **Arya:** Your library does not settle it. For: trend following earned a positive average return
+> in every decade since 1880
+> ([Hurst, Ooi & Pedersen, 2017](examples/us-golden-flow/Bibliotheca/Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md)),
+> though with futures, not single stocks. A simple moving average helped more by softening the falls
+> than by raising the return
+> ([Faber, 2007](examples/us-golden-flow/Bibliotheca/Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md)).
+> Against: after a panic, the stocks that fell most rebound, and a trend rule has already sold them
+> ([Daniel & Moskowitz, 2016](examples/us-golden-flow/Bibliotheca/Papers/Daniel_Moskowitz_2016_Momentum_Crashes.md)).
+> Missing: a test on the stocks you would buy, with costs.
 
-Say `study`, and it asks you a few questions, then writes one page with the case for, the case
-against and what is still missing. It saves it only when you say *go*.
+Say `study`, and it asks a few questions, then writes one page with the case for, the case against
+and what is still missing. It saves it only when you say *go*. It works the same with contracts,
+policies or manuals.
 
 What it reads is sent to the company behind your assistant, never to KaxaNuk. Before you give it a
 client's document, check that you may.
