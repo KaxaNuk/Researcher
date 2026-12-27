@@ -57,14 +57,15 @@ def test_example_is_chosen_by_its_name_or_as_an_older_package_listed_it(
     tmp_path: pathlib.Path,
 ) -> None:
     """
-    An example is chosen by its name, or as `<kind>/<name>`, the way a package before 1.43.0 listed
-    it; another kind or another name chooses nothing.
+    An example is chosen by its name, as `<workshop>/<name>`, by its workshop, or as `<kind>/<name>`,
+    the way a package before 1.43.0 listed it; another workshop or another name chooses nothing.
     """
     example = scaffold.Example(
-        folder=tmp_path / 'examples' / 'us-golden-flow',
+        folder=tmp_path / 'examples' / 'investment-bootcamp' / 'us-golden-flow',
         kind='strategy',
         name='us-golden-flow',
         summary='',
+        workshop='investment-bootcamp',
     )
     asked = [
         (
@@ -76,11 +77,15 @@ def test_example_is_chosen_by_its_name_or_as_an_older_package_listed_it(
             'strategy/us-golden-flow',
         ),
         (
-            'strategy',
+            None,
+            'investment-bootcamp/us-golden-flow',
+        ),
+        (
+            'investment-bootcamp',
             None,
         ),
         (
-            'python-library',
+            'otro-curso',
             None,
         ),
         (
@@ -91,13 +96,14 @@ def test_example_is_chosen_by_its_name_or_as_an_older_package_listed_it(
     matches = [
         scaffold._example_matches(
             example,
-            kind,
+            workshop,
             name,
         )
-        for kind, name in asked
+        for workshop, name in asked
     ]
 
     assert matches == [
+        True,
         True,
         True,
         True,
@@ -250,17 +256,20 @@ def test_main_examples_lists_each_example_by_its_line(
     tmp_path: pathlib.Path,
 ) -> None:
     """
-    `examples` lists each folder `examples/<name>/` holding a README.md and giving a kind with a
-    template, or marked as a workshop's, by name, under its kind when several are listed, with the line its README marks, or else its first paragraph's first sentence,
-    links and emphasis made plain; `--kind` narrows the list, and a kind with no example lists what
-    the package holds. A strategy is known by its `Bibliotheca/`, any other kind by its `AGENTS.md`'s
+    `examples` lists each folder `examples/<workshop>/<name>/` holding a README.md and giving a kind
+    with a template, or marked as a workshop's, by name, under its workshop's title, or its folder's
+    name when no README gives one, with the line its README marks, or else its first paragraph's
+    first sentence, links and emphasis made plain; `--workshop` narrows the list, and a workshop with
+    no example lists what the package holds. An example outside a workshop's folder is not listed. A strategy is known by its `Bibliotheca/`, any other kind by its `AGENTS.md`'s
     marker. The first line names the package and its version, so that a copy from a stale install
     shows it.
     """
     package = _fake_package(tmp_path / 'Sofía (paquete)')
-    examples = package / 'examples'
+    bootcamp = package / 'examples' / 'investment-bootcamp'
+    course = package / 'examples' / 'otro-curso'
+    loose = package / 'examples' / 'suelto'
     package_line = f'The package at {package}, version 9.8.7'
-    workshop_line = 'curso-s01-ahorro — How long your savings last, from session 1.'
+    exercise_line = 's01-ahorro — How long your savings last, from session 1.'
     listed_lines = [
         'pérez-value — Pérez Value buys cheap stocks of the index, as Pérez, Ana (2021) did.',
         'sofía-library — A library of Sofía\'s signals (2024).',
@@ -268,7 +277,12 @@ def test_main_examples_lists_each_example_by_its_line(
     ]
     held_lines = [
         f'  {line}'
-        for line in [workshop_line, *listed_lines]
+        for line in [
+            f'investment-bootcamp/{listed_lines[0]}',
+            f'investment-bootcamp/{exercise_line}',
+            f'investment-bootcamp/{listed_lines[2]}',
+            f'otro-curso/{listed_lines[1]}',
+        ]
     ]
     listing = [
         'examples',
@@ -276,8 +290,11 @@ def test_main_examples_lists_each_example_by_its_line(
         str(package),
     ]
     _write(package / 'apm.yml', 'name: kaxanuk-researcher\nversion: 9.8.7\n')
+    _write(bootcamp / 'README.md', '# Investment Bootcamp\n\nIts examples.\n')
+    _write(loose / 'README.md', 'An example outside a workshop.\n')
+    _write(loose / 'Bibliotheca' / 'INDEX.md', '# Index\n')
     _write(
-        examples / 'sofía-library' / 'README.md',
+        course / 'sofía-library' / 'README.md',
         '\n'.join([
             '# Sofía library',
             '',
@@ -288,11 +305,11 @@ def test_main_examples_lists_each_example_by_its_line(
         ]),
     )
     _write(
-        examples / 'sofía-library' / 'AGENTS.md',
+        course / 'sofía-library' / 'AGENTS.md',
         '# Agents\n\n<!-- kaxanuk-starting-point: python-library -->\n',
     )
     _write(
-        examples / 'us-golden-flow' / 'README.md',
+        bootcamp / 'us-golden-flow' / 'README.md',
         '\n'.join([
             '<!-- example: begin -->',
             '',
@@ -303,9 +320,9 @@ def test_main_examples_lists_each_example_by_its_line(
             '',
         ]),
     )
-    _write(examples / 'us-golden-flow' / 'Bibliotheca' / 'INDEX.md', '# Index\n')
+    _write(bootcamp / 'us-golden-flow' / 'Bibliotheca' / 'INDEX.md', '# Index\n')
     _write(
-        examples / 'pérez-value' / 'README.md',
+        bootcamp / 'pérez-value' / 'README.md',
         '\n'.join([
             '# Pérez value',
             '',
@@ -318,37 +335,31 @@ def test_main_examples_lists_each_example_by_its_line(
             '',
         ]),
     )
-    _write(examples / 'pérez-value' / 'Bibliotheca' / 'INDEX.md', '# Index\n')
-    _write(examples / 'sin-readme' / 'notes.md', 'No README, so no example.\n')
-    _write(examples / 'sin-tipo' / 'README.md', 'No Bibliotheca and no marker, so no kind.\n')
+    _write(bootcamp / 'pérez-value' / 'Bibliotheca' / 'INDEX.md', '# Index\n')
+    _write(bootcamp / 'sin-readme' / 'notes.md', 'No README, so no example.\n')
+    _write(bootcamp / 'sin-tipo' / 'README.md', 'No Bibliotheca and no marker, so no kind.\n')
     _write(
-        examples / 'curso-s01-ahorro' / 'README.md',
+        bootcamp / 's01-ahorro' / 'README.md',
         '# Ahorro\n\n<!-- kaxanuk-example: How long your savings last, from session 1. -->\n',
     )
-    _write(examples / 'curso-s01-ahorro' / 'AGENTS.md', '<!-- kaxanuk-starting-point: workshop -->\n')
-    _write(examples / 'etf-rotation' / 'README.md', 'A kind with no template.\n')
-    _write(examples / 'etf-rotation' / 'AGENTS.md', '<!-- kaxanuk-starting-point: etf -->\n')
-    _write(examples / '.oculto' / 'README.md', 'A hidden folder.\n')
-    _write(examples / '__pycache__' / 'README.md', 'A cache.\n')
+    _write(bootcamp / 's01-ahorro' / 'AGENTS.md', '<!-- kaxanuk-starting-point: workshop -->\n')
+    _write(bootcamp / 'etf-rotation' / 'README.md', 'A kind with no template.\n')
+    _write(bootcamp / 'etf-rotation' / 'AGENTS.md', '<!-- kaxanuk-starting-point: etf -->\n')
+    _write(bootcamp / '.oculto' / 'README.md', 'A hidden folder.\n')
+    _write(bootcamp / '__pycache__' / 'README.md', 'A cache.\n')
     listed_all = scaffold.main(listing)
     printed_all = capsys.readouterr().out
-    listed_strategies = scaffold.main([
+    listed_course = scaffold.main([
         *listing,
-        '--kind',
-        'strategy',
+        '--workshop',
+        'otro-curso',
     ])
-    printed_strategies = capsys.readouterr().out
-    listed_workshops = scaffold.main([
-        *listing,
-        '--kind',
-        'workshop',
-    ])
-    printed_workshops = capsys.readouterr().out
+    printed_course = capsys.readouterr().out
     copied = scaffold.main([
         'example',
         str(tmp_path / 'mi copia'),
         '--name',
-        'curso-s01-ahorro',
+        'investment-bootcamp/s01-ahorro',
         '--no-git',
         '--package',
         str(package),
@@ -356,39 +367,33 @@ def test_main_examples_lists_each_example_by_its_line(
     capsys.readouterr()
     listed_none = scaffold.main([
         *listing,
-        '--kind',
-        'researcher',
+        '--workshop',
+        'curso-ajeno',
     ])
     printed_none = capsys.readouterr().out
 
     assert listed_all == 0
     assert printed_all.splitlines() == [
         package_line,
-        'python-library:',
-        listed_lines[1],
-        'strategy:',
+        'Investment Bootcamp (investment-bootcamp):',
         listed_lines[0],
+        exercise_line,
         listed_lines[2],
-        'workshop:',
-        workshop_line,
+        'otro-curso (otro-curso):',
+        listed_lines[1],
     ]
-    assert listed_workshops == 0
-    assert printed_workshops.splitlines() == [
+    assert listed_course == 0
+    assert printed_course.splitlines() == [
         package_line,
-        workshop_line,
+        'otro-curso (otro-curso):',
+        listed_lines[1],
     ]
     assert copied == 0
     assert (tmp_path / 'mi copia' / 'README.md').is_file()
-    assert listed_strategies == 0
-    assert printed_strategies.splitlines() == [
-        package_line,
-        listed_lines[0],
-        listed_lines[2],
-    ]
     assert listed_none == 1
     assert printed_none.splitlines() == [
         package_line,
-        'No example of kind researcher is in the package; it holds:',
+        'No example of curso-ajeno is in the package; it holds:',
         *held_lines,
     ]
 
@@ -397,12 +402,12 @@ def test_main_examples_lists_every_example_of_this_package(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """
-    `examples` lists every folder `examples/<name>/` of this package holding a README.md, each with a
-    line that tells a newcomer choosing one what it shows.
+    `examples` lists every folder `examples/<workshop>/<name>/` of this package holding a README.md,
+    each with a line that tells a newcomer choosing one what it shows, under its workshop's title.
     """
     expected = sorted(
         readme.parent.name
-        for readme in REPOSITORY.glob('examples/*/README.md')
+        for readme in REPOSITORY.glob('examples/*/*/README.md')
     )
     exit_code = scaffold.main([
         'examples',
@@ -410,17 +415,28 @@ def test_main_examples_lists_every_example_of_this_package(
         str(REPOSITORY),
     ])
     listed = capsys.readouterr().out.splitlines()[1:]
+    titles = [
+        line
+        for line in listed
+        if line.endswith('):')
+    ]
+    example_lines = [
+        line
+        for line in listed
+        if line not in titles
+    ]
     listed_paths = [
         line.partition(' — ')[0]
-        for line in listed
+        for line in example_lines
     ]
     without_a_line = [
         line
-        for line in listed
+        for line in example_lines
         if not line.partition(' — ')[2]
     ]
 
     assert exit_code == 0
+    assert titles == ['Investment Bootcamp (investment-bootcamp):']
     assert listed_paths == expected
     assert without_a_line == []
 

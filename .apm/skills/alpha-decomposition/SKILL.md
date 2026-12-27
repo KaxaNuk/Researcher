@@ -240,13 +240,13 @@ are 6. It is never a rule to trade on, nor a regime to register after the fact.
 ## 5. The worked example — `us-golden-flow`
 
 The KaxaNuk Strategy Template works one strategy through the process in its worked example,
-`examples/us-golden-flow/` in `KaxaNuk/Researcher`, which `copy-example` copies into a folder of
-its own. Its final version, Experiment 2's, owns once a month the KN US Equity Core members with a
-50/200 golden cross whose 252-day high is 63 trading days old or younger, weighted by 63-day traded
-value, none above 25% and none below 1%. The numbers below are measured, not made up for
-illustration: an in-sample backtest over 1999-12-31 to 2026-10-30, priced by the engine at \$0.0075
-a share and filled at the close, and attributed by Attribution Analysis 0.8.0 — Brinson-Fachler by
-KN sector, linked, in points of compounded return over the bill — as reported in
+`examples/investment-bootcamp/us-golden-flow/` in `KaxaNuk/Researcher`, which `copy-example` copies
+into a folder of its own. Its final version, Experiment 2's, owns once a month the KN US Equity Core
+members with a 50/200 golden cross whose 252-day high is 63 trading days old or younger, weighted by
+63-day traded value, none above 25% and none below 1%. The numbers below are measured, not made up
+for illustration: an in-sample backtest over 1999-12-31 to 2026-10-30, priced by the engine at
+\$0.0075 a share and filled at the close, and attributed by Attribution Analysis 0.8.0 —
+Brinson-Fachler by KN sector, linked, in points of compounded return over the bill — as reported in
 `Experiments/Experiment_2/FINDINGS_2.md`. Hypothetical, the best of 524 portfolios tested, never
 traded; past returns do not guarantee future returns.
 

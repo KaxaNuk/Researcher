@@ -7,7 +7,7 @@ description: >
   NOT teach a topic outside a session (use `teach`), answer from the library (use `query`) or give
   advice.
 metadata:
-  version: 0.4.5
+  version: 0.4.6
   layer: base
 ---
 
@@ -255,8 +255,9 @@ them. This skill adds the tutoring around each, and repeats none of what they co
   when no note covers the topic. `query <question>` for what the owner's own reading says. To keep
   the session's own ideas in the library, the deck is copied into `Sources/` on the owner's go,
   then `read`, so `teach` and `query` can cite it.
-- **To practise on files of the session's own:** `copy-example workshop`, when the package holds an
-  exercise whose name opens with this session, `bootcamp-s01-<what>`; the owner runs it.
+- **To practise on files of the session's own:** `copy-example`, with this session, when
+  the package holds, in this workshop's folder of examples, an exercise whose name opens with it,
+  `s01-<what>`; the owner runs it.
 - **To see it done:** Golden-Flow's file for the step, from `example_files`. `copy-example
   <path>`, which the owner runs, puts it in a folder of its own; with nothing installed, it is read
   online at `example.read_online`.

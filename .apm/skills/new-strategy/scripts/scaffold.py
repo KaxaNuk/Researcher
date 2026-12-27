@@ -2,8 +2,8 @@
 Copy a KaxaNuk starting point into a new folder: a researcher's home, a strategy, an example, or a Python library.
 
 The starting points ship inside the KaxaNuk Researcher package — `templates/researcher/`,
-`templates/strategy/`, `templates/python-library/` and the worked examples, one folder each under
-`examples/<name>/` — and this script copies one of them byte for byte, so every folder made
+`templates/strategy/`, `templates/python-library/` and the worked examples, each in its workshop's
+folder, `examples/<workshop>/<name>/` — and this script copies one of them byte for byte, so every folder made
 from the same package version starts identical.  Nothing is written from memory and nothing is
 generated; what a checkout, an install, a build or an agent may leave in a starting point — a cache
 folder, an agent's folder, `apm_modules/`, `uv.lock`, `dist/`, `docs/_build/` — is left behind, by a
@@ -16,24 +16,25 @@ Usage:
     uv run --no-project python scaffold.py example <destination>
     uv run --no-project python scaffold.py example <destination> --name us-golden-flow
     uv run --no-project python scaffold.py examples
-    uv run --no-project python scaffold.py examples --kind strategy
+    uv run --no-project python scaffold.py examples --workshop investment-bootcamp
     uv run --no-project python scaffold.py python-library <destination>
     uv run --no-project python scaffold.py strategy <strategy root> --only Data/analyzer_marimo.py
     uv run --no-project python scaffold.py example <a folder of its own> --only Experiments/Experiment_1
 
-An example is a folder `examples/<name>/` that holds a `README.md`, its name its own.  Its kind is
-the template it is worked through, read from the example: `strategy` when it holds a `Bibliotheca/`
-folder, a word a strategy's alone, as `examples/us-golden-flow/` does; otherwise the kind its
-`AGENTS.md` names, alone at column 0, as `<!-- kaxanuk-starting-point: <kind> -->`.  One kind has no
+An example is a folder `examples/<workshop>/<name>/` that holds a `README.md`, its name its own.  Its
+workshop is the folder it sits in, titled by the first heading of that folder's own `README.md`, or
+by the folder's name when it has none.  Its kind is the template it is worked through, read from the
+example: `strategy` when it holds a `Bibliotheca/` folder, a word a strategy's alone, as
+`examples/investment-bootcamp/us-golden-flow/` does; otherwise the kind its `AGENTS.md` names, alone at column 0, as `<!-- kaxanuk-starting-point: <kind> -->`.  One kind has no
 template: `workshop`, the exercise of one session of a KaxaNuk Training Workshop.  A folder whose
 kind cannot be read, or names neither that nor a template of the package, is not an example.
-`examples` lists them, one line each, `<name> — <its line>`, under a line `<kind>:` for each kind
-when it lists several: the line its README marks, alone at column 0 as
+`examples` lists them, one line each, `<name> — <its line>`, under a line for each workshop,
+`<its title> (<its folder>):`.  An example's line is the one its README marks, alone at column 0 as
 `<!-- kaxanuk-example: <its line> -->`, or else its first paragraph's first sentence, links and
-emphasis made plain.  `--kind` lists one kind only.  `example` copies the one example that `--kind`
-and `--name` leave — the package's only one when neither is given; a name, or `<kind>/<name>` as an
-older package listed it — and when several are left, or none, it copies nothing and lists them.  A
-whole copy's first commit names it: `Start from the KaxaNuk example <kind>, <name>`.
+emphasis made plain.  `--workshop` lists one workshop's only.  `example` copies the one example that
+`--workshop` and `--name` leave — the package's only one when neither is given; a name is the
+example's own, `<workshop>/<name>`, or `<kind>/<name>` as an older package listed it — and when
+several are left, or none, it copies nothing and lists them.  A whole copy's first commit names it: `Start from the KaxaNuk example <kind>, <name>`.
 
 Without `--only`, the destination must not exist or must be an empty folder — one holding only
 what Finder or Explorer leaves, `FILE_MANAGER_FILES`, counts as empty, and those files stay on disk
@@ -128,7 +129,7 @@ NEVER_COPIED_FILES = frozenset({
     'uv.lock',
 })
 # Each starting point: where it sits inside the package, and the first commit of a copy of it.  The
-# example's is the folder holding every example, one per `examples/<name>/`, and its message
+# example's is the folder holding every example, each at `examples/<workshop>/<name>/`, and its message
 # takes the kind and the name of the one copied.  The python-library message must equal
 # `FIRST_COMMIT` in the new-python-library skill's `name_library.py`, which names only a copy whose
 # history is that commit alone, so the two change together.
@@ -154,6 +155,10 @@ STARTING_POINTS = {
 # one, and the file every example holds, which gives its line.
 EXAMPLE = 'example'
 EXAMPLE_README = 'README.md'
+FIRST_HEADING = re.compile(
+    r'^#[ \t]+(?P<title>.+?)[ \t]*$',
+    re.MULTILINE,
+)
 LIST_EXAMPLES = 'examples'
 # How an example gives its kind: a strategy by its `Bibliotheca/` folder, any other kind by the line its
 # `AGENTS.md` marks; and the folder of the package that holds each kind's template.
@@ -208,7 +213,7 @@ MISSING_PACKAGE = ' '.join([
     '`uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target <agent>`,',
     'or pass --package.',
 ])
-NO_EXAMPLES = 'The package holds no example: no folder examples/<name>/ in it holds a README.md and a kind'
+NO_EXAMPLES = 'The package holds no example: no folder examples/<workshop>/<name>/ in it holds a README.md and a kind'
 
 
 @dataclasses.dataclass(frozen=True)
@@ -224,12 +229,13 @@ class CopyPlan:
 @dataclasses.dataclass(frozen=True)
 class Example:
     """
-    One worked example in the package: its folder, `examples/<name>/`, its kind and the line its README gives.
+    One worked example in the package: its folder, `examples/<workshop>/<name>/`, its kind and the line its README gives.
     """
     folder: pathlib.Path
     kind: str
     name: str
     summary: str
+    workshop: str
 
 
 @dataclasses.dataclass(frozen=True)
@@ -272,15 +278,17 @@ def find_examples(
     package: pathlib.Path,
 ) -> list[Example]:
     """
-    Every example in the package, by name: each folder `examples/<name>/` that holds a `README.md` and
-    gives a kind, a workshop's or one the package has a template for, leaving aside a hidden folder and one no copy carries,
-    such as `__pycache__/`.
+    Every example in the package, by workshop and then by name: each folder `examples/<workshop>/<name>/`
+    that holds a `README.md` and gives a kind, a workshop's or one the package has a template for,
+    leaving aside a hidden folder and one no copy carries, such as `__pycache__/`.
     """
     examples_root = package / STARTING_POINTS[EXAMPLE][0]
     example_kinds = {
         example_folder: _example_kind(example_folder)
-        for example_folder
+        for workshop_folder
         in _listed_folders(examples_root)
+        for example_folder
+        in _listed_folders(workshop_folder)
         if (example_folder / EXAMPLE_README).is_file()
     }
     examples = [
@@ -289,6 +297,7 @@ def find_examples(
             kind=kind,
             name=example_folder.name,
             summary=_readme_line(example_folder / EXAMPLE_README),
+            workshop=example_folder.parent.name,
         )
         for example_folder, kind
         in example_kinds.items()
@@ -370,7 +379,7 @@ def main(
     if parsed.starting_point == LIST_EXAMPLES:
         listed = _list_examples(
             package,
-            parsed.kind,
+            parsed.workshop,
         )
 
         return listed
@@ -378,7 +387,7 @@ def main(
     starting_point = _chosen_starting_point(
         package,
         parsed.starting_point,
-        parsed.kind,
+        parsed.workshop,
         parsed.name,
     )
 
@@ -508,15 +517,15 @@ def _as_typed(
 
 
 def _asked_for(
-    kind: str | None,
+    workshop: str | None,
     name: str | None,
 ) -> str:
     """
-    What `--kind` and `--name` asked for, as a message puts it after "examples": ` of kind strategy`.
+    What `--workshop` and `--name` asked for, as a message puts it after "examples": ` of investment-bootcamp`.
     """
-    of_kind = f' of kind {kind}' if kind is not None else ''
+    of_workshop = f' of {workshop}' if workshop is not None else ''
     named = f' named {name}' if name is not None else ''
-    asked = f'{of_kind}{named}'
+    asked = f'{of_workshop}{named}'
 
     return asked
 
@@ -544,11 +553,6 @@ def _build_parser() -> argparse.ArgumentParser:
         help='the new folder; with --only, the existing folder to copy into; none for examples',
     )
     parser.add_argument(
-        '--kind',
-        default=None,
-        help='example and examples: only the examples of this kind, such as strategy',
-    )
-    parser.add_argument(
         '--name',
         default=None,
         help='example: the example to copy, by its name',
@@ -570,17 +574,22 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help='the researcher package folder, when it cannot be found on its own',
     )
+    parser.add_argument(
+        '--workshop',
+        default=None,
+        help='example and examples: only the examples of this workshop, by its folder, such as investment-bootcamp',
+    )
 
     return parser
 
 
 def _chosen_example(
     examples: list[Example],
-    kind: str | None,
+    workshop: str | None,
     name: str | None,
 ) -> Example | None:
     """
-    The one example that `--kind` and `--name` leave, or None once it has said why there is not one.
+    The one example that `--workshop` and `--name` leave, or None once it has said why there is not one.
     """
     candidates = [
         example
@@ -588,7 +597,7 @@ def _chosen_example(
         in examples
         if _example_matches(
             example,
-            kind,
+            workshop,
             name,
         )
     ]
@@ -600,7 +609,7 @@ def _chosen_example(
     problem = _example_problem(
         examples,
         candidates,
-        kind,
+        workshop,
         name,
     )
     print(problem)
@@ -611,7 +620,7 @@ def _chosen_example(
 def _chosen_starting_point(
     package: pathlib.Path,
     kind_of_copy: str,
-    example_kind: str | None,
+    example_workshop: str | None,
     example_name: str | None,
 ) -> StartingPoint | None:
     """
@@ -632,7 +641,7 @@ def _chosen_starting_point(
     examples = find_examples(package)
     example = _chosen_example(
         examples,
-        example_kind,
+        example_workshop,
         example_name,
     )
 
@@ -866,20 +875,21 @@ def _example_line(
 
 def _example_matches(
     example: Example,
-    kind: str | None,
+    workshop: str | None,
     name: str | None,
 ) -> bool:
     """
-    Whether an example is of the kind asked for and has the name asked for, as `<name>`, or as `<kind>/<name>`,
-    the way a package before 1.43.0 listed it.
+    Whether an example is of the workshop asked for and has the name asked for: `<name>`, `<workshop>/<name>`,
+    or `<kind>/<name>`, the way a package before 1.43.0 listed it.
     """
-    kind_matches = kind is None or example.kind == kind
+    workshop_matches = workshop is None or example.workshop == workshop
     names = {
         example.name,
         f'{example.kind}/{example.name}',
+        f'{example.workshop}/{example.name}',
     }
     name_matches = name is None or name in names
-    matches = kind_matches and name_matches
+    matches = workshop_matches and name_matches
 
     return matches
 
@@ -887,7 +897,7 @@ def _example_matches(
 def _example_problem(
     examples: list[Example],
     candidates: list[Example],
-    kind: str | None,
+    workshop: str | None,
     name: str | None,
 ) -> str:
     """
@@ -898,15 +908,15 @@ def _example_problem(
         return NO_EXAMPLES
 
     asked = _asked_for(
-        kind,
+        workshop,
         name,
     )
 
     if candidates:
         several = [
-            f'The package holds {len(candidates)} examples{asked}; name one with --name <name>:',
+            f'The package holds {len(candidates)} examples{asked}; name one with --name <workshop>/<name>:',
             *(
-                f'  {_example_line(example)}'
+                f'  {example.workshop}/{_example_line(example)}'
                 for example
                 in candidates
             ),
@@ -918,7 +928,7 @@ def _example_problem(
     held = [
         f'No example{asked} is in the package; it holds:',
         *(
-            f'  {_example_line(example)}'
+            f'  {example.workshop}/{_example_line(example)}'
             for example
             in examples
         ),
@@ -1082,12 +1092,12 @@ def _leads_outside(
 
 def _list_examples(
     package: pathlib.Path,
-    kind: str | None,
+    workshop: str | None,
 ) -> int:
     """
-    Print one line per example, of one kind when `--kind` names it: 0 when one is listed at least, else 1.
+    Print one line per example, of one workshop when `--workshop` names it: 0 when one is listed at least, else 1.
 
-    When several kinds are listed, each comes under a line of its own, `<kind>:`.
+    Each workshop's come under a line of its own, `<its title> (<its folder>):`.
     """
     examples = find_examples(package)
     listed = [
@@ -1096,7 +1106,7 @@ def _list_examples(
         in examples
         if _example_matches(
             example,
-            kind,
+            workshop,
             None,
         )
     ]
@@ -1105,27 +1115,26 @@ def _list_examples(
         problem = _example_problem(
             examples,
             listed,
-            kind,
+            workshop,
             None,
         )
         print(problem)
 
         return 1
 
-    kinds = sorted({
-        example.kind
+    workshop_folders = sorted({
+        example.folder.parent
         for example
         in listed
     })
 
-    for kind_listed in kinds:
-
-        if len(kinds) > 1:
-            print(f'{kind_listed}:')
+    for workshop_folder in workshop_folders:
+        title = _workshop_title(workshop_folder)
+        print(f'{title} ({workshop_folder.name}):')
 
         for example in listed:
 
-            if example.kind == kind_listed:
+            if example.folder.parent == workshop_folder:
                 print(_example_line(example))
 
     return 0
@@ -1387,18 +1396,18 @@ def _usage_problem(
     Why the command line asks for something the script does not do, or None when it does not.
 
     `examples` takes no destination and copies nothing, so neither `--name` nor `--only`; every
-    other starting point needs a destination, and only `example` and `examples` take `--kind` or
-    `--name`.
+    other starting point needs a destination, and only `example` and `examples` take `--workshop`
+    or `--name`.
     """
     lists_examples = parsed.starting_point == LIST_EXAMPLES
 
     if lists_examples and parsed.destination is not None:
-        listing_has_destination = 'examples lists the examples and takes no destination; --kind narrows the list'
+        listing_has_destination = 'examples lists the examples and takes no destination; --workshop narrows the list'
 
         return listing_has_destination
 
     if lists_examples and (parsed.name is not None or parsed.only is not None):
-        listing_copies = 'examples copies nothing, so it takes neither --name nor --only; --kind narrows the list'
+        listing_copies = 'examples copies nothing, so it takes neither --name nor --only; --workshop narrows the list'
 
         return listing_copies
 
@@ -1412,8 +1421,8 @@ def _usage_problem(
         LIST_EXAMPLES,
     }
 
-    if not chooses_example and (parsed.kind is not None or parsed.name is not None):
-        not_an_example = f'--kind and --name choose an example; {parsed.starting_point} takes neither'
+    if not chooses_example and (parsed.workshop is not None or parsed.name is not None):
+        not_an_example = f'--workshop and --name choose an example; {parsed.starting_point} takes neither'
 
         return not_an_example
 
@@ -1432,6 +1441,20 @@ def _windows_reach(
     )
 
     return reach
+
+
+def _workshop_title(
+    folder: pathlib.Path,
+) -> str:
+    """
+    A workshop's title: the first heading of its folder's `README.md`, or the folder's name when it has none.
+    """
+    readme = folder / EXAMPLE_README
+    markdown = readme.read_text(encoding='utf-8') if readme.is_file() else ''
+    heading = FIRST_HEADING.search(markdown)
+    title = heading['title'] if heading is not None else folder.name
+
+    return title
 
 
 if __name__ == '__main__':

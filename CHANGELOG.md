@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.4.0] - 2026-12-27
+The examples are kept by workshop, and `copy-example` asks which workshop, then which example, when
+there is more than one.
+
+**What to do differently:** say `update` in your home to receive it. A link to
+`examples/us-golden-flow` on GitHub now reads `examples/investment-bootcamp/us-golden-flow`; a copy
+you already made works as before.
+### Added
+- `examples/investment-bootcamp/README.md`: the workshop and its examples, one line each. A folder
+  is made for another workshop with its first example.
+- `copy-example`, 1.2.0: *copy-example investment-bootcamp* looks at one workshop's examples only,
+  and the plan names the example's workshop. `scaffold.py` lists the examples under each workshop's
+  title, takes `--workshop`, and takes `<workshop>/<name>` as a name.
+### Changed
+- The worked example moves from `examples/us-golden-flow/` to
+  `examples/investment-bootcamp/us-golden-flow/`; it is 3.0.1 and the strategy template 0.30.3, for
+  the address only. Three of its notes have shorter file names, so that the longest path in the
+  package is still 128 characters: the deeper folder had made the install fail on Windows.
+- A session's exercise is named `s01-<what>` inside its workshop's folder, in `workshop` too.
+### Removed
+- `scaffold.py`'s `--kind`: the workshop takes its place.
+
 ## [2.3.3] - 2026-12-27
 You can see a whole map before you have your own: Sam's, whose researcher helps with work and with
 investing.

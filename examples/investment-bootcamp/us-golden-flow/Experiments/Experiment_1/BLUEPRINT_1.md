@@ -292,7 +292,7 @@ version, its books counted.
   where prices recover ([Kaminski &
   Lo](../../Bibliotheca/Papers/Kaminski_Lo_2014_When_Do_Stop_Loss_Rules_Stop_Losses.md)).
 - **The best of many**: 524 books across the repository ([Sullivan, Timmermann &
-  White](../../Bibliotheca/Papers/Sullivan_Timmermann_White_1999_Data_Snooping_Technical_Trading_Rules.md)).
+  White](../../Bibliotheca/Papers/Sullivan_Timmermann_White_1999_Data_Snooping.md)).
 - **The sale's hindsight flatters the book** where a name's end was not announced
   ([Shumway](../../Bibliotheca/Papers/Shumway_1997_The_Delisting_Bias_In_CRSP_Data.md)).
 - **The index's history before its live date is a backtest of its own rules**, and the factor model

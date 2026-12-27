@@ -163,7 +163,7 @@ all on asset classes or futures, not single stocks. A faster exit has support in
 case: a stop on the losers of a momentum book ([Han, Zhou &
 Zhu](Bibliotheca/Papers/Han_Zhou_Zhu_2016_Taming_Momentum_Crashes.md)). **Against it:** a
 moving-average rule found to work is the best of many tried ([Sullivan, Timmermann &
-White](Bibliotheca/Papers/Sullivan_Timmermann_White_1999_Data_Snooping_Technical_Trading_Rules.md));
+White](Bibliotheca/Papers/Sullivan_Timmermann_White_1999_Data_Snooping.md));
 an exit loses where prices recover ([Kaminski &
 Lo](Bibliotheca/Papers/Kaminski_Lo_2014_When_Do_Stop_Loss_Rules_Stop_Losses.md)); and after a panic
 a trend filter misses the rebound ([Daniel &

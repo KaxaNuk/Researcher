@@ -64,12 +64,12 @@ researcher. The conversation is invented; the notes it cites are real, in this r
 >
 > **Arya:** Your library does not settle it. For: trend following earned a positive average return
 > in every decade since 1880
-> ([Hurst, Ooi & Pedersen, 2017](examples/us-golden-flow/Bibliotheca/Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md)),
+> ([Hurst, Ooi & Pedersen, 2017](examples/investment-bootcamp/us-golden-flow/Bibliotheca/Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md)),
 > though with futures, not single stocks. A simple moving average helped more by softening the falls
 > than by raising the return
-> ([Faber, 2007](examples/us-golden-flow/Bibliotheca/Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md)).
+> ([Faber, 2007](examples/investment-bootcamp/us-golden-flow/Bibliotheca/Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md)).
 > Against: after a panic, the stocks that fell most rebound, and a trend rule has already sold them
-> ([Daniel & Moskowitz, 2016](examples/us-golden-flow/Bibliotheca/Papers/Daniel_Moskowitz_2016_Momentum_Crashes.md)).
+> ([Daniel & Moskowitz, 2016](examples/investment-bootcamp/us-golden-flow/Bibliotheca/Papers/Daniel_Moskowitz_2016_Momentum_Crashes.md)).
 > Missing: a test on the stocks you would buy, with costs.
 
 Say `study`, and it asks a few questions, then writes one page with the case for, the case against
@@ -132,8 +132,9 @@ Skip this if you don't invest: it is there when you want it, never pushed. When 
 your researcher takes it through seven steps, from what you read to paper trading. The eighth, real
 money, is yours.
 
-`copy-example` copies a finished strategy, `us-golden-flow`, to read; `new-strategy <name>`
-starts your own.
+`copy-example` copies a finished strategy, the Investment Bootcamp's `us-golden-flow`, to read; the
+examples sit [by workshop](examples/investment-bootcamp/README.md). `new-strategy <name>` starts
+your own.
 
 ![Your researcher unites the Lab pipeline: one skill per step](.assets/the-lab-process.svg)
 

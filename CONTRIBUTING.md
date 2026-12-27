@@ -54,8 +54,9 @@ templates/researcher/ the researcher's home, empty
 templates/python-library/
                       the KaxaNuk Python Library Template — a Python library laid out like the
                       KaxaNuk Data Curator, named for its owner by new-python-library
-examples/<name>/      the worked examples, one folder each: today one, us-golden-flow, a strategy
-                      worked through every folder of the template
+examples/<workshop>/  the worked examples, by workshop: a README naming it and one folder for each
+                      of its examples; today investment-bootcamp/us-golden-flow, a strategy worked
+                      through every folder of the template
 .assets/              the README's pictures: slides of KaxaNuk's decks, saved as SVG; an example map
 tools/                the harness: check.py, every check a commit passes; install_check.py, the
                       install a release is tried with; release.py, the release; lab_versions.py,

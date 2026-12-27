@@ -66,9 +66,9 @@ README.
 
 <!-- example: begin -->
 
-**In this example.** `us-golden-flow` is the folder `examples/us-golden-flow/` of the KaxaNuk
-Researcher package. A copy made by `copy-example` is a repository of its own, with one first
-commit. A strategy of your own starts with `new-strategy`.
+**In this example.** `us-golden-flow` is the folder `examples/investment-bootcamp/us-golden-flow/`
+of the KaxaNuk Researcher package. A copy made by `copy-example` is a repository of its own, with
+one first commit. A strategy of your own starts with `new-strategy`.
 
 <!-- example: end -->
 

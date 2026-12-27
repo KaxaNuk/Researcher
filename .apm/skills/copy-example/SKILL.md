@@ -7,13 +7,14 @@ description: >
   does NOT start a strategy of the owner's own, or bring back a template file one lacks (use
   `new-strategy`).
 metadata:
-  version: 1.1.1
+  version: 1.2.0
   layer: investing
 ---
 
 # Copy an example — whole, or one piece at a time
 
-The examples sit in the package one folder each, `examples/<name>/`, each of a kind:
+The examples sit in the package by workshop, `examples/<workshop>/<name>/`: a folder for each
+KaxaNuk Training Workshop, and in it one folder for each of its examples. Each is of a kind:
 
 | Kind | What it is | What the owner does with it |
 | --- | --- | --- |
@@ -23,13 +24,14 @@ The examples sit in the package one folder each, `examples/<name>/`, each of a k
 A folder that starts something of the owner's own, empty, is not an example: `new-strategy`,
 `new-python-library` and `new-researcher` make those.
 
-Today there is one, `examples/us-golden-flow/`: one strategy worked through every folder of the
-template — the objective and its claims, the notes, the universe, the data, the experiment and
-its documents, the findings, the results and the paper-trading gate. An example's own lines sit
-between example markers — `<!-- example: begin -->` and `<!-- example: end -->` in Markdown,
-`# --- example: begin ---` and `# --- example: end ---` in Python, a marimo notebook included —
-beside the template's description of what belongs in each file. Every example is also readable
-without installing anything, in `examples/<name>/` of `KaxaNuk/Researcher`.
+Today there is one, the Investment Bootcamp's, `examples/investment-bootcamp/us-golden-flow/`: one
+strategy worked through every folder of the template — the objective and its claims, the notes, the
+universe, the data, the experiment and its documents, the findings, the results and the
+paper-trading gate. An example's own lines sit between example markers — `<!-- example: begin -->`
+and `<!-- example: end -->` in Markdown, `# --- example: begin ---` and `# --- example: end ---` in
+Python, a marimo notebook included — beside the template's description of what belongs in each file.
+Every example is also readable without installing anything, in `examples/<workshop>/<name>/` of
+`KaxaNuk/Researcher`.
 
 **The list is the package's, never yours.** Which examples there are, and the line on what each
 shows, come from the script, which reads them from the package's folders and READMEs: never name
@@ -40,11 +42,11 @@ or describe an example from memory.
 - **A whole example, in a new folder** — *copy-example*, *copy-example us-golden-flow*, *give me
   the example to look at*. To read it, run its notebooks, or see what a finished experiment looks
   like.
-- **The examples of one kind** — *copy-example strategy*, *copy-example workshop*: the same, chosen
-  among that kind only.
+- **The examples of one workshop** — *copy-example investment-bootcamp*, *an example from the
+  Bootcamp*: the same, chosen among that workshop's only.
 - **The exercise of a session** — *copy-example* with the workshop's session, *Bootcamp S01*: the
-  example of kind `workshop` whose name opens with it, `bootcamp-s01-<what>`. When the list has
-  none, say that the session's material is in the workshop, and call `workshop`.
+  example in that workshop's folder whose name opens with it, `s01-<what>`. When the list has none,
+  say that the session's material is in the workshop, and call `workshop`.
 - **One worked file, to read beside your own** — *copy-example Data/analyzer_marimo.py*, *show me
   the example's blueprint*. A strategy's copy of a file says what belongs in it; the example's shows
   it filled. The piece goes into a folder of its own, never into the strategy, and nothing is built
@@ -59,19 +61,21 @@ or describe an example from memory.
 ## Steps
 
 1. **Which example.** The script lists them, one line each, `<name> — <what it shows>`, under a
-   line with the kind when there are several, after a first line naming the package:
+   line for each workshop, `<its title> (<its folder>):`, after a first line naming the package:
 
    ```bash
    uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" examples
    ```
 
    A word the owner gave that the list holds as a name is that example, taken without asking; a
-   kind, such as `strategy`, given to the script as `--kind`, leaves that kind's examples only.
-   When one example is left — today `us-golden-flow`, with no word at all — it is the one, and
-   nothing is asked. When several are left, ask which through the question tool, one option per
-   example: its name, and its line from the list, which gives its subject. The tool takes four
-   options, so with more, ask the kind first, and with more than four of one kind, ask as a
-   numbered list in chat instead. Without a question tool — Codex — ask in one chat message, the
+   workshop, by its title or its folder, given to the script as `--workshop <folder>`, leaves that
+   workshop's examples only. When one example is left — today `us-golden-flow`, with no word at
+   all — it is the one, and nothing is asked: *step 3*'s plan names it and its workshop. When
+   several are left, ask through the question tool, one question at a time: first *Which
+   workshop?*, one option per workshop that has examples, by its title, skipped when one is left;
+   then *Which example?*, one option per example of that workshop: its name, and its line from the
+   list, which says what it shows. The tool takes four options; with more, ask as a numbered list
+   in chat instead. Without a question tool — Codex — ask in one chat message, the
    examples numbered beneath it, each with its line, *Other — your own words* last. Any other word —
    `Data/analyzer_marimo.py`, `Experiments/Experiment_1`, `Universe` — is a path of the example, one
    piece of the example chosen the same way.
@@ -86,21 +90,21 @@ or describe an example from memory.
    in its `README.md` or `AGENTS.md` — say so, and offer to open it, with *step 6*'s hand-over, or
    another folder: the script would refuse it.
 
-3. **The plan.** In chat: which example, what will be copied and where. For one piece, also that the
-   folder is made if it is not there, that the piece keeps its path inside it, that nothing already
-   there is overwritten — the script refuses rather than overwrite — and that the worked example's
-   own lines come with it. When a newer package is out, checked and dated as item 5 of *Step 4* in
-   the `next` skill beside this one says — never with `updatereminder` off or an `updatenext` still
-   ahead — one more line: *a newer version of the package is out, X.Y.Z: `update` first brings the
-   newest example*. Never a question of its own, and the copy never waits on it. Ask for the go —
-   *Go*, *Change something*, *Stop* — and run on *Go* only.
+3. **The plan.** In chat: which example and of which workshop, what will be copied and where. For
+   one piece, also that the folder is made if it is not there, that the piece keeps its path inside
+   it, that nothing already there is overwritten — the script refuses rather than overwrite — and
+   that the worked example's own lines come with it. When a newer package is out, checked and dated
+   as item 5 of *Step 4* in the `next` skill beside this one says — never with `updatereminder` off
+   or an `updatenext` still ahead — one more line: *a newer version of the package is out, X.Y.Z:
+   `update` first brings the newest example*. Never a question of its own, and the copy never waits
+   on it. Ask for the go — *Go*, *Change something*, *Stop* — and run on *Go* only.
 
 4. **Copy.** The script is in the `new-strategy` skill's folder, beside this one; `--name` takes
-   the example's name as the list gives it:
+   the example's workshop folder and its name, as the list gives them:
 
    ```bash
-   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" example "<new folder>" --name <name>
-   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" example "<its folder>" --name <name> --only <path>
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" example "<new folder>" --name <workshop>/<name>
+   uv run --no-project python "<the new-strategy skill's directory>/scripts/scaffold.py" example "<its folder>" --name <workshop>/<name> --only <path>
    ```
 
    With several examples and none named, the script copies nothing and lists them; go back to
@@ -145,5 +149,5 @@ or describe an example from memory.
 ## References
 
 - `scripts/scaffold.py`, in the `new-strategy` skill's folder — lists the examples, every folder
-  `examples/<name>/` of the KaxaNuk Researcher package, with `examples`, and copies one with
-  `example`, whole or `--only` one path.
+  `examples/<workshop>/<name>/` of the KaxaNuk Researcher package, with `examples`, one workshop's
+  with `--workshop`, and copies one with `example`, whole or `--only` one path.

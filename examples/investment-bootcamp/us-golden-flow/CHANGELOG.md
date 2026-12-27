@@ -41,6 +41,14 @@ for somebody who was not in the room:
 
 ---
 
+## 3.0.1 (2026-12-27)
+
+**PATCH** — the documents name the example's new address in the KaxaNuk Researcher,
+`examples/investment-bootcamp/us-golden-flow/`, and three notes have shorter file names, so that the
+package still installs on Windows. No result changes.
+
+**What to do differently:** nothing.
+
 ## 3.0.0 (2026-12-26)
 
 **MAJOR** — the code now gives slightly different figures from the published ones. The half-point

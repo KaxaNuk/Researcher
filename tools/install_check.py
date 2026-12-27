@@ -80,7 +80,7 @@ SCAFFOLDED = (
     'example',
 )
 # Where the scratch folder is made. APM stages a package's files 68 characters below apm_modules/,
-# and the package's deepest file is 134 characters long: on Windows without long paths, an
+# and the package's deepest file is 128 characters long: on Windows without long paths, an
 # apm_modules/ folder deeper than 57 characters fails with WinError 3. The system's temporary
 # folder is too deep for that, the user's own folder is not; elsewhere, the temporary folder serves.
 SCRATCH_PARENT = str(pathlib.Path.home()) if sys.platform == 'win32' else None

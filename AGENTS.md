@@ -1,11 +1,11 @@
 # Agents — how this repository is changed
 
 This repository is the KaxaNuk Researcher: one APM package that carries every KaxaNuk skill,
-instruction and command in `.apm/`, with the agents that read cold for them,
-and the starting points its `new-*` skills copy: `templates/strategy/`, `templates/researcher/`,
-`templates/python-library/` and the worked examples, one folder each under `examples/<name>/` —
-today one, `examples/us-golden-flow/`. Read this before changing anything. The rules a researcher
-works by in its home are in `templates/researcher/AGENTS.md`, a strategy's in
+instruction and command in `.apm/`, with the agents that read cold for them, and the starting points
+its `new-*` skills copy: `templates/strategy/`, `templates/researcher/`, `templates/python-library/`
+and the worked examples, each in its workshop's folder, `examples/<workshop>/<name>/` — today one,
+`examples/investment-bootcamp/us-golden-flow/`. Read this before changing anything. The rules a
+researcher works by in its home are in `templates/researcher/AGENTS.md`, a strategy's in
 `templates/strategy/AGENTS.md`, and a Python library's in `templates/python-library/AGENTS.md`. This
 file is about changing the package.
 
@@ -18,7 +18,8 @@ file is about changing the package.
 | `.apm/skills/new-experiment/references/` | the experiment documents and notebook, as the example's with its own lines stripped, and `documents.md` and `notebook.md`, what each holds | by hand, in the same commit as the example's change |
 | the `Bibliotheca/` index and log, the drivers, modules, notebooks and experiment and paper-trading files in `templates/strategy/` | the example's with its own lines stripped | by hand, in the same commit as the example's change |
 | `templates/strategy/` | the KaxaNuk Strategy Template, copied into every new strategy | a change here is a template release: its `pyproject.toml`, which declares its version, and `CHANGELOG.md` move together |
-| `examples/us-golden-flow/` | one strategy worked through the template | the same; it commits no `uv.lock`, so its library versions resolve when `uv sync` runs |
+| `examples/investment-bootcamp/README.md` | the workshop's title, its first heading, which `copy-example` shows, and its examples, one row each | by hand, in the same commit as an example added or removed |
+| `examples/investment-bootcamp/us-golden-flow/` | one strategy worked through the template | the same; it commits no `uv.lock`, so its library versions resolve when `uv sync` runs |
 | `templates/researcher/` | the researcher's home, copied by `new-researcher` | its `apm.yml` version leads its `CHANGELOG.md`; `update` compares a home against it |
 | `templates/python-library/` | the KaxaNuk Python Library Template, laid out like the KaxaNuk Data Curator, <https://github.com/KaxaNuk/Data-Curator>: copied by `new-python-library`, then named by its `name_library.py`, which only puts in the names, the holder and the one sentence the owner chose, and moves the package folder | a change here is a template release: the number in the first sentence of its `CHANGELOG.md`'s `## [Unreleased]` entry, *Started from the KaxaNuk Python Library Template X.Y.Z*, moves, and the root `CHANGELOG.md` says what changed; the rest of its `CHANGELOG.md`, and its `__version__`, 0.1.0, are the new library's own. A placeholder changed here changes `name_library.py` in the same commit, a change to its dependency groups updates `TOOL_DISTRIBUTIONS` and `TOOL_IMPORT_NAMES` there, and a change to its first-commit message, in `scaffold.py`'s `STARTING_POINTS`, updates `FIRST_COMMIT`. Ruff and the Bloom Code check, at 120, run in place; `uv sync`, the tests, the documentation and `uv build` only in a copy outside the repository, as `CONTRIBUTING.md` shows |
 | `.assets/` | the README's images: pages of the KaxaNuk presentation's English PDF, slides 05, 10, 14 and 16, and of the Investment Bootcamp's first deck, slides 09 and 11, saved as SVG; `where-it-lives.svg` and `the-lab-process.svg` were drawn by hand for 2.0.0, ahead of slides 10 and 16 — never a PNG or other binary — each with its alt text and its `<title>` and `<desc>`; and `arya-map.html`, the map of a made-up home, Sam's, which the README links | the slide is changed in the deck first, the PDF printed by the `deck` skill's `pdf_pages.py`, and the page saved again as SVG; a picture of the package shows it as it is, and changes in the release that changes what it shows; `arya-map.html` is drawn by the template's `draw_map.py` on a made-up home outside the repository, never edited by hand but for the line that says it is invented, and never drawn from a real home |
@@ -156,29 +157,33 @@ the owner's computer runs it every Monday.
    own `*-runs` skill with a `library_version`, and the stage's seam file, `new-experiment`
    and `investment-lab.md` move with it.
 7. **The worked example's seed follows its index.** When the KN US Equity Core's membership changes,
-   rebuild `examples/us-golden-flow/Universe/Investable_Universe.csv` with its
+   rebuild `examples/investment-bootcamp/us-golden-flow/Universe/Investable_Universe.csv` with its
    `Universe/seed.py`: every listing the index held, departed names included, by Sharadar's ticker,
    which is the index's own, with its first and last price dates in Sharadar's catalogue — the
    columns `main_identifier`, `index_identifier`, `valid_from` and `valid_to`, never a name, a
    permanent identifier or any other vendor field. It is an example release, re-run where a figure
    moves. An example with a frozen book keeps that book's seed as it is, tickers and dates only;
    never restore a hashed original to satisfy its `FREEZE.json`.
-8. **A new worked example** — an ETF strategy, or one users ask for — is a folder of its own,
-   `examples/<name>/`. Its kind, the template it is worked through, is read from it: a strategy by
-   its `Bibliotheca/`, any other kind by the marker line its `AGENTS.md` keeps from its template,
-   `<!-- kaxanuk-starting-point: <kind> -->`; a workshop's exercise, item 9, has no template;
-   `scaffold.py` and `tools/check.py` list no folder whose kind names no template. It is curated as
-   `us-golden-flow` is: the template's shared lines, its own marked lines, a seed of tickers and
-   dates only, and its own version and changelog. `copy-example` offers it with nothing registered:
-   `scaffold.py` finds every folder `examples/<name>/` that holds a `README.md` and gives a kind,
-   and shows, for each, the line its README marks, `<!-- kaxanuk-example: <one line> -->` alone at
+8. **A new worked example** — an ETF strategy, or one users ask for — is a folder of its own inside
+   its workshop's, `examples/<workshop>/<name>/`. A workshop's folder is made with its first
+   example, once the workshop is published, never before, and holds a `README.md` whose first
+   heading is the workshop's title, as `examples/investment-bootcamp/` does. Its kind, the template
+   it is worked through, is read from it: a strategy by its `Bibliotheca/`, any other kind by the
+   marker line its `AGENTS.md` keeps from its template, `<!-- kaxanuk-starting-point: <kind> -->`; a
+   workshop's exercise, item 9, has no template; `scaffold.py` and `tools/check.py` list no folder
+   whose kind names no template. It is curated as `us-golden-flow` is: the template's shared lines,
+   its own marked lines, a seed of tickers and dates only, and its own version and changelog.
+   `copy-example` offers it with nothing registered: `scaffold.py` finds every folder
+   `examples/<workshop>/<name>/` that holds a `README.md` and gives a kind, and shows, under its
+   workshop's title, the line its README marks, `<!-- kaxanuk-example: <one line> -->` alone at
    column 0, or else its first paragraph's first sentence. Write that line so a newcomer choosing an
-   example learns what it shows.
-9. **A workshop's exercise** is a folder of its own too, `examples/<workshop>-<session>-<what>/`,
-   lowercase, as `bootcamp-s01-savings` would be, so the list keeps a course's sessions together
-   and in order. Its `AGENTS.md` carries `<!-- kaxanuk-starting-point: workshop -->`, alone at
-   column 0, and a `## Next` table; its `README.md` marks its line, names the session it belongs to
-   and says what to do first. It is small, runs on data made up to teach and marked so, or on
+   example learns what it shows. No path in the package passes 128 characters, or the install
+   fails on Windows: shorten a note's file name before anything else.
+9. **A workshop's exercise** is a folder of its own too, `examples/<workshop>/<session>-<what>/`,
+   lowercase, as `s01-savings` would be in the Bootcamp's, so the list keeps a course's sessions
+   together and in order. Its `AGENTS.md` carries `<!-- kaxanuk-starting-point: workshop -->`, alone
+   at column 0, and a `## Next` table; its `README.md` marks its line, names the session it belongs
+   to and says what to do first. It is small, runs on data made up to teach and marked so, or on
    public data the learner downloads, and it teaches one move of its session. It is added only once
    its workshop is published, one workshop at a time, and never repeats a file its course's own
    repository holds: the course teaches, this folder is what the learner works on. The first one

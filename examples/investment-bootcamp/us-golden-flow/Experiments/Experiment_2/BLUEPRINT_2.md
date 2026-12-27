@@ -196,9 +196,9 @@ books counted.
 - **The 63 days are a peak, not a plateau**: 42 and 21 days, and 126, each gave less.
 - **The best of 516.** This book is the last of a long search on one past, and a rule found to work
   is the best of many tried ([Sullivan, Timmermann &
-  White](../../Bibliotheca/Papers/Sullivan_Timmermann_White_1999_Data_Snooping_Technical_Trading_Rules.md);
+  White](../../Bibliotheca/Papers/Sullivan_Timmermann_White_1999_Data_Snooping.md);
   [Bailey &
-  others](../../Bibliotheca/Papers/Bailey_Borwein_LopezDePrado_Zhu_2014_Pseudo_Mathematics_And_Financial_Charlatanism.md)).
+  others](../../Bibliotheca/Papers/Bailey_Borwein_LopezDePrado_Zhu_2014_Pseudo_Mathematics.md)).
 - **The cost row decides the comparison with the index.** No slippage assumes every order fills at
   the official close; 10 bp of it puts the book under the index.
 - **The fall is deeper than the index's**: -59.6% against -54.0%.

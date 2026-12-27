@@ -32,7 +32,7 @@ CHANGELOG = '\n'.join([
 FAKE_AGENTS = '\n'.join([
     '# Agents',
     '',
-    'The harness is `tools/check.py`; each example is `examples/<name>/`; `templates/gone/` left.',
+    'The harness is `tools/check.py`; each example is `examples/<workshop>/<name>/`; `templates/gone/` left.',
     '',
 ])
 FAKE_CONTRIBUTING = '\n'.join([

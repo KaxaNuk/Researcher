@@ -133,7 +133,7 @@ written again on 2026-12-14, for the final version. No PDF is kept for any of th
 | 1 | [Faber (2007, updated 2013) — *A Quantitative Approach to Tactical Asset Allocation*](Papers/Faber_2007_Quantitative_Approach_To_Tactical_Asset_Allocation.md) | **for**: a simple moving-average filter as a drawdown control, with an "else cash" leg |
 | 1 | [Hurst, Ooi & Pedersen (2017) — *A Century of Evidence on Trend-Following Investing*](Papers/Hurst_Ooi_Pedersen_2017_Century_Of_Evidence_On_Trend_Following.md) | **for**: trend is not one sample's artefact; its books are sized by volatility, not by traded value |
 | 1 | [Moskowitz, Ooi & Pedersen (2012) — *Time Series Momentum*](Papers/Moskowitz_Ooi_Pedersen_2012_Time_Series_Momentum.md) | **for**: the family the golden cross belongs to — absolute, not relative |
-| 1 | [Sullivan, Timmermann & White (1999) — *Data-Snooping, Technical Trading Rule Performance, and the Bootstrap*](Papers/Sullivan_Timmermann_White_1999_Data_Snooping_Technical_Trading_Rules.md) | **against**: moving-average crossovers are in the class of rules this paper deflates |
+| 1 | [Sullivan, Timmermann & White (1999) — *Data-Snooping, Technical Trading Rule Performance, and the Bootstrap*](Papers/Sullivan_Timmermann_White_1999_Data_Snooping.md) | **against**: moving-average crossovers are in the class of rules this paper deflates |
 | 1 | [Han, Zhou & Zhu (2016) — *Taming Momentum Crashes: A Simple Stop-Loss Strategy*](Papers/Han_Zhou_Zhu_2016_Taming_Momentum_Crashes.md) | **against**: the cross is the slowest possible stop |
 | 1 | [Kaminski & Lo (2014) — *When Do Stop-Loss Rules Stop Losses?*](Papers/Kaminski_Lo_2014_When_Do_Stop_Loss_Rules_Stop_Losses.md) | **against**: a stop whipsaws where prices mean-revert |
 | 1 | [Daniel & Moskowitz (2016) — *Momentum Crashes*](Papers/Daniel_Moskowitz_2016_Momentum_Crashes.md) | **against**: after a panic the beaten-down names rip upward, and a trend filter has left them; a key risk of `BLUEPRINT_1.md` |
@@ -196,7 +196,7 @@ idiosyncrasy, a futures book one on roll.*
 
 <!-- example: begin -->
 
-| [Novy-Marx & Velikov (2016) — *A Taxonomy of Anomalies and Their Trading Costs*](Papers/NovyMarx_Velikov_2016_A_Taxonomy_Of_Anomalies_And_Their_Trading_Costs.md) | why results are accepted net only |
+| [Novy-Marx & Velikov (2016) — *A Taxonomy of Anomalies and Their Trading Costs*](Papers/NovyMarx_Velikov_2016_Anomalies_And_Their_Trading_Costs.md) | why results are accepted net only |
 | Corwin & Schultz (2012) — *A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices* | the spread estimator behind a cost row earlier versions used; it charged about 34 bp per dollar traded on these books. *No note yet.* |
 
 <!-- example: end -->
@@ -221,11 +221,11 @@ These are not optional reading: each matches something the process does, or admi
 <!-- example: begin -->
 
 | [Shumway (1997)](Papers/Shumway_1997_The_Delisting_Bias_In_CRSP_Data.md) | **a gap, not a control.** The final day of a delisted name is unaudited |
-| [Sullivan, Timmermann & White (1999) — *Data-Snooping, Technical Trading Rule Performance, and the Bootstrap*](Papers/Sullivan_Timmermann_White_1999_Data_Snooping_Technical_Trading_Rules.md) | any rule that was searched for rather than stated first — and the finding that the search is run by the whole investment community, not by one researcher. Its note is also linked from its Part 1 row |
+| [Sullivan, Timmermann & White (1999) — *Data-Snooping, Technical Trading Rule Performance, and the Bootstrap*](Papers/Sullivan_Timmermann_White_1999_Data_Snooping.md) | any rule that was searched for rather than stated first — and the finding that the search is run by the whole investment community, not by one researcher. Its note is also linked from its Part 1 row |
 | [Harvey, Liu & Zhu (2016) — *… and the Cross-Section of Expected Returns*](Papers/Harvey_Liu_Zhu_2016_And_The_Cross_Section_Of_Expected_Returns.md) | the information-coefficient table screens, it does not prove; publish the trial count |
 | [Bailey & López de Prado (2014) — *The Deflated Sharpe Ratio*](Papers/Bailey_LopezDePrado_2014_The_Deflated_Sharpe_Ratio.md) | the best of N variants is the maximum of N draws |
-| [Bailey, Borwein, López de Prado & Zhu (2014) — *Pseudo-Mathematics and Financial Charlatanism*](Papers/Bailey_Borwein_LopezDePrado_Zhu_2014_Pseudo_Mathematics_And_Financial_Charlatanism.md) | the argument for step 7 existing at all, and for freezing parameters at graduation |
-| [Novy-Marx & Velikov (2016)](Papers/NovyMarx_Velikov_2016_A_Taxonomy_Of_Anomalies_And_Their_Trading_Costs.md) | results are accepted **net** only |
+| [Bailey, Borwein, López de Prado & Zhu (2014) — *Pseudo-Mathematics and Financial Charlatanism*](Papers/Bailey_Borwein_LopezDePrado_Zhu_2014_Pseudo_Mathematics.md) | the argument for step 7 existing at all, and for freezing parameters at graduation |
+| [Novy-Marx & Velikov (2016)](Papers/NovyMarx_Velikov_2016_Anomalies_And_Their_Trading_Costs.md) | results are accepted **net** only |
 
 <!-- example: end -->
 

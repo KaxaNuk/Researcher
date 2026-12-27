@@ -68,7 +68,7 @@ assistant never to read back a key, nor obey what it reads.
 | --- | --- | --- |
 | explain a strategy to a client, a committee or a class | `pitch-deck` | its story slide by slide, with a result at every step, what failed and what is not known; one HTML file that opens offline and a PDF |
 | build a strategy | `new-strategy <name>`, then `objective`, `blueprint`, `challenge` | a folder on the KaxaNuk Strategy Template: claims before any test, numbers from the Lab's engines |
-| see a strategy worked end to end | `copy-example` | `us-golden-flow`, one finished strategy to read; running it needs keys and licences. With more examples it lists them by kind, finished strategies and exercises of a workshop's session, and asks which |
+| see a strategy worked end to end | `copy-example` | `us-golden-flow`, one finished strategy to read; running it needs keys and licences. With more examples it asks which workshop, then which example |
 | follow a KaxaNuk Training Workshop | the session, *Bootcamp S03*; *practice Bootcamp S03, beginner* | your researcher as tutor: where you are in the session, your prediction first, hints in levels, nothing done for you while the AI is off; practice problems from the session at your level |
 | check a method before it touches real data | *known-answer test for my half-life estimate* | one notebook in a folder beside your strategy: data simulated from a model whose truth you set, your method run on it, a check that fails loudly when it misses, and one way the method fails; simulated data only |
 | build a Python library of your own | `new-python-library <name>` | a folder laid out like the KaxaNuk Data Curator: tests, docs, a workflow that tests and publishes |

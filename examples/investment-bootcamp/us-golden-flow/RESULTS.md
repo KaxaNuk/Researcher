@@ -376,7 +376,7 @@ iteration adds none, and a re-run byte for byte adds none.
 | Experiment 1's two rewrites, 8 books more: the repository | **524** |
 
 **What the count means.** The best of many tries looks good by chance ([Bailey and
-others](Bibliotheca/Papers/Bailey_Borwein_LopezDePrado_Zhu_2014_Pseudo_Mathematics_And_Financial_Charlatanism.md);
+others](Bibliotheca/Papers/Bailey_Borwein_LopezDePrado_Zhu_2014_Pseudo_Mathematics.md);
 [Harvey, Liu &
 Zhu](Bibliotheca/Papers/Harvey_Liu_Zhu_2016_And_The_Cross_Section_Of_Expected_Returns.md)). The
 deflated Sharpe of [Bailey & López de
@@ -495,7 +495,7 @@ Evidence still missing, for whoever opens the work; none is planned.
 4. **A measured cost of trading at the close**, which decides the comparison with the index. Net
    results are the only ones that count, and costs take most from the books that trade most
    ([Novy-Marx &
-   Velikov](Bibliotheca/Papers/NovyMarx_Velikov_2016_A_Taxonomy_Of_Anomalies_And_Their_Trading_Costs.md)).
+   Velikov](Bibliotheca/Papers/NovyMarx_Velikov_2016_Anomalies_And_Their_Trading_Costs.md)).
 5. **Random books of the final version's shape**: whether its residual beats a draw.
 
 <!-- example: end -->

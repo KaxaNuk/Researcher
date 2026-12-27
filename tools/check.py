@@ -144,7 +144,7 @@ MARKED_BLOCK = re.compile(
 )
 MARKDOWN_COLUMNS = 100
 NAMED_PATH = re.compile(r'`(?P<path>(?:\.apm|\.assets|examples|templates|tests|tools)/[^`\s<>*{}\N{HORIZONTAL ELLIPSIS}]*)`')
-NO_EXAMPLE = 'no worked example found: no folder examples/<name>/ holds a README.md and a kind with a template'
+NO_EXAMPLE = 'no worked example found: no folder examples/<workshop>/<name>/ holds a README.md and a kind with a template'
 PARITY_EXCEPTIONS = REPOSITORY / 'tools' / 'parity_exceptions.json'
 PARITY_SUFFIXES = frozenset({
     '.ipynb',
@@ -1109,11 +1109,11 @@ def _example_kind(
 
 def _examples() -> list[pathlib.Path]:
     """
-    Every worked example, examples/<name>/ with a README.md, whose kind has a template.
+    Every worked example, examples/<workshop>/<name>/ with a README.md, whose kind has a template.
     """
     examples = sorted(
         readme.parent
-        for readme in REPOSITORY.glob('examples/*/README.md')
+        for readme in REPOSITORY.glob('examples/*/*/README.md')
         if _example_kind(readme.parent)
         and _template_of(readme.parent).is_dir()
     )

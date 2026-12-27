@@ -41,6 +41,14 @@ for somebody who was not in the room:
 
 ---
 
+## 0.30.3 (2026-12-27)
+
+**PATCH** — `README.md` links the worked example at its new address in the package,
+`examples/investment-bootcamp/us-golden-flow/`. No result changes.
+
+**What to do differently:** nothing. A strategy made before this version links the old address;
+change that line by hand if you like.
+
 ## 0.30.2 (2026-12-22)
 
 **PATCH** — the documents name the researcher's new words: `new-strategy` was `init-strategy`,

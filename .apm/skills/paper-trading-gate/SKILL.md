@@ -259,14 +259,13 @@ to follow for the second outcome.
 
 ## References
 
-- `Paper_Trading/BITACORA.md` in the worked example, `examples/us-golden-flow/` in the
-  KaxaNuk Researcher package — the gate read once, both layers, every row evidenced from
+- `Paper_Trading/BITACORA.md` in the worked example, `examples/investment-bootcamp/us-golden-flow/`
+  in the KaxaNuk Researcher package — the gate read once, both layers, every row evidenced from
   `FINDINGS_2.md`: S3 holds in part and P3 is not evidenced, so the book does not graduate, and its
   owner put it on paper *at the owner's discretion*, the blocking items and the reasons written,
   with its regime prediction, bands, kill switch and review: the model of such a section. Its
   `promote.py`, `daily_update.py`, whose `BOOKS` is empty, and `record.py` are the working step-7
-  scripts. The template's
-  copies are the same files with the example's lines removed.
+  scripts. The template's copies are the same files with the example's lines removed.
 - The strategy's `AGENTS.md`, *Research integrity — the five ways a backtest lies* and *What
   attribution must report*, which S1 to S4 and P2 rest on.
 - `CHANGELOG.md` in the strategy, *What a version number means here* — `1.0.0` and the gate.

@@ -107,4 +107,5 @@ every strategy made from the same package version starts identical.
 - `scripts/scaffold.py`, in this skill's folder — copies `templates/strategy/` from the
   KaxaNuk Researcher package; `--help` has every option. `new-researcher`, `copy-example` and
   `new-python-library` run the same script, and `copy-example` lists the examples with it,
-  `scaffold.py examples`, every folder `examples/<name>/` of the package.
+  `scaffold.py examples`, every folder `examples/<workshop>/<name>/` of the
+  package.

@@ -51,13 +51,13 @@ Sizing a book is `portfolio-construction-runs`', and the documents around the st
 ## The notebook, section by section
 
 The template ships `Data/analyzer_marimo.py` as its markdown cells — each section says what is
-expected in it — and the worked example, `examples/us-golden-flow/` in the KaxaNuk
-Researcher package, fills every one. Read the example's copy before writing a cell; `copy-example`
-puts it in a folder of its own. Sections 0 to 4 are what any strategy needs; 5 depends on the
-signal; 7, Verify, ends every one. A strategy made from a template before 0.20.0 has a Jupyter
-notebook, `Data/analyzer.ipynb`: the marimo one comes back through `new-strategy`'s script, run
-from the strategy's root, `scaffold.py strategy . --only Data/analyzer_marimo.py`, and the old cells
-are moved into it by hand, then the old file deleted.
+expected in it — and the worked example, `examples/investment-bootcamp/us-golden-flow/` in the
+KaxaNuk Researcher package, fills every one. Read the example's copy before writing a cell;
+`copy-example` puts it in a folder of its own. Sections 0 to 4 are what any strategy needs; 5
+depends on the signal; 7, Verify, ends every one. A strategy made from a template before 0.20.0 has
+a Jupyter notebook, `Data/analyzer.ipynb`: the marimo one comes back through `new-strategy`'s
+script, run from the strategy's root, `scaffold.py strategy . --only Data/analyzer_marimo.py`, and
+the old cells are moved into it by hand, then the old file deleted.
 
 | Section | Measures | The trap it catches |
 | --- | --- | --- |
@@ -156,8 +156,8 @@ the one that passed: count them, and publish the count beside the winner.
 
 ## References
 
-- `Data/analyzer_marimo.py` in the worked example, `examples/us-golden-flow/` in the
-  KaxaNuk Researcher package — every section filled, with the strategy's own cells between
+- `Data/analyzer_marimo.py` in the worked example, `examples/investment-bootcamp/us-golden-flow/` in
+  the KaxaNuk Researcher package — every section filled, with the strategy's own cells between
   `# --- example: begin ---` and `# --- example: end ---`. The template's copy is the same notebook
   without them.
 - `RESULTS.md` in the same example, *Before any experiment* — what a filled table looks like.
