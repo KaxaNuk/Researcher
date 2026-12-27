@@ -74,8 +74,9 @@ It writes one file, `map.html`, and opens it in the browser. The page needs no s
 internet, and says who your researcher is, what it understands of you, what it knows, what it can
 do, how you work and how it has grown. It holds your own words, so git leaves it out of every saved
 version. To change what it says, change `RESEARCHER.md`, then draw it again. This is part of what
-it shows for *Arya*, a made-up researcher whose owner is a teacher: each bar is the notes that serve
-a question, and a question with none is a place nobody has read about yet.
+it shows for *Arya*, a made-up researcher whose owner, Sam, runs operations and is learning to
+invest: each bar is the notes that serve a question, and a question with none is a place nobody has
+read about yet.
 
 ![Part of the map of a made-up researcher: the notes that serve each question, one question with
 none, and the notes in each field](.assets/map-knowledge.svg)

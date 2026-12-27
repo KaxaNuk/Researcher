@@ -6,6 +6,18 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `new-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 1.2.1 (2026-12-27)
+
+**PATCH** — the picture of the map shows a researcher that helps with work and with investing.
+
+**What to do differently:** nothing.
+
+### Changed
+- The README's picture of the map is Sam's, who runs operations and is learning to invest.
+
+### Fixed
+- `draw_map.py` says *1 is confidential*, no longer *1 are confidential*.
+
 ## 1.2.0 (2026-12-26)
 
 **MINOR** — your home is drawn as one page that opens with a double click, and the week has a

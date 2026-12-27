@@ -532,7 +532,7 @@ def draw(package):
          "is never used as evidence for itself.", f'<div class="scrollx">{DIAGRAM}</div>'),
         ("knows", "Knows", f"What {name} knows",
          f"{counts['sources']} sources, {counts['notes']} notes on them, and {counts['pages']} pages that join their ideas. "
-         f"{confidential} are confidential, and only counted here.",
+         f"{confidential} {'is' if confidential == 1 else 'are'} confidential, and only counted here.",
          "<h3>Notes for each of your questions</h3><p>A note may serve several.</p>"
          + bars([(f"**{number}.** {shorten(asked, 130)}", count, f"Question {number}") for number, asked, count in questions], "notes")
          + (f"<p><strong>Nothing read yet for:</strong> {', '.join(unread)}.</p>" if unread else "<p>Every question has at least one note.</p>")

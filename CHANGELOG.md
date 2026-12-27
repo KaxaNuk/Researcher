@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.3.3] - 2026-12-27
+You can see a whole map before you have your own: Sam's, whose researcher helps with work and with
+investing.
+
+**What to do differently:** nothing. Say `update` in your home if you want the small correction to
+its map.
+### Added
+- `.assets/arya-map.html`, the map of a made-up home, drawn by the template's `draw_map.py`: Sam
+  runs operations, hands over three tasks that repeat, and is learning to invest. `README.md` shows
+  part of it and links the page.
+### Changed
+- The home's template, 1.2.1: its picture of the map is Sam's, no longer a teacher's.
+### Fixed
+- The map says *1 is confidential*, no longer *1 are confidential*.
+
 ## [2.3.2] - 2026-12-26
 The first page starts with the three steps to install your researcher.
 

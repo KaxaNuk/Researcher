@@ -105,6 +105,14 @@ You edit one file, `RESEARCHER.md`. The rest has its place:
 
 ![Its home: one file you edit, and a place for everything else](.assets/where-it-lives.svg)
 
+Say *open the map* and it draws what it knows, what it can do and how it has grown. This is part of
+Sam's, invented too: *Arya* helps with work, drafting a weekly report, a shift handover and replies
+to carriers, and with learning to invest. To see it whole, download
+[`arya-map.html`](.assets/arya-map.html) and open it in your browser.
+
+![Part of Sam's map: the notes that serve each question, one question with none, and the notes in
+each field](templates/researcher/.assets/map-knowledge.svg)
+
 - [`USE-CASES.md`](USE-CASES.md): twelve uses, step by step.
 - [`SKILLS.md`](SKILLS.md): everything it can do, in plain words; how to take it to another computer
   or assistant; and how to remove it.
