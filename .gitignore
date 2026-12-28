@@ -2,7 +2,7 @@
 .agents/
 .claude/
 .codex/
-.cursor/
+.grok/
 # The copilot target writes inside .github/ - only what APM puts there is ignored, so a workflow
 # committed there later still shows up.
 .github/skills/

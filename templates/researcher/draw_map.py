@@ -384,7 +384,7 @@ def evolution_section(changelog, scorecards, versions, notes):
 
 DIAGRAM = """
 <svg viewBox="0 0 900 330" role="img" aria-label="Four layers: engine, package, home and projects. In the home, ideas move from Sources to Knowledge to Work." class="diagram">
-<g><rect x="0" y="0" width="900" height="52" class="stone"/><text x="20" y="32" class="big">ENGINE</text><text x="200" y="32">Claude, Codex, Copilot, Cursor, Antigravity: how it thinks. It can be changed.</text></g>
+<g><rect x="0" y="0" width="900" height="52" class="stone"/><text x="20" y="32" class="big">ENGINE</text><text x="200" y="32">Claude, Codex, Copilot, Grok Build, Antigravity: how it thinks. It can be changed.</text></g>
 <g><rect x="0" y="62" width="900" height="52" class="stone"/><text x="20" y="94" class="big">PACKAGE</text><text x="200" y="94">The know-how anyone can install: skills, commands and second readers.</text></g>
 <g><rect x="0" y="124" width="900" height="134" class="ink"/><text x="20" y="156" class="big on">HOME</text><text x="200" y="156" class="on">What is yours: your words, your library, your work.</text>
 <rect x="200" y="178" width="190" height="60" class="red"/><text x="295" y="204" text-anchor="middle" class="mid">Sources</text><text x="295" y="225" text-anchor="middle" class="small">what you read</text>

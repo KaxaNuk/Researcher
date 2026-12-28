@@ -39,10 +39,12 @@ EXPECTED_FILES = {
         '.agents/skills/sofia/SKILL.md',
         '.copilot/agents/sofia.agent.md',
     ],
-    'cursor': [
+    'grok-build': [
+        '.grok/skills/next/SKILL.md',
+        '.grok/skills/sofia/SKILL.md',
         '.agents/skills/next/SKILL.md',
         '.agents/skills/sofia/SKILL.md',
-        '.cursor/agents/sofia.md',
+        '.grok/agents/sofia.md',
     ],
 }
 # A manifest as APM writes it at user scope, naming the one assistant of its first install, and the
@@ -291,9 +293,17 @@ def test_check_target_passes_with_every_file_and_names_a_missing_one(
     the assistant, and fails, naming the file, once one is missing.
     """
     home = tmp_path / 'Pérez, Sofía (2021)'
+    listed_lines = [
+        f'- {listed}\n'
+        for listed
+        in user_targets.listed_targets(target)
+    ]
     _manifest(
         home,
-        f'targets:\n- {target}\n',
+        ''.join([
+            'targets:\n',
+            *listed_lines,
+        ]),
     )
     written = _write_expected_files(
         home,
@@ -494,6 +504,43 @@ def test_keep_mine_renames_the_users_own_and_keeps_everything_in_them(
     assert 'Renamed your skill read to read-mine-2' in printed
     assert 'install the package again' in printed
     assert after == 0
+
+def test_main_adds_both_of_grok_builds_names_to_the_list(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    Grok Build takes two lines, its terminal's and its app's, and the check fails without either.
+    """
+    manifest = _manifest(
+        tmp_path,
+        'targets:\n- grok-build\n',
+    )
+    _use_home(
+        monkeypatch,
+        tmp_path,
+    )
+    _write_expected_files(
+        tmp_path,
+        'grok-build',
+    )
+    check_arguments = [
+        'check',
+        'grok-build',
+        SLUG,
+    ]
+    before = user_targets.main(check_arguments)
+    added = user_targets.main([
+        'add',
+        'grok-build',
+    ])
+    after = user_targets.main(check_arguments)
+
+    assert before == 1
+    assert added == 0
+    assert after == 0
+    assert manifest.read_bytes() == b'targets:\n- grok-build\n- agent-skills\n'
+
 
 def test_main_adds_to_the_list_and_checks_in_the_home_folder(
     capsys: pytest.CaptureFixture[str],

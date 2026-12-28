@@ -17,8 +17,8 @@ Usage:
     uv run --no-project python user_targets.py keep-mine <assistant>
     uv run --no-project python user_targets.py sync-antigravity
 
-The assistant is claude, codex, copilot, cursor or antigravity, the five the researcher is tried
-on; the slug is the researcher's name as its files take it, `sofia` for Sofía.  In a conversation where the
+The assistant is claude, codex, copilot, grok-build or antigravity, the five the researcher installs
+for; the slug is the researcher's name as its files take it, `sofia` for Sofía.  In a conversation where the
 new-researcher skill is not loaded yet, run it from the installed package, `<package>` standing
 for `$HOME/.apm/apm_modules/KaxaNuk/Researcher` — `$HOME`, never `~`, which a program
 handed it does not expand:
@@ -31,7 +31,8 @@ its own after the last, or the bracketed list rewritten on its line, and every o
 it was, its line endings included.  An assistant already listed, or a file that names none, changes
 nothing.  A missing file, which the package's install creates, a list that cannot be read here —
 brackets over several lines, or no names — or a list named twice changes nothing either, and
-exits 1.
+exits 1.  With grok-build it also adds `agent-skills`, which puts the skills where Grok Build's app
+reads them: its terminal reads `.grok/`, its app `.agents/skills/`.
 
 `check` looks in the user's home folder for the package's `next` skill and the researcher's skill
 and agent, where APM puts them for the assistant:
@@ -40,11 +41,12 @@ and agent, where APM puts them for the assistant:
     claude         .claude/skills/                   .claude/agents/<slug>.md
     codex          .agents/skills/                   .codex/agents/<slug>.toml
     copilot        .agents/skills/                   .copilot/agents/<slug>.agent.md
-    cursor         .agents/skills/                   .cursor/agents/<slug>.md
+    grok-build     .grok/skills/                     .grok/agents/<slug>.md
     antigravity    .gemini/antigravity-cli/skills/   none: it takes no agent
 
 For Antigravity it also looks for `next` and `<slug>` in `.gemini/config/skills/`, where the
-Antigravity app reads skills, as `sync-antigravity` copies them.  Each missing file is named on a
+Antigravity app reads skills, as `sync-antigravity` copies them, and for Grok Build in
+`.agents/skills/`, where its app does.  Each missing file is named on a
 line of its own.  The check also fails when `apm.yml` lists assistants
 and not this one, since the next install or update would delete the files it found.
 
@@ -54,7 +56,7 @@ install keeps theirs, leaves the package's out, warns in one line and still exit
 researcher runs without that part.  For each of the package's skills, commands and agents, read
 from the installed package under `~/.apm/apm_modules`, it looks where APM puts it for the assistant
 - the skills as `check` lists them, the commands in `.claude/commands/`, `.copilot/prompts/` and
-`.cursor/commands/`, the agent where `check` looks for the researcher's - and names each one there that APM's lock file,
+`.grok/commands/`, the agent where `check` looks for the researcher's - and names each one there that APM's lock file,
 `~/.apm/apm.lock.yaml`, does not record as installed: the user's own.  Codex and Antigravity take
 no commands, and Antigravity no agent.
 
@@ -98,13 +100,13 @@ MANIFEST_FILE = pathlib.Path('.apm') / 'apm.yml'
 LINE_PATTERN = re.compile(r'[^\n]*\n|[^\n]+')
 # Where APM puts each assistant's files, from the user's home folder: the researcher's agent, from
 # its slug, for the four assistants that take one; and the folder of skills, Claude Code's and
-# Antigravity's their own, Codex's, Copilot's and Cursor's shared.  The package's `next` skill stands for the
-# package.  Each was checked by an install with APM 0.33.0.
+# Antigravity's and Grok Build's their own, Codex's and Copilot's shared.  The package's `next` skill
+# stands for the package.  Each was checked by an install with APM 0.33.0.
 AGENT_FILES = {
     'claude': '.claude/agents/{slug}.md',
     'codex': '.codex/agents/{slug}.toml',
     'copilot': '.copilot/agents/{slug}.agent.md',
-    'cursor': '.cursor/agents/{slug}.md',
+    'grok-build': '.grok/agents/{slug}.md',
 }
 # The kinds of file the package installs, as the package keeps them: a skill a folder holding
 # SKILL.md, a command and an agent a file with this ending.
@@ -116,7 +118,7 @@ SKILL_FILE = 'SKILL.md'
 COMMAND_FILES = {
     'claude': '.claude/commands/{name}.md',
     'copilot': '.copilot/prompts/{name}.prompt.md',
-    'cursor': '.cursor/commands/{name}.md',
+    'grok-build': '.grok/commands/{name}.md',
 }
 # Where the package is installed for the user, under `~/.apm/apm_modules/`, newest name first: as
 # KaxaNuk/Researcher, under its name before 1.25.0, or from an archive or a folder.
@@ -151,7 +153,17 @@ SKILL_FOLDERS = {
     'claude': '.claude/skills',
     'codex': '.agents/skills',
     'copilot': '.agents/skills',
-    'cursor': '.agents/skills',
+    'grok-build': '.grok/skills',
+}
+# Where the app of an assistant reads skills, when that is not where its terminal does: the folder,
+# from the user's home folder, and the app's name.
+APP_SKILL_FOLDERS = {
+    ANTIGRAVITY: (ANTIGRAVITY_APP_SKILLS, 'Antigravity'),
+    'grok-build': ('.agents/skills', 'Grok Build'),
+}
+# What APM also has to list for an assistant's app to receive its skills.
+APP_TARGETS = {
+    'grok-build': 'agent-skills',
 }
 # The package's own folder seen from this file, scripts/ -> new-researcher/ -> skills/ -> .apm/,
 # used when no installed package is found: this repository, in its tests.
@@ -298,9 +310,17 @@ def check_target(
         in expected
         if not expected_file.path.is_file()
     ]
-    unlisted = unlisted_problem(
-        home / MANIFEST_FILE,
-        target,
+    problems = [
+        unlisted_problem(
+            home / MANIFEST_FILE,
+            listed,
+        )
+        for listed
+        in listed_targets(target)
+    ]
+    unlisted = next(
+        filter(None, problems),
+        None,
     )
 
     for missing_file in missing:
@@ -368,8 +388,8 @@ def expected_files(
 ) -> list[ExpectedFile]:
     """
     The files that show the package, and the researcher, installed for the assistant: the package's
-    `next` skill, then the researcher's skill, both copied for the app on Antigravity, and its agent
-    where the assistant takes one.
+    `next` skill, then the researcher's skill, both again where the assistant's app reads them when
+    that is another folder, and its agent where the assistant takes one.
     """
     skill_folder = home / SKILL_FOLDERS[target]
     package_skill = ExpectedFile(
@@ -385,16 +405,19 @@ def expected_files(
         package_skill,
         researcher_skill,
     ]
-    if target == ANTIGRAVITY:
-        app_folder = home / ANTIGRAVITY_APP_SKILLS
+    app = APP_SKILL_FOLDERS.get(target)
+
+    if app is not None:
+        app_skills, app_name = app
+        app_folder = home / app_skills
         app_files = [
             ExpectedFile(
                 path=app_folder / PACKAGE_SKILL / SKILL_FILE,
-                role=f"the package's {PACKAGE_SKILL} skill, copied for the Antigravity app",
+                role=f"the package's {PACKAGE_SKILL} skill, for the {app_name} app",
             ),
             ExpectedFile(
                 path=app_folder / slug / SKILL_FILE,
-                role="the researcher's skill, copied for the Antigravity app",
+                role=f"the researcher's skill, for the {app_name} app",
             ),
         ]
         files.extend(app_files)
@@ -570,6 +593,25 @@ def list_key_indexes(
     return indexes
 
 
+def listed_targets(
+    target: str,
+) -> list[str]:
+    """
+    What APM has to list for the assistant: its own name, and its app's where that is another.
+    """
+    names = [
+        target,
+        APP_TARGETS.get(target),
+    ]
+
+    return [
+        name
+        for name
+        in names
+        if name is not None
+    ]
+
+
 def main(
     arguments: list[str] | None = None,
 ) -> int:
@@ -591,12 +633,16 @@ def main(
     home = pathlib.Path.home()
 
     if parsed.command == 'add':
-        added = add_target(
-            home / MANIFEST_FILE,
-            parsed.target,
-        )
+        exit_codes = [
+            add_target(
+                home / MANIFEST_FILE,
+                listed,
+            )
+            for listed
+            in listed_targets(parsed.target)
+        ]
 
-        return added
+        return max(exit_codes)
 
     if parsed.command == 'clashes':
         reported = clashes_report(
@@ -678,13 +724,20 @@ def package_places(
     Where APM puts each of the package's skills, commands and agents for the assistant, skills
     first, each kind in the order of its names.
     """
-    skill_folder = home / SKILL_FOLDERS[target]
+    skill_folders = [home / SKILL_FOLDERS[target]]
+
+    if target in APP_TARGETS:
+        app_skills, _ = APP_SKILL_FOLDERS[target]
+        skill_folders.append(home / app_skills)
+
     skill_places = [
         Clash(
             kind='skill',
             name=folder.name,
             path=skill_folder / folder.name,
         )
+        for skill_folder
+        in skill_folders
         for folder
         in sorted((package / 'skills').iterdir())
         if (folder / SKILL_FILE).is_file()

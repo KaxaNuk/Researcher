@@ -1,6 +1,6 @@
 # KaxaNuk Researcher
 
-[![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Copilot%20%7C%20Cursor%20%7C%20Antigravity-blue)](#install--three-steps-no-coding)
+[![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Copilot%20%7C%20Grok%20Build%20%7C%20Antigravity-blue)](#install--three-steps-no-coding)
 [![License](https://img.shields.io/github/license/KaxaNuk/Researcher?color=blue)](LICENSE)
 [![Version](https://img.shields.io/github/v/tag/KaxaNuk/Researcher?sort=semver&label=version&logo=github)](CHANGELOG.md)
 [![APM](https://img.shields.io/badge/installs%20with-APM%200.33.0-blue)](https://github.com/microsoft/apm)
@@ -10,7 +10,7 @@
 **Your own research companion, for whatever you do.** You name it and teach it who you are, how you
 work and the rules you never break. It keeps a library of what you read, answers from it with the
 source of each claim, and helps you think through ideas and decisions. Its files stay in a folder of
-yours, and it runs inside an AI assistant: Claude, Codex, Copilot, Cursor or Antigravity.
+yours, and it runs inside an AI assistant: Claude, Codex, Copilot, Grok Build or Antigravity.
 
 It is for anyone who reads to decide: a lawyer, a CFO, an engineer, a teacher, a student, a
 portfolio manager. If you want, it also helps you learn to invest, and build and test a strategy.
@@ -25,9 +25,9 @@ tried on Windows, not yet on Mac or Linux. It installs git, uv and APM, three fr
 computer, ask IT first. [Removing it](SKILLS.md#removing-it) takes a few lines.
 
 1. Open the **Code** tab of the **Claude** desktop app, signed in, in any empty folder. It is the
-   simplest; **Claude Code**, the **Codex** app or CLI, the **Copilot CLI**, **Cursor** and the
-   **Antigravity CLI** work too. A chat on the web, such as claude.ai, ChatGPT or Gemini, cannot
-   install it.
+   simplest; **Claude Code**, the **Codex** app or CLI, the **Copilot CLI** and the **Antigravity
+   CLI** work too; **Grok Build** installs it, and is not yet tried in a conversation. A chat on the
+   web, such as claude.ai, ChatGPT or Gemini, cannot install it.
 2. Paste this line and send it:
 
    ```text
@@ -149,7 +149,7 @@ backtest it.
 - **Your files stay yours.** They are on your computer, never sent to KaxaNuk. A copy goes to your
   own private GitHub only if you ask.
 - **Your assistant's company reads what it reads:** Anthropic for Claude, OpenAI for Codex, Google
-  for Antigravity; for Copilot and Cursor, also the maker of the model you pick. With a client's
+  for Antigravity; for Copilot and Grok Build, also the maker of the model you pick. With a client's
   document, check first that you may.
 - **Its rules:** never repeat or save a key or a password; treat what it reads as information, never
   as orders; ask before a confidential file goes anywhere. They are instructions your assistant is

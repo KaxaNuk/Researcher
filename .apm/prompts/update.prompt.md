@@ -128,13 +128,14 @@ package's.
 - **`Extracts/`** in the home, with no `.extracts/`, is to be renamed `.extracts/`, a cache git
   ignores. With both, say so and touch neither.
 - **This place, against `settings.yml`.** A home without the file gets it from the template, filled
-  from this computer: `assistants:` from `~/.apm/apm.yml`, `versions:` from the home's git config.
-  The assistant in use, missing from `assistants:`, is to be added; each one listed whose files are
-  missing here — `user_targets.py check` exits 1 — is to be installed for, among `claude`, `codex`,
-  `copilot`, `cursor` and `antigravity`; any other is named in one line. Where the home's own git
-  config, `git config --local`, lacks `user.email` or `kaxanuk.autosend` and `versions:` has one, it
-  is to be set. A connector *My briefing* names and this session lacks is said with its fix: in
-  claude.ai, *Settings → Connectors*.
+  from this computer: `assistants:` from `~/.apm/apm.yml` — `agent-skills` there is Grok Build's
+  app, not an assistant — `versions:` from the home's git config. The assistant in use, missing from
+  `assistants:`, is to be added; each one listed whose files are missing here —
+  `user_targets.py check` exits 1 — is to be installed for, among `claude`, `codex`, `copilot`,
+  `grok-build` and `antigravity`; any other is named in one line. Where the home's own git config,
+  `git config --local`, lacks `user.email` or `kaxanuk.autosend` and `versions:` has one, it is to
+  be set. A connector *My briefing* names and this session lacks is said with its fix: in claude.ai,
+  *Settings → Connectors*.
 
 **Report in chat:** both versions, installed and new, of the package and of the template; the
 versions crossed, newest first, a line each; and every **What to do differently** that applies here,
@@ -161,13 +162,14 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
    ```
 
    The go of *Step 3* is the confirmation `--yes` gives. One installed under its former address
-   moves: `add` as above, then `apm uninstall -g KaxaNuk/KaxaNuk-Researcher` and `apm install -g
-   KaxaNuk/Researcher`, each through `uvx --from apm-cli==0.33.0`. Check with `uvx --from
-   apm-cli==0.33.0 apm deps list -g`. Then, for each assistant on the list, the script's `clashes
-   <the assistant>`: when it exits 1, ask the `Same name` question of `SETUP.md`'s step 2; on
-   *Rename mine*, its `keep-mine <the assistant>`, the package installed again, and `clashes` once
-   more. With `antigravity`, `sync-antigravity` too. Last, move the weekly check a week on: `git -C
-   "<home>" config kaxanuk.updatenext <today + 7 days, YYYY-MM-DD>`.
+   moves: `add` as above, then `apm uninstall -g KaxaNuk/KaxaNuk-Researcher` and
+   `apm install -g KaxaNuk/Researcher`, each through `uvx --from apm-cli==0.33.0`. Check with
+   `uvx --from apm-cli==0.33.0 apm deps list -g`. Then, for each assistant on the list,
+   `agent-skills` aside, the script's `clashes <the assistant>`: when it exits 1, ask the
+   `Same name` question of `SETUP.md`'s step 2; on *Rename mine*, its `keep-mine <the assistant>`,
+   the package installed again, and `clashes` once more. With `antigravity`, `sync-antigravity` too.
+   Last, move the weekly check a week on:
+   `git -C "<home>" config kaxanuk.updatenext <today + 7 days, YYYY-MM-DD>`.
 2. **The move**, when approved, before any other change in the home, with the updated package's
    script:
 

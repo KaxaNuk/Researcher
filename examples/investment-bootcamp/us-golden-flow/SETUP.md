@@ -1,8 +1,8 @@
 # Setup
 
 Everything needed to go from nothing to a repository you can work in, from `copy-example` to an
-environment the worked strategy runs in. An agent — Claude, Codex, Copilot, Cursor, Antigravity —
-can follow it end to end, and a person can read it in a few minutes.
+environment the worked strategy runs in. An agent — Claude, Codex, Copilot, Grok Build, Antigravity
+— can follow it end to end, and a person can read it in a few minutes.
 
 <!-- example: begin -->
 
@@ -46,9 +46,9 @@ that is not shipped.
 
 ## What you need first
 
-The two tools below, and an assistant — Claude Code, Codex, Copilot, Cursor or Antigravity — with
-the KaxaNuk Researcher installed once for your user, as step 4 says. You do **not** need Python:
-`uv` fetches the right version in step 2.
+The two tools below, and an assistant — Claude Code, Codex, Copilot, Grok Build or Antigravity —
+with the KaxaNuk Researcher installed once for your user, as step 4 says. You do **not** need
+Python: `uv` fetches the right version in step 2.
 
 | Tool | Windows | macOS and Linux |
 | --- | --- | --- |
@@ -216,7 +216,8 @@ your user, not per repository, by the same command that gave you step 1:
 uvx --from apm-cli==0.33.0 apm install -g KaxaNuk/Researcher --target claude
 ```
 
-For another assistant, put `codex`, `copilot`, `cursor` or `antigravity` in place of `claude`;
+For another assistant, put `codex`, `copilot`, `grok-build,agent-skills` or `antigravity` in place
+of `claude`;
 the researcher package's [`SETUP.md`](https://github.com/KaxaNuk/Researcher/blob/main/SETUP.md)
 says what each receives.
 

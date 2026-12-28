@@ -42,7 +42,7 @@ user's home folder, `%USERPROFILE%` on Windows. Taken from each assistant's docu
 | Codex | `~/.codex/memories/`, only when memories are turned on — generated state, read and never edited | `~/.codex/AGENTS.override.md`, else `~/.codex/AGENTS.md`; `CODEX_HOME` replaces `~/.codex` |
 | Copilot CLI | Copilot Memory is kept on GitHub, under *Copilot → Memory* in its settings: the owner copies it and pastes it | `~/.copilot/copilot-instructions.md`, and `~/.copilot/instructions/**/*.instructions.md`; `COPILOT_HOME` replaces `~/.copilot` |
 | Antigravity CLI | not checked on a computer yet: the owner shows what it remembers, copies it and pastes it | not checked on a computer yet: the owner shows them and pastes them |
-| Cursor | none on this computer: its rules are in the app, *Customize → Rules*: the owner copies them and pastes them | — |
+| Grok Build | in its terminal, `/memory` shows what it remembers: the owner copies it and pastes it | the terminal's rules, in `~/.grok/`; the app's are in the app, *Customize → Rules*: the owner copies them and pastes them |
 
 **What is not the assistant's memory** is passed over in silence: a file the package deployed —
 the three house instructions in `~/.claude/rules/` or `~/.copilot/instructions/`, by the names in
@@ -55,7 +55,8 @@ reads. Nothing else under the assistant's folder is opened either: no `.credenti
 session transcript (`*.jsonl`), no history, no `settings.json`.
 
 Nothing found — memory turned off, a folder with no file, or an assistant that keeps it elsewhere —
-is said in one line, with how to show it: `/memory` in Claude Code; *Customize → Rules* in Cursor;
+is said in one line, with how to show it: `/memory` in Claude Code; `/memory` in Grok Build's
+terminal;
 Copilot's settings on GitHub. What the owner pastes, or a file they name, is sorted the same way.
 
 ## Step 2: Sort each item

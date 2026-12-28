@@ -186,9 +186,10 @@ uvx --from apm-cli==0.33.0 apm install -g "<this folder>"
 git config core.hooksPath .githooks
 ```
 
-For another assistant, use `codex`, `copilot`, `cursor` or `antigravity` in place of `claude`. After
-a change to a piece in `.apm/`, run the third line again. The last line, run once in this folder,
-turns on the check before every send. Connectors belong to an account: connect them again.
+For another assistant, use `codex`, `copilot`, `grok-build,agent-skills` or `antigravity` in place
+of `claude`. After a change to a piece in `.apm/`, run the third line again. The last line, run once
+in this folder, turns on the check before every send. Connectors belong to an account: connect them
+again.
 
 </details>
 

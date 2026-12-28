@@ -9,7 +9,9 @@ that git runs the home's security check before it sends.
 
 In HOME's `apm.yml`, `dependencies: mcp:` gets exactly one entry named `researcher-library`, which
 runs the package's `researcher_library.py` on this home by absolute paths; every other line and
-entry stays as it is. In HOME's local git settings, `core.hooksPath` becomes `.githooks`, unless it
+entry stays as it is. When no assistant on this computer's list, `~/.apm/apm.yml`, takes a server
+from APM, as with Grok Build alone, the entry is left out instead, since an install that declares
+one then fails; the skills read the library's files. In HOME's local git settings, `core.hooksPath` becomes `.githooks`, unless it
 already says something else or HOME has hooks of its own in `.git/hooks`.
 
 Without `--package` it takes the first package installed for the user under `~/.apm/apm_modules/`,
@@ -34,6 +36,13 @@ import sys
 import tempfile
 import typing
 
+SCRIPT_DIRECTORY = pathlib.Path(__file__).resolve().parent
+
+if str(SCRIPT_DIRECTORY) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIRECTORY))
+
+import user_targets  # noqa: E402  the skill's own folder is on the path only from here
+
 __all__ = [
     'Package',
     'Refusal',
@@ -51,6 +60,13 @@ INSTALLED_FOLDERS = (
 )
 SERVER_NAME = 'researcher-library'
 SERVER_NAME_LINE = re.compile(rf'(?:^\s*(?:-\s+)?|[{{,]\s*)name:\s*["\']?{SERVER_NAME}["\']?\s*(?:$|[,}}#])')
+# The assistants APM writes a server for, each checked by an install with APM 0.33.0.
+SERVER_TARGETS = frozenset({
+    'antigravity',
+    'claude',
+    'codex',
+    'copilot',
+})
 SERVER_SCRIPT = '.apm/skills/query/scripts/researcher_library.py'
 
 
@@ -240,6 +256,29 @@ def _entry_lines(
     ]
 
 
+def _entry_spans(
+    lines: list[str],
+    held: list[int],
+    indent: int,
+) -> list[range]:
+    """
+    The lines of each entry of a list, one span an entry.
+    """
+    return [
+        range(
+            number,
+            _indented_past(
+                lines,
+                number,
+                indent,
+            ),
+        )
+        for number
+        in held
+        if _content_indent(lines[number]) == indent
+    ]
+
+
 def _find_package(
     given: str | None,
 ) -> Package:
@@ -397,6 +436,85 @@ def _is_top_level(
     return os.path.samefile(top, home)
 
 
+def _leave_server_out(
+    manifest: pathlib.Path,
+    text: str,
+    write: bool,
+) -> list[str]:
+    """
+    Take our entry, when there is one, out of the home's apm.yml, every other line as it was.
+    """
+    print('apm.yml: no assistant on this computer takes the library server, so the skills read the files')
+    lines = text.splitlines(keepends=True)
+    keys = [
+        number
+        for number, line
+        in enumerate(lines)
+        if re.match(r'\s+mcp:\s*(?:#.*)?$', line)
+    ]
+
+    if not keys:
+
+        return []
+
+    key = keys[0]
+    held = _list_lines(
+        lines,
+        key,
+        _content_indent(lines[key]),
+    )
+
+    if not held:
+
+        return []
+
+    spans = _entry_spans(
+        lines,
+        held,
+        _content_indent(lines[held[0]]),
+    )
+    ours = [
+        span
+        for span
+        in spans
+        if _names_server(lines, span)
+    ]
+
+    if not ours:
+
+        return []
+
+    removed = {
+        number
+        for span
+        in ours
+        for number
+        in span
+    }
+
+    if len(ours) == len(spans):
+        lines[key] = lines[key].replace(
+            'mcp:',
+            'mcp: []',
+            1,
+        )
+
+    kept = [
+        line
+        for number, line
+        in enumerate(lines)
+        if number not in removed
+    ]
+    said = f'apm.yml: the {SERVER_NAME} server is left out'
+    print(said)
+
+    if write:
+        new_text = ''.join(kept)
+        manifest.write_bytes(new_text.encode('utf-8'))
+
+    return [said]
+
+
 def _list_edit(
     lines: list[str],
     key: int,
@@ -413,19 +531,11 @@ def _list_edit(
         key_indent,
     )
     indent = _content_indent(lines[held[0]]) if held else key_indent + 2
-    spans = [
-        range(
-            number,
-            _indented_past(
-                lines,
-                number,
-                indent,
-            ),
-        )
-        for number
-        in held
-        if _content_indent(lines[number]) == indent
-    ]
+    spans = _entry_spans(
+        lines,
+        held,
+        indent,
+    )
     ours = [
         span
         for span
@@ -639,6 +749,15 @@ def _place_server(
     """
     manifest = home / 'apm.yml'
     text = manifest.read_bytes().decode('utf-8')
+
+    if not _takes_server():
+
+        return _leave_server_out(
+            manifest,
+            text,
+            write,
+        )
+
     found = _uv_command(sys.stdout)
     command = found if found == 'uv' else _quoted(found)
     script = server.as_posix()
@@ -801,6 +920,34 @@ def _server_edit(
         start=key,
         stop=key + 1,
     )
+
+
+def _takes_server() -> bool:
+    """
+    Whether an assistant on the user's list takes a server from APM; so it is when no list is read.
+    """
+    try:
+        lines = user_targets.read_lines(pathlib.Path.home() / user_targets.MANIFEST_FILE)
+    except (OSError, UnicodeDecodeError):
+
+        return True
+
+    key_indexes = user_targets.list_key_indexes(lines)
+
+    if len(key_indexes) != 1:
+
+        return True
+
+    listing = user_targets.read_listing(
+        lines,
+        key_indexes[0],
+    )
+
+    if listing is None:
+
+        return True
+
+    return not SERVER_TARGETS.isdisjoint(listing.names)
 
 
 def _uv_command(

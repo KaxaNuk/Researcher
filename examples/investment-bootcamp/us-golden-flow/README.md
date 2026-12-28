@@ -23,13 +23,13 @@ more money in the ones that trade the most.**
 projects, and for learning to invest when you want. It is never investment advice: it never tells
 you to buy, sell or hold, never trades or moves money, and every decision, and its risk, is yours.
 It runs on your computer through your AI assistant; what it reads goes to the company behind that
-assistant (Anthropic for Claude, OpenAI for Codex, Google for Antigravity, and for Copilot and
-Cursor, GitHub or Cursor and the maker of the model you pick there), never to KaxaNuk, and a copy
-goes to your own private GitHub only when you ask. This example is free under the MIT licence, as is
-and without warranty; your data provider, your assistant and the Investment Lab's libraries, which
-KaxaNuk sells, each have their own terms. Its figures come from a backtest on past prices, shown to
-teach the method, never a promise or a recommendation. A falsified experiment is reported as loudly
-as a promising one: that is the point of showing it.
+assistant (Anthropic for Claude, OpenAI for Codex, Google for Antigravity, and for Copilot and Grok
+Build, GitHub or Grok Build's maker and the maker of the model you pick there), never to KaxaNuk,
+and a copy goes to your own private GitHub only when you ask. This example is free under the MIT
+licence, as is and without warranty; your data provider, your assistant and the Investment Lab's
+libraries, which KaxaNuk sells, each have their own terms. Its figures come from a backtest on past
+prices, shown to teach the method, never a promise or a recommendation. A falsified experiment is
+reported as loudly as a promising one: that is the point of showing it.
 
 This is the worked example `copy-example` copies: for reading and running, never for building on.
 A strategy of your own starts from `new-strategy`. Nothing needs installing to read it.

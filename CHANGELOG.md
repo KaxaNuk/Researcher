@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.5.0] - 2026-12-27
+The researcher installs for Grok Build, by that name, in its terminal and in its app.
+
+**What to do differently:** on Grok Build, say `update` in your home: it adds your assistant by its
+new name and installs for it. Nothing you have is removed. On any other assistant, nothing.
+### Added
+- `grok-build` in place of the assistant's former name, everywhere the package named it: the skills,
+  commands, agents and house rules land in `~/.grok/`, for its terminal, and `agent-skills` puts the
+  skills in `~/.agents/skills/`, where its app reads them. `user_targets.py add grok-build` lists
+  both, and `check`, `clashes` and `keep-mine` look in both. Checked by installing with APM 0.33.0;
+  a conversation on Grok Build is not tried yet.
+### Fixed
+- A home now installs, and updates, on a computer whose only assistant takes no server from APM, as
+  Grok Build: `place_home.py` leaves the library's server out there, and the skills read the files.
+  The install failed before.
+### Changed
+- Frozen files, on the owner's word: `SETUP.md`, `new-researcher`, `interview` and
+  `user_targets.py`, for the name and the target alone. The run in `ONBOARDING.md` is the same.
+- The home template is 1.3.0, the strategy template 0.30.5, `us-golden-flow` 3.0.3 and the Python
+  library template 0.2.2; the README's picture and the example map name Grok Build.
+
 ## [2.4.1] - 2026-12-27
 In a strategy, Codex now runs `objective`, `blueprint` and `challenge`, and loads the skill of the
 step you ask about before it answers.

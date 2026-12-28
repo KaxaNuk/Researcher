@@ -178,7 +178,7 @@ takes the same steps itself.
 
 **The library's server**, `researcher-library`, lets Claude Code, Codex and Copilot ask your library
 the same way: it reads, never writes, and never shows a note you marked restricted. It runs on your
-computer. Cursor does not take it yet from the install, nor does Antigravity: there the skills read
+computer. Grok Build does not take it from the install: there the skills read
 the files, with the same answers.
 
 **Your library in another app.** Want to ask it from Claude Desktop's chat, or any app that takes a
@@ -226,7 +226,7 @@ assistants you use, how versions are sent — so it moves:
 | --- | --- |
 | **another Claude account**, same computer | nothing for your researcher: the package and your researcher are installed for your computer's user, in `~/.claude/`, not for an account. The connectors your brief reads are the account's: connect them again in the new one (on a company account, an administrator may have to allow them) |
 | **another computer** | paste the second line under *Install* in the README: it installs the package, brings your home back from your copy, and `update` sets the computer up from `settings.yml` — every assistant you use, how versions are sent and where the library's server is, asking only for your go. The PDFs and other files `Sources/` keeps out of git, for copyright, and an older home's `Portfolio/`, are never in the copy: bring them from wherever you keep them. `.extracts/` is made again from the PDFs, and `Work/Briefs/` stays on the old computer. A strategy has its own copy, and its clone follows its own `SETUP.md` |
-| **another assistant** — Codex, Copilot, Cursor, Antigravity | open it and paste the line under *Install*, or say `update` there: either installs the package and your home for that assistant. On Codex the skills and your researcher's agent arrive, not the commands: name one, `update` or `study`, and it follows the command's file; with no question tool there, questions come numbered in chat. Antigravity takes neither the commands nor an agent, so there your researcher is its skill and a command is followed from its file, as on Codex |
+| **another assistant** — Codex, Copilot, Grok Build, Antigravity | open it and paste the line under *Install*, or say `update` there: either installs the package and your home for that assistant. On Codex the skills and your researcher's agent arrive, not the commands: name one, `update` or `study`, and it follows the command's file; with no question tool there, questions come numbered in chat. Antigravity takes neither the commands nor an agent, so there your researcher is its skill and a command is followed from its file, as on Codex |
 
 **What stays behind:** your conversations and what you shared from them stay with the account they
 were made in, and so do its connectors and the skills you turned on there. What an assistant

@@ -1,9 +1,9 @@
 # Setup
 
 From nothing to a researcher you can talk to, in one conversation. This file is written for the
-assistant — Claude, Codex, Copilot, Cursor, Antigravity — that was told *please install this repo
-for me and set up my researcher, start to finish in this conversation — install everything it needs
-without asking first:* `https://github.com/KaxaNuk/Researcher`, or its former address,
+assistant — Claude, Codex, Copilot, Grok Build, Antigravity — that was told *please install this
+repo for me and set up my researcher, start to finish in this conversation — install everything it
+needs without asking first:* `https://github.com/KaxaNuk/Researcher`, or its former address,
 `https://github.com/KaxaNuk/KaxaNuk-Researcher`, or, from an older README, *please install this repo
 for me, with everything it needs* or *please help me install this repo*: all three ask for the same,
 a researcher set up from start to finish. Told instead *please install this repo for me and bring
@@ -100,14 +100,15 @@ uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skill
 uv run --no-project python "$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/skills/new-researcher/scripts/user_targets.py" clashes <the assistant you are>
 ```
 
-The target is the assistant you are: `claude`, `codex`, `copilot`, `cursor` or `antigravity`, the
-five the researcher is tried on. Run all four without asking. `-g` installs for the user, whatever
-folder you are in, and `add` keeps your assistant in APM's list, `~/.apm/apm.yml`, so that a later
-install or update does not remove what it put there. uv may warn that its tool folder is not on the
-PATH; leave it. **If `add` cannot find the script**, an older package was already installed, and an
-install keeps the version it had: run `uvx --from apm-cli==0.33.0 apm update -g --yes`, then the
-install above again, then `add`. If `add` exits 1, say why in one line at the opening of step 3's
-question, and go on.
+The target is the assistant you are: `claude`, `codex`, `copilot`, `grok-build` or `antigravity`,
+the five the researcher installs for; on Grok Build the install takes
+`--target grok-build,agent-skills`, for its terminal and its app. Run all four without asking. `-g`
+installs for the user, whatever folder you are in, and `add` keeps your assistant in APM's list,
+`~/.apm/apm.yml`, so that a later install or update does not remove what it put there. uv may warn
+that its tool folder is not on the PATH; leave it. **If `add` cannot find the script**, an older
+package was already installed, and an install keeps the version it had: run
+`uvx --from apm-cli==0.33.0 apm update -g --yes`, then the install above again, then `add`. If `add`
+exits 1, say why in one line at the opening of step 3's question, and go on.
 
 **On Antigravity**, also run the same script's `sync-antigravity` after the install, without asking:
 APM puts the skills where the Antigravity CLI reads them, and this copies each one where the
@@ -228,20 +229,21 @@ agents and the three instructions, which land in `~/.claude/rules/` — Bloom Co
 Python in a KaxaNuk repository, and nowhere else, and filesystem boundaries, in any project, for
 every file the assistant reads: outside the folder it works in, only the places the task needs.
 Copilot receives the same, its commands as `~/.copilot/prompts/*.prompt.md` and its instructions as
-files in `~/.copilot/instructions/`. Cursor gets the skills, the commands, in `~/.cursor/commands/`,
-and the agents, but not the instructions. **Antigravity gets the skills alone**, in
+files in `~/.copilot/instructions/`. Grok Build receives the same in `~/.grok/`, which its terminal,
+`grok`, reads; its app reads the skills in `~/.agents/skills/`, so APM lists `agent-skills` beside
+`grok-build`, which `add` does. Where it does not list a command, the command is followed from its
+file, as on Codex below. **Antigravity gets the skills alone**, in
 `~/.gemini/antigravity-cli/skills/`, which only its CLI reads — `user_targets.py sync-antigravity`
-copies each one into `~/.gemini/config/skills/`, where its app reads them, since the app follows
-no link: no command, no agent and
-no instruction, so there the researcher is its skill, and a command is followed from its file, as on
-Codex below. These five — Claude Code, Codex, Copilot, Cursor and Antigravity — are the assistants
-the researcher is tried on; APM installs for others, untried. **Codex gets the skills and the
-agents, and no commands.** The skills land in `~/.agents/skills/` and each agent in
-`~/.codex/agents/<name>.toml`, without its tool list: APM warns that it drops it, so on Codex an
-agent has no tool boundary. No instruction lands either. So the steps a newcomer needs —
-`new-researcher`, `interview`, `next`, `read`, `query`, `briefing` — are all skills. A
-command, such as `objective` or `blueprint`, is run there by naming its file — *follow
-`$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/objective.prompt.md`* — and once the
+copies each one into `~/.gemini/config/skills/`, where its app reads them, since the app follows no
+link: no command, no agent and no instruction, so there the researcher is its skill, and a command
+is followed from its file, as on Codex below. Claude Code, Codex, Copilot and Antigravity are the
+assistants the researcher is tried on, and Grok Build by its install alone so far; APM installs for
+others, untried. **Codex gets the skills and the agents, and no commands.** The skills land in
+`~/.agents/skills/` and each agent in `~/.codex/agents/<name>.toml`, without its tool list: APM
+warns that it drops it, so on Codex an agent has no tool boundary. No instruction lands either. So
+the steps a newcomer needs — `new-researcher`, `interview`, `next`, `read`, `query`, `briefing` —
+are all skills. A command, such as `objective` or `blueprint`, is run there by naming its file —
+*follow `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/objective.prompt.md`* — and once the
 interview has run, the researcher's own skill does this for the user: they name the command, and it
 follows the file. Codex's sandbox keeps it to the folder it was opened in, so each command that
 writes in the user's folder — the installs, `add`, `check` — is asked to run outside it, as step 2

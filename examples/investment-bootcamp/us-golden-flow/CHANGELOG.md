@@ -41,6 +41,16 @@ for somebody who was not in the room:
 
 ---
 
+## 3.0.3 (2026-12-27)
+
+**PATCH** — `SETUP.md` and `.gitignore` name Grok Build among the assistants. No result changes.
+
+**What to do differently:** nothing.
+
+### Changed
+- `SETUP.md` gives Grok Build's target, `grok-build,agent-skills`, and `.gitignore` leaves out
+  `.grok/`.
+
 ## 3.0.2 (2026-12-27)
 
 **PATCH** — `AGENTS.md` tells the assistant which skill to load for each step's question, where to

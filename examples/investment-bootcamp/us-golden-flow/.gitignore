@@ -5,7 +5,7 @@
 .agents/
 .claude/
 .codex/
-.cursor/
+.grok/
 .gemini/
 .opencode/
 .windsurf/

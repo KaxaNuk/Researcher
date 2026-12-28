@@ -411,6 +411,66 @@ def test_second_run_says_nothing_to_change(
     assert 'nothing to change' in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(
+    'other_entry',
+    [
+        '',
+        '    - name: other\n      registry: false\n',
+    ],
+    ids=[
+        'alone',
+        'beside another server',
+    ],
+)
+def test_server_is_left_out_where_no_assistant_takes_one(
+    home: pathlib.Path,
+    other_entry: str,
+    package: pathlib.Path,
+) -> None:
+    """
+    With Grok Build alone on the user's list our entry goes, and only it; once Codex is listed too, it
+    is back.
+    """
+    listed = pathlib.Path.home() / '.apm' / 'apm.yml'
+    listed.parent.mkdir()
+    servers = f'mcp:\n{other_entry}' if other_entry else 'mcp: []\n'
+    before = MANIFEST.replace(
+        'mcp: []\n',
+        servers,
+    )
+    (home / 'apm.yml').write_bytes(before.encode('utf-8'))
+    _run(
+        home,
+        package,
+        '--write',
+    )
+    with_server = _manifest(home)
+    listed.write_text(
+        'targets:\n  - grok-build\n  - agent-skills\n',
+        encoding='utf-8',
+    )
+    exit_code = _run(
+        home,
+        package,
+        '--write',
+    )
+    without_server = _manifest(home)
+    listed.write_text(
+        'targets:\n  - grok-build\n  - agent-skills\n  - codex\n',
+        encoding='utf-8',
+    )
+    _run(
+        home,
+        package,
+        '--write',
+    )
+
+    assert place_home.SERVER_NAME in with_server
+    assert exit_code == 0
+    assert without_server == before
+    assert _manifest(home) == with_server
+
+
 def test_the_check_before_a_send_is_turned_on(
     home: pathlib.Path,
     package: pathlib.Path,

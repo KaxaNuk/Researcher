@@ -17,7 +17,7 @@ assistant: try before promising.
 | Claude Code | yes | yes | yes, boundary enforced | yes | not checked | configured for the user |
 | Codex | yes | no — the skill carries the steps | yes, boundary dropped | by `apm compile` | not checked | configured for the user |
 | Copilot | yes | yes | yes, boundary enforced | yes | not checked | configured for the user |
-| Cursor | yes | yes | yes, boundary enforced | yes | not checked | not for the user: a project's own file only |
+| Grok Build | yes | installed, not tried yet: follow the file where it is not listed | yes, boundary not checked | yes | not checked | not by APM: the skills read the files |
 | Antigravity | yes | no — the skill carries the steps | no — the skill carries the steps | no | not checked | configured for the user |
 
 *Configured* means APM wrote the server into that assistant's settings; whether the assistant then

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
   <title id="title">Why not just Claude or Codex?</title>
-  <desc id="desc">Your researcher runs on Claude, Codex and the others, and adds what a plain assistant does not keep. Your library: a plain assistant forgets what it read; your researcher turns what you read into notes on your computer, and its answers cite them and say what is missing. You: a plain assistant starts over in every chat; your researcher keeps your questions, your voice and your rules in your own files. Portability: switch assistant or computer and you start over; your researcher installs on Claude Code, Codex, Copilot, Cursor or Antigravity, another account or computer, and keeps everything, with a private copy on GitHub. KaxaNuk's knowledge: a plain assistant knows what anyone knows; your researcher carries skills for the eight-step process and every Lab library, with their traps. Your own skills: a plain assistant only brings its own; your researcher creates the skills you need with the same architecture, in its folder, and they travel with it. For research and learning, never advice; what it reads goes to your assistant's company, never to KaxaNuk.</desc>
+  <desc id="desc">Your researcher runs on Claude, Codex and the others, and adds what a plain assistant does not keep. Your library: a plain assistant forgets what it read; your researcher turns what you read into notes on your computer, and its answers cite them and say what is missing. You: a plain assistant starts over in every chat; your researcher keeps your questions, your voice and your rules in your own files. Portability: switch assistant or computer and you start over; your researcher installs on Claude Code, Codex, Copilot, Grok Build or Antigravity, another account or computer, and keeps everything, with a private copy on GitHub. KaxaNuk's knowledge: a plain assistant knows what anyone knows; your researcher carries skills for the eight-step process and every Lab library, with their traps. Your own skills: a plain assistant only brings its own; your researcher creates the skills you need with the same architecture, in its folder, and they travel with it. For research and learning, never advice; what it reads goes to your assistant's company, never to KaxaNuk.</desc>
 
 <defs>
 <clipPath id="clip_1">
@@ -397,6 +397,9 @@
 </g>
 <g id="font_8_34">
 <path transform="matrix(.001,0,0,-.001,0,0)" d="M392.45314 12C321.28645 12 259.90626-.953125 208.3125-26.859375 156.71875-52.776044 117.16667-92.0677 89.65625-144.73438 62.15625-197.40105 48.40625-263.48957 48.40625-343 48.40625-423.1771 62.15625-489.43229 89.65625-541.7656 117.16667-594.09896 156.71875-633.21878 208.3125-659.125 259.90626-685.0417 321.28645-698 392.45314-698 464.29689-698 525.8906-685.0417 577.2344-659.125 628.5781-633.21878 668-594.09896 695.5-541.7656 723-489.43229 736.75-423.1771 736.75-343 736.75-263.48957 723-197.40105 695.5-144.73438 668-92.0677 628.5781-52.776044 577.2344-26.859375 525.8906-.953125 464.29689 12 392.45314 12ZM392.45314-82.921878C428.74479-82.921878 461.06773-88 489.42189-98.15625 517.78646-108.322917 541.8177-123.72395 561.5156-144.35938 581.22396-165.0052 596.2708-190.8802 606.65628-221.98438 617.0417-253.09896 622.2344-289.59898 622.2344-331.48439V-353C622.2344-395.39585 617.0417-432.27085 606.65628-463.625 596.2708-494.9896 581.22396-520.98959 561.5156-541.625 541.8177-562.2708 517.78646-577.6719 489.42189-587.8281 461.06773-597.9948 428.74479-603.0781 392.45314-603.0781 356.17189-603.0781 323.89064-597.9948 295.60939-587.8281 267.32814-577.6719 243.33333-562.2708 223.625-541.625 203.92708-520.98959 189.01042-494.9896 178.875-463.625 168.73958-432.27085 163.67188-395.39585 163.67188-353V-331.48439C163.67188-289.59898 168.73958-253.09896 178.875-221.98438 189.01042-190.8802 203.92708-165.0052 223.625-144.35938 243.33333-123.72395 267.32814-108.322917 295.60939-98.15625 323.89064-88 356.17189-82.921878 392.45314-82.921878Z"/>
+</g>
+<g id="font_8_10">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M81.34375 0V-686H444.89064C482.69273-686 516.01046-679.1198 544.84378-665.3594 573.6875-651.6094 596.19796-632.1875 612.375-607.09378 628.5625-582 636.65628-552.4531 636.65628-518.4531 636.65628-492.45314 631.8177-468.66667 622.1406-447.09376 612.46359-425.52085 599.2448-407.44273 582.4844-392.85939 565.7344-378.28648 546.6094-367.33335 525.1094-360V-356C549.7969-350.66667 572.0156-340.78126 591.7656-326.34376 611.52609-311.91667 627.11459-293.20314 638.53128-270.20314 649.94796-247.20313 655.65628-219.8125 655.65628-188.03125 655.65628-144.3854 646.27609-108.6823 627.5156-80.921878 608.7552-53.171876 583.5833-32.744794 552-19.640625 520.4167-6.546875 484.71354 0 444.89064 0H81.34375ZM192.85938-95.671878H435.92189C466.81773-95.671878 492.0729-103.859378 511.6875-120.234378 531.30209-136.6198 541.1094-163.24478 541.1094-200.10938 541.1094-222.33855 536.9531-241.26563 528.6406-256.89064 520.33859-272.51564 507.875-284.3646 491.25-292.4375 474.6354-300.5104 453.6875-304.54689 428.40626-304.54689H192.85938V-95.671878ZM192.85938-398.70314H418.92189C440.38023-398.70314 458.79167-402.8125 474.15626-411.03126 489.53126-419.2604 501.3646-430.64064 509.65626-445.17189 517.9583-459.70314 522.1094-476.09376 522.1094-494.34376 522.1094-527.0833 513.30209-551.2656 495.6875-566.8906 478.0729-582.5156 454.97917-590.3281 426.40626-590.3281H192.85938V-398.70314Z"/>
 </g>
 </defs>
 <path transform="matrix(.75,0,0,.75,0,0)" d="M0 0H1920V1080H0Z" fill="#f2f0eb"/>
@@ -999,57 +1002,61 @@
 <use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,875.86288,429)" fill="#f2f0eb"/>
 <use data-text="," xlink:href="#font_8_183" transform="matrix(19.5,0,0,-19.5,881.8103,429)" fill="#f2f0eb"/>
 <use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,887.42636,429)" fill="#f2f0eb"/>
-<use data-text="C" xlink:href="#font_8_11" transform="matrix(19.5,0,0,-19.5,891.4238,429)" fill="#f2f0eb"/>
-<use data-text="u" xlink:href="#font_8_112" transform="matrix(19.5,0,0,-19.5,905.5613,429)" fill="#f2f0eb"/>
-<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,916.71536,429)" fill="#f2f0eb"/>
-<use data-text="s" xlink:href="#font_8_109" transform="matrix(19.5,0,0,-19.5,923.4623,429)" fill="#f2f0eb"/>
-<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,933.6803,429)" fill="#f2f0eb"/>
-<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,945.0488,429)" fill="#f2f0eb"/>
-<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,951.40579,429)" fill="#f2f0eb"/>
-<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,955.4032,429)" fill="#f2f0eb"/>
-<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,966.7718,429)" fill="#f2f0eb"/>
-<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,973.1288,429)" fill="#f2f0eb"/>
-<use data-text="A" xlink:href="#font_8_1" transform="matrix(19.5,0,0,-19.5,977.1262,429)" fill="#f2f0eb"/>
-<use data-text="n" xlink:href="#font_8_95" transform="matrix(19.5,0,0,-19.5,990.6787,429)" fill="#f2f0eb"/>
-<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1001.8522,429)" fill="#f2f0eb"/>
-<use data-text="i" xlink:href="#font_8_83" transform="matrix(19.5,0,0,-19.5,1007.7997,429)" fill="#f2f0eb"/>
-<use data-text="g" xlink:href="#font_8_81" transform="matrix(19.5,0,0,-19.5,1012.4407,429)" fill="#f2f0eb"/>
-<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1023.61416,429)" fill="#f2f0eb"/>
-<use data-text="a" xlink:href="#font_8_62" transform="matrix(19.5,0,0,-19.5,1030.1663,429)" fill="#f2f0eb"/>
-<use data-text="v" xlink:href="#font_8_117" transform="matrix(19.5,0,0,-19.5,1040.8911,429)" fill="#f2f0eb"/>
-<use data-text="i" xlink:href="#font_8_83" transform="matrix(19.5,0,0,-19.5,1050.9531,429)" fill="#f2f0eb"/>
-<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1055.5941,429)" fill="#f2f0eb"/>
-<use data-text="y" xlink:href="#font_8_120" transform="matrix(19.5,0,0,-19.5,1061.5418,429)" fill="#f2f0eb"/>
-<use data-text="," xlink:href="#font_8_183" transform="matrix(19.5,0,0,-19.5,1069.2637,429)" fill="#f2f0eb"/>
-<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1074.8796,429)" fill="#f2f0eb"/>
-<use data-text="a" xlink:href="#font_8_62" transform="matrix(19.5,0,0,-19.5,1078.8772,429)" fill="#f2f0eb"/>
-<use data-text="n" xlink:href="#font_8_95" transform="matrix(19.5,0,0,-19.5,1089.6023,429)" fill="#f2f0eb"/>
-<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,1100.7756,429)" fill="#f2f0eb"/>
-<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1112.1442,429)" fill="#f2f0eb"/>
-<use data-text="h" xlink:href="#font_8_82" transform="matrix(19.5,0,0,-19.5,1118.0916,429)" fill="#f2f0eb"/>
-<use data-text="e" xlink:href="#font_8_75" transform="matrix(19.5,0,0,-19.5,1129.2651,429)" fill="#f2f0eb"/>
-<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1140.0681,429)" fill="#f2f0eb"/>
-<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1146.425,429)" fill="#f2f0eb"/>
-<use data-text="a" xlink:href="#font_8_62" transform="matrix(19.5,0,0,-19.5,1150.4226,429)" fill="#f2f0eb"/>
-<use data-text="c" xlink:href="#font_8_71" transform="matrix(19.5,0,0,-19.5,1161.1476,429)" fill="#f2f0eb"/>
-<use data-text="c" xlink:href="#font_8_71" transform="matrix(19.5,0,0,-19.5,1171.5216,429)" fill="#f2f0eb"/>
-<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,1181.8956,429)" fill="#f2f0eb"/>
-<use data-text="u" xlink:href="#font_8_112" transform="matrix(19.5,0,0,-19.5,1193.2642,429)" fill="#f2f0eb"/>
-<use data-text="n" xlink:href="#font_8_95" transform="matrix(19.5,0,0,-19.5,1204.4182,429)" fill="#f2f0eb"/>
-<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1215.5916,429)" fill="#f2f0eb"/>
-<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1221.5391,429)" fill="#f2f0eb"/>
-<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,1225.5366,429)" fill="#f2f0eb"/>
-<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1236.905,429)" fill="#f2f0eb"/>
-<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1243.2622,429)" fill="#f2f0eb"/>
-<use data-text="c" xlink:href="#font_8_71" transform="matrix(19.5,0,0,-19.5,1247.2597,429)" fill="#f2f0eb"/>
-<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,1257.6336,429)" fill="#f2f0eb"/>
-<use data-text="m" xlink:href="#font_8_94" transform="matrix(19.5,0,0,-19.5,1269.002,429)" fill="#f2f0eb"/>
-<use data-text="p" xlink:href="#font_8_105" transform="matrix(19.5,0,0,-19.5,1285.772,429)" fill="#f2f0eb"/>
-<use data-text="u" xlink:href="#font_8_112" transform="matrix(19.5,0,0,-19.5,1297.0625,429)" fill="#f2f0eb"/>
-<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1308.2166,429)" fill="#f2f0eb"/>
-<use data-text="e" xlink:href="#font_8_75" transform="matrix(19.5,0,0,-19.5,1314.1641,429)" fill="#f2f0eb"/>
-<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1324.967,429)" fill="#f2f0eb"/>
-<use data-text=":" xlink:href="#font_8_184" transform="matrix(19.5,0,0,-19.5,1331.714,429)" fill="#f2f0eb"/>
+<use data-text="G" xlink:href="#font_8_21" transform="matrix(19.5,0,0,-19.5,891.42380,429)" fill="#f2f0eb"/>
+<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,906.92630,429)" fill="#f2f0eb"/>
+<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,913.28330,429)" fill="#f2f0eb"/>
+<use data-text="k" xlink:href="#font_8_92" transform="matrix(19.5,0,0,-19.5,924.65180,429)" fill="#f2f0eb"/>
+<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,934.94780,429)" fill="#f2f0eb"/>
+<use data-text="B" xlink:href="#font_8_10" transform="matrix(19.5,0,0,-19.5,938.94530,429)" fill="#f2f0eb"/>
+<use data-text="u" xlink:href="#font_8_112" transform="matrix(19.5,0,0,-19.5,953.41430,429)" fill="#f2f0eb"/>
+<use data-text="i" xlink:href="#font_8_83" transform="matrix(19.5,0,0,-19.5,964.56830,429)" fill="#f2f0eb"/>
+<use data-text="l" xlink:href="#font_8_93" transform="matrix(19.5,0,0,-19.5,969.20930,429)" fill="#f2f0eb"/>
+<use data-text="d" xlink:href="#font_8_73" transform="matrix(19.5,0,0,-19.5,973.85030,429)" fill="#f2f0eb"/>
+<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,985.14080,429)" fill="#f2f0eb"/>
+<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,989.13821,429)" fill="#f2f0eb"/>
+<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1000.50681,429)" fill="#f2f0eb"/>
+<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1006.86381,429)" fill="#f2f0eb"/>
+<use data-text="A" xlink:href="#font_8_1" transform="matrix(19.5,0,0,-19.5,1010.86121,429)" fill="#f2f0eb"/>
+<use data-text="n" xlink:href="#font_8_95" transform="matrix(19.5,0,0,-19.5,1024.41371,429)" fill="#f2f0eb"/>
+<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1035.58721,429)" fill="#f2f0eb"/>
+<use data-text="i" xlink:href="#font_8_83" transform="matrix(19.5,0,0,-19.5,1041.53471,429)" fill="#f2f0eb"/>
+<use data-text="g" xlink:href="#font_8_81" transform="matrix(19.5,0,0,-19.5,1046.17571,429)" fill="#f2f0eb"/>
+<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1057.34917,429)" fill="#f2f0eb"/>
+<use data-text="a" xlink:href="#font_8_62" transform="matrix(19.5,0,0,-19.5,1063.90131,429)" fill="#f2f0eb"/>
+<use data-text="v" xlink:href="#font_8_117" transform="matrix(19.5,0,0,-19.5,1074.62611,429)" fill="#f2f0eb"/>
+<use data-text="i" xlink:href="#font_8_83" transform="matrix(19.5,0,0,-19.5,1084.68811,429)" fill="#f2f0eb"/>
+<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1089.32911,429)" fill="#f2f0eb"/>
+<use data-text="y" xlink:href="#font_8_120" transform="matrix(19.5,0,0,-19.5,1095.27681,429)" fill="#f2f0eb"/>
+<use data-text="," xlink:href="#font_8_183" transform="matrix(19.5,0,0,-19.5,1102.99871,429)" fill="#f2f0eb"/>
+<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1108.61461,429)" fill="#f2f0eb"/>
+<use data-text="a" xlink:href="#font_8_62" transform="matrix(19.5,0,0,-19.5,1112.61221,429)" fill="#f2f0eb"/>
+<use data-text="n" xlink:href="#font_8_95" transform="matrix(19.5,0,0,-19.5,1123.33731,429)" fill="#f2f0eb"/>
+<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,1134.51061,429)" fill="#f2f0eb"/>
+<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1145.87921,429)" fill="#f2f0eb"/>
+<use data-text="h" xlink:href="#font_8_82" transform="matrix(19.5,0,0,-19.5,1151.82661,429)" fill="#f2f0eb"/>
+<use data-text="e" xlink:href="#font_8_75" transform="matrix(19.5,0,0,-19.5,1163.00011,429)" fill="#f2f0eb"/>
+<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1173.80311,429)" fill="#f2f0eb"/>
+<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1180.16001,429)" fill="#f2f0eb"/>
+<use data-text="a" xlink:href="#font_8_62" transform="matrix(19.5,0,0,-19.5,1184.15761,429)" fill="#f2f0eb"/>
+<use data-text="c" xlink:href="#font_8_71" transform="matrix(19.5,0,0,-19.5,1194.88261,429)" fill="#f2f0eb"/>
+<use data-text="c" xlink:href="#font_8_71" transform="matrix(19.5,0,0,-19.5,1205.25661,429)" fill="#f2f0eb"/>
+<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,1215.63061,429)" fill="#f2f0eb"/>
+<use data-text="u" xlink:href="#font_8_112" transform="matrix(19.5,0,0,-19.5,1226.99921,429)" fill="#f2f0eb"/>
+<use data-text="n" xlink:href="#font_8_95" transform="matrix(19.5,0,0,-19.5,1238.15321,429)" fill="#f2f0eb"/>
+<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1249.32661,429)" fill="#f2f0eb"/>
+<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1255.27411,429)" fill="#f2f0eb"/>
+<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,1259.27161,429)" fill="#f2f0eb"/>
+<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1270.64001,429)" fill="#f2f0eb"/>
+<use data-text=" " xlink:href="#font_8_222" transform="matrix(19.5,0,0,-19.5,1276.99721,429)" fill="#f2f0eb"/>
+<use data-text="c" xlink:href="#font_8_71" transform="matrix(19.5,0,0,-19.5,1280.99471,429)" fill="#f2f0eb"/>
+<use data-text="o" xlink:href="#font_8_97" transform="matrix(19.5,0,0,-19.5,1291.36861,429)" fill="#f2f0eb"/>
+<use data-text="m" xlink:href="#font_8_94" transform="matrix(19.5,0,0,-19.5,1302.73701,429)" fill="#f2f0eb"/>
+<use data-text="p" xlink:href="#font_8_105" transform="matrix(19.5,0,0,-19.5,1319.50701,429)" fill="#f2f0eb"/>
+<use data-text="u" xlink:href="#font_8_112" transform="matrix(19.5,0,0,-19.5,1330.79751,429)" fill="#f2f0eb"/>
+<use data-text="t" xlink:href="#font_8_111" transform="matrix(19.5,0,0,-19.5,1341.95161,429)" fill="#f2f0eb"/>
+<use data-text="e" xlink:href="#font_8_75" transform="matrix(19.5,0,0,-19.5,1347.89911,429)" fill="#f2f0eb"/>
+<use data-text="r" xlink:href="#font_8_108" transform="matrix(19.5,0,0,-19.5,1358.70201,429)" fill="#f2f0eb"/>
+<use data-text=":" xlink:href="#font_8_184" transform="matrix(19.5,0,0,-19.5,1365.44901,429)" fill="#f2f0eb"/>
 <use data-text="i" xlink:href="#font_8_83" transform="matrix(19.5,0,0,-19.5,627,453)" fill="#f2f0eb"/>
 <use data-text="n" xlink:href="#font_8_95" transform="matrix(19.5,0,0,-19.5,631.641,453)" fill="#f2f0eb"/>
 <use data-text="s" xlink:href="#font_8_109" transform="matrix(19.5,0,0,-19.5,642.8145,453)" fill="#f2f0eb"/>
