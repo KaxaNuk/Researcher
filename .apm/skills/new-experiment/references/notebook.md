@@ -73,8 +73,8 @@ else.
 | Prefix | Built by | Scope |
 | --- | --- | --- |
 | `m_*` | the provider, via the Curator | raw market data — never edited |
-| `c_*` | `Data/Curator/custom_calculations.py` | **one security's own history** |
-| `r_*` | `Data/Refinery/custom_calculations.py` | **securities against each other, per date**, or anything fitted |
+| `c_*` | `Data/Curator/custom_calculations.py` | **one security's own history**, computed while the data is downloaded |
+| `r_*` | `Data/Refinery/custom_calculations.py` | **securities against each other, per date**; or one security's own history once the data is downloaded, and anything fitted |
 | `current_*` | `Data/refinery.py`, joined from the security master | today's classification — **not point-in-time**; group or report by it, never select on it |
 
 A `c_*` column that needs other securities is misplaced. Widening the Curator's schema refetches

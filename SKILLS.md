@@ -28,10 +28,19 @@ read, your notes and your work. Say *open the map* to see it drawn. The pieces c
 and `update` renews them without touching what you wrote. `new-skill` and `new-agent` make pieces of
 your own.
 
-**On Codex**, call a skill in words: *Use the `backtest-engine-runs` skill: what did Experiment 1
-earn?* A `$` before its name did not load it in our tests of `codex exec`, on Codex 0.166.0. **On
-Codex and Antigravity**, which have no commands, say a command's name, `objective` or *challenge
-Experiment 1*, and your assistant follows its file.
+**How each assistant runs them.** Saying a name in words works the same on all five, so a guide can
+teach only that: *use the `backtest-engine-runs` skill: what did Experiment 1 earn?*, or *challenge
+Experiment 1*. Where an assistant has no commands, it follows the command's file.
+
+| Assistant | Reads its skills in | Its commands | To run `objective` |
+| --- | --- | --- | --- |
+| **Claude Code**, app or terminal | `~/.claude/skills/` | `~/.claude/commands/` | `/objective`, or say *objective* |
+| **GitHub Copilot** | `~/.agents/skills/` | `~/.copilot/prompts/` | say *objective* |
+| **Codex**, app or CLI | `~/.agents/skills/` | none | say *objective*; a `$` before a skill's name did not load it in our tests, on Codex 0.166.0 |
+| **Antigravity** | CLI: `~/.gemini/antigravity-cli/skills/`; app: `~/.gemini/config/skills/` | none | say *objective* |
+| **Grok Build** | terminal: `~/.grok/skills/`; app: `~/.agents/skills/` | installed in `~/.grok/commands/`; its documentation does not say it reads them | say *objective* |
+
+This was tried in conversation on Claude Code and Codex, and on the other three not yet.
 
 **Most of them, in one task.** You attach a book and say *read this for question 1*, the first
 question on your list in `RESEARCHER.md`. The skill `read` loads; its script lists the chapters and
@@ -178,8 +187,8 @@ takes the same steps itself.
 
 **The library's server**, `researcher-library`, lets Claude Code, Codex and Copilot ask your library
 the same way: it reads, never writes, and never shows a note you marked restricted. It runs on your
-computer. Grok Build does not take it from the install: there the skills read
-the files, with the same answers.
+computer. Grok Build does not take it from the install: there the skills read the files, with the
+same answers.
 
 **Your library in another app.** Want to ask it from Claude Desktop's chat, or any app that takes a
 local MCP server? Say *connect my library to another app* to your researcher: it gives you a block

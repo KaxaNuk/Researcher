@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.6.0] - 2026-12-27
+A strategy's README and status line now move with the work, and a new signal has one clear home:
+`c_` while the data is still to be downloaded, `r_` once it is, or when it compares securities.
+
+**What to do differently:** say `next` in a strategy whose README is still the template's, or whose
+status line is behind: it shows the new one and writes it on your go.
+### Added
+- `objective` fills the README's name and idea, and the status line in `README.md` and `AGENTS.md`,
+  on the same go that writes the objective; `next` offers the line when it is behind the files.
+- `SKILLS.md`, *How each assistant runs them*: where each of the five reads its skills and commands,
+  and what to say to run one. Grok Build receives the commands, but its documentation does not say
+  that it reads them, so there they are followed from their file, as on Codex and Antigravity.
+### Changed
+- `data-curator-custom-calculations`, 0.10.0: a signal on one security's own history is a `c_*`
+  column when the data is still to be downloaded, and an `r_*` once it is, so nothing is downloaded
+  twice; one that compares securities is always an `r_*`. The assistant looks whether the data is
+  there, and says which case it is. The strategy template's files and `us-golden-flow`'s say the
+  same.
+- The strategy template is 0.31.0 and `us-golden-flow` 3.1.0. No result changes.
+
 ## [2.5.0] - 2026-12-27
 The researcher installs for Grok Build, by that name, in its terminal and in its app.
 

@@ -1,9 +1,10 @@
 """
 The `c_*` columns -- step 3 of 8, computed by the Data Curator while it downloads.
 
-`c_*` means one security's own history and nothing else.  The Curator works one identifier at a
-time, so anything that compares securities against each other belongs one stage later, in
-`Data/Refinery/custom_calculations.py`, as an `r_*` column.
+`c_*` means one security's own history, computed while the data is downloaded, and nothing else.
+The Curator works one identifier at a time, so anything that compares securities against each other
+belongs one stage later, in `Data/Refinery/custom_calculations.py`, as an `r_*` column; so does a
+signal added once the data is downloaded, which then costs no second download.
 
 What is expected here is one function per column, named exactly as the column:
 

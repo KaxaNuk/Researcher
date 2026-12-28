@@ -1,7 +1,7 @@
 """
 The `r_*` columns -- step 3 of 8, computed by the Data Refinery over the whole cross-section.
 
-Two kinds of column live here, and only here:
+Three kinds of column live here:
 
 1.  Anything that compares securities against each other on a date -- a rank, a breadth reading, a
     share of the cross-section.  No per-security calculation can express it.
@@ -9,10 +9,12 @@ Two kinds of column live here, and only here:
     model, or a window such as a twelve-month return's.  Widening the Curator's schema costs a
     refetch of every identifier, and a sweep must never cost a download, so the frozen inputs stay
     in the Curator and the column with the setting lives here.
+3.  A signal added or recomputed once the data is downloaded, even when it reads one security's own
+    history alone.  Before the download it would be a `c_*` column of the Curator.
 
-**A new experiment's signal on the data already downloaded is an `r_*` column here**, computed from
-the `c_*` columns the Curator wrote -- the daily total-return log returns, the traded value --
-never a widening of the Curator's columns and a second download.
+**So a new experiment's signal on the data already downloaded is an `r_*` column here**, from the
+`c_*` columns the Curator wrote -- the daily total-return log returns, the traded value -- never a
+widening of the Curator's columns and a second download.
 
 **A column the provider leaves empty, but publishes the makings of, is rebuilt here too.**  Under
 Sharadar the unadjusted and the dividend-and-split adjusted open, high, low and volume arrive

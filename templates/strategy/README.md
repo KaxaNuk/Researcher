@@ -114,8 +114,8 @@ KaxaNuk's platform, <https://www.kaxanuk.mx/lab>, drives the same pipeline from 
 | Prefix | Built by | Scope |
 | --- | --- | --- |
 | `m_*` | the provider, via the Curator | raw market data — never changed |
-| `c_*` | `Data/Curator/custom_calculations.py` | **one security's own history** |
-| `r_*` | `Data/Refinery/custom_calculations.py` | **securities against each other, per date**, and any column with a setting to sweep |
+| `c_*` | `Data/Curator/custom_calculations.py` | **one security's own history**, computed while the data is downloaded |
+| `r_*` | `Data/Refinery/custom_calculations.py` | **securities against each other, per date**; any signal added once the data is downloaded, or with a setting to sweep |
 | `current_*` | `Data/refinery.py`, from the security master | **today's classification, not point-in-time** — never selected on |
 
 - A `c_*` column that needs other securities belongs in the Refinery.

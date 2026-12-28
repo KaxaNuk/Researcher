@@ -63,8 +63,8 @@ def _(mo):
     | Column family | Built by | Scope |
     | --- | --- | --- |
     | `m_*` | the provider, via the Curator | raw market data |
-    | `c_*` | `Curator/custom_calculations.py` | **per security** — one security's own history |
-    | `r_*` | `Refinery/custom_calculations.py` | **cross-sectional**, or with a setting an experiment sweeps |
+    | `c_*` | `Curator/custom_calculations.py` | **per security** — its own history, computed at the download |
+    | `r_*` | `Refinery/custom_calculations.py` | **cross-sectional**; or added once the data is downloaded, or swept |
     | `current_*` | joined from the security master | today's classification, **not point-in-time** |
 
     **A new feature on the data already downloaded is an `r_*` column**, added to

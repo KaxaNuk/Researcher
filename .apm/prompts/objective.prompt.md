@@ -91,6 +91,16 @@ set. Rules:
 - **Include the source that argues against the idea** if the library holds one — in the first pass
   as a lead to read, in a fine-tuning pass as a note. An objective that cites only agreement is a
   pitch.
+- **The README and the status line move with it**, so show both in the draft. While `README.md` is
+  still the template's, first line `# KaxaNuk Strategy Template`, it becomes the block in *Step 5*
+  of the strategy's `SETUP.md`, the title the strategy's name, the folder's unless the owner gave
+  another. Its sentence on the idea is the main idea, filled where it is empty or still says that
+  the objective is not written. The status line replaces the whole status note in `README.md` and
+  at the top of `AGENTS.md`, the template's banner included; after a first pass it is
+  `> **Status: step 1 of 8, the objective is written; next, the reading.** Nothing measured yet.` A
+  later pass moves it only when it is behind. A *Next:* that names `OBJECTIVE.md`, in a README from
+  before this, goes. Every other line of both files stays. When `pyproject.toml` still says
+  `kn-strategy-template`, say in one line that the rest of that step is still to do.
 - Replace the italic guidance in the body with the draft; the template's blockquote stays until
   the go.
 
@@ -103,13 +113,14 @@ in the order of work: `read` for those questions, then this command again, then 
 universe. Wait for the go, described as *sign it, write it and save a version*: it is the owner's
 signature, what makes the objective theirs. On it, write the draft into the strategy's
 `OBJECTIVE.md`, keeping every line the owner wrote, and remove the template's blockquote, if it is
-still there.
+still there; and `README.md`'s title and idea, and the status line in both files, as shown.
 
 **Then save it as a version of its own**, in the strategy's folder, on the same go, with no second
 question and no `CHANGELOG.md` entry, version bump or ruff gate — the next change-set's entry names
 it. Every git command, the `backup` skill's send included, runs as `git -C "<that folder>"` when
-the session is open elsewhere: `git add OBJECTIVE.md` and
-`git commit -m "Objective: <first pass, or the claims it moved>" -- OBJECTIVE.md`; to the owner,
+the session is open elsewhere: `git add OBJECTIVE.md README.md AGENTS.md` and
+`git commit -m "Objective: <first pass, or the claims it moved>" -- <those files>`, in both only the
+ones this pass changed; to the owner,
 *Saved*, in one plain line, never the commands. When `git config --get kaxanuk.autosend` prints
 `true`, it also goes to the owner's copy on GitHub, as the `backup` skill says. If git wants a name,
 ask in one open message, with no options, *What's your name, or what would you like me to call

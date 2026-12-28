@@ -1,12 +1,11 @@
 ---
 name: data-curator-custom-calculations
 description: >
-  Load to write, change or debug a KaxaNuk Data Curator custom calculation, a `c_*` column: a
-  ratio, momentum, volatility, any feature from market or fundamental data; to install or upgrade
-  the Data Curator, or run `Data/curator.py`; or when a downloaded value looks wrong, before it is
-  reported as a bug. It does NOT test whether a feature carries signal (use `data-analyzer-runs`).
+  Load to add a custom calculation or a signal to a KaxaNuk strategy, a `c_*` column or an `r_*`
+  one, and to write or debug it: a ratio, momentum, any feature from market or fundamental data; to
+  install the Data Curator or run `Data/curator.py`; or when a downloaded value looks wrong. It does NOT test whether a feature carries signal (use `data-analyzer-runs`).
 metadata:
-  version: 0.9.5
+  version: 0.10.0
   library_version: 0.51.0
   layer: investing
 ---
@@ -16,6 +15,37 @@ metadata:
 A custom calculation is a plain Python function whose name starts with `c_`. The Data Curator
 turns each such function into one output column with the exact same name as the function, and
 injects each of the function's parameters with the data of the column named after that parameter.
+
+## First, in a strategy: is the data already downloaded?
+
+**Before you plan a signal, list `Data/Curator/Time_Series/`**, and open the plan with what you
+found: *The data is already downloaded, so this is an `r_*` column, in the Refinery*, or *The data
+is not downloaded yet, so this is a `c_*` column, in the Curator*. The owner's words, *a custom
+calculation* or *a signal*, do not decide it; these three rows do:
+
+| The signal | Column | Written in |
+| --- | --- | --- |
+| compares securities with each other on a date: a rank, a breadth reading, a share of the total | `r_*`, always | `Data/Refinery/custom_calculations.py`: it needs every security loaded at once |
+| reads one security's own history, and the data is **still to be downloaded** | `c_*` | `Data/Curator/custom_calculations.py`: the Curator computes it security by security as it downloads |
+| reads one security's own history, and the data is **already downloaded** | `r_*` | `Data/Refinery/custom_calculations.py`: computed or recomputed without downloading again |
+
+- **It is downloaded when that folder holds the securities' files.** Look, never ask, and never
+  leave it as *it may belong in the Refinery*.
+- **A signal that needs a provider column the files lack** calls for a download anyway: that column
+  is added to the Curator's, and the signal is a `c_*` beside it. Say so, with its cost: every
+  identifier is downloaded again.
+- **A window to sweep or a fitted model** is recomputed many times after the download, so it is an
+  `r_*` from the start, and its arithmetic inputs, with nothing to tune, are `c_*`.
+- **The owner may still want a `c_*` once the data is there**, to see it beside the prices in the
+  KaxaNuk app: say that it downloads every identifier again, and wait for their go.
+
+The worked example shows both: Experiment 1's golden cross and average traded value were decided
+before the download, `c_golden_cross_50_200` and `c_traded_value_sma_63d`; Experiment 2's signal
+came after it, an `r_*`. For an `r_*` column, the docstring of
+`Data/Refinery/custom_calculations.py` says how it is written; the rest of this skill is about
+`c_*`.
+
+## The builds this was checked on
 
 This skill was checked against Data Curator **0.51.0**, the frontmatter's `library_version`:
 checked on 0.51.0 by Golden Flow's run of 2026-10-24, from emptied data folders — the worked
@@ -136,19 +166,9 @@ as descriptions — a docstring each — to be filled in. In a strategy made fro
 which never overwrite. Every per-security file is written and read through `Data/time_series.py`:
 since template 0.26.0 every one is a CSV, the format the KaxaNuk app and the engine read (a refined
 one was Parquet from 0.20.0 to 0.25.1); a strategy made earlier gets that
-description the same way, `--only Data/time_series.py`. Two kinds of column are not `c_*`
-columns, even when asked for as a "signal". One compares securities on a date (a rank, a breadth
-reading); the other has a setting an experiment will sweep (a fitted model, or a window such as
-the 50- and 200-day averages the example builds as `r_trend_50_200`). Both are `r_*` columns in
-`Data/Refinery/custom_calculations.py`, which the worked example's `Data/refinery.py` computes
-and this skill does not cover. Only their frozen arithmetic inputs are `c_*` columns. **When a new
-experiment can use the data already downloaded, its signals are `r_*` columns too**, computed from
-the `c_*` columns the Curator wrote — the daily total-return log returns, the traded value —
-never by widening the Curator's columns and downloading again. **One exception, decided before the
-first download:** the rule's own per-security signals, at the windows its blueprint names, and
-`c_market_cap` where the provider serves the shares outstanding, are `c_*` columns too, so the
-KaxaNuk app shows them beside the prices — US-Golden-Flow's `c_trend_50_200` and
-`c_traded_value_sma_63d`, the owner's decision of 2026-11-16. Their sweep neighbours stay `r_*`.
+description the same way, `--only Data/time_series.py`.
+
+### Any other project
 
 Anywhere else, if a project has no surface yet, default to (a): create
 `Config/custom_calculations.py` and confirm the entry script imports it.

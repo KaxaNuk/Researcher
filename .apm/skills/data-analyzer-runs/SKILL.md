@@ -128,7 +128,8 @@ each signal charted this way is a signal looked at: it goes in the count.
 9. **A new feature on the data already downloaded is an `r_*` column.** When a new experiment can
    use what the Curator wrote, its signals are computed in the Data Refinery, as `r_*` columns in
    `Data/Refinery/custom_calculations.py`, and screened here once the refinery has run — never by
-   widening the Curator's columns and downloading again.
+   widening the Curator's columns and downloading again. Before the first download, one that reads
+   a security's own history is a `c_*`: `data-curator-custom-calculations` has the rule.
 
 ## Where the numbers go
 

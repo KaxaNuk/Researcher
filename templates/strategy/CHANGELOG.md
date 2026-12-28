@@ -41,6 +41,20 @@ for somebody who was not in the room:
 
 ---
 
+## 0.31.0 (2026-12-27)
+
+**MINOR** — the documents say when a signal is a `c_*` column and when an `r_*`, and who moves the
+status line. No result changes.
+
+**What to do differently:** say `next` in a strategy made before this version: it brings the
+status line up to date, and the README when it is still the template's.
+
+### Changed
+- `AGENTS.md`, `Data/Curator/custom_calculations.py`, `Data/Refinery/custom_calculations.py` and the
+  analyzer: a signal on one security's own history is a `c_*` before the download and an `r_*` after
+  it; one that compares securities is always an `r_*`.
+- `AGENTS.md` and `SETUP.md`: the status line moves with each step, in that step's save.
+
 ## 0.30.5 (2026-12-27)
 
 **PATCH** — `SETUP.md` and `.gitignore` name Grok Build among the assistants. No result changes.

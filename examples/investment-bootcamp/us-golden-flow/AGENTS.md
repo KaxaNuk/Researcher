@@ -30,7 +30,7 @@ survive before anyone believes it.
 | The question is about | Its skill |
 | --- | --- |
 | the universe, the seed, delisted names | `universe-point-in-time` |
-| prices, data, a `c_*` column | `data-curator-custom-calculations` |
+| prices, data, a custom calculation or signal, `c_*` or `r_*` | `data-curator-custom-calculations` |
 | whether a feature carries signal | `data-analyzer-runs` |
 | position sizes, weights, caps | `portfolio-construction-runs` |
 | a backtest: return, Sharpe, drawdown, costs | `backtest-engine-runs` |
@@ -38,14 +38,19 @@ survive before anyone believes it.
 | the signal, or a factor exposure | `alpha-decomposition` |
 | paper trading, the gate | `paper-trading-gate` |
 
+**Before you plan a signal, list `Data/Curator/Time_Series/`.** Files there: it is an `r_*` column,
+in the Refinery. Empty: a `c_*` column, in the Curator. One that compares securities with each other
+is always an `r_*`.
+
 **A figure comes from the experiment it belongs to**: Experiment N's from `FINDINGS_N.md` or its own
 row of `RESULTS.md`, never from a headline, which is one experiment's. Name the experiment with it.
 
 **`objective`, `blueprint`, `challenge`, `audit`, `study` and `teach` are commands, not skills.** A
 message that opens with one, with a slash or without, runs it. Unless your assistant has already
-loaded it — Codex and Antigravity have no commands — first read this file whole, by its full path,
-outside this folder: `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/<command>.prompt.md`.
-Then follow it from its first step, with the rest of the message as its input.
+loaded it — Codex and Antigravity have none, Grok Build may not show them — first read this file
+whole, by its full path, outside this folder:
+`$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/<command>.prompt.md`. Then follow it from
+its first step, with the rest of the message as its input.
 
 **`blueprint-critic`, `notebook-critic`, `findings-critic` and the `researcher-*` readers are
 agents, not skills**: they have no `SKILL.md`, so never look for one under `skills/`. Start one as a
@@ -190,7 +195,7 @@ days in the journals.
 | `Bibliotheca/LOG.md` | whoever reads a source or audits the folder appends it; the researcher's `read` and `audit` do so themselves | append only. Past entries are never edited |
 | `RESULTS.md` | the AI, from the findings files | a `FINDINGS_N.md` changes |
 | `CHANGELOG.md` | whoever lands a change-set | any change-set lands |
-| `AGENTS.md` | anyone | the process changes |
+| `AGENTS.md` | anyone | the process changes; its status line, the same as `README.md`'s, when a step is done, in that step's save: *step N of 8*, what is done, what is next |
 | `BLUEPRINT_N.md` | a person, or with the AI | **never, once its iteration runs.** A hypothesis edited after its test is not a hypothesis. A new iteration rewrites it, the earlier one kept at its tag, as *An experiment iterates* says |
 | `JOURNAL_N.md` | the AI, as work proceeds, the thinking before a blueprint included | append only. Earlier entries are corrected by new entries, never edited |
 | `FINDINGS_N.md` | the AI, from the journal | a result changes. It is rewritten, so there is exactly one current answer |

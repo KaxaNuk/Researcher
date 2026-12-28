@@ -7,7 +7,7 @@ description: >
   reminding me, remind me about updates. It does NOT do that next thing, or run on its own
   otherwise.
 metadata:
-  version: 2.0.2
+  version: 2.1.0
   layer: base
 ---
 
@@ -90,8 +90,16 @@ one line.
 Two things come before the order of work. **Setup:** `.venv/` exists, `Config/.env` exists — never
 open it — and `README.md` is the strategy's own, not the template's, whose first line is
 *KaxaNuk Strategy Template*. Any of those missing, the next thing is the strategy's `SETUP.md`,
-from the step that failed. **The status line** at the top of `README.md` and `AGENTS.md`, which the
-owner keeps current; quote it.
+from the step that failed. When only the README is still the template's and work is already done,
+that is no reason to stop: it is the line below that is behind. **The status line** at the top of
+`README.md` and `AGENTS.md`: quote it. When it is behind the files — the template's banner, or a
+step before the last one the table below finds done — or the README is still the template's, show
+the new one and ask for the go: *Status: step N of 8, <what is done>; next, <what>.*, N the step in
+the template's README, 1 the objective and the reading, 2 the universe, 3 the data, 4 to 6 the
+book, its backtest and its attribution, 7 paper trading. On it, write the same line in both files —
+a README still the template's becomes the block in *Step 5* of the strategy's `SETUP.md`, with the
+strategy's name and the main idea of `OBJECTIVE.md` — and save them alone, `git add README.md
+AGENTS.md`, then `git commit -m "Status: step N" -- README.md AGENTS.md`. Then go on.
 
 The commands assume the KaxaNuk Strategy Template's paths; a strategy made from another template
 keeps or maps them in its own `AGENTS.md`.

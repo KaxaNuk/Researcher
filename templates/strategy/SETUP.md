@@ -212,14 +212,14 @@ stands. Replace the whole file with this, filled in, and leave the process to th
 
 <one sentence on the idea — or: The objective is not written yet; see OBJECTIVE.md.>
 
-> **Status: set up, nothing measured.** Replace this line as the strategy moves, and the banner at
-> the top of `AGENTS.md` with it.
+> **Status: set up, nothing measured; next, the objective.** `objective` moves this line to step
+> 1, each step after it moves it on, here and at the top of `AGENTS.md`, and `next` says when it is
+> behind.
 
 Built on the [KaxaNuk Strategy Template](https://github.com/KaxaNuk/Researcher/blob/main/templates/strategy/README.md):
 eight steps as a folder structure. Its README says what each folder is for, where each
 kind of logic goes and, under *Starting your own strategy*, the order to work in; this one does not
-repeat it. **Next:** [`OBJECTIVE.md`](OBJECTIVE.md), the idea and its claims, before any paper is
-read.
+repeat it.
 
 | Read | For |
 | --- | --- |
