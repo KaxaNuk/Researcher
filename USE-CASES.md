@@ -98,9 +98,10 @@ keeps each session and what stuck.
 
 ## Teach it a task I repeat
 
-Say `new-skill`, and the task in your own words: *every Monday I turn the week's tickets into three
-lines for my manager*. It drafts the piece the task needs, tries it with you, and installs it for
-every assistant you use. For a second pair of eyes on your drafts, `new-agent`.
+Say `new-skill`, and the task in your own words: *every morning I check our positions against the
+custodian's file and list what does not match*. It drafts the piece the task needs, tries it with
+you on two invented files, never a client's, and installs it for every assistant you use. For a
+second pair of eyes on your drafts, `new-agent`.
 
 *Never:* a piece of yours shared: it stays private to your home until you say it is for everyone,
 and a script checks that it names nobody.

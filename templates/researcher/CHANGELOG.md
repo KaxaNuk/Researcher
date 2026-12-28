@@ -6,6 +6,15 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `new-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 1.3.1 (2026-12-27)
+
+**PATCH** — the README's example owner, Sam, works in the back office of a brokerage.
+
+**What to do differently:** nothing.
+
+### Changed
+- The README's picture of the map, and its text, show that role and its questions.
+
 ## 1.3.0 (2026-12-27)
 
 **MINOR** — the home installs for Grok Build, by that name.

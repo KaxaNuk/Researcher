@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.6.2] - 2026-12-27
+The example owner, Sam, now works in the back office of a brokerage, so the example shows how a
+researcher helps with work in finance and with learning to build strategies.
+
+**What to do differently:** nothing.
+### Changed
+- The README, its pictures and `.assets/arya-map.html`: Sam's role, and the three tasks *Arya*
+  drafts: the daily reconciliation, the settlement-breaks report and the corporate actions check.
+  The brokerage and its documents are invented; the papers are real.
+- `USE-CASES.md`, *Teach it a task I repeat*: a reconciliation, tried on invented files.
+- The home template is 1.3.1.
+
 ## [2.6.1] - 2026-12-27
 `update` now brings your researcher to an assistant you have just added, such as Grok Build.
 

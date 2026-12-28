@@ -57,8 +57,9 @@ Please install this repo for me and bring back my researcher from my private cop
 
 ## What it looks like
 
-Sam works in operations and is learning to invest. Sam has read a few papers with *Arya*, their
-researcher. The conversation is invented; the notes it cites are real, in this repository's example:
+Sam works in the back office of a brokerage, checking that every trade settles, and is learning to
+build and test investment strategies. Sam has read a few papers with *Arya*, their researcher. The
+conversation is invented; the notes it cites are real, in this repository's example:
 
 > **Sam:** Does a trend rule beat the index?
 >
@@ -106,9 +107,14 @@ You edit one file, `RESEARCHER.md`. The rest has its place:
 ![Its home: one file you edit, and a place for everything else](.assets/where-it-lives.svg)
 
 Say *open the map* and it draws what it knows, what it can do and how it has grown. This is part of
-Sam's, invented too: *Arya* helps with work, drafting a weekly report, a shift handover and replies
-to carriers, and with learning to invest. To see it whole, download
-[`arya-map.html`](.assets/arya-map.html) and open it in your browser.
+Sam's, invented too. *Arya* helps Sam learn to build and test investment strategies, and drafts
+three tasks of the back office:
+
+- **Daily reconciliation:** trades, positions and cash, checked against the custodian's file.
+- **Settlement-breaks report:** what failed to settle, why, and who follows it up.
+- **Corporate actions check:** this week's dividends and splits, checked against the book.
+
+To see it whole, download [`arya-map.html`](.assets/arya-map.html) and open it in your browser.
 
 ![Part of Sam's map: the notes that serve each question, one question with none, and the notes in
 each field](templates/researcher/.assets/map-knowledge.svg)
