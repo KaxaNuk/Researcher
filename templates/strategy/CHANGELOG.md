@@ -41,6 +41,25 @@ for somebody who was not in the room:
 
 ---
 
+## 0.30.4 (2026-12-27)
+
+**PATCH** — `AGENTS.md` tells the assistant which skill to load for each step's question, where to
+find a command it does not have, and which names are agents. No result changes.
+
+**What to do differently:** in a strategy made before this version, copy that section from
+[the template's `AGENTS.md`](https://github.com/KaxaNuk/Researcher/blob/main/templates/strategy/AGENTS.md)
+into yours, above *First run*, if you use Codex or Antigravity. It goes near the top because each
+reads only the start of a long file: Codex 32 KB, Antigravity 24 KB.
+
+### Added
+- `AGENTS.md`, *Skills, commands and agents*: the skill of each step, loaded before a question about
+  it is answered; a figure taken only from the experiment it belongs to; the file of each command,
+  for an assistant with no commands, such as Codex or Antigravity; and the critics and readers,
+  which are agents.
+
+### Changed
+- `AGENTS.md`, *First run*: a question and `challenge` need no library, so neither waits for setup.
+
 ## 0.30.3 (2026-12-27)
 
 **PATCH** — `README.md` links the worked example at its new address in the package,

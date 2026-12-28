@@ -6,6 +6,16 @@ Every notable change to this repository, newest first: `## X.Y.Z (YYYY-MM-DD)` w
 This is the home template's changelog, which `new-researcher` copies into every home and `update`
 extends with a *Brought to template* entry at the top; the home's own entries go there too.
 
+## 1.2.2 (2026-12-27)
+
+**PATCH** — `AGENTS.md` says that an agent is not a skill, and how to use one on any assistant.
+
+**What to do differently:** nothing.
+
+### Changed
+- `AGENTS.md`, above the table of agents: an agent has no `SKILL.md`; it is started as a subagent,
+  by its name, or its reading is done in the conversation, and said so.
+
 ## 1.2.1 (2026-12-27)
 
 **PATCH** — the picture of the map shows a researcher that helps with work and with investing.

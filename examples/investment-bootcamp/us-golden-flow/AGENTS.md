@@ -22,13 +22,42 @@ survive before anyone believes it.
 
 <!-- example: end -->
 
+## Skills, commands and agents — before you answer
+
+**Load a step's skill before you answer a question about that step or work on it**: read its
+`SKILL.md` first, even when a file here seems to hold the answer.
+
+| The question is about | Its skill |
+| --- | --- |
+| the universe, the seed, delisted names | `universe-point-in-time` |
+| prices, data, a `c_*` column | `data-curator-custom-calculations` |
+| whether a feature carries signal | `data-analyzer-runs` |
+| position sizes, weights, caps | `portfolio-construction-runs` |
+| a backtest: return, Sharpe, drawdown, costs | `backtest-engine-runs` |
+| where a return came from | `attribution-analysis-runs` |
+| the signal, or a factor exposure | `alpha-decomposition` |
+| paper trading, the gate | `paper-trading-gate` |
+
+**A figure comes from the experiment it belongs to**: Experiment N's from `FINDINGS_N.md` or its own
+row of `RESULTS.md`, never from a headline, which is one experiment's. Name the experiment with it.
+
+**`objective`, `blueprint`, `challenge`, `audit`, `study` and `teach` are commands, not skills.** A
+message that opens with one, with a slash or without, runs it. Unless your assistant has already
+loaded it — Codex and Antigravity have no commands — first read this file whole, by its full path,
+outside this folder: `$HOME/.apm/apm_modules/KaxaNuk/Researcher/.apm/prompts/<command>.prompt.md`.
+Then follow it from its first step, with the rest of the message as its input.
+
+**`blueprint-critic`, `notebook-critic`, `findings-critic` and the `researcher-*` readers are
+agents, not skills**: they have no `SKILL.md`, so never look for one under `skills/`. Start one as a
+subagent, by its name; where that is not possible, do its reading yourself, cold, and say so.
+
 ## First run — for the agent, before anything else
 
 **If `.venv/` is missing, this repository has not been set up.** Say so, and offer to follow
 [`SETUP.md`](SETUP.md), with every command run in the repository root, never a level above it. A
-missing `apm_modules/` is expected: nothing is installed here. Only `OBJECTIVE.md`, the reading and
-a blueprint, which need no library, may come before setup, and never create a folder around this
-one: one folder is the whole project.
+missing `apm_modules/` is expected: nothing is installed here. What needs no library does not wait
+for setup: a question, `OBJECTIVE.md`, the reading, a blueprint, `challenge`. Never create a folder
+around this one: one folder is the whole project.
 
 Three rules from `SETUP.md` apply from the first command:
 

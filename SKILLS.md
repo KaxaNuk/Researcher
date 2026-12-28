@@ -28,6 +28,11 @@ read, your notes and your work. Say *open the map* to see it drawn. The pieces c
 and `update` renews them without touching what you wrote. `new-skill` and `new-agent` make pieces of
 your own.
 
+**On Codex**, call a skill in words: *Use the `backtest-engine-runs` skill: what did Experiment 1
+earn?* A `$` before its name did not load it in our tests of `codex exec`, on Codex 0.166.0. **On
+Codex and Antigravity**, which have no commands, say a command's name, `objective` or *challenge
+Experiment 1*, and your assistant follows its file.
+
 **Most of them, in one task.** You attach a book and say *read this for question 1*, the first
 question on your list in `RESEARCHER.md`. The skill `read` loads; its script lists the chapters and
 you choose. It reads them and shows a plan; you say *go*, and the notes are written with their
@@ -157,8 +162,9 @@ assistants that take no instructions.
 
 **The agents are second readers.** Each has one job, reads cold, in a context of its own, and
 reports: each is told never to write, which Codex does not enforce, and you decide what stands. The
-skill that needs one calls it, and you can ask for it by name. On an assistant with no agents, your
-researcher takes the same steps itself.
+skill that needs one calls it, and you can ask for it by name: *have `researcher-critic` read this*.
+An agent is not a skill, so it has no `SKILL.md`. On an assistant with no agents, your researcher
+takes the same steps itself.
 
 | Agent | What it reads, and when |
 | --- | --- |

@@ -18,6 +18,7 @@ stops the next one:
                     layout lists every root entry git tracks, and its counts of the package's skills,
                     commands, rules and agents are what .apm/ holds
     descriptions    every skill, command, rule and agent describes itself in 400 characters at most
+    instructions    the AGENTS.md of each template and example is 32 KiB at most, what Codex reads
     layers          every skill, command, rule and agent says who it is for, `base` or `investing`;
                     a piece of its owner's own never ships
     tested scripts  every script a skill ships has its test file, tests/test_<its name>.py
@@ -57,6 +58,7 @@ __all__ = [
     'check_bloom_code',
     'check_descriptions',
     'check_frozen_files',
+    'check_instructions',
     'check_layout',
     'check_markdown',
     'check_parity',
@@ -68,6 +70,7 @@ __all__ = [
     'configure_console',
     'description_problems',
     'git',
+    'instruction_problems',
     'layout_problems',
     'main',
     'markdown_problems',
@@ -96,6 +99,8 @@ HELD_PATTERNS = {
     'rules': '.apm/instructions/*.instructions.md',
     'skills': '.apm/skills/*/SKILL.md',
 }
+# All the instructions Codex reads by default, every AGENTS.md together: what is past it is not read.
+INSTRUCTIONS_MAX_BYTES = 32 * 1024
 # How an example of a kind other than a strategy names its kind, in its AGENTS.md.
 KIND_MARKER = re.compile(r'^<!-- kaxanuk-starting-point: (?P<kind>[a-z][a-z-]*) -->[ \t]*$', re.M)
 # A CHANGELOG entry's heading: the package's `## [X.Y.Z] - date`, a template's `## X.Y.Z (date)`.
@@ -286,6 +291,18 @@ def check_frozen_files() -> CheckResult:
     result = CheckResult(
         name='frozen files',
         problems=problems,
+    )
+
+    return result
+
+
+def check_instructions() -> CheckResult:
+    """
+    The AGENTS.md of every template and example is short enough for Codex to read it whole.
+    """
+    result = CheckResult(
+        name='instructions',
+        problems=instruction_problems(REPOSITORY),
     )
 
     return result
@@ -646,6 +663,33 @@ def git(
     return completed
 
 
+def instruction_problems(
+    root: pathlib.Path,
+) -> list[str]:
+    """
+    Each template's and example's AGENTS.md that is over the limit, by its path and its size.
+    """
+    contents = {
+        path.relative_to(root): path.read_bytes()
+        for pattern in (
+            'templates/*/AGENTS.md',
+            'examples/*/*/AGENTS.md',
+        )
+        for path in root.glob(pattern)
+    }
+    sizes = {
+        path: len(content.replace(b'\r\n', b'\n'))
+        for path, content in contents.items()
+    }
+    problems = [
+        f'{path.as_posix()}: {size} bytes; at most {INSTRUCTIONS_MAX_BYTES}, as Codex reads no further'
+        for path, size in sorted(sizes.items())
+        if size > INSTRUCTIONS_MAX_BYTES
+    ]
+
+    return problems
+
+
 def layer_problems(
     root: pathlib.Path,
 ) -> list[str]:
@@ -712,6 +756,7 @@ def main(
         check_parity,
         check_layout,
         check_descriptions,
+        check_instructions,
         check_layers,
         check_tested_scripts,
         check_markdown,

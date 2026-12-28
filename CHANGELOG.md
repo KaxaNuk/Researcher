@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.4.1] - 2026-12-27
+In a strategy, Codex now runs `objective`, `blueprint` and `challenge`, and loads the skill of the
+step you ask about before it answers.
+
+The same text is written for Antigravity, which has no commands either; it is not yet tried there.
+
+**What to do differently:** say `update` in your home to receive it. A strategy you already made is
+not changed by `update`: if you use Codex or Antigravity there, copy *Skills, commands and
+agents* from [the template's `AGENTS.md`](https://github.com/KaxaNuk/Researcher/blob/main/templates/strategy/AGENTS.md) into
+yours, above *First run*. On Codex, call a skill in words, *Use the … skill: …*, not with `$`.
+### Added
+- The strategy template, 0.30.4, and `us-golden-flow`, 3.0.2: `AGENTS.md` opens with the skill of
+  each step, the rule that a figure comes from the experiment it belongs to, where each command's
+  file is, and which names are agents.
+- `SKILLS.md`: how a skill and a command are called on Codex.
+- `tools/check.py`: a starting point's or an example's `AGENTS.md` over 32 KB is a problem, since
+  Codex reads no further.
+### Changed
+- A question and `challenge` no longer wait for a strategy's setup: neither needs a library.
+- The home template, 1.2.2, and `SKILLS.md` say that an agent is not a skill, and how one is used.
+
 ## [2.4.0] - 2026-12-27
 The examples are kept by workshop, and `copy-example` asks which workshop, then which example, when
 there is more than one.

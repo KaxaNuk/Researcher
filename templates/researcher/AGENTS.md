@@ -276,7 +276,9 @@ does something no other does.
 that names a private one.
 A client's skill names the folder where it works, and is silent anywhere else.
 
-**The agents are second readers**, on a smaller model where the job allows it:
+**The agents are second readers**, on a smaller model where the job allows it. An agent is not a
+skill and has no `SKILL.md`: start it as a subagent, by its name; where that is not possible, do its
+reading yourself, cold, and say so.
 
 | Agent | Its one job | Call it |
 | --- | --- | --- |

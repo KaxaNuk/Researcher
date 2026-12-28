@@ -41,6 +41,22 @@ for somebody who was not in the room:
 
 ---
 
+## 3.0.2 (2026-12-27)
+
+**PATCH** — `AGENTS.md` tells the assistant which skill to load for each step's question, where to
+find a command it does not have, and which names are agents. No result changes.
+
+**What to do differently:** nothing.
+
+### Added
+- `AGENTS.md`, *Skills, commands and agents*: the skill of each step, loaded before a question about
+  it is answered; a figure taken only from the experiment it belongs to; the file of each command,
+  for an assistant with no commands, such as Codex or Antigravity; and the critics and readers,
+  which are agents.
+
+### Changed
+- `AGENTS.md`, *First run*: a question and `challenge` need no library, so neither waits for setup.
+
 ## 3.0.1 (2026-12-27)
 
 **PATCH** — the documents name the example's new address in the KaxaNuk Researcher,

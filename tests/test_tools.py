@@ -309,6 +309,28 @@ def test_a_script_with_no_test_file_is_named(
     ]
 
 
+def test_an_agents_file_codex_would_cut_is_a_problem(
+    tmp_path: pathlib.Path,
+) -> None:
+    """
+    An AGENTS.md of 32 KiB passes, its line endings aside; one byte more is named with its size.
+    """
+    sizes = {
+        'examples/bootcamp/long/AGENTS.md': check.INSTRUCTIONS_MAX_BYTES + 1,
+        'templates/strategy/AGENTS.md': check.INSTRUCTIONS_MAX_BYTES,
+    }
+
+    for relative_path, size in sizes.items():
+        path = tmp_path / relative_path
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b'x' * (size - 1) + b'\r\n')
+
+    problems = check.instruction_problems(tmp_path)
+
+    assert len(problems) == 1
+    assert problems[0].startswith('examples/bootcamp/long/AGENTS.md: 32769 bytes')
+
+
 def test_an_example_gives_its_kind_by_its_library_or_its_marker(
     tmp_path: pathlib.Path,
 ) -> None:
