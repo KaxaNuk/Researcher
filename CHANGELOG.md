@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.6.1] - 2026-12-27
+`update` now brings your researcher to an assistant you have just added, such as Grok Build.
+
+**What to do differently:** nothing. If you added an assistant with 2.6.0 and your researcher does
+not answer there, say `update` in your home.
+### Fixed
+- `update` installs the home twice when it adds an assistant to its list, then checks each one
+  added. APM 0.33.0 takes the assistants from the copy of the home it kept at the last install, so
+  one install left the new assistant without the researcher's own skill and agent, with no error.
+
 ## [2.6.0] - 2026-12-27
 A strategy's README and status line now move with the work, and a new signal has one clear home:
 `c_` while the data is still to be downloaded, `r_` once it is, or when it compares securities.

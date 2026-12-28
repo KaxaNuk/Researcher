@@ -207,6 +207,11 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
    uv run --no-project python "<package>/.apm/skills/new-researcher/scripts/user_targets.py" check <the assistant in use> <slug>
    ```
 
+   **When this update added an assistant to `targets:` in the home's `apm.yml`, run that install
+   twice, then `check` for each one added.** APM 0.33.0 reads the assistants from the copy of the
+   home it kept at the last install, and renews that copy only afterwards, so the first run leaves
+   the new one out with no error.
+
    With `antigravity` on the list, run the script's `sync-antigravity` after every install of the
    home, or its app keeps the older skills.
 
@@ -215,8 +220,8 @@ findings.* Then the go, through the question tool: *Go*, *Change something*, and
    home path, or fewer deep extracts, is the fix.
 6. **This place, from `settings.yml`**: the file or its line; for each assistant to install for,
    `apm install -g KaxaNuk/Researcher --target <assistant>`, `add <assistant>`, the home installed
-   once after the last, and only then `check`, which fails while the home is not installed; then the
-   git settings, in the home only.
+   after the last, twice when item 5 says so, and only then `check`, which fails while the home is
+   not installed; then the git settings, in the home only.
 7. **The record.** One entry at the top of the home's `CHANGELOG.md`: the date, *Brought to template
    X.Y.Z*, or, for a home that stays with its old folders, *Package X.Y.Z; the move to 2.0 not
    made*, and a line for each thing brought across, moved or declined.
