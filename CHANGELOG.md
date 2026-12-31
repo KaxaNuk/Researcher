@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Releases are
 tagged `vX.Y.Z`.
 
+## [2.7.0] - 2026-12-31
+The Investment Bootcamp is now taken at <https://workshops.kaxanuk.mx>, and your researcher tutors
+you from there: say *Bootcamp S01*.
+
+**What to do differently:** say `update` in your home. Before this version, *Bootcamp S01* looks for
+the course where it no longer is.
+### Changed
+- `workshop` 0.5.0 reads the session's page, its slides, the handbook and the videos' captions from
+  the site, in English or Spanish, each time. It no longer reads a course map, a repository or a
+  clone. A session closes with its review, done with the AI off, and what to do before the next.
+- `test-method` 0.3.2 no longer mentions the course map.
+- `README.md` and `SKILLS.md` link the course.
+
+### Removed
+- From `workshop`: the blocks, the tracks, the checkpoint, the modules still coming and the starter
+  sessions, which the course no longer has.
+
 ## [2.6.2] - 2026-12-27
 The example owner, Sam, now works in the back office of a brokerage, so the example shows how a
 researcher helps with work in finance and with learning to build strategies.

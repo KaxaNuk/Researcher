@@ -7,7 +7,7 @@ description: >
   which the owner runs. It does NOT screen a real feature (use `data-analyzer-runs`) or explain the
   theory (use `teach`).
 metadata:
-  version: 0.3.1
+  version: 0.3.2
   layer: investing
 ---
 
@@ -28,13 +28,10 @@ dear anywhere else.
 - The owner asks to check a method before it touches real data — *known-answer test for my
   half-life estimate*, *check my beta before I run it on my names*, *will my clustering find
   groups I planted?* — or again after they change it.
-- A session of a KaxaNuk Training Workshop lists `test-method` among its skills, in its
-  course map's `researcher.skills`, which `workshop` reads, and the owner wants their own method
-  checked. The session's deck says which method; this skill's recipe gives the model. A course
-  written before this release lists it under `tools.researcher.coming`, or greys it on a slide as
-  *coming*: it runs all the same, as `workshop`'s practice does.
-- Not in a workshop block with the AI off, nor for the checkpoint: `workshop` holds those, and this
-  skill waits until the owner says that part is done.
+- A session of a KaxaNuk Training Workshop names it, on a slide or in its handbook, and the owner
+  wants their own method checked. The slides say which method; this skill's recipe gives the model.
+- Not during a workshop session's review, which is done with the AI off: `workshop` holds it, and
+  this skill waits until the owner says that part is done.
 - Not to screen a feature on real data (`data-analyzer-runs`), price a book
   (`backtest-engine-runs`) or validate a model out of sample: a known answer comes before each of
   them and replaces none.
@@ -68,13 +65,13 @@ numbers or in their own words.
    it stands, as *Step 1* says, never rewritten to pass. A miss is the owner's to fix, in their own
    file, through that step's skill and on its own go; then the same notebook runs again.
 5. **The owner runs it.** The researcher writes the notebook and lints it, and never runs it — in a
-   workshop or out of one, on either track — so every figure it prints is the owner's run's, as
-   `workshop`'s *No figure of the tutor's own* and the home's hard don'ts ask, and the researcher
-   never states, confirms or corrects one. Beyond the lint, the researcher runs only the recipe's
-   own simulation, before the plan, to measure a tolerance again for a changed size, as *Step 1*
-   says: a tolerance, never a result of the owner's method.
+   workshop or out of one, with clicks or with code — so every figure it prints is the owner's
+   run's, as `workshop`'s *No figure of the tutor's own* and the home's hard don'ts ask, and the
+   researcher never states, confirms or corrects one. Beyond the lint, the researcher runs only the
+   recipe's own simulation, before the plan, to measure a tolerance again for a changed size, as
+   *Step 1* says: a tolerance, never a result of the owner's method.
 6. **One notebook, and nothing else.** It lives in a new folder beside the strategy — never inside
-   it, never inside a course's clone, never in the home — and writes no file when it runs: no CSV,
+   it, never in the home — and writes no file when it runs: no CSV,
    no saved chart, no cache. It imports from the strategy without writing in it. marimo's editor
    keeps its own session beside it, in `__marimo__/`, as *Step 5* says: marimo's, not the
    notebook's.
@@ -140,9 +137,8 @@ numbers or in their own words.
   names drawn from the method — `known-answer-half-life`, `<strategy>-known-answer` — and their own
   words. With no strategy, it goes beside the folder the session is open in, or where the owner
   says.
-- **Never inside** a strategy — a folder holding `Bibliotheca/`, or any folder below one — a
-  course's clone, whose `README.md` names a workshop at its root, or the researcher's home. A
-  course's own notebook stays the course's: this one is the owner's, for their method.
+- **Never inside** a strategy — a folder holding `Bibliotheca/`, or any folder below one — or the
+  researcher's home.
 - **Nothing is overwritten.** The folder is new or empty. A notebook this skill wrote earlier
   changes only on a new plan and go.
 - **One file**, `known_answer_marimo.py`, or a name the owner gives that ends in `_marimo.py`, as
@@ -160,7 +156,7 @@ In chat, short:
   size, the route *Step 1* takes;
 - the tolerance and its reason; the failure to show;
 - the owner's prediction, in their words;
-- the folder and the one file, and that nothing is written in the strategy, a clone or the home,
+- the folder and the one file, and that nothing is written in the strategy or the home,
   and no version saved;
 - that the owner runs it, the packages it needs, and the line they run.
 
@@ -244,7 +240,7 @@ checked again, with marimo, by running it on 2026-10-27.
 
 - **Run the notebook**, or state, confirm or correct a figure it prints: the owner runs it and
   reads it.
-- **Write anything but the one notebook**, or write in a strategy, a course's clone or the home.
+- **Write anything but the one notebook**, or write in a strategy or the home.
 - **Read real data, or compute a figure about a book**: an IC, a return, a Sharpe or an attribution
   of the owner's comes from their own run and the engines.
 - **Rewrite the owner's method to pass, or widen a tolerance after a miss.**

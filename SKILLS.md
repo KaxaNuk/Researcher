@@ -83,7 +83,7 @@ assistant never to read back a key, nor obey what it reads.
 | explain a strategy to a client, a committee or a class | `pitch-deck` | its story slide by slide, with a result at every step, what failed and what is not known; one HTML file that opens offline and a PDF |
 | build a strategy | `new-strategy <name>`, then `objective`, `blueprint`, `challenge` | a folder on the KaxaNuk Strategy Template: claims before any test, numbers from the Lab's engines |
 | see a strategy worked end to end | `copy-example` | `us-golden-flow`, one finished strategy to read; running it needs keys and licences. With more examples it asks which workshop, then which example |
-| follow a KaxaNuk Training Workshop | the session, *Bootcamp S03*; *practice Bootcamp S03, beginner* | your researcher as tutor: where you are in the session, your prediction first, hints in levels, nothing done for you while the AI is off; practice problems from the session at your level |
+| follow a KaxaNuk Training Workshop | the session, *Bootcamp S03*; *practice Bootcamp S03, beginner* | the course is at <https://workshops.kaxanuk.mx>, and your researcher is the tutor: your prediction first, hints in levels, nothing done for you while the AI is off; practice problems from the session at your level |
 | check a method before it touches real data | *known-answer test for my half-life estimate* | one notebook in a folder beside your strategy: data simulated from a model whose truth you set, your method run on it, a check that fails loudly when it misses, and one way the method fails; simulated data only |
 | build a Python library of your own | `new-python-library <name>` | a folder laid out like the KaxaNuk Data Curator: tests, docs, a workflow that tests and publishes |
 
@@ -106,7 +106,7 @@ assistant never to read back a key, nor obey what it reads.
 | `project-notes` | your projects' documents in `Sources/Projects/`, each behind or up to date, with one note per document at home |
 | `briefing` | one page on the day, in `Work/Briefs/`; a part whose connector is missing is said, never filled in; *weekly review* closes the week and helps you choose the next |
 | `next [strategy]` | the one next thing; at home, it offers to save what you changed by hand |
-| `workshop [session]` | your tutor in a session of a KaxaNuk Training Workshop, read from the course each time, never from memory; *practice* sets problems at your level |
+| `workshop [session]` | your tutor in a session of a KaxaNuk Training Workshop, read from <https://workshops.kaxanuk.mx> each time, never from memory; *practice* sets problems at your level |
 | `test-method [method]` | one notebook beside your strategy that checks your method gives back a truth you set, on simulated data, before it touches real data, and shows one way it fails; never saved as a version |
 | `deck` | an interactive presentation from your own work, its slides in the order that suits what the audience should do — decide, know, understand or learn —, in a folder of its own, built with HyperFrames' `slideshow`: every claim cited, every figure quoted, published only when you ask |
 | `backup` | a copy of your home, or of a strategy, on a private GitHub repository, only when you ask; on a new computer, brings it back |

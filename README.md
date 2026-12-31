@@ -140,7 +140,8 @@ money, is yours.
 
 `copy-example` copies a finished strategy, the Investment Bootcamp's `us-golden-flow`, to read; the
 examples sit [by workshop](examples/investment-bootcamp/README.md). `new-strategy <name>` starts
-your own.
+your own. To learn it step by step, the Investment Bootcamp is open to anyone at
+<https://workshops.kaxanuk.mx>, and your researcher is your tutor: say *Bootcamp S01*.
 
 ![Your researcher unites the Lab pipeline: one skill per step](.assets/the-lab-process.svg)
 

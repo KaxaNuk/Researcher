@@ -186,5 +186,5 @@ the owner's computer runs it every Monday.
    to and says what to do first. It is small, runs on data made up to teach and marked so, or on
    public data the learner downloads, and it teaches one move of its session. It is added only once
    its workshop is published, one workshop at a time, and never repeats a file its course's own
-   repository holds: the course teaches, this folder is what the learner works on. The first one
+   material holds: the course teaches, this folder is what the learner works on. The first one
    brings into `tools/check.py` the style check of its Python: until then no check covers one.
